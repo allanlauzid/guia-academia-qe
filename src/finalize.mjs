@@ -1,0 +1,4 @@
+import {put} from './study.mjs';
+export function rememberRoute(storage,route){if(/^academy\/qe-aula-[0-9]+(?:\/[a-z0-9-]+)?$/.test(route))storage.setItem('guia-qa-resume-academy',route);else if(['learn','road','practice','adaptive','qa'].includes(route))storage.setItem('guia-qa-resume-guide',route);}
+export function resumeRoute(storage,area){try{const r=storage.getItem('guia-qa-resume-'+area);return area==='academy'?(/^academy\/qe-aula-[0-9]+(?:\/[a-z0-9-]+)?$/.test(r||'')?r:'academy'):['learn','road','practice','adaptive','qa'].includes(r)?r:'learn'}catch{return area==='academy'?'academy':'learn'}}
+export function migrateCompletions(s,old,catalog,at=Date.now()){for(const c of catalog)if(old?.[c.id]===true&&!s.records.some(r=>r.kind==='progress'&&r.id===c.id)&&!s.resets.some(r=>r.ids===null||r.ids.includes(c.id)))s=put(s,{kind:'progress',id:c.id,entityId:c.id,value:{completed:true},updatedAt:at});return s;}

@@ -1,0 +1,9 @@
+{
+  "app_version": "6.0.0-rc.7",
+  "content_revision": "a5214958131c",
+  "schema_version": 1,
+  "changes": [
+    "Caderno de estudos cronológico e três ambientes independentes",
+    "Refinamento responsivo e de navegação; homologação pendente"
+  ]
+}

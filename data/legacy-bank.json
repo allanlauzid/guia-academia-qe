@@ -1,0 +1,1411 @@
+{
+  "quiz": [
+    {
+      "id": "quiz-f9799b92fb8eaf697ef0-0",
+      "index": 0,
+      "title": "Qual é a relação entre erro, defeito e falha?",
+      "correct": 1,
+      "options": 3
+    },
+    {
+      "id": "quiz-d8c1e36890da478a6972-1",
+      "index": 1,
+      "title": "Qual artefato define escopo e critérios de saída?",
+      "correct": 0,
+      "options": 3
+    },
+    {
+      "id": "quiz-e8b0fc6a5a9f3b80c635-2",
+      "index": 2,
+      "title": "Um campo aceita inteiros de 18 a 65. BVA de dois valores?",
+      "correct": 1,
+      "options": 3
+    },
+    {
+      "id": "quiz-0359624456d61fdaa14f-3",
+      "index": 3,
+      "title": "Qual técnica é indicada para regras combinadas de saldo e autenticação?",
+      "correct": 0,
+      "options": 3
+    },
+    {
+      "id": "quiz-25dc0bc4f5d96604edff-4",
+      "index": 4,
+      "title": "Reexecutar o caso que revelou um defeito corrigido é:",
+      "correct": 1,
+      "options": 3
+    },
+    {
+      "id": "quiz-6653314b94e3ec1472dc-5",
+      "index": 5,
+      "title": "Revisar uma história de usuário antes de existir código é:",
+      "correct": 0,
+      "options": 3
+    },
+    {
+      "id": "quiz-173317dd7b1baa65fb87-6",
+      "index": 6,
+      "title": "100% de statement coverage (cobertura de instruções) garante 100% branch coverage (cobertura de ramos)?",
+      "correct": 1,
+      "options": 3
+    },
+    {
+      "id": "quiz-7f2dccdd590ce3023544-7",
+      "index": 7,
+      "title": "Qual caso deve ser priorizado sob restrição de tempo?",
+      "correct": 1,
+      "options": 3
+    },
+    {
+      "id": "quiz-84dc2ad4f1ed24cc1459-8",
+      "index": 8,
+      "title": "Qual alternativa representa um cenário e não um caso detalhado?",
+      "correct": 0,
+      "options": 3
+    },
+    {
+      "id": "quiz-096fbd4cf90f1aceb93a-9",
+      "index": 9,
+      "title": "Qual é um resultado esperado verificável?",
+      "correct": 2,
+      "options": 3
+    },
+    {
+      "id": "quiz-1dec9c68b4190eea5b04-10",
+      "index": 10,
+      "title": "O status HTTP 403 geralmente indica:",
+      "correct": 0,
+      "options": 3
+    },
+    {
+      "id": "quiz-6b42bfac63074c28082f-11",
+      "index": 11,
+      "title": "Qual prática reduz risco de débito duplicado no retry (nova tentativa)?",
+      "correct": 1,
+      "options": 3
+    },
+    {
+      "id": "quiz-a831a33d3ba2c132ec8d-12",
+      "index": 12,
+      "title": "Qual é um risco de projeto?",
+      "correct": 1,
+      "options": 3
+    },
+    {
+      "id": "quiz-2b0f984f1c364d6f76ed-13",
+      "index": 13,
+      "title": "O que caracteriza exploratory testing (Teste exploratório)?",
+      "correct": 1,
+      "options": 3
+    },
+    {
+      "id": "quiz-642e3f77feb0eb0e26e1-14",
+      "index": 14,
+      "title": "Qual é uma desvantagem possível da automação?",
+      "correct": 1,
+      "options": 3
+    },
+    {
+      "id": "quiz-597bf637c080956217d5-15",
+      "index": 15,
+      "title": "Qual é o papel de QA na equipe ágil?",
+      "correct": 1,
+      "options": 3
+    },
+    {
+      "id": "quiz-994e10a4f45eafa26711-16",
+      "index": 16,
+      "title": "Qual afirmação sobre cobertura é correta?",
+      "correct": 1,
+      "options": 3
+    },
+    {
+      "id": "quiz-6ef2fc2991aa9c15b688-17",
+      "index": 17,
+      "title": "Qual ação demonstra shift-left (antecipação dos testes)?",
+      "correct": 0,
+      "options": 3
+    },
+    {
+      "id": "quiz-bb833620fb738be26fa5-18",
+      "index": 18,
+      "title": "Em BDD (desenvolvimento orientado por comportamento), Then representa:",
+      "correct": 2,
+      "options": 3
+    },
+    {
+      "id": "quiz-c89fb33abe980534d5a6-19",
+      "index": 19,
+      "title": "Todos os testes passam, mas há exposição de dados conhecida. O que fazer?",
+      "correct": 1,
+      "options": 3
+    },
+    {
+      "id": "quiz-ecf35df6c2a76d91d7c9-20",
+      "index": 20,
+      "title": "Qual é a diferença entre severidade e prioridade?",
+      "correct": 0,
+      "options": 3
+    },
+    {
+      "id": "quiz-649a410f916af756f960-21",
+      "index": 21,
+      "title": "O que é rastreabilidade?",
+      "correct": 0,
+      "options": 3
+    },
+    {
+      "id": "quiz-152a0e0b5b3c70c40c14-22",
+      "index": 22,
+      "title": "Qual é um exemplo de teste não funcional?",
+      "correct": 1,
+      "options": 3
+    },
+    {
+      "id": "quiz-80eed938dba7760144e2-23",
+      "index": 23,
+      "title": "Qual é a função do test control (controle de testes)?",
+      "correct": 0,
+      "options": 3
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-c521c338bbfc82b9bf6d-0",
+      "index": 0,
+      "title": "QA — Quality Assurance"
+    },
+    {
+      "id": "card-55e2de47caa99e5c248e-1",
+      "index": 1,
+      "title": "QC — Quality Control"
+    },
+    {
+      "id": "card-6859a112af05a15ce136-2",
+      "index": 2,
+      "title": "QE — Quality Engineering"
+    },
+    {
+      "id": "card-0ebfd3fd4d4662b3b327-3",
+      "index": 3,
+      "title": "Testing"
+    },
+    {
+      "id": "card-8bc8c7ff9621e1937acc-4",
+      "index": 4,
+      "title": "Debugging"
+    },
+    {
+      "id": "card-3ce045cfbd4bb34398b1-5",
+      "index": 5,
+      "title": "Error"
+    },
+    {
+      "id": "card-a2947e190da504819d9a-6",
+      "index": 6,
+      "title": "Defect"
+    },
+    {
+      "id": "card-fa8605a7ccda3b900bf1-7",
+      "index": 7,
+      "title": "Failure"
+    },
+    {
+      "id": "card-ed678b963dabc55cf584-8",
+      "index": 8,
+      "title": "Root Cause"
+    },
+    {
+      "id": "card-d21e16c3f77731e123a4-9",
+      "index": 9,
+      "title": "Verification"
+    },
+    {
+      "id": "card-ffa25c9c897a4a7b21aa-10",
+      "index": 10,
+      "title": "Validation"
+    },
+    {
+      "id": "card-fc0a0cfc5bd1f1bdb3c1-11",
+      "index": 11,
+      "title": "Test Basis"
+    },
+    {
+      "id": "card-1f01ae495a3445467247-12",
+      "index": 12,
+      "title": "Test Object"
+    },
+    {
+      "id": "card-ddecf7c402f9ee330505-13",
+      "index": 13,
+      "title": "Test Oracle"
+    },
+    {
+      "id": "card-fcb39f43a83085d8376c-14",
+      "index": 14,
+      "title": "Testware"
+    },
+    {
+      "id": "card-546986edf6c04919b8a0-15",
+      "index": 15,
+      "title": "Whole Team Approach"
+    },
+    {
+      "id": "card-173837c28f7e0768bb63-16",
+      "index": 16,
+      "title": "SDLC — Software Development Life Cycle"
+    },
+    {
+      "id": "card-861a1412ed97bbe5d527-17",
+      "index": 17,
+      "title": "STLC — Software Testing Life Cycle"
+    },
+    {
+      "id": "card-1c802d16fce00b49294f-18",
+      "index": 18,
+      "title": "Waterfall"
+    },
+    {
+      "id": "card-1be829d55381a769cbb4-19",
+      "index": 19,
+      "title": "V-model"
+    },
+    {
+      "id": "card-54587b42af473b516eb0-20",
+      "index": 20,
+      "title": "Shift-left"
+    },
+    {
+      "id": "card-5bb4125c99da080b0dfc-21",
+      "index": 21,
+      "title": "Shift-right"
+    },
+    {
+      "id": "card-53573eb71e44fbfd1c31-22",
+      "index": 22,
+      "title": "Static Testing"
+    },
+    {
+      "id": "card-7c374cb007edaaa73561-23",
+      "index": 23,
+      "title": "Dynamic Testing"
+    },
+    {
+      "id": "card-710380fa8a2af9cfc8f3-24",
+      "index": 24,
+      "title": "Component Testing"
+    },
+    {
+      "id": "card-b7cfa9c646fe592b1a1f-25",
+      "index": 25,
+      "title": "Component Integration Testing"
+    },
+    {
+      "id": "card-89e3a864c5faac2dd1fa-26",
+      "index": 26,
+      "title": "System Testing"
+    },
+    {
+      "id": "card-43b0cfd283323a9fd1cf-27",
+      "index": 27,
+      "title": "System Integration Testing"
+    },
+    {
+      "id": "card-c0ef9b485d98ea91b73b-28",
+      "index": 28,
+      "title": "Acceptance Testing"
+    },
+    {
+      "id": "card-1df7cf83e907f664a7e2-29",
+      "index": 29,
+      "title": "UAT — User Acceptance Testing"
+    },
+    {
+      "id": "card-a9dc2232447a0dd23e30-30",
+      "index": 30,
+      "title": "Functional Testing"
+    },
+    {
+      "id": "card-594d1bcaa505c3cb8aed-31",
+      "index": 31,
+      "title": "Non-functional Testing"
+    },
+    {
+      "id": "card-4969d7fd13a25d816970-32",
+      "index": 32,
+      "title": "Confirmation Testing"
+    },
+    {
+      "id": "card-1cb2d45b640643407901-33",
+      "index": 33,
+      "title": "Regression Testing"
+    },
+    {
+      "id": "card-e958f6fbce1d7c5f71bd-34",
+      "index": 34,
+      "title": "Maintenance Testing"
+    },
+    {
+      "id": "card-e892442002b73d6f482d-35",
+      "index": 35,
+      "title": "Smoke Testing"
+    },
+    {
+      "id": "card-13b70150c81c6795ff2e-36",
+      "index": 36,
+      "title": "Sanity Testing"
+    },
+    {
+      "id": "card-2d964b9b019fa9cb0932-37",
+      "index": 37,
+      "title": "Review"
+    },
+    {
+      "id": "card-fc078182d50e29af1934-38",
+      "index": 38,
+      "title": "Static Analysis"
+    },
+    {
+      "id": "card-6d869c38c04c135a5261-39",
+      "index": 39,
+      "title": "Inspection"
+    },
+    {
+      "id": "card-e526295b369d6c1aac52-40",
+      "index": 40,
+      "title": "Walkthrough"
+    },
+    {
+      "id": "card-db4befc22dbea82be6a2-41",
+      "index": 41,
+      "title": "Technical Review"
+    },
+    {
+      "id": "card-339c88e07f33e1d60f98-42",
+      "index": 42,
+      "title": "EP — Equivalence Partitioning"
+    },
+    {
+      "id": "card-53d36608956c523efe23-43",
+      "index": 43,
+      "title": "BVA — Boundary Value Analysis"
+    },
+    {
+      "id": "card-50badc6bfe2f1e5a8c20-44",
+      "index": 44,
+      "title": "Decision Table Testing"
+    },
+    {
+      "id": "card-69e4d3ea9c100cc8485b-45",
+      "index": 45,
+      "title": "State Transition Testing"
+    },
+    {
+      "id": "card-46a7002fa9af4f721fb0-46",
+      "index": 46,
+      "title": "Black-box Testing"
+    },
+    {
+      "id": "card-fbd5531880e53bb710dd-47",
+      "index": 47,
+      "title": "White-box Testing"
+    },
+    {
+      "id": "card-6ad9428fc73088777084-48",
+      "index": 48,
+      "title": "Statement Coverage"
+    },
+    {
+      "id": "card-5c008bc20a781e3de945-49",
+      "index": 49,
+      "title": "Branch Coverage"
+    },
+    {
+      "id": "card-94f61757bd44bda54f45-50",
+      "index": 50,
+      "title": "Error Guessing"
+    },
+    {
+      "id": "card-04c4d2be1829d52633bd-51",
+      "index": 51,
+      "title": "Exploratory Testing"
+    },
+    {
+      "id": "card-8c6c95c28dd471f79e15-52",
+      "index": 52,
+      "title": "Checklist-Based Testing"
+    },
+    {
+      "id": "card-2cb2561e6a77a4c5734d-53",
+      "index": 53,
+      "title": "Test Strategy"
+    },
+    {
+      "id": "card-0c55c1acb5dac649b1da-54",
+      "index": 54,
+      "title": "Test Plan"
+    },
+    {
+      "id": "card-4ebe671656cf4176cf99-55",
+      "index": 55,
+      "title": "Test Condition"
+    },
+    {
+      "id": "card-9ee11006c7cce8addcce-56",
+      "index": 56,
+      "title": "Test Scenario"
+    },
+    {
+      "id": "card-823a7c50e66c4dbd9cee-57",
+      "index": 57,
+      "title": "Test Case"
+    },
+    {
+      "id": "card-79039b4acbc49c4792fe-58",
+      "index": 58,
+      "title": "Test Suite"
+    },
+    {
+      "id": "card-0c5d5b102c57851b46c5-59",
+      "index": 59,
+      "title": "Test Script"
+    },
+    {
+      "id": "card-db9da7872184e5bb6295-60",
+      "index": 60,
+      "title": "Test Data"
+    },
+    {
+      "id": "card-e164f1c77a23bcc8b1ad-61",
+      "index": 61,
+      "title": "Test Evidence"
+    },
+    {
+      "id": "card-4611f06f0ac81e78f57a-62",
+      "index": 62,
+      "title": "RTM — Requirements Traceability Matrix"
+    },
+    {
+      "id": "card-2b53dc53c0622a5ad33c-63",
+      "index": 63,
+      "title": "Entry Criteria"
+    },
+    {
+      "id": "card-7ada04f0757f673ea7d9-64",
+      "index": 64,
+      "title": "Exit Criteria"
+    },
+    {
+      "id": "card-f7c2d27abc9a7e4b256a-65",
+      "index": 65,
+      "title": "Risk-based Testing"
+    },
+    {
+      "id": "card-bb833bd013abac27e836-66",
+      "index": 66,
+      "title": "Product Risk"
+    },
+    {
+      "id": "card-17227b03d25bd9e740ac-67",
+      "index": 67,
+      "title": "Project Risk"
+    },
+    {
+      "id": "card-4bf760f0a13e392f52ed-68",
+      "index": 68,
+      "title": "Residual Risk"
+    },
+    {
+      "id": "card-b4b03018acf147e45cbf-69",
+      "index": 69,
+      "title": "Test Monitoring"
+    },
+    {
+      "id": "card-926c87c50959d621844e-70",
+      "index": 70,
+      "title": "Test Control"
+    },
+    {
+      "id": "card-3bd6e63b12d6e5b0a4db-71",
+      "index": 71,
+      "title": "Test Completion"
+    },
+    {
+      "id": "card-55065a3273f5da9fcf7e-72",
+      "index": 72,
+      "title": "Test Pyramid"
+    },
+    {
+      "id": "card-c9d7d16339fb364dd13d-73",
+      "index": 73,
+      "title": "Testing Quadrants"
+    },
+    {
+      "id": "card-d429b2de65e4ec671b4e-74",
+      "index": 74,
+      "title": "Severity"
+    },
+    {
+      "id": "card-d65511285e1e605b15e2-75",
+      "index": 75,
+      "title": "Priority"
+    },
+    {
+      "id": "card-18b68677fe0ef4c08797-76",
+      "index": 76,
+      "title": "Bug Report"
+    },
+    {
+      "id": "card-a5cfe1f2f4f2d39834e1-77",
+      "index": 77,
+      "title": "DLC — Defect Life Cycle"
+    },
+    {
+      "id": "card-f916f338d9c55a650c45-78",
+      "index": 78,
+      "title": "Defect Triage"
+    },
+    {
+      "id": "card-7a2b741473fcb3e20eed-79",
+      "index": 79,
+      "title": "RCA — Root Cause Analysis"
+    },
+    {
+      "id": "card-3c321d47e5090860b701-80",
+      "index": 80,
+      "title": "Agile"
+    },
+    {
+      "id": "card-c855b25f2f31af74fb44-81",
+      "index": 81,
+      "title": "Scrum"
+    },
+    {
+      "id": "card-fc7fe3351cf6042437a5-82",
+      "index": 82,
+      "title": "Product Backlog"
+    },
+    {
+      "id": "card-b932968ff41507a72490-83",
+      "index": 83,
+      "title": "Sprint Backlog"
+    },
+    {
+      "id": "card-5e16921bea74775deb59-84",
+      "index": 84,
+      "title": "Increment"
+    },
+    {
+      "id": "card-4fef02aa6a61a030c402-85",
+      "index": 85,
+      "title": "DoD — Definition of Done"
+    },
+    {
+      "id": "card-bab2b8a7dd515b2f4ee2-86",
+      "index": 86,
+      "title": "DoR — Definition of Ready"
+    },
+    {
+      "id": "card-8388ccf75863c4a264d2-87",
+      "index": 87,
+      "title": "TDD — Test-Driven Development"
+    },
+    {
+      "id": "card-2d4a1ee915d0590ac0ff-88",
+      "index": 88,
+      "title": "ATDD — Acceptance Test-Driven Development"
+    },
+    {
+      "id": "card-7c2f50fb5d3a3d55ab51-89",
+      "index": 89,
+      "title": "BDD — Behavior-Driven Development"
+    },
+    {
+      "id": "card-d2de0747d5a65bb61d68-90",
+      "index": 90,
+      "title": "Gherkin"
+    },
+    {
+      "id": "card-f484bd19032f17d67bd6-91",
+      "index": 91,
+      "title": "WIP — Work in Progress"
+    },
+    {
+      "id": "card-18ec34dfa820beefce45-92",
+      "index": 92,
+      "title": "API — Application Programming Interface"
+    },
+    {
+      "id": "card-642f653b3838cd4ba749-93",
+      "index": 93,
+      "title": "REST — Representational State Transfer"
+    },
+    {
+      "id": "card-4e1f8bb2df0141a28a86-94",
+      "index": 94,
+      "title": "HTTP — Hypertext Transfer Protocol"
+    },
+    {
+      "id": "card-c881f3f1b17b641f0577-95",
+      "index": 95,
+      "title": "Endpoint"
+    },
+    {
+      "id": "card-1b9706f9739eab3ae579-96",
+      "index": 96,
+      "title": "Payload"
+    },
+    {
+      "id": "card-831da2da6e3f04fcd50c-97",
+      "index": 97,
+      "title": "Authentication"
+    },
+    {
+      "id": "card-3e46fece107ac9d6ad78-98",
+      "index": 98,
+      "title": "Authorization"
+    },
+    {
+      "id": "card-1a3d8c815dc5644ffdb6-99",
+      "index": 99,
+      "title": "Idempotency"
+    },
+    {
+      "id": "card-7cf778a0f74b42afceff-100",
+      "index": 100,
+      "title": "Contract Testing"
+    },
+    {
+      "id": "card-f6435521550d77fe1708-101",
+      "index": 101,
+      "title": "Mock"
+    },
+    {
+      "id": "card-350a9aece92037855bed-102",
+      "index": 102,
+      "title": "Stub"
+    },
+    {
+      "id": "card-4c19f41b66e5d6a1d700-103",
+      "index": 103,
+      "title": "Fake"
+    },
+    {
+      "id": "card-8b249d2577ac574f887d-104",
+      "index": 104,
+      "title": "Flaky Test"
+    },
+    {
+      "id": "card-748a71f04e397d49449d-105",
+      "index": 105,
+      "title": "POM — Page Object Model"
+    },
+    {
+      "id": "card-821e677a75595d313b96-106",
+      "index": 106,
+      "title": "CI — Continuous Integration"
+    },
+    {
+      "id": "card-5b9aabf913f74128dc27-107",
+      "index": 107,
+      "title": "Continuous Delivery"
+    },
+    {
+      "id": "card-37f3df11d6566dad2e2f-108",
+      "index": 108,
+      "title": "Continuous Deployment"
+    },
+    {
+      "id": "card-9208cd694668007b0f22-109",
+      "index": 109,
+      "title": "Build"
+    },
+    {
+      "id": "card-ed1726c4812e2dc7f268-110",
+      "index": 110,
+      "title": "E2E — End-to-End"
+    },
+    {
+      "id": "card-6bf61378767fc6ee6516-111",
+      "index": 111,
+      "title": "Load Testing"
+    },
+    {
+      "id": "card-8112e8dd8cfb9df113b2-112",
+      "index": 112,
+      "title": "Stress Testing"
+    },
+    {
+      "id": "card-d0a5ae9d3a9310c97d41-113",
+      "index": 113,
+      "title": "Spike Testing"
+    },
+    {
+      "id": "card-acb6a2c7d3b528b5421c-114",
+      "index": 114,
+      "title": "Endurance Testing"
+    },
+    {
+      "id": "card-a270ebe61b32bfa2eea6-115",
+      "index": 115,
+      "title": "Throughput"
+    },
+    {
+      "id": "card-19a4cd3a3ab74de3e90c-116",
+      "index": 116,
+      "title": "Latency"
+    },
+    {
+      "id": "card-a017a34c5757c1a39db3-117",
+      "index": 117,
+      "title": "Accessibility"
+    },
+    {
+      "id": "card-8302007fe606d8bc9ade-118",
+      "index": 118,
+      "title": "Usability"
+    },
+    {
+      "id": "card-a405a619bbd1e526b240-119",
+      "index": 119,
+      "title": "Configuration Management"
+    },
+    {
+      "id": "card-86ed1050fea86be34618-120",
+      "index": 120,
+      "title": "Test Progress Report"
+    },
+    {
+      "id": "card-30a340889f6fdc32f403-121",
+      "index": 121,
+      "title": "Test Completion Report"
+    },
+    {
+      "id": "card-7249681294989381803b-122",
+      "index": 122,
+      "title": "Data-Driven Testing"
+    },
+    {
+      "id": "card-9c16ddaece2ad1eb18c3-123",
+      "index": 123,
+      "title": "Keyword-Driven Testing"
+    },
+    {
+      "id": "card-cc200fe5224e5fbd1a16-124",
+      "index": 124,
+      "title": "SDET — Software Development Engineer in Test"
+    },
+    {
+      "id": "card-d0daf6f76219fc43f090-125",
+      "index": 125,
+      "title": "INVEST"
+    },
+    {
+      "id": "card-171adb7102634b0d1837-126",
+      "index": 126,
+      "title": "Silos"
+    }
+  ],
+  "errors": [
+    {
+      "id": "exam-d65bb0c82c94a06fd6fd-0",
+      "index": 0,
+      "title": "Qual conceito corresponde à descrição: Práticas orientadas à melhoria de processos e prevenção de problemas."
+    },
+    {
+      "id": "exam-3e21dd531b8f6f4dc08d-1",
+      "index": 1,
+      "title": "Qual conceito corresponde à descrição: Avaliação da qualidade de produtos e resultados."
+    },
+    {
+      "id": "exam-43643e7f1c1484d25b84-2",
+      "index": 2,
+      "title": "Qual conceito corresponde à descrição: Integra engenharia e qualidade ao ciclo de entrega."
+    },
+    {
+      "id": "exam-0c13c547b3c4851cc805-3",
+      "index": 3,
+      "title": "Qual conceito corresponde à descrição: Atividades para avaliar qualidade e descobrir defeitos."
+    },
+    {
+      "id": "exam-77aea681babc348ee59c-4",
+      "index": 4,
+      "title": "Qual conceito corresponde à descrição: Investigar e corrigir causas de falhas."
+    },
+    {
+      "id": "exam-a05a17fd004d39e91079-5",
+      "index": 5,
+      "title": "Qual conceito corresponde à descrição: Ação humana que produz resultado incorreto."
+    },
+    {
+      "id": "exam-cc9e3abd2e721d8ff428-6",
+      "index": 6,
+      "title": "Qual conceito corresponde à descrição: Imperfeição em artefato de trabalho."
+    },
+    {
+      "id": "exam-b61bf7d8052bc7cae5ed-7",
+      "index": 7,
+      "title": "Qual conceito corresponde à descrição: Comportamento observado diferente do esperado."
+    },
+    {
+      "id": "exam-0005e4bacc0cbeadc11c-8",
+      "index": 8,
+      "title": "Qual conceito corresponde à descrição: Fator fundamental associado ao problema."
+    },
+    {
+      "id": "exam-7ce2e74444b2b7d5c99a-9",
+      "index": 9,
+      "title": "Qual conceito corresponde à descrição: Avaliar conformidade com requisitos especificados."
+    },
+    {
+      "id": "exam-089233bb59e4571ea764-10",
+      "index": 10,
+      "title": "Qual conceito corresponde à descrição: Avaliar adequação ao uso pretendido."
+    },
+    {
+      "id": "exam-f4578db1d89351c47f9c-11",
+      "index": 11,
+      "title": "Qual conceito corresponde à descrição: Fonte usada para análise e projeto dos testes."
+    },
+    {
+      "id": "exam-00cee8d46ac259a38ee5-12",
+      "index": 12,
+      "title": "Qual conceito corresponde à descrição: Artefato ou sistema avaliado."
+    },
+    {
+      "id": "exam-2ea1c2fa08e996eb49e8-13",
+      "index": 13,
+      "title": "Qual conceito corresponde à descrição: Fonte para determinar resultado esperado."
+    },
+    {
+      "id": "exam-755c8fa15fd687ab38e6-14",
+      "index": 14,
+      "title": "Qual conceito corresponde à descrição: Produtos de trabalho das atividades de teste."
+    },
+    {
+      "id": "exam-025794fb1cee12503fd7-15",
+      "index": 15,
+      "title": "Qual conceito corresponde à descrição: Responsabilidade compartilhada pela qualidade."
+    },
+    {
+      "id": "exam-76fdfed0b633308976be-16",
+      "index": 16,
+      "title": "Qual conceito corresponde à descrição: Organiza criação, evolução e retirada do software."
+    },
+    {
+      "id": "exam-2a4a74ebe413c80a330e-17",
+      "index": 17,
+      "title": "Qual conceito corresponde à descrição: Organiza atividades de teste, com modelos variáveis."
+    },
+    {
+      "id": "exam-b5e1864537e97bb5baca-18",
+      "index": 18,
+      "title": "Qual conceito corresponde à descrição: Modelo predominantemente sequencial."
+    },
+    {
+      "id": "exam-d6ba4e3e1c0ecd6f1076-19",
+      "index": 19,
+      "title": "Qual conceito corresponde à descrição: Relaciona bases de desenvolvimento a níveis de teste."
+    },
+    {
+      "id": "exam-24a4c02cd7fb74490509-20",
+      "index": 20,
+      "title": "Qual conceito corresponde à descrição: Realizar atividades de qualidade mais cedo."
+    },
+    {
+      "id": "exam-aa3c222691773e7bf61f-21",
+      "index": 21,
+      "title": "Qual conceito corresponde à descrição: Obter evidência e feedback após implantação."
+    },
+    {
+      "id": "exam-983e0dfc877468489a99-22",
+      "index": 22,
+      "title": "Qual conceito corresponde à descrição: Avaliar sem executar o objeto de teste."
+    },
+    {
+      "id": "exam-e2cbb68e19caccf45f22-23",
+      "index": 23,
+      "title": "Qual conceito corresponde à descrição: Avaliar mediante execução do objeto de teste."
+    },
+    {
+      "id": "exam-f8b046fb30d6470b6c7f-24",
+      "index": 24,
+      "title": "Qual conceito corresponde à descrição: Validar partes individuais."
+    },
+    {
+      "id": "exam-63cadcf0b23040dc0b9c-25",
+      "index": 25,
+      "title": "Qual conceito corresponde à descrição: Validar interfaces entre componentes."
+    },
+    {
+      "id": "exam-38f0b1ac5369946c4505-26",
+      "index": 26,
+      "title": "Qual conceito corresponde à descrição: Avaliar o sistema como um todo."
+    },
+    {
+      "id": "exam-1d8e61e1b76d4edadb92-27",
+      "index": 27,
+      "title": "Qual conceito corresponde à descrição: Avaliar interações entre sistemas."
+    },
+    {
+      "id": "exam-b3f2234950781b2525f4-28",
+      "index": 28,
+      "title": "Qual conceito corresponde à descrição: Avaliar prontidão para uso e necessidades."
+    },
+    {
+      "id": "exam-9c23dba622e6ff30e6bd-29",
+      "index": 29,
+      "title": "Qual conceito corresponde à descrição: Aceitação realizada sob perspectiva dos usuários."
+    },
+    {
+      "id": "exam-76f5cbd6d25c47c1d8c8-30",
+      "index": 30,
+      "title": "Qual conceito corresponde à descrição: Avaliar o que o sistema faz."
+    },
+    {
+      "id": "exam-d963e3fe2794e877dcb2-31",
+      "index": 31,
+      "title": "Qual conceito corresponde à descrição: Avaliar características de qualidade."
+    },
+    {
+      "id": "exam-4576cac15763eda6104f-32",
+      "index": 32,
+      "title": "Qual conceito corresponde à descrição: Verificar correção de defeito específico."
+    },
+    {
+      "id": "exam-5e843f084ab1d4f847f7-33",
+      "index": 33,
+      "title": "Qual conceito corresponde à descrição: Buscar efeitos adversos de alterações."
+    },
+    {
+      "id": "exam-c15d26755bc5709b3ef1-34",
+      "index": 34,
+      "title": "Qual conceito corresponde à descrição: Testar mudanças em sistemas existentes."
+    },
+    {
+      "id": "exam-7ab1581570be5ac4cbcd-35",
+      "index": 35,
+      "title": "Qual conceito corresponde à descrição: Verificação ampla e inicial de funções essenciais."
+    },
+    {
+      "id": "exam-cc2952c7ac4dea929b7c-36",
+      "index": 36,
+      "title": "Qual conceito corresponde à descrição: Verificação focal e rápida, com uso variável no mercado."
+    },
+    {
+      "id": "exam-2eaecc50f0223b02743d-37",
+      "index": 37,
+      "title": "Qual conceito corresponde à descrição: Avaliação humana de artefatos."
+    },
+    {
+      "id": "exam-71350fa4347e21551efd-38",
+      "index": 38,
+      "title": "Qual conceito corresponde à descrição: Analisar artefatos sem execução, frequentemente com ferramentas."
+    },
+    {
+      "id": "exam-95a480ebb3365c00051e-39",
+      "index": 39,
+      "title": "Qual conceito corresponde à descrição: Revisão formal com processo definido."
+    },
+    {
+      "id": "exam-eba8bccd2d70f020ae8e-40",
+      "index": 40,
+      "title": "Qual conceito corresponde à descrição: Revisão conduzida pelo autor."
+    },
+    {
+      "id": "exam-98ebdb45fd241130a3c6-41",
+      "index": 41,
+      "title": "Qual conceito corresponde à descrição: Revisão por participantes tecnicamente qualificados."
+    },
+    {
+      "id": "exam-72995d08a3aded97dd8e-42",
+      "index": 42,
+      "title": "Qual conceito corresponde à descrição: Dividir entradas ou saídas em grupos tratados de forma equivalente."
+    },
+    {
+      "id": "exam-295e4cd01abb508321dd-43",
+      "index": 43,
+      "title": "Qual conceito corresponde à descrição: Selecionar valores nas fronteiras de partições ordenadas."
+    },
+    {
+      "id": "exam-21943d526a5909537017-44",
+      "index": 44,
+      "title": "Qual conceito corresponde à descrição: Representar combinações de condições e ações."
+    },
+    {
+      "id": "exam-b065a6968e2fce9a7ea8-45",
+      "index": 45,
+      "title": "Qual conceito corresponde à descrição: Derivar testes de estados, eventos e transições."
+    },
+    {
+      "id": "exam-8a73a5b2f2aaef92d9ab-46",
+      "index": 46,
+      "title": "Qual conceito corresponde à descrição: Derivar testes de comportamento especificado."
+    },
+    {
+      "id": "exam-61697991092f05590069-47",
+      "index": 47,
+      "title": "Qual conceito corresponde à descrição: Derivar testes da estrutura interna."
+    },
+    {
+      "id": "exam-1bd70e829fef224ca479-48",
+      "index": 48,
+      "title": "Qual conceito corresponde à descrição: Percentual de instruções executáveis exercitadas."
+    },
+    {
+      "id": "exam-3848607b8463ecdcf809-49",
+      "index": 49,
+      "title": "Qual conceito corresponde à descrição: Percentual de ramos exercitados."
+    },
+    {
+      "id": "exam-6e2349ece35efa4208f7-50",
+      "index": 50,
+      "title": "Qual conceito corresponde à descrição: Usar experiência para prever defeitos prováveis."
+    },
+    {
+      "id": "exam-26f42cc19e43a4243b90-51",
+      "index": 51,
+      "title": "Qual conceito corresponde à descrição: Aprender, projetar e executar testes de forma integrada."
+    },
+    {
+      "id": "exam-5728d6ebb8d326cff476-52",
+      "index": 52,
+      "title": "Qual conceito corresponde à descrição: Guiar testes com uma lista de aspectos relevantes."
+    },
+    {
+      "id": "exam-df0ea6b0b02b057b670d-53",
+      "index": 53,
+      "title": "Qual conceito corresponde à descrição: Orientação geral da abordagem de testes."
+    },
+    {
+      "id": "exam-f41d541ba9c2f6f2bacc-54",
+      "index": 54,
+      "title": "Qual conceito corresponde à descrição: Documento que organiza objetivos, recursos, abordagem e critérios."
+    },
+    {
+      "id": "exam-98ddbfbea32c66917ce5-55",
+      "index": 55,
+      "title": "Qual conceito corresponde à descrição: Aspecto testável identificado na análise."
+    },
+    {
+      "id": "exam-b11f0e7a60aee45553de-56",
+      "index": 56,
+      "title": "Qual conceito corresponde à descrição: Descrição de situação a validar, geralmente em alto nível."
+    },
+    {
+      "id": "exam-d077969aeee49329fb2a-57",
+      "index": 57,
+      "title": "Qual conceito corresponde à descrição: Conjunto de precondições, entradas, ações e resultados esperados."
+    },
+    {
+      "id": "exam-d97b48d43123aef30dcf-58",
+      "index": 58,
+      "title": "Qual conceito corresponde à descrição: Agrupamento de casos de teste."
+    },
+    {
+      "id": "exam-b6bddaa963fb13b5ad4a-59",
+      "index": 59,
+      "title": "Qual conceito corresponde à descrição: Instruções para executar testes, manuais ou automatizados."
+    },
+    {
+      "id": "exam-ecc69f9752f2701c3e37-60",
+      "index": 60,
+      "title": "Qual conceito corresponde à descrição: Informações necessárias para execução."
+    },
+    {
+      "id": "exam-1914818c5eee94405b7a-61",
+      "index": 61,
+      "title": "Qual conceito corresponde à descrição: Registro que sustenta conclusão sobre a execução."
+    },
+    {
+      "id": "exam-06412d3bd7bda332457b-62",
+      "index": 62,
+      "title": "Qual conceito corresponde à descrição: Relaciona requisitos a testes e outros itens."
+    },
+    {
+      "id": "exam-ebe6eff6b9cd5d09413b-63",
+      "index": 63,
+      "title": "Qual conceito corresponde à descrição: Condições para iniciar uma atividade."
+    },
+    {
+      "id": "exam-d76625ea5ac1300f98cf-64",
+      "index": 64,
+      "title": "Qual conceito corresponde à descrição: Condições para concluir uma atividade."
+    },
+    {
+      "id": "exam-3d60aea301e2069e6790-65",
+      "index": 65,
+      "title": "Qual conceito corresponde à descrição: Orientar testes segundo riscos do produto."
+    },
+    {
+      "id": "exam-a61b7b881c8162abe9d5-66",
+      "index": 66,
+      "title": "Qual conceito corresponde à descrição: Possibilidade de problema de qualidade do produto."
+    },
+    {
+      "id": "exam-84ecd4280eee8f51dd56-67",
+      "index": 67,
+      "title": "Qual conceito corresponde à descrição: Ameaça ao sucesso do projeto."
+    },
+    {
+      "id": "exam-c24c3035bf99f3b3ee7c-68",
+      "index": 68,
+      "title": "Qual conceito corresponde à descrição: Risco que permanece após tratamento."
+    },
+    {
+      "id": "exam-d35eda6d4f7e8169e586-69",
+      "index": 69,
+      "title": "Qual conceito corresponde à descrição: Observar e relatar andamento."
+    },
+    {
+      "id": "exam-39ef5c16895238d8a046-70",
+      "index": 70,
+      "title": "Qual conceito corresponde à descrição: Tomar ações corretivas diante de desvios."
+    },
+    {
+      "id": "exam-d76f72b996321e6a6d41-71",
+      "index": 71,
+      "title": "Qual conceito corresponde à descrição: Consolidar resultados, artefatos e lições."
+    },
+    {
+      "id": "exam-651f4b080475d4a1d206-72",
+      "index": 72,
+      "title": "Qual conceito corresponde à descrição: Modelo de granularidade e distribuição de testes."
+    },
+    {
+      "id": "exam-2644813f1e4761eb90f0-73",
+      "index": 73,
+      "title": "Qual conceito corresponde à descrição: Classificação por orientação e propósito."
+    },
+    {
+      "id": "exam-ffc7e0d32b18d81f856b-74",
+      "index": 74,
+      "title": "Qual conceito corresponde à descrição: Magnitude do impacto de um defeito."
+    },
+    {
+      "id": "exam-72c17c491b46f087cb20-75",
+      "index": 75,
+      "title": "Qual conceito corresponde à descrição: Urgência ou ordem de tratamento."
+    },
+    {
+      "id": "exam-c5d7000ab645e0255f9f-76",
+      "index": 76,
+      "title": "Qual conceito corresponde à descrição: Registro reproduzível de anomalia observada."
+    },
+    {
+      "id": "exam-29e1de70dd229e8716de-77",
+      "index": 77,
+      "title": "Qual conceito corresponde à descrição: Fluxo de tratamento de defeitos definido pela organização."
+    },
+    {
+      "id": "exam-015c8a100a31f861f6b2-78",
+      "index": 78,
+      "title": "Qual conceito corresponde à descrição: Avaliar validade, impacto e tratamento."
+    },
+    {
+      "id": "exam-a0156ce6041da52c5b00-79",
+      "index": 79,
+      "title": "Qual conceito corresponde à descrição: Investigar fatores fundamentais de um problema."
+    },
+    {
+      "id": "exam-7441534ce063fa955689-80",
+      "index": 80,
+      "title": "Qual conceito corresponde à descrição: Abordagem adaptativa e colaborativa de desenvolvimento."
+    },
+    {
+      "id": "exam-bcf29b23b77568cb58cd-81",
+      "index": 81,
+      "title": "Qual conceito corresponde à descrição: Framework leve para problemas complexos."
+    },
+    {
+      "id": "exam-bd346522a2fe3363fca2-82",
+      "index": 82,
+      "title": "Qual conceito corresponde à descrição: Lista emergente e ordenada de trabalho."
+    },
+    {
+      "id": "exam-b25ffa32211ecd479434-83",
+      "index": 83,
+      "title": "Qual conceito corresponde à descrição: Meta, itens selecionados e plano de entrega."
+    },
+    {
+      "id": "exam-e51b5ca8748b52f98026-84",
+      "index": 84,
+      "title": "Qual conceito corresponde à descrição: Resultado utilizável que atende à definição de pronto."
+    },
+    {
+      "id": "exam-53e592f1dbdeb18f87a5-85",
+      "index": 85,
+      "title": "Qual conceito corresponde à descrição: Descrição formal do estado de qualidade exigido do incremento."
+    },
+    {
+      "id": "exam-d86254a988eb88910789-86",
+      "index": 86,
+      "title": "Qual conceito corresponde à descrição: Prática opcional para avaliar preparação de itens."
+    },
+    {
+      "id": "exam-ca1f979e426b4190d0b7-87",
+      "index": 87,
+      "title": "Qual conceito corresponde à descrição: Ciclo teste falhando, implementação e refatoração."
+    },
+    {
+      "id": "exam-62d1ca8e80af132ab6d8-88",
+      "index": 88,
+      "title": "Qual conceito corresponde à descrição: Definir testes de aceitação colaborativamente antes da implementação."
+    },
+    {
+      "id": "exam-b6adab20bfac9ac1ffaf-89",
+      "index": 89,
+      "title": "Qual conceito corresponde à descrição: Usar exemplos para construir entendimento compartilhado."
+    },
+    {
+      "id": "exam-0f8ff929752a004a95a4-90",
+      "index": 90,
+      "title": "Qual conceito corresponde à descrição: Sintaxe estruturada para descrever comportamento."
+    },
+    {
+      "id": "exam-5764e59453c51f541142-91",
+      "index": 91,
+      "title": "Qual conceito corresponde à descrição: Itens iniciados e ainda não concluídos."
+    },
+    {
+      "id": "exam-b14a7b7f6f30cff04830-92",
+      "index": 92,
+      "title": "Qual conceito corresponde à descrição: Contrato de interação entre componentes."
+    },
+    {
+      "id": "exam-09e16029cae35207b779-93",
+      "index": 93,
+      "title": "Qual conceito corresponde à descrição: Estilo arquitetural com restrições para sistemas distribuídos."
+    },
+    {
+      "id": "exam-0780eeaf4338492d6458-94",
+      "index": 94,
+      "title": "Qual conceito corresponde à descrição: Protocolo de mensagens da web."
+    },
+    {
+      "id": "exam-efb66445c6dedfa2d1de-95",
+      "index": 95,
+      "title": "Qual conceito corresponde à descrição: Local de acesso a uma operação ou recurso."
+    },
+    {
+      "id": "exam-646d0f467d44b3f55111-96",
+      "index": 96,
+      "title": "Qual conceito corresponde à descrição: Dados úteis transportados em uma mensagem."
+    },
+    {
+      "id": "exam-4d1bb7d3c52eca9d9d28-97",
+      "index": 97,
+      "title": "Qual conceito corresponde à descrição: Verificar identidade."
+    },
+    {
+      "id": "exam-3d33446e3f278ad932b8-98",
+      "index": 98,
+      "title": "Qual conceito corresponde à descrição: Verificar permissão para ação ou recurso."
+    },
+    {
+      "id": "exam-68ee0b3fa9de3b3d74ec-99",
+      "index": 99,
+      "title": "Qual conceito corresponde à descrição: Repetir operação preserva o efeito pretendido."
+    },
+    {
+      "id": "exam-d4e516b67e7bef608bd0-100",
+      "index": 100,
+      "title": "Qual conceito corresponde à descrição: Verificar acordo de interface entre consumidor e provedor."
+    },
+    {
+      "id": "exam-e48771adff5f1dca6a7b-101",
+      "index": 101,
+      "title": "Qual conceito corresponde à descrição: Objeto de teste que permite verificar chamadas esperadas."
+    },
+    {
+      "id": "exam-78663697ec640af9ec75-102",
+      "index": 102,
+      "title": "Qual conceito corresponde à descrição: Fornece respostas controladas."
+    },
+    {
+      "id": "exam-12445690feef48662e0f-103",
+      "index": 103,
+      "title": "Qual conceito corresponde à descrição: Implementação simplificada para testes."
+    },
+    {
+      "id": "exam-bb11838c20e9630919a1-104",
+      "index": 104,
+      "title": "Qual conceito corresponde à descrição: Teste com resultados inconsistentes sem mudança relevante."
+    },
+    {
+      "id": "exam-23d35ab70d790233d31c-105",
+      "index": 105,
+      "title": "Qual conceito corresponde à descrição: Encapsular interações com páginas."
+    },
+    {
+      "id": "exam-0b91fe06a8ce6cf9cc09-106",
+      "index": 106,
+      "title": "Qual conceito corresponde à descrição: Integrar mudanças frequentemente e validar automaticamente."
+    },
+    {
+      "id": "exam-2c4622c8ad750fde12ac-107",
+      "index": 107,
+      "title": "Qual conceito corresponde à descrição: Manter mudanças prontas para liberação."
+    },
+    {
+      "id": "exam-51a5f2643d92630b1ce7-108",
+      "index": 108,
+      "title": "Qual conceito corresponde à descrição: Implantar automaticamente mudanças que passam pelos controles."
+    },
+    {
+      "id": "exam-e41a9b38986ee74d4cd0-109",
+      "index": 109,
+      "title": "Qual conceito corresponde à descrição: Processo de preparar software ou seu resultado."
+    },
+    {
+      "id": "exam-9151717f9767a8d63cf2-110",
+      "index": 110,
+      "title": "Qual conceito corresponde à descrição: Validar fluxo integrado de início ao fim."
+    },
+    {
+      "id": "exam-2e07443abd30563d5f09-111",
+      "index": 111,
+      "title": "Qual conceito corresponde à descrição: Avaliar sob carga prevista."
+    },
+    {
+      "id": "exam-795f069caafb2fb2dfe1-112",
+      "index": 112,
+      "title": "Qual conceito corresponde à descrição: Avaliar além de condições previstas."
+    },
+    {
+      "id": "exam-7caaa2e21ac169d7d33a-113",
+      "index": 113,
+      "title": "Qual conceito corresponde à descrição: Avaliar mudança abrupta de demanda."
+    },
+    {
+      "id": "exam-f94d7e44e026e7d95ee8-114",
+      "index": 114,
+      "title": "Qual conceito corresponde à descrição: Avaliar estabilidade por tempo prolongado."
+    },
+    {
+      "id": "exam-362994499eb383cac4e0-115",
+      "index": 115,
+      "title": "Qual conceito corresponde à descrição: Quantidade processada por unidade de tempo."
+    },
+    {
+      "id": "exam-198c27b2af0e1cbe09bb-116",
+      "index": 116,
+      "title": "Qual conceito corresponde à descrição: Tempo para completar uma interação conforme medida definida."
+    },
+    {
+      "id": "exam-11804dfa0fdb01956a2c-117",
+      "index": 117,
+      "title": "Qual conceito corresponde à descrição: Adequação de uso por pessoas com diferentes capacidades."
+    },
+    {
+      "id": "exam-68dcc2e656fd74470fc5-118",
+      "index": 118,
+      "title": "Qual conceito corresponde à descrição: Efetividade, eficiência e satisfação no uso."
+    },
+    {
+      "id": "exam-062214d330b732cae0df-119",
+      "index": 119,
+      "title": "Qual conceito corresponde à descrição: Identificar e controlar versões de itens."
+    }
+  ]
+}
