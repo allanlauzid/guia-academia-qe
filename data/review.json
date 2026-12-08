@@ -1,4 +1,947 @@
 {
-  "questions": [],
-  "cards": []
+ "questions": [
+  {
+   "id": "aq01",
+   "concept_id": "testing",
+   "question": "Verdadeiro ou falso: o teste de software avalia a qualidade e elimina todos os defeitos do sistema.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Teste avalia qualidade e reduz risco, mas não elimina todos os defeitos (princípio 1).",
+   "source": "adaptado da revisão da aula",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "aula"
+  },
+  {
+   "id": "aq02",
+   "concept_id": "ownership",
+   "question": "Verdadeiro ou falso: o QA é responsável por alterar o documento funcional quando ajustes são necessários.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O QA aponta e propõe; quem altera o requisito é o responsável por ele, conforme a governança.",
+   "source": "adaptado da revisão da aula",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "aula"
+  },
+  {
+   "id": "aq03",
+   "concept_id": "qa-role",
+   "question": "Quais são as principais atividades do QA em relação aos testes?",
+   "options": [
+    "Planejar, executar e corrigir os defeitos",
+    "Apenas executar",
+    "Planejar, executar, reportar e gerenciar os defeitos",
+    "Executar e gerenciar os defeitos"
+   ],
+   "correct_index": 2,
+   "explanation": "O QA planeja, executa, reporta e gerencia defeitos. Corrigir é papel de quem desenvolve.",
+   "source": "adaptado da revisão da aula",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "aula"
+  },
+  {
+   "id": "aq04",
+   "concept_id": "p3",
+   "question": "Verdadeiro ou falso: encontrar defeitos cedo é importante para diminuir o custo do projeto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Quanto mais tarde o defeito é encontrado, mais caro corrigi-lo.",
+   "source": "adaptado da revisão da aula",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "aula"
+  },
+  {
+   "id": "aq05",
+   "concept_id": "evidence",
+   "question": "Qual artefato comprova o teste realizado, mostrando o sucesso ou o erro da execução?",
+   "options": [
+    "Caso de teste",
+    "Evidência de teste",
+    "Cenário de teste",
+    "Script de teste"
+   ],
+   "correct_index": 1,
+   "explanation": "Evidência: captura, vídeo, log ou relatório que comprova a execução.",
+   "source": "adaptado da revisão da aula",
+   "module": "artifacts",
+   "lesson": "qe-aula-01",
+   "kind": "aula"
+  },
+  {
+   "id": "aq06",
+   "concept_id": "principles",
+   "question": "Quantos são os princípios de teste?",
+   "options": [
+    "3",
+    "8",
+    "6",
+    "7"
+   ],
+   "correct_index": 3,
+   "explanation": "São sete princípios, segundo o ISTQB.",
+   "source": "adaptado da revisão da aula",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "aula"
+  },
+  {
+   "id": "aq07",
+   "concept_id": "p1",
+   "question": "Verdadeiro ou falso: um dos princípios do teste é garantir que não existem defeitos no sistema.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O princípio diz o oposto: teste mostra presença de defeitos, não ausência.",
+   "source": "adaptado da revisão da aula",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "aula"
+  },
+  {
+   "id": "aq08",
+   "concept_id": "p2",
+   "question": "Verdadeiro ou falso: testar tudo (todas as combinações de entradas e pré-condições) não é viável.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Teste exaustivo é impossível, exceto em casos triviais.",
+   "source": "adaptado da revisão da aula",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "aula"
+  },
+  {
+   "id": "aq09",
+   "concept_id": "unit",
+   "question": "O que fica na base da pirâmide de testes?",
+   "options": [
+    "Testes de API",
+    "Testes de interface",
+    "Testes unitários",
+    "Testes de integração"
+   ],
+   "correct_index": 2,
+   "explanation": "A base tem muitos testes unitários, pequenos e rápidos.",
+   "source": "adaptado da revisão da aula",
+   "module": "management",
+   "lesson": "qe-aula-01",
+   "kind": "aula"
+  },
+  {
+   "id": "aq10",
+   "concept_id": "integration",
+   "question": "Qual é um caso comum de cobertura de testes de integração?",
+   "options": [
+    "Comunicação com bancos de dados",
+    "Gerar massa de dados",
+    "Validação de tela",
+    "Abertura de defeitos"
+   ],
+   "correct_index": 0,
+   "explanation": "Integração verifica a comunicação entre módulos e recursos externos, como o banco de dados.",
+   "source": "adaptado da revisão da aula",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01",
+   "kind": "aula"
+  },
+  {
+   "id": "xq01",
+   "concept_id": "shift-left",
+   "question": "Num refinamento, você percebe que o critério de aceite não diz o que acontece com valor zero. O que fazer?",
+   "options": [
+    "Esperar o código ficar pronto para testar",
+    "Levantar a dúvida agora e propor o critério",
+    "Abrir um defeito em produção",
+    "Ignorar, pois zero é raro"
+   ],
+   "correct_index": 1,
+   "explanation": "Shift left: esclarecer o requisito antes de implementar custa muito menos.",
+   "source": "autoral",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01",
+   "kind": "situacional"
+  },
+  {
+   "id": "xq02",
+   "concept_id": "p5",
+   "question": "A mesma regressão roda há um ano sem encontrar nada, mas usuários relatam falhas na área. O que mais provavelmente está acontecendo?",
+   "options": [
+    "Paradoxo do pesticida: os testes se desgastaram",
+    "Teste exaustivo atingido",
+    "Agrupamento de defeitos resolvido",
+    "Ilusão da ausência de erros no código"
+   ],
+   "correct_index": 0,
+   "explanation": "Os testes repetidos perderam poder de detecção; revise-os e acrescente variações.",
+   "source": "autoral",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "situacional"
+  },
+  {
+   "id": "xq03",
+   "concept_id": "p7",
+   "question": "Todos os requisitos passaram, mas ninguém usa a funcionalidade porque o fluxo é confuso. Qual princípio isso ilustra?",
+   "options": [
+    "Agrupamento de defeitos",
+    "Ilusão da ausência de erros",
+    "Teste antecipado",
+    "Paradoxo do pesticida"
+   ],
+   "correct_index": 1,
+   "explanation": "Sem defeitos conhecidos não significa atender às necessidades.",
+   "source": "autoral",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "situacional"
+  },
+  {
+   "id": "xq04",
+   "concept_id": "e2e",
+   "question": "Por que costuma haver poucos testes ponta a ponta?",
+   "options": [
+    "Porque são proibidos pelo ISTQB",
+    "Porque são lentos e caros de criar e manter",
+    "Porque não encontram defeitos",
+    "Porque substituem os unitários"
+   ],
+   "correct_index": 1,
+   "explanation": "E2E é valioso, mas lento e caro; cubra os fluxos principais.",
+   "source": "autoral",
+   "module": "management",
+   "lesson": "qe-aula-01",
+   "kind": "situacional"
+  },
+  {
+   "id": "xq05",
+   "concept_id": "negative",
+   "question": "Num campo de idade de 18 a 60 anos, qual é um teste negativo?",
+   "options": [
+    "Informar 30",
+    "Informar 18",
+    "Informar 17",
+    "Informar 60"
+   ],
+   "correct_index": 2,
+   "explanation": "17 é inválido e fica logo abaixo do limite.",
+   "source": "autoral",
+   "module": "techniques",
+   "lesson": "qe-aula-01",
+   "kind": "situacional"
+  },
+  {
+   "id": "xq06",
+   "concept_id": "accessibility",
+   "question": "Usar o aplicativo com uma mão porque a outra segura uma criança é que tipo de restrição?",
+   "options": [
+    "Permanente",
+    "Temporária",
+    "Situacional",
+    "Inexistente"
+   ],
+   "correct_index": 2,
+   "explanation": "Restrição situacional, como no exemplo da aula.",
+   "source": "autoral",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-01",
+   "kind": "situacional"
+  },
+  {
+   "id": "xq07",
+   "concept_id": "regression",
+   "question": "Depois de corrigir o defeito X, você reexecuta o caso que falhou. Isso é:",
+   "options": [
+    "Regressão",
+    "Confirmação (reteste)",
+    "Carga",
+    "Aceitação"
+   ],
+   "correct_index": 1,
+   "explanation": "Confirmação verifica a correção; regressão verifica efeitos colaterais.",
+   "source": "autoral",
+   "module": "bugs",
+   "lesson": "qe-aula-01",
+   "kind": "situacional"
+  },
+  {
+   "id": "xq08",
+   "concept_id": "bdd",
+   "question": "Qual afirmação sobre BDD e Gherkin está correta?",
+   "options": [
+    "São sinônimos",
+    "BDD é a prática colaborativa; Gherkin é a linguagem dos cenários",
+    "Gherkin é uma ferramenta de CI",
+    "BDD só serve para testes unitários"
+   ],
+   "correct_index": 1,
+   "explanation": "Gherkin (Dado/Quando/Então) é a notação usada na prática de BDD.",
+   "source": "autoral",
+   "module": "agile",
+   "lesson": "qe-aula-01",
+   "kind": "situacional"
+  },
+  {
+   "id": "xq09",
+   "concept_id": "p4",
+   "question": "A maior parte dos defeitos do último trimestre saiu de dois módulos. Como usar essa informação?",
+   "options": [
+    "Parar de testar os outros módulos",
+    "Reforçar testes nesses módulos sem abandonar os demais",
+    "Reescrever todo o sistema",
+    "Ignorar, é coincidência"
+   ],
+   "correct_index": 1,
+   "explanation": "Agrupamento de defeitos orienta onde concentrar esforço.",
+   "source": "autoral",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "situacional"
+  },
+  {
+   "id": "xq11",
+   "concept_id": "ethics",
+   "question": "Faltam minutos para o fim do prazo e um cenário crítico está falhando. O que o QA deve fazer?",
+   "options": [
+    "Ajustar a evidência para parecer que passou",
+    "Registrar a falha com evidência e sinalizar o risco a quem decide",
+    "Excluir o cenário do caderno",
+    "Marcar como bloqueado sem explicação"
+   ],
+   "correct_index": 1,
+   "explanation": "Forjar evidência é grave. O QA reporta o estado real; o cliente decide se sobe com o risco controlado ou se corrige antes.",
+   "source": "autoral",
+   "module": "bugs",
+   "lesson": "qe-aula-01",
+   "kind": "situacional"
+  },
+  {
+   "id": "xq12",
+   "concept_id": "freeze",
+   "question": "Dias antes do release, o ambiente de homologação é congelado. Para que serve esse período?",
+   "options": [
+    "Para o time de desenvolvimento subir novas funcionalidades",
+    "Para rodar a regressão sobre um pacote estável e corrigir só o que ela encontrar",
+    "Para fazer o teste unitário",
+    "Para escrever as histórias da próxima sprint"
+   ],
+   "correct_index": 1,
+   "explanation": "No freeze nada novo entra; roda-se a regressão para garantir que o pacote não quebra produção.",
+   "source": "autoral",
+   "module": "automation",
+   "lesson": "qe-aula-01",
+   "kind": "situacional"
+  },
+  {
+   "id": "xq13",
+   "concept_id": "uat",
+   "question": "Sobre UAT e homologação, qual afirmação está correta?",
+   "options": [
+    "São fases diferentes, e a homologação vem depois da produção",
+    "São a mesma validação do usuário e acontecem antes de ir para produção",
+    "O UAT exige protótipo obrigatório",
+    "O UAT substitui o teste do QA"
+   ],
+   "correct_index": 1,
+   "explanation": "UAT, teste de aceitação e homologação são a mesma validação, antes da produção e geralmente depois do teste do QA.",
+   "source": "autoral",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01",
+   "kind": "situacional"
+  },
+  {
+   "id": "xq10",
+   "concept_id": "load",
+   "question": "Medir o tempo de resposta com 2.000 usuários simultâneos é um teste:",
+   "options": [
+    "Funcional positivo",
+    "De carga (não funcional)",
+    "De aceitação",
+    "Unitário"
+   ],
+   "correct_index": 1,
+   "explanation": "Desempenho sob carga é um atributo não funcional.",
+   "source": "autoral",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-01",
+   "kind": "situacional"
+  },
+  {
+   "id": "a01-q01",
+   "concept_id": "p1",
+   "question": "Todos os testes passaram. Isso prova ausência de defeitos?",
+   "options": [
+    "Sim",
+    "Não",
+    "Apenas em produção",
+    "Apenas com automação"
+   ],
+   "correct_index": 1,
+   "explanation": "Há risco residual.",
+   "source": "autoral",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual"
+  },
+  {
+   "id": "a01-q02",
+   "concept_id": "p2",
+   "question": "Como lidar com combinações impraticáveis?",
+   "options": [
+    "Testar tudo",
+    "Ignorar riscos",
+    "Priorizar por risco e técnicas",
+    "Apenas E2E"
+   ],
+   "correct_index": 2,
+   "explanation": "Seleção fundamentada reduz esforço.",
+   "source": "autoral",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual"
+  },
+  {
+   "id": "a01-q03",
+   "concept_id": "p5",
+   "question": "Como melhorar regressão repetitiva?",
+   "options": [
+    "Eliminar todos os testes",
+    "Adicionar variações relevantes",
+    "Repetir sem revisão",
+    "Ignorar falhas"
+   ],
+   "correct_index": 1,
+   "explanation": "Atualizar cobertura sem perder casos úteis.",
+   "source": "autoral",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual"
+  },
+  {
+   "id": "a01-q04",
+   "concept_id": "bdd",
+   "question": "Gherkin é sinônimo de BDD?",
+   "options": [
+    "Sim",
+    "Não, é uma linguagem de especificação",
+    "É ferramenta de CI",
+    "É teste unitário"
+   ],
+   "correct_index": 1,
+   "explanation": "BDD é abordagem colaborativa.",
+   "source": "autoral",
+   "module": "agile",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual"
+  },
+  {
+   "id": "a01-q05",
+   "concept_id": "confirmation",
+   "question": "Qual teste verifica a correção específica?",
+   "options": [
+    "Regressão",
+    "Carga",
+    "Confirmação",
+    "UAT"
+   ],
+   "correct_index": 2,
+   "explanation": "Confirmação verifica o defeito corrigido.",
+   "source": "autoral",
+   "module": "bugs",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual"
+  },
+  {
+   "id": "a01-q06",
+   "concept_id": "regression",
+   "question": "Qual teste busca efeitos adversos de mudanças?",
+   "options": [
+    "Confirmação apenas",
+    "Regressão",
+    "Inspeção apenas",
+    "UAT apenas"
+   ],
+   "correct_index": 1,
+   "explanation": "Regressão procura consequências não pretendidas.",
+   "source": "autoral",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual"
+  },
+  {
+   "id": "a01-q07",
+   "concept_id": "pyramid",
+   "question": "Onde concentrar regras isoláveis?",
+   "options": [
+    "Base",
+    "Topo",
+    "Somente UAT",
+    "Somente manual"
+   ],
+   "correct_index": 0,
+   "explanation": "Testes pequenos tendem a ser rápidos e isolados.",
+   "source": "autoral",
+   "module": "management",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual"
+  },
+  {
+   "id": "a01-q08",
+   "concept_id": "freeze",
+   "question": "85% é critério universal ISTQB?",
+   "options": [
+    "Sim",
+    "Não",
+    "Somente em bancos",
+    "Somente no Scrum"
+   ],
+   "correct_index": 1,
+   "explanation": "Critérios dependem do contexto.",
+   "source": "autoral",
+   "module": "automation",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual"
+  },
+  {
+   "id": "a01-q09",
+   "concept_id": "negative",
+   "question": "Campo aceita 1 a 100. Quais valores cercam o limite inferior?",
+   "options": [
+    "50 e 60",
+    "0 e 1",
+    "99 e 100",
+    "10 e 20"
+   ],
+   "correct_index": 1,
+   "explanation": "0 inválido e 1 válido.",
+   "source": "autoral",
+   "module": "techniques",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual"
+  },
+  {
+   "id": "a01-q10",
+   "concept_id": "uat",
+   "question": "Qual foco do UAT?",
+   "options": [
+    "Cobertura de branches",
+    "Adequação às necessidades do usuário",
+    "Tempo de compilação",
+    "Correção de código"
+   ],
+   "correct_index": 1,
+   "explanation": "Aceitação avalia adequação ao uso.",
+   "source": "autoral",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual"
+  }
+ ],
+ "cards": [
+  {
+   "id": "a01-f-testing",
+   "concept_id": "testing",
+   "front": "O que é teste de software?",
+   "back": "Teste de software é parte do processo de desenvolvimento, usada para avaliar a qualidade e reduzir o risco de falha em produção.",
+   "example": "Revisar uma história antes de executar o aplicativo; teste não se limita à execução.",
+   "term": "Definição de teste · Testing",
+   "module": "fund",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-qa-role",
+   "concept_id": "qa-role",
+   "front": "Quais são as atividades do QA nos testes?",
+   "back": "O QA planeja, executa, reporta e gerencia os defeitos abertos durante a execução.",
+   "example": "Analisar critérios, preparar dados, executar e registrar desvios; distribuir responsabilidades na equipe.",
+   "term": "Responsabilidades do QA · QA responsibilities",
+   "module": "fund",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-roles",
+   "concept_id": "roles",
+   "front": "QA, QE e SDET são a mesma coisa?",
+   "back": "QA cuida do processo de qualidade; QE tem viés técnico/automação; SDET quase só automação — nomes de mercado.",
+   "example": "QA, QE e SDET são títulos organizacionais; não inferir atribuições exclusivas pelo cargo.",
+   "term": "QA, QE e SDET · QA, QE and SDET",
+   "module": "fund",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-objectives",
+   "concept_id": "objectives",
+   "front": "Quais são os objetivos do teste?",
+   "back": "Testes aumentam qualidade e confiabilidade e reduzem riscos financeiros e de reputação.",
+   "example": "Identificar risco de débito duplicado e comunicar resultados ao responsável pela entrega.",
+   "term": "Objetivos de teste · Test objectives",
+   "module": "fund",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-shift-left",
+   "concept_id": "shift-left",
+   "front": "O que é shift left?",
+   "back": "O QA deve participar de todo o ciclo; quanto antes, melhor e mais barato.",
+   "example": "Questionar a regra de limite Pix durante refinamento, antes da implementação.",
+   "term": "Teste antecipado na esteira · Shift left",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-p3",
+   "concept_id": "p3",
+   "front": "Princípio 3: por que testar cedo?",
+   "back": "A atividade de teste deve começar o mais cedo possível, com objetivos definidos.",
+   "example": "Detectar ambiguidade de requisito antes de codificar; não universalizar multiplicadores de custo.",
+   "term": "Teste antecipado · Early testing saves time and money",
+   "module": "fund",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-agile-flow",
+   "concept_id": "agile-flow",
+   "front": "Quais são as 8 etapas de teste na sprint?",
+   "back": "Análise das histórias → Estimativa → Gherkin → Preparação → Execução → Report de defeitos → Regressão → UAT → Release.",
+   "example": "Participar do refinamento escrevendo critérios de aceite antes do desenvolvimento.",
+   "term": "Testes dentro da sprint · Testing in an agile iteration",
+   "module": "agile",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-bdd",
+   "concept_id": "bdd",
+   "front": "Qual a diferença entre BDD e Gherkin?",
+   "back": "Casos de teste escritos em Gherkin, com a metodologia BDD (Funcionalidade, Contexto, Cenário; Dado/Quando/Então).",
+   "example": "Especificar comportamento em Given/When/Then com negócio; Gherkin não é a metodologia inteira.",
+   "term": "BDD e Gherkin · Behavior-driven development",
+   "module": "agile",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-regression",
+   "concept_id": "regression",
+   "front": "O que é teste de regressão?",
+   "back": "Garante que versões novas não criem defeitos em componentes já analisados; costuma ser automatizado na esteira.",
+   "example": "Verificar que a correção não afetou saldo, extrato ou outras transferências.",
+   "term": "Teste de regressão · Regression testing",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-uat",
+   "concept_id": "uat",
+   "front": "O que é teste de aceitação (UAT)?",
+   "back": "UAT, teste de aceitação e homologação são a mesma validação, feita antes de ir para produção.",
+   "example": "Usuários de negócio validam adequação ao uso; UAT é uma modalidade de aceitação.",
+   "term": "Aceitação do usuário · User acceptance testing",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-hybrid",
+   "concept_id": "hybrid",
+   "front": "O que é ciclo híbrido?",
+   "back": "A maioria dos projetos é uma mistura de ágil com cascata, com cerimônias adaptadas.",
+   "example": "Adaptar revisões e execução a entregas iterativas com aprovação formal.",
+   "term": "Ciclo híbrido · Hybrid lifecycle",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-ethics",
+   "concept_id": "ethics",
+   "front": "O que é ética e evidências?",
+   "back": "O QA precisa ser ético: forjar evidência é grave; melhor atrasar do que entregar com erro.",
+   "example": "Registrar falha real mesmo sob pressão; separar observação de hipótese.",
+   "term": "Ética e evidências · Testing ethics",
+   "module": "fund",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-suite",
+   "concept_id": "suite",
+   "front": "O que é uma suíte de teste?",
+   "back": "Agrupamento das situações que um requisito pode apresentar, com os cenários de todos os fluxos possíveis.",
+   "example": "Agrupar login válido, senha inválida e conta bloqueada.",
+   "term": "Suíte de testes · Test suite",
+   "module": "artifacts",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-case",
+   "concept_id": "case",
+   "front": "O que um caso de teste precisa conter?",
+   "back": "Condição particular a testar, com valores de entrada, restrições de execução e resultado esperado.",
+   "example": "Distinguir condição de teste de caso com entradas e resultado esperado; cenário é termo contextual.",
+   "term": "Caso e cenário de teste · Test case and scenario",
+   "module": "artifacts",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-script",
+   "concept_id": "script",
+   "front": "O que é um roteiro (script) de teste?",
+   "back": "Passos necessários para executar um caso de teste, com ação e resultado esperado de cada passo.",
+   "example": "Ordenar passos e preparar pré-condições; script automatizado pode implementar procedimento.",
+   "term": "Roteiro de teste · Test script",
+   "module": "artifacts",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-evidence",
+   "concept_id": "evidence",
+   "front": "O que é evidência de teste?",
+   "back": "Artefato que comprova o teste realizado, mostrando sucesso ou erro.",
+   "example": "Vincular execução, versão, dados mascarados e log ao defeito.",
+   "term": "Evidência de teste · Test evidence",
+   "module": "artifacts",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-ownership",
+   "concept_id": "ownership",
+   "front": "O que é responsabilidade por artefatos?",
+   "back": "No quiz, “o QA altera o documento funcional” foi considerado falso.",
+   "example": "Propor correção de requisito e acordar responsável pela mudança.",
+   "term": "Responsabilidade por artefatos · Artifact ownership",
+   "module": "artifacts",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-principles",
+   "concept_id": "principles",
+   "front": "Quais são os 7 princípios do teste?",
+   "back": "1 Presença de defeitos · 2 Exaustivo é impossível · 3 Teste antecipado · 4 Agrupamento de defeitos · 5 Paradoxo do pesticida (testes se desgastam) · 6 Depende do contexto · 7 Ilusão da ausência de erros.",
+   "example": "Usar os sete princípios para justificar a estratégia de testes.",
+   "term": "Sete princípios · Testing principles",
+   "module": "fund",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-p1",
+   "concept_id": "p1",
+   "front": "Princípio 1: o que o teste consegue (e não consegue) provar?",
+   "back": "Teste pode demonstrar a presença de defeitos, mas não provar que eles não existem.",
+   "example": "Todos os testes passaram, mas risco residual permanece.",
+   "term": "Presença de defeitos · Testing shows presence of defects",
+   "module": "fund",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-p2",
+   "concept_id": "p2",
+   "front": "Princípio 2: por que não testar tudo?",
+   "back": "Testar tudo só é viável em casos triviais; riscos e prioridades orientam o esforço.",
+   "example": "Selecionar classes e limites em vez de todas as combinações de valores.",
+   "term": "Teste exaustivo impossível · Exhaustive testing is impossible",
+   "module": "fund",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-p4",
+   "concept_id": "p4",
+   "front": "Princípio 4: o que é agrupamento de defeitos?",
+   "back": "Poucos módulos concentram a maioria dos defeitos descobertos ou das falhas em operação.",
+   "example": "Investigar concentração de defeitos no módulo de pagamentos sem abandonar outros módulos.",
+   "term": "Agrupamento de defeitos · Defects cluster together",
+   "module": "fund",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-p5",
+   "concept_id": "p5",
+   "front": "Princípio 5: o que é o paradoxo do pesticida?",
+   "back": "Chamado de “paradoxo do pesticida”: testes repetidos deixam de achar defeitos novos e precisam ser revisados.",
+   "example": "Adicionar novas variações de dados à regressão, preservando casos úteis.",
+   "term": "Testes se desgastam · Tests wear out",
+   "module": "fund",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-p6",
+   "concept_id": "p6",
+   "front": "Princípio 6: por que o teste depende do contexto?",
+   "back": "Software crítico de segurança é testado de forma diferente de um comércio eletrônico.",
+   "example": "Ajustar rigor e evidências à criticidade do domínio.",
+   "term": "Dependência de contexto · Testing is context dependent",
+   "module": "fund",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-p7",
+   "concept_id": "p7",
+   "front": "Princípio 7: o que é a ilusão da ausência de erros?",
+   "back": "Encontrar e corrigir defeitos não ajuda se o sistema não atende às expectativas e necessidades.",
+   "example": "Validar necessidade do usuário mesmo quando requisitos implementados passam.",
+   "term": "Falácia da ausência de defeitos · Absence-of-defects fallacy",
+   "module": "fund",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-pyramid",
+   "concept_id": "pyramid",
+   "front": "O que a pirâmide de testes orienta?",
+   "back": "Define níveis e dá um norte sobre a quantidade de testes em cada um: base, meio e topo.",
+   "example": "Concentrar regras em testes pequenos e reservar E2E para jornadas críticas; sem proporção obrigatória.",
+   "term": "Pirâmide de testes · Test pyramid",
+   "module": "management",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-unit",
+   "concept_id": "unit",
+   "front": "O que caracteriza um teste unitário?",
+   "back": "Testam a menor parte testável (método ou função); são pequenos, rápidos e independentes.",
+   "example": "Testar cálculo de tarifa isoladamente com JUnit.",
+   "term": "Teste unitário · Component testing",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-integration",
+   "concept_id": "integration",
+   "front": "O que o teste de integração verifica?",
+   "back": "Verificam a interação entre módulos; casos comuns são banco de dados e microsserviços; exigem mais infraestrutura.",
+   "example": "Verificar integração entre serviço e banco; distinguir integração de componentes e de sistemas.",
+   "term": "Teste de integração · Integration testing",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-e2e",
+   "concept_id": "e2e",
+   "front": "Por que há poucos testes E2E?",
+   "back": "Testam um fluxo completo do usuário; são termômetro da saúde da aplicação, mas lentos e caros.",
+   "example": "Validar jornada Pix completa; E2E não é um sexto nível oficial.",
+   "term": "Teste ponta a ponta · End-to-end testing",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-exploratory",
+   "concept_id": "exploratory",
+   "front": "O que é teste exploratório?",
+   "back": "No topo da pirâmide, a “nuvem” representa os testes exploratórios, mais manuais.",
+   "example": "Usar charter de exploração de interrupções durante pagamento; manual não é sinônimo de exploratório.",
+   "term": "Teste exploratório · Exploratory testing",
+   "module": "techniques",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-functional",
+   "concept_id": "functional",
+   "front": "Funcional × não funcional: qual a diferença?",
+   "back": "A aula cobriu os funcionais (positivo, negativo, sistema, aceitação, regressão); os não funcionais ficaram para o encontro seguinte.",
+   "example": "Login aceita credencial válida (funcional); login responde em menos de 2 s com 500 usuários (não funcional).",
+   "term": "Testes funcionais e não funcionais · Functional and non-functional testing",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-positive",
+   "concept_id": "positive",
+   "front": "O que é teste positivo?",
+   "back": "Caminho feliz: cenários voltados ao acerto, conforme a especificação.",
+   "example": "Escolher valor válido de uma classe de equivalência.",
+   "term": "Teste positivo · Positive testing",
+   "module": "techniques",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-negative",
+   "concept_id": "negative",
+   "front": "O que é teste negativo?",
+   "back": "Caminho infeliz: força o erro; costuma cobrir comportamentos não descritos no documento funcional.",
+   "example": "Testar valores inválidos e limites; verificar tratamento conforme contrato.",
+   "term": "Teste negativo · Negative testing",
+   "module": "techniques",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-system",
+   "concept_id": "system",
+   "front": "O que é teste de sistema?",
+   "back": "Teste de sistemas ou integrado: requisitos de ponta a ponta, com o sistema completamente integrado.",
+   "example": "Validar comportamento do sistema completo, incluindo atributos não funcionais.",
+   "term": "Teste de sistema · System testing",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-load",
+   "concept_id": "load",
+   "front": "O que o teste de carga e estresse verifica?",
+   "back": "Verifica requisitos de desempenho: capacidade, tempo de resposta, processamento e consumo de recursos. Estresse leva o sistema além do limite esperado.",
+   "example": "Simular o pico de acessos de uma data promocional e medir o tempo de resposta do checkout.",
+   "term": "Teste de carga e estresse · Load and stress testing",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-security",
+   "concept_id": "security",
+   "front": "O que o teste de segurança procura?",
+   "back": "Citado ao responder se teste negativo inclui colocar vírus: não; isso é teste de segurança (por exemplo, testes de invasão), tema da próxima aula.",
+   "example": "Distinguir segurança como atributo não funcional de smoke/sanity como seleções de testes.",
+   "term": "Segurança e outros tipos citados · Security testing",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-accessibility",
+   "concept_id": "accessibility",
+   "front": "Quais restrições o teste de acessibilidade considera?",
+   "back": "Avalia se pessoas com restrições permanentes, temporárias ou situacionais conseguem usar o sistema.",
+   "example": "Completar um cadastro só com o teclado e com leitor de tela; conferir contraste e textos alternativos.",
+   "term": "Teste de acessibilidade · Accessibility testing",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-confirmation",
+   "concept_id": "confirmation",
+   "front": "O que é teste de confirmação?",
+   "back": "Reteste: depois que o bug é corrigido, reexecuta-se o cenário que falhou.",
+   "example": "Reexecutar cenário que revelava débito duplicado após correção.",
+   "term": "Teste de confirmação · Confirmation testing",
+   "module": "bugs",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-freeze",
+   "concept_id": "freeze",
+   "front": "O que é o congelamento (freeze) antes do release?",
+   "back": "Dias antes do release, o ambiente de homologação é congelado e roda-se a regressão; o percentual mínimo citado (85%) é de um projeto específico.",
+   "example": "Fixar versão candidata e critérios de saída definidos conforme risco e contexto; não há percentual universal no ISTQB.",
+   "term": "Congelamento de código · Code freeze",
+   "module": "automation",
+   "lesson": "qe-aula-01"
+  },
+  {
+   "id": "a01-f-maintenance",
+   "concept_id": "maintenance",
+   "front": "Como é a regressão em correções pontuais (sustentação)?",
+   "back": "Na sustentação, uma correção pontual sobe numa janela menor com regressão seletiva onde o componente é compartilhado.",
+   "example": "Analisar impacto de mudança de parâmetro e selecionar regressão proporcional ao risco.",
+   "term": "Testes de manutenção · Maintenance testing",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01"
+  }
+ ]
 }

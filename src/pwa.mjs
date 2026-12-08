@@ -1,13 +1,61 @@
-const $=id=>document.getElementById(id);let promptEvent,registration,reloading=false;
-const status=()=>{$('pwa-status').textContent=navigator.onLine?'Conectado · progresso local':'Offline · progresso local (se o armazenamento estiver disponível)';};
-window.addEventListener('online',status);window.addEventListener('offline',status);status();
-const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-function installState(){ $('install').hidden=installed(); }
-installState();window.addEventListener('appinstalled',installState);window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;});
-$('install').onclick=async()=>{if(promptEvent){await promptEvent.prompt();promptEvent=null;installState();}else alert('Use o menu do navegador para instalar ou adicionar à tela inicial. No Safari iOS, use Compartilhar > Adicionar à Tela de Início. A instalação é opcional.');};
-async function info(){try{const e=await navigator.storage?.estimate?.();const p=await navigator.storage?.persisted?.();const keys=await caches.keys();$('offline-info').textContent=(keys.some(k=>k.startsWith('guia-qa-shell-'+encodeURIComponent(new URL('./',location.href).href)+'-'))?'Cache do guia presente. ':'Cache do guia não disponível. ')+(e?`Uso estimado da origem: ${Math.round(e.usage/1024)} KiB. `:'')+(p?'Armazenamento persistente concedido.':'Persistência não garantida.');}catch(e){$('offline-info').textContent='Diagnóstico indisponível: '+e.message;}}
-$('persist').onclick=async()=>{try{const ok=await navigator.storage?.persist?.();alert(ok?'Persistência concedida. Continue fazendo backups.':'Persistência não concedida ou não suportada.');await info();}catch(e){alert(e.message);}};
-$('remove-cache').onclick=async()=>{if(!confirm('Remover arquivos offline? Seus registros de estudo serão preservados. Para baixar novamente, reabra o guia online.'))return;try{for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope===new URL('./',location.href).href)await r.unregister();for(const k of await caches.keys())if(['guia-qa-shell-','guia-qa-pack-'].some(p=>k.startsWith(p+encodeURIComponent(new URL('./',location.href).href)+'-')))await caches.delete(k);await info();}catch(e){alert(e.message);}};
-if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)location.reload();});try{registration=await navigator.serviceWorker.register('./sw.js');const offer=()=>{$('update').hidden=!registration.waiting;};offer();registration.addEventListener('updatefound',()=>registration.installing?.addEventListener('statechange',()=>{offer();info();}));$('update').onclick=()=>{if(registration.waiting&&confirm('Atualizar agora? Salve notas em edição antes de continuar.')){reloading=true;registration.waiting.postMessage({type:'SKIP_WAITING'});}};await navigator.serviceWorker.ready;await info();}catch(e){$('offline-info').textContent='Offline indisponível: '+e.message;}}else $('offline-info').textContent='Service Worker não suportado.';
-const packs=$('offline-packs');
-if(packs&&'caches' in window){try{const idx=await fetch('data/content-index.json').then(r=>r.json());const scope=new URL('./',location.href).href;for(const lesson of idx.lessons||[]){const paths=[lesson.path,...idx.contributions.filter(x=>x.lesson_id===lesson.id&&x.offline_allowed===true&&x.path).map(x=>x.path)].filter(x=>/^data\/(aula-[0-9]+\.json|materials\/[a-z0-9.-]+)$/.test(x));if(!paths.length)continue;const key='guia-qa-pack-'+encodeURIComponent(scope)+'-'+lesson.id;const line=document.createElement('p');const b=document.createElement('button');b.textContent='Baixar '+lesson.title;const del=document.createElement('button');del.textContent='Remover download';const status=document.createElement('span');b.onclick=async()=>{try{await (await caches.open(key)).addAll(paths.map(x=>new URL(x,scope).href));status.textContent=' Download concluído.'}catch(e){status.textContent=' Falha: '+e.message}};del.onclick=async()=>{if(confirm('Remover download desta aula? O progresso será preservado.')){await caches.delete(key);status.textContent=' Download removido.'}};line.append(b,del,status);packs.append(line)}}catch(e){packs.textContent='Downloads seletivos indisponíveis.'}}
+// PWA: instalação opcional, estado de conexão, atualização do Service Worker e downloads offline.
+import {h, icon, toast, confirmDialog} from './ui.mjs';
+
+const $ = id => document.getElementById(id);
+const scope = () => new URL('./', location.href).href;
+let promptEvent = null, registration = null, reloading = false;
+
+const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function installState() { const b = $('install'); if (b) b.hidden = installed() || !promptEvent; }
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptEvent = e; installState(); });
+addEventListener('appinstalled', () => { promptEvent = null; installState(); toast('Aplicativo instalado'); });
+$('install')?.addEventListener('click', async () => { if (!promptEvent) return; await promptEvent.prompt(); promptEvent = null; installState(); });
+installState();
+
+function net() {
+  const el = $('net'); if (!el) return;
+  el.hidden = navigator.onLine;
+  el.replaceChildren(icon('offline', 14), h('span', {}, 'Offline · seu progresso continua sendo salvo'));
+}
+addEventListener('online', () => { net(); toast('Conexão restabelecida'); });
+addEventListener('offline', net);
+net();
+
+function offerUpdate() {
+  const bar = $('update-bar'); if (!bar || !registration?.waiting || !navigator.serviceWorker.controller) return;
+  bar.hidden = false;
+  bar.replaceChildren(icon('sparkle', 16), h('span', {}, 'Há uma versão nova do Guia.'), h('button', {class: 'btn sm light', onclick: async () => {
+    if (await confirmDialog({title: 'Atualizar agora?', body: 'A página será recarregada. Seu progresso está salvo; só textos que você estiver digitando agora podem se perder.', confirm: 'Atualizar'})) { reloading = true; registration.waiting.postMessage({type: 'SKIP_WAITING'}); }
+  }}, 'Atualizar'), h('button', {class: 'icon-btn sm', 'aria-label': 'Dispensar', onclick: () => { bar.hidden = true; }}, icon('x', 16)));
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloading) location.reload(); });
+  navigator.serviceWorker.register('./sw.js').then(reg => {
+    registration = reg; offerUpdate();
+    reg.addEventListener('updatefound', () => reg.installing?.addEventListener('statechange', offerUpdate));
+  }).catch(() => {});
+}
+
+export async function mountOffline(root) {
+  const info = h('p', {class: 'muted'}, 'Verificando…');
+  const actions = h('div', {class: 'row wrap'});
+  root.append(h('p', {}, 'O Guia funciona offline depois da primeira visita: as aulas e o Guia QA ficam guardados no navegador. Recursos externos (links do acervo) precisam de internet.'), info, actions);
+  const refresh = async () => {
+    try {
+      const e = await navigator.storage?.estimate?.();
+      const p = await navigator.storage?.persisted?.();
+      const keys = 'caches' in window ? await caches.keys() : [];
+      const has = keys.some(k => k.startsWith('guia-qa-shell-' + encodeURIComponent(scope()) + '-'));
+      info.replaceChildren(h('span', {class: 'status-dot ' + (has ? 'ok' : '')}), `${has ? 'Conteúdo disponível offline.' : 'Conteúdo offline ainda não baixado: reabra a página com internet.'} ${e ? `Espaço usado: ${Math.max(1, Math.round(e.usage / 1024 / 1024))} MB.` : ''} ${p ? 'Armazenamento persistente concedido.' : 'O navegador pode limpar os dados se faltar espaço.'}`);
+    } catch (err) { info.textContent = 'Diagnóstico indisponível: ' + err.message; }
+  };
+  actions.append(
+    promptEvent && !installed() ? h('button', {class: 'btn primary', onclick: () => $('install').click()}, icon('install', 16), 'Instalar aplicativo') : null,
+    h('button', {class: 'btn ghost', onclick: async () => { try { const ok = await navigator.storage?.persist?.(); toast(ok ? 'Persistência concedida' : 'O navegador não concedeu persistência', ok ? 'ok' : 'err'); refresh(); } catch (e) { toast(e.message, 'err'); } }}, 'Pedir armazenamento persistente'),
+    h('button', {class: 'btn ghost', onclick: async () => {
+      if (!await confirmDialog({title: 'Remover arquivos offline?', body: 'Seu progresso é preservado. Para baixar de novo, abra o Guia com internet.', confirm: 'Remover'})) return;
+      try { for (const r of await navigator.serviceWorker.getRegistrations()) if (r.scope === scope()) await r.unregister(); for (const k of await caches.keys()) if (['guia-qa-shell-', 'guia-qa-pack-'].some(p => k.startsWith(p + encodeURIComponent(scope()) + '-'))) await caches.delete(k); toast('Arquivos offline removidos'); refresh(); } catch (e) { toast(e.message, 'err'); }
+    }}, 'Remover arquivos offline'));
+  if (!installed() && !promptEvent) root.append(h('p', {class: 'muted small'}, 'Para instalar: no Chrome ou Edge, use o ícone de instalação na barra de endereço; no Safari do iPhone, Compartilhar › Adicionar à Tela de Início.'));
+  refresh();
+}

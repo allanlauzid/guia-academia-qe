@@ -1,4 +1,4 @@
-import {conceptRoute} from './integration.mjs';
+const conceptRoute=(l,c)=>'#academy/'+encodeURIComponent(l.lesson_id)+'/'+encodeURIComponent(c.id||'');
 import {validate,empty,merge} from './study.mjs';
 export const legacyKeys=['qe-done','qe-quiz','qe-dark','qe-notes','qe-flashLevels','qe-errors','qe-studyNotes','guia-qa-theme','guia-qa-resume-academy','guia-qa-resume-guide','guia-qa-reading'];
 export function snapshot(storage){return Object.fromEntries(legacyKeys.flatMap(k=>{const v=storage.getItem(k);return v===null?[]:[[k,v]]}));}

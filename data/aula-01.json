@@ -1,0 +1,2756 @@
+{
+ "schema_version": "2.0",
+ "lesson_id": "qe-aula-01",
+ "number": 1,
+ "title": "Fundamentos de testes",
+ "date": "2026-12-07",
+ "visibility": "approved",
+ "duration_label": "≈ 3 h de aula",
+ "overview": "Primeira aula da Academia: o que é teste e por que ele vai além da execução, o QA no ciclo inteiro, artefatos de execução, os sete princípios, a pirâmide de testes e os principais tipos de teste.",
+ "objectives": [
+  "Explicar o que é teste de software e por que ele vai além da execução.",
+  "Relacionar o momento em que o defeito é encontrado ao custo de corrigi-lo.",
+  "Identificar as etapas de teste dentro de uma sprint.",
+  "Usar suíte, caso, roteiro e evidência na documentação de testes.",
+  "Aplicar os sete princípios do teste.",
+  "Usar a pirâmide de testes para distribuir esforço entre os níveis.",
+  "Distinguir os principais tipos de teste funcionais.",
+  "Explicar como a regressão é planejada e executada nos projetos."
+ ],
+ "prerequisites": [
+  "Nenhum. Esta é a aula de entrada da Academia."
+ ],
+ "sections": [
+  {
+   "id": "s01",
+   "title": "Abertura e mapa da aula",
+   "minutes": 4,
+   "summary": "A aula apresentou a Academia, a equipe de instrutores e o roteiro do dia, guiado por três perguntas: o que é teste, para que serve e quando testar.",
+   "concepts": [],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "O primeiro encontro abriu a Academia de Testes com a apresentação da equipe e um roteiro dos temas do dia. As três perguntas que conduziram a aula: **o que é teste?**, **para que serve?** e **quando testar?**"
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Roteiro anunciado",
+     "items": [
+      "O que é teste?",
+      "Fundamentos e princípios",
+      "Pirâmide de testes",
+      "Tipos de testes",
+      "Modelos de testes",
+      "Ferramentas de gestão de bugs e defeitos"
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Observação do caderno",
+     "text": "Os quatro primeiros temas foram desenvolvidos nesta aula. Os tipos de teste foram até aceitação e regressão: os **não funcionais**, os **modelos de testes** e as **ferramentas de gestão de bugs** ficaram para os próximos encontros (Jira e ALM foram só citados)."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "O que é teste",
+   "minutes": 10,
+   "summary": "Teste não é só executar e conferir resultado: envolve planejar, executar, reportar e gerenciar defeitos ao longo de todo o ciclo de entrega.",
+   "concepts": [
+    "testing",
+    "qa-role",
+    "roles",
+    "objectives"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A palavra *teste* vem do inglês *test* e foi incorporada ao português. No sentido geral, é qualquer mecanismo que procura **verificar ou comprovar** algo — por isso também falamos em testes de conhecimento ou de aptidão."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "No software, o teste é **parte do processo de desenvolvimento**: serve para avaliar a qualidade da aplicação e **reduzir o risco de falhas em operação**, isto é, em produção."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Testes que você já faz no dia a dia",
+     "items": [
+      "**Suporte da TV:** antes de pendurar a TV, você força o suporte para ver se a parede e os parafusos aguentam.",
+      "**TV nova:** liga, troca de canal, aumenta o volume, abre e baixa aplicativos — está verificando se tudo funciona como prometido.",
+      "**Prova do sal:** ao cozinhar, você prova para saber se a quantidade está no ponto. É avaliar o resultado durante o preparo."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Ideia central",
+     "text": "Testar não significa apenas executar testes. O QA **planeja**, **executa**, **reporta** e **gerencia** os defeitos abertos durante a execução: participa das reuniões, discute critérios de aceite, reporta status e prioridade dos bugs e volta para acompanhar o reteste — não abre o defeito e esquece."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "O risco de colocar em produção uma aplicação pouco confiável inclui parar a operação, pagar multas a órgãos reguladores e receber reclamações. Cada cliente e projeto define suas prioridades e metas de qualidade, e o QA segue essas definições."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "QA, QE e SDET: nomes de mercado",
+     "items": [
+      {
+       "t": "QA — Quality Assurance",
+       "d": "Garante o processo de qualidade como um todo, ao longo da esteira de desenvolvimento."
+      },
+      {
+       "t": "QE — Quality Engineer",
+       "d": "Perfil mais técnico de qualidade, mais próximo de automação e de esteiras de regressão."
+      },
+      {
+       "t": "SDET",
+       "d": "Termo de mercado para quem se dedica quase só à automação."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Na prática, “depende do projeto”",
+     "text": "O cargo não define a função: alguém com cargo de QE pode fazer teste funcional, e um QA pode automatizar. Também não é a senioridade que decide se o QA participa do refinamento — é a abordagem e o contrato do projeto. Em alguns, o QA escreve histórias e critérios de aceite com o PO; em outros, recebe um caderno de testes pronto. Se não foi convidado para o refinamento, vale pedir."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Os testes fazem parte de **todas as fases** do ciclo de entrega, porque um defeito pode ser introduzido a qualquer momento — num requisito ambíguo, num desenho, no código ou numa configuração. Quanto antes ele aparece, maior a qualidade final e menor o custo e o tempo de correção."
+    },
+    {
+     "type": "compare",
+     "origin": "complemento",
+     "title": "Atividade × execução",
+     "left": {
+      "label": "Visão limitada",
+      "items": [
+       "Teste = rodar o sistema",
+       "Começa quando o código fica pronto",
+       "Termina quando “passou”"
+      ]
+     },
+     "right": {
+      "label": "Visão da aula",
+      "items": [
+       "Teste = planejar, analisar, executar, reportar e acompanhar",
+       "Começa na análise da história",
+       "Inclui comunicar risco e acompanhar a correção"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão ISTQB CTFL 4.0 — 1.1",
+     "text": "O syllabus descreve teste como um conjunto de atividades para descobrir defeitos e avaliar a qualidade, que inclui atividades **estáticas** (revisões, análise) e **dinâmicas** (execução)."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "O QA no ciclo inteiro: shift left e custo do defeito",
+   "minutes": 8,
+   "summary": "Quanto mais tarde um erro é encontrado, mais caro fica. Por isso o QA participa desde os requisitos (shift left).",
+   "concepts": [
+    "shift-left",
+    "p3"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A aula reforçou que o QA deve participar **de todo o ciclo**, não apenas da fase de execução. A mensagem do slide: *quanto antes, melhor — e mais barato*."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Multiplicador ilustrativo do custo de um erro por fase",
+     "head": [
+      "Fase em que o erro é encontrado",
+      "Custo relativo"
+     ],
+     "rows": [
+      [
+       "Requisitos",
+       "1×"
+      ],
+      [
+       "Desenho funcional",
+       "3×"
+      ],
+      [
+       "Desenvolvimento",
+       "5×"
+      ],
+      [
+       "Teste integrado",
+       "12×"
+      ],
+      [
+       "Teste de homologação",
+       "32×"
+      ],
+      [
+       "Produção",
+       "95×"
+      ]
+     ],
+     "bar": [
+      1,
+      3,
+      5,
+      12,
+      32,
+      95
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "complemento",
+     "title": "Use os números como ilustração",
+     "text": "Os multiplicadores mostram uma tendência, não uma lei. O custo real depende do projeto, do domínio e da arquitetura. Em entrevista ou prova, explique a **tendência** (corrigir cedo custa menos) sem citar os números como regra universal."
+    },
+    {
+     "type": "text",
+     "origin": "complemento",
+     "text": "**Shift left** é antecipar atividades de qualidade: revisar histórias e critérios de aceite, levantar dúvidas no refinamento e preparar dados antes de o código existir. Não significa abandonar os testes finais — significa encontrar cedo o que pode ser encontrado cedo."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão ISTQB CTFL 4.0 — 1.3 e 2.1.5",
+     "text": "Princípio 3, *teste antecipado economiza tempo e dinheiro*; e a abordagem *shift-left* descrita no capítulo de ciclo de vida."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Testes dentro da sprint",
+   "minutes": 7,
+   "summary": "O fluxo ágil apresentado vai do backlog ao release em oito etapas, com o QA presente desde o refinamento.",
+   "concepts": [
+    "agile-flow",
+    "bdd",
+    "regression",
+    "uat",
+    "hybrid"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Um diagrama mostrou onde o teste acontece num ciclo ágil. Do **backlog** saem histórias e tarefas, que passam pelo refinamento e seguem um ciclo acompanhado pela **daily** até o release."
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "As oito etapas",
+     "items": [
+      {
+       "t": "Análise das histórias",
+       "d": "Entender a necessidade, as regras e os critérios de aceite. Fase de refinamento."
+      },
+      {
+       "t": "Estimativa e planejamento",
+       "d": "Dimensionar o esforço de teste e o que será coberto. Fase de refinamento."
+      },
+      {
+       "t": "Escrita de Gherkin",
+       "d": "Descrever o comportamento esperado em cenários Dado/Quando/Então. Fase de refinamento."
+      },
+      {
+       "t": "Preparação e configuração",
+       "d": "Ambiente, massa de dados e acessos prontos para iniciar os testes."
+      },
+      {
+       "t": "Execução dos testes",
+       "d": "Executar os cenários e registrar as evidências."
+      },
+      {
+       "t": "Report de defeitos",
+       "d": "Registrar desvios com passos, resultado obtido × esperado e evidência."
+      },
+      {
+       "t": "Testes regressivos",
+       "d": "Verificar se mudanças e correções não quebraram o que já funcionava."
+      },
+      {
+       "t": "UAT",
+       "d": "Validação pelo usuário ou negócio antes do release."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Repare",
+     "text": "Três das oito etapas acontecem **antes de existir código para executar**. É o shift left na prática."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Na realidade dos projetos, quase nada é 100% ágil: o mais comum é uma mistura de ágil com cascata (apelidada de “cascágio”). Os times adotam cerimônias como daily e refinamento, mas nem sempre fazem review e retrospectiva, e o timebox costuma ser flexível. A review muitas vezes vira a própria validação do usuário (UAT)."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Por que testar",
+   "minutes": 5,
+   "summary": "Testes aumentam qualidade e confiabilidade, sustentam os critérios de aceite e reduzem riscos financeiros e de reputação.",
+   "concepts": [
+    "objectives",
+    "ethics"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Testar é necessário porque aumenta a **qualidade e a confiabilidade** do software e permite verificar se os **critérios de aceitação** definidos pelos usuários foram atendidos."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Riscos que o teste ajuda a reduzir ou mitigar",
+     "items": [
+      "Prejuízos financeiros",
+      "Danos à reputação da empresa"
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "complemento",
+     "title": "Cuidado com a armadilha",
+     "text": "Teste **reduz** risco; não **elimina** defeitos. Essa distinção caiu no quiz da aula e é um dos sete princípios."
+    },
+    {
+     "type": "text",
+     "origin": "complemento",
+     "text": "Exemplos genéricos de impacto: uma cobrança duplicada num aplicativo de pagamentos gera prejuízo direto e reclamações; uma indisponibilidade num período de pico afeta vendas e a confiança dos clientes."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Gestão do teste: suíte, caso, roteiro e evidência",
+   "minutes": 25,
+   "summary": "Os quatro artefatos básicos da execução de testes e um caso de teste completo, em formato de tabela e em Gherkin.",
+   "concepts": [
+    "suite",
+    "case",
+    "script",
+    "evidence",
+    "bdd",
+    "ownership"
+   ],
+   "blocks": [
+    {
+     "type": "defs",
+     "origin": "aula",
+     "items": [
+      {
+       "t": "Suíte de teste",
+       "d": "Agrupamento das situações que um requisito pode apresentar. Reúne os cenários de todos os fluxos (caminhos) possíveis de uma funcionalidade."
+      },
+      {
+       "t": "Caso de teste",
+       "d": "Descreve uma condição específica a testar: valores de entrada, restrições para a execução e o resultado ou comportamento esperado."
+      },
+      {
+       "t": "Roteiro (script) de teste",
+       "d": "Descrição dos passos para executar um caso de teste, com a ação e o resultado esperado de cada passo."
+      },
+      {
+       "t": "Evidência de teste",
+       "d": "Artefato que comprova o teste realizado, mostrando o sucesso ou o erro da execução: captura de tela, vídeo, log ou relatório."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Anatomia de um caso de teste — exemplo “senha inválida”",
+     "head": [
+      "Campo",
+      "Conteúdo"
+     ],
+     "rows": [
+      [
+       "Identificador",
+       "CT-001 — Senha inválida"
+      ],
+      [
+       "Pré-condições",
+       "Estar na tela de login do administrador"
+      ],
+      [
+       "Procedimento",
+       "1. Informar uma senha inválida e um login válido · 2. Acionar “Entrar” · 3. O sistema verifica os campos obrigatórios · 4. O sistema valida usuário e senha · 5. O sistema exibe “Login/senha inválidos”"
+      ],
+      [
+       "Resultado esperado",
+       "Mensagem de erro exibida; acesso negado"
+      ],
+      [
+       "Dados de entrada",
+       "Login válido + senha inválida"
+      ],
+      [
+       "Critérios especiais",
+       "Não se aplica"
+      ],
+      [
+       "Ambiente",
+       "Navegador e versão da aplicação em teste (registrar sempre)"
+      ],
+      [
+       "Implementação",
+       "Manual"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Detalhe do exemplo",
+     "text": "O slide original usava um ambiente antigo como ilustração. O que importa é o hábito: **sempre registrar o ambiente** (sistema, navegador, versão) para que o resultado possa ser reproduzido."
+    },
+    {
+     "type": "code",
+     "lang": "gherkin",
+     "origin": "aula",
+     "title": "O mesmo comportamento em Gherkin (BDD)",
+     "code": "# language: pt\nFuncionalidade: Login\n  Como usuário do sistema\n  Quero me autenticar\n  Para acessar as funcionalidades de usuário logado\n\n  Contexto:\n    Dado que o usuário possui uma conta no sistema\n\n  Cenário: Login válido\n    Dado que estou na página de login\n    E preencho credenciais válidas\n    Quando aciono a opção de entrar\n    Então sou direcionado à página inicial de usuário logado\n\n  Cenário: Login com senha incorreta\n    Dado que estou na página de login\n    E preencho uma senha incorreta\n    Quando aciono a opção de entrar\n    Então vejo uma mensagem de aviso de senha incorreta"
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "complemento",
+     "title": "BDD não é o mesmo que Gherkin",
+     "text": "**BDD** é a prática colaborativa de definir o comportamento com negócio, desenvolvimento e QA. **Gherkin** é a linguagem (Dado/Quando/Então) usada para escrever esses comportamentos."
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Evidência é o “porto seguro” do QA",
+     "text": "Quando um bug aparece em produção, a primeira pergunta é: cadê a evidência? Ela mostra o passo a passo, a massa de dados usada e, às vezes, logs. Os formatos mais comuns são prints da ferramenta e vídeos (exigidos em alguns apps, para ver o tempo de abertura das telas), geralmente num template definido pelo projeto. Evidência detalhada também ajuda o desenvolvedor a reproduzir o defeito."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "Ética: nunca forjar evidência",
+     "text": "Forjar uma evidência para “entregar” sob pressão é grave: o papel do QA é mostrar o estado real da qualidade. É melhor atrasar a entrega por um erro identificado do que colocar em produção algo que o cliente final vai encontrar."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Um defeito conhecido pode subir para produção de forma **controlada**: a área cliente avalia a criticidade e decide se aceita o risco (por exemplo, com a correção programada para a próxima janela). O QA reporta e sinaliza; quem assume o risco e dá a palavra final é o cliente."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "Quem altera o documento funcional?",
+     "text": "No quiz da aula, “o QA é responsável por alterar o documento funcional” foi considerado **falso**. O QA aponta o problema e propõe a correção; a alteração cabe a quem é dono do requisito (PO, analista de negócio ou funcional), conforme a governança do projeto. O QA só altera os **artefatos de QA**: cenários, caderno de testes, evidências e scripts de automação."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Caso de teste × cenário de teste",
+     "text": "Os termos se misturam bastante no dia a dia. Na explicação da aula: o **cenário** é o macro (o que se quer validar) e, dentro dele, os **casos de teste** são as variações para testar esse cenário. A suíte agrupa tudo por funcionalidade."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Os sete princípios do teste",
+   "minutes": 35,
+   "summary": "Os sete princípios, como foram nomeados na aula e como aparecem no syllabus ISTQB CTFL 4.0.",
+   "concepts": [
+    "principles",
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7"
+   ],
+   "blocks": [
+    {
+     "type": "principles",
+     "origin": "aula",
+     "items": [
+      {
+       "n": 1,
+       "aula": "Teste demonstra a presença de defeitos",
+       "istqb": "Testing shows the presence, not the absence of defects",
+       "d": "Testar reduz a probabilidade de defeitos remanescentes, mas não prova que o software está perfeito.",
+       "c": "p1"
+      },
+      {
+       "n": 2,
+       "aula": "Teste exaustivo é impossível",
+       "istqb": "Exhaustive testing is impossible",
+       "d": "Testar todas as combinações de entradas e pré-condições só é viável em casos triviais. Riscos e prioridades orientam o esforço.",
+       "c": "p2"
+      },
+      {
+       "n": 3,
+       "aula": "Teste antecipado",
+       "istqb": "Early testing saves time and money",
+       "d": "As atividades de teste começam o mais cedo possível no ciclo, com objetivos definidos.",
+       "c": "p3"
+      },
+      {
+       "n": 4,
+       "aula": "Agrupamento de defeitos",
+       "istqb": "Defects cluster together",
+       "d": "Um número pequeno de módulos costuma concentrar a maioria dos defeitos encontrados ou das falhas em operação.",
+       "c": "p4"
+      },
+      {
+       "n": 5,
+       "aula": "Paradoxo do pesticida",
+       "istqb": "Tests wear out",
+       "d": "Repetir sempre os mesmos testes deixa de revelar defeitos novos. Os testes precisam ser revisados e ganhar variações.",
+       "c": "p5"
+      },
+      {
+       "n": 6,
+       "aula": "Teste depende do contexto",
+       "istqb": "Testing is context dependent",
+       "d": "Um sistema crítico de segurança é testado de forma diferente de uma loja virtual.",
+       "c": "p6"
+      },
+      {
+       "n": 7,
+       "aula": "Ilusão da ausência de erros",
+       "istqb": "Absence-of-defects fallacy",
+       "d": "Encontrar e corrigir defeitos não basta se o sistema não atende às necessidades e expectativas dos usuários.",
+       "c": "p7"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Diferença de nomenclatura",
+     "text": "O princípio 5 era chamado de **paradoxo do pesticida** em versões anteriores do syllabus. No CTFL 4.0 o nome é **“os testes se desgastam”** (*tests wear out*). Os dois nomes descrevem a mesma ideia."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Sobre a ordem",
+     "text": "Na aula, o princípio 3 foi retomado depois do 7. Aqui eles estão na ordem numérica para facilitar a revisão."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "O princípio 2 foi o mais debatido. **Nem com automação e IA se chega a 100%:** há prazos, janelas de ambiente e custo computacional. A IA e os agentes de teste ajudam a cobrir mais cenários e mais rápido, de forma estratégica, mas não pensam em todas as situações possíveis. No dia a dia, já é difícil cobrir todo o caminho crítico."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Então, quando o software está pronto?",
+     "items": [
+      {
+       "t": "Caderno aprovado",
+       "d": "Os cenários se baseiam na história, na especificação e nos critérios de aceite, e passam por aprovação da área cliente. Não saem só da cabeça do QA."
+      },
+      {
+       "t": "Critério mínimo",
+       "d": "Muitos clientes exigem um percentual mínimo de testes aprovados. Subir fora do padrão exige aprovação de um nível superior (por exemplo, um diretor)."
+      },
+      {
+       "t": "Palavra final",
+       "d": "Quem decide a subida é o cliente, com base nas evidências: é ele quem conhece o impacto e assume o risco. Pedidos de novos cenários no meio do caminho são negociados (repriorizar, incluir no regressivo da próxima sprint)."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "origin": "complemento",
+     "text": "Em projetos reais, a resposta à impossibilidade do teste exaustivo é **priorizar por risco** e usar **técnicas de projeto de teste** — classes de equivalência, valores-limite, tabelas de decisão — para escolher poucos casos que representem muitos."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Pirâmide de testes",
+   "minutes": 30,
+   "summary": "A pirâmide orienta quantos testes ter em cada nível: muitos testes unitários na base, menos de integração no meio e poucos ponta a ponta no topo.",
+   "concepts": [
+    "pyramid",
+    "unit",
+    "integration",
+    "e2e",
+    "exploratory"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A pirâmide de testes define **níveis de teste** e dá um norte sobre a **quantidade** de testes em cada um. Ela tem três níveis: **base**, **meio** e **topo**."
+    },
+    {
+     "type": "pyramid",
+     "origin": "aula",
+     "layers": [
+      {
+       "k": "Manual / exploratório",
+       "d": "Sessões baseadas em testes manuais, acima da pirâmide automatizada",
+       "c": "exploratory"
+      },
+      {
+       "k": "Interface (UI) · E2E",
+       "d": "Topo: poucos testes, que cobrem os fluxos principais",
+       "c": "e2e"
+      },
+      {
+       "k": "API",
+       "d": "Testes automatizados de contratos e serviços",
+       "c": "integration"
+      },
+      {
+       "k": "Integração",
+       "d": "Meio: módulos conversando entre si e com recursos externos",
+       "c": "integration"
+      },
+      {
+       "k": "Componentes",
+       "d": "Partes maiores testadas isoladamente",
+       "c": "unit"
+      },
+      {
+       "k": "Unitários",
+       "d": "Base: muitos testes, pequenos e muito rápidos",
+       "c": "unit"
+      }
+     ],
+     "axis": [
+      "Mais rápido e barato",
+      "Mais lento e caro"
+     ]
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "items": [
+      {
+       "t": "Base — testes unitários",
+       "d": "Testam a menor parte testável: um método público de uma classe ou uma função. São pequenos, rápidos e independentes. Quando um falha, é fácil localizar o problema."
+      },
+      {
+       "t": "Meio — testes de integração",
+       "d": "Verificam como módulos interagem. Ao contrário dos unitários, dependem de componentes externos. Casos comuns: comunicação com banco de dados e entre microsserviços. Exigem mais infraestrutura e, muitas vezes, um ambiente completo."
+      },
+      {
+       "t": "Topo — testes ponta a ponta (E2E)",
+       "d": "Validam um fluxo inteiro, como o usuário faz. São um bom termômetro da saúde da aplicação, mas são lentos e caros. Por isso há poucos, cobrindo os casos principais."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Exemplos usados na explicação",
+     "items": [
+      "**Unitário:** a função que soma A com B deveria devolver C, mas devolve D. O desenvolvedor encontra o erro testando só aquele trecho.",
+      "**Venda → fatura:** uma jornada de venda passa por várias aplicações até emitir a fatura. Se o erro está no módulo de fatura e só é testado no topo (E2E), ele aparece tarde e a correção volta por todas as camadas (horas de desenvolvimento, teste e homologação). Testado na base, é encontrado antes e custa menos.",
+      "**Pix:** no topo, um cenário E2E da jornada completa (e talvez um alternativo). As muitas variações ficam nas camadas de baixo, não repetidas no E2E."
+     ]
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Quem faz o teste unitário costuma ser a equipe de desenvolvimento, antes de liberar para o QA. O QA atua sobretudo em sistema e integração (testes “integrados”, com a aplicação completa e chamadas de API e banco). A pirâmide orienta a distribuição, mas não é preciso cumprir cada camada à risca."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "**Ferramentas por nível:** não há ferramenta fixa. Ferramentas como o Playwright cobrem vários níveis (interface, API, integração). O Tosca é muito usado em sistemas corporativos (ERP) e também atende API e web. Há recomendações internas, mas a escolha considera as licenças que o cliente já tem e a abertura a ferramentas open source."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "complemento",
+     "title": "A pirâmide é um modelo, não uma regra",
+     "text": "Não existe proporção obrigatória entre os níveis, e eles coexistem; não há uma ordem rígida de execução. E2E é uma forma de teste de sistema, não um nível formal separado no CTFL."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Revisão ativa em grupo",
+   "minutes": 18,
+   "summary": "Um quiz de dez perguntas revisou os conceitos do dia. As perguntas estão adaptadas na seção Praticar.",
+   "concepts": [
+    "testing",
+    "ownership",
+    "qa-role",
+    "evidence",
+    "principles",
+    "p1",
+    "p2",
+    "unit",
+    "integration"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "No meio da aula houve uma revisão em formato de quiz, com perguntas de verdadeiro ou falso e de múltipla escolha. Os temas cobertos:"
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "items": [
+      "Teste elimina todos os defeitos? (não)",
+      "O QA altera o documento funcional? (não)",
+      "Atividades do QA: planejar, executar, reportar e gerenciar defeitos",
+      "Encontrar defeitos cedo reduz o custo do projeto",
+      "Artefato que comprova a execução: evidência",
+      "Quantidade de princípios: sete",
+      "Um princípio garante que não há defeitos? (não)",
+      "Testar todas as combinações é inviável",
+      "Base da pirâmide: testes unitários",
+      "Caso típico de integração: comunicação com banco de dados"
+     ]
+    },
+    {
+     "type": "practice-link",
+     "origin": "complemento",
+     "text": "Refaça essas perguntas, com justificativa em cada resposta, na aba **Praticar**."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Tipos de testes funcionais",
+   "minutes": 16,
+   "summary": "Testes positivos, negativos, de sistema, de aceitação e de regressão. Os não funcionais ficaram para a próxima aula; aqui há uma prévia identificada como complemento.",
+   "concepts": [
+    "functional",
+    "positive",
+    "negative",
+    "system",
+    "uat",
+    "regression",
+    "load",
+    "security",
+    "accessibility",
+    "integration",
+    "unit",
+    "confirmation"
+   ],
+   "blocks": [
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Testes funcionais",
+     "items": [
+      {
+       "t": "Teste positivo",
+       "d": "Cenários do “caminho feliz”: tudo como a especificação prevê."
+      },
+      {
+       "t": "Teste negativo / de exceção",
+       "d": "Cenários do “caminho infeliz”, que forçam o erro — por exemplo, tentar entrar com um usuário que não existe. Muitas vezes cobrem comportamentos não descritos no documento funcional, e encontrá-los depende muito do olhar de quem escreve os cenários."
+      },
+      {
+       "t": "Teste de sistema (integrado)",
+       "d": "Verifica os requisitos do produto de ponta a ponta, em todos os aplicativos e plataformas, com o sistema completamente integrado. Inclui requisitos funcionais e não funcionais."
+      },
+      {
+       "t": "Teste de aceitação (UAT, homologação)",
+       "d": "Valida que o software atende aos critérios definidos pelo usuário. Cabe ao QA entender a necessidade e ajudar a definir os critérios de aceite com o negócio. Na fórmula da aula: cliente + satisfação = entrega de qualidade. Acontece **antes** de ir para produção, depois do teste do QA. Pode ser feito por evidências, pelo próprio usuário no sistema ou numa review com o PO. Protótipo não é obrigatório."
+      },
+      {
+       "t": "Teste de regressão",
+       "d": "Reexecuta testes em versões novas para garantir que mudanças não criaram defeitos em partes que já funcionavam. Se surgem defeitos em componentes não alterados, o sistema regrediu. Costuma ser automatizado e integrado à esteira."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Mensagem de erro em teste negativo",
+     "text": "Se um CPF com 7 dígitos for informado, sempre aparece mensagem? **Depende da especificação.** Mensagens específicas costumam estar na história; campos como CPF e CEP já têm regras-padrão (máscara, dígitos verificadores do CPF) que devem ser respeitadas. Explorar além do especificado faz parte: é comum achar APIs devolvendo erro 500 sem tratamento."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Vírus em teste negativo?",
+     "text": "Não. Tentar invadir ou explorar vulnerabilidades é assunto de **teste de segurança** (por exemplo, testes de invasão/pentest), não de teste funcional negativo."
+    },
+    {
+     "type": "defs",
+     "origin": "complemento",
+     "title": "Prévia da próxima aula: testes não funcionais",
+     "items": [
+      {
+       "t": "Carga e estresse",
+       "d": "Verificam requisitos de desempenho, como capacidade, tempo de resposta, processamento e consumo de recursos."
+      },
+      {
+       "t": "Segurança",
+       "d": "Procuram vulnerabilidades no código, no sistema, na rede ou no software que possam ser exploradas por agentes de ameaça."
+      },
+      {
+       "t": "Acessibilidade",
+       "d": "Avaliam se o sistema pode ser usado por pessoas com restrições permanentes (uma deficiência), temporárias (um braço imobilizado) ou situacionais (segurar uma criança com um braço)."
+      }
+     ]
+    },
+    {
+     "type": "defs",
+     "origin": "complemento",
+     "title": "Prévia: integração e unidade como tipos de teste",
+     "items": [
+      {
+       "t": "Teste de integração",
+       "d": "Verifica se unidades que passaram nos testes individuais funcionam quando combinadas, garantindo a comunicação entre componentes, sistemas e módulos."
+      },
+      {
+       "t": "Teste unitário",
+       "d": "Valida pequenas partes do sistema, normalmente funções, a partir das entradas e das saídas esperadas."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Onde a aula parou",
+     "text": "A aula terminou depois de aceitação e regressão. Os testes **não funcionais** (carga e estresse, segurança, acessibilidade) e os slides de integração e unitário como tipos de teste ficaram para o próximo encontro. Integração e unitário já tinham sido explicados na pirâmide (seção 8). Os blocos marcados como **Complemento** acima são uma prévia para estudo."
+    },
+    {
+     "type": "code",
+     "lang": "java",
+     "origin": "complemento",
+     "title": "Exemplo unitário (reescrito para estudo, com JUnit 5)",
+     "code": "class Conta {\n    private double saldo;\n    Conta(double saldoInicial) { this.saldo = saldoInicial; }\n    boolean temSaldo() { return saldo > 0; }\n}\n\nclass ContaTest {\n    @Test\n    void contaComSaldoPositivoTemSaldo() {\n        assertTrue(new Conta(10.0).temSaldo());\n    }\n\n    @Test\n    void contaZeradaNaoTemSaldo() {   // teste negativo\n        assertFalse(new Conta(0.0).temSaldo());\n    }\n}"
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Da aula para o JUnit",
+     "text": "O slide mostrava um teste com `main` e `System.out.println`. Com um framework como o JUnit, o próprio teste afirma o resultado (`assertTrue`) e a ferramenta informa se passou ou falhou."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Níveis × tipos (CTFL 4.0 — 2.2)",
+     "text": "**Níveis** dizem *o que* está sendo testado: componente, integração de componentes, sistema, integração de sistemas e aceitação. **Tipos** dizem *com que objetivo*: funcional, não funcional, caixa-preta, caixa-branca. **Confirmação** e **regressão** são testes relacionados a mudanças."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "Regressão na prática",
+   "minutes": 20,
+   "summary": "Como a regressão funciona nos projetos: o que entra, quando roda, como evitar que se desgaste e o que acontece depois do release.",
+   "concepts": [
+    "regression",
+    "freeze",
+    "maintenance",
+    "p5",
+    "confirmation"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Regressão é garantir que **o que funcionava antes do pacote novo continua funcionando**. Os cenários regressivos já foram testados, por isso são estáveis e costumam estar automatizados numa esteira (às vezes no pipeline do cliente). Ela é diferente do **reteste**: depois que um bug é corrigido, você reexecuta o cenário que falhou (teste de confirmação)."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Quando a regressão roda",
+     "items": [
+      {
+       "t": "Antes do release",
+       "d": "Há uma janela de subida: dias antes, o ambiente de homologação é “congelado” (code freeze) e nada novo de desenvolvimento entra. Nesse período roda a regressão, e só correções de bugs encontrados nela são aplicadas."
+      },
+      {
+       "t": "Na troca de esteira",
+       "d": "Quando há vários ambientes não produtivos (QA 1, 2, 3…) e as entregas vão se juntando até formar o pacote do release, regride-se a cada mudança de esteira para ver se nada se perdeu."
+      },
+      {
+       "t": "Testes menores",
+       "d": "Smoke test, sanity e health check são verificações rápidas usadas principalmente nessas migrações."
+      },
+      {
+       "t": "Depois do release (sustentação)",
+       "d": "Se um erro aparece em produção, abre-se um incidente, a correção sobe numa janela menor e roda-se uma regressão seletiva só onde o componente alterado é compartilhado. Às vezes nem é necessária, como numa mudança de parâmetro."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Critério de saída: um exemplo real, não uma regra",
+     "text": "Em um dos projetos citados, a regressão tinha mais de mil casos e precisava atingir no mínimo 85% de aprovação na homologação, congelada três dias antes da subida. Esse número é do contrato daquele projeto, **não é uma regra do ISTQB**."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Como evitar o paradoxo do pesticida na regressão",
+     "items": [
+      {
+       "t": "Incrementar",
+       "d": "Cada pacote novo leva seus cenários para a regressão seguinte."
+      },
+      {
+       "t": "Manter",
+       "d": "Se a tela mudou (um botão novo no login, por exemplo), o script é ajustado. Antes de rodar, analisa-se a lista de componentes que o desenvolvimento alterou."
+      },
+      {
+       "t": "Revisar",
+       "d": "Se uma área está estável demais, escreva cenários novos e inclua funcionalidades usadas que ainda não são regredidas."
+      },
+      {
+       "t": "Combinar estratégias",
+       "d": "Jornadas completas de ponta a ponta mais validações isoladas de regras de negócio críticas, como uma etapa de cadastro, sem precisar ir até o pagamento."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Com agentes de IA, alguns times já conseguem adaptar o mesmo script para rodar em ambientes diferentes e regredir também o pacote que vai subir, não só o que já está em produção. Isso costumava exigir muito esforço manual."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Todo projeto precisa de regressão?",
+     "text": "É aconselhável. Se o projeto não tem regressão, o QA pode propor e até começar a automatizar por conta própria, pedindo espaço no repositório do time. O tamanho depende da frequência das subidas e do prazo."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "**Peer review:** principalmente para quem está começando, é comum outra pessoa (um líder ou colega QA) revisar os cenários e as evidências antes de subir para a ferramenta. E pedir ajuda quando nada falha e você desconfia dos cenários faz parte do trabalho."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Síntese da aula",
+   "minutes": 3,
+   "summary": "Os pontos que você precisa levar desta aula.",
+   "concepts": [],
+   "blocks": [
+    {
+     "type": "list",
+     "origin": "complemento",
+     "title": "Em sete frases",
+     "items": [
+      "Teste avalia a qualidade e reduz riscos; não prova ausência de defeitos.",
+      "O trabalho do QA vai muito além de executar: planejar, executar, reportar e gerenciar defeitos.",
+      "Quanto antes o defeito é encontrado, menor o custo. O QA participa desde os requisitos.",
+      "Suíte, caso, roteiro e evidência são os artefatos básicos da execução.",
+      "Os sete princípios justificam decisões de estratégia: risco, contexto, variação dos testes.",
+      "A pirâmide orienta a quantidade de testes por nível: muitos unitários, poucos E2E.",
+      "Testes positivos e negativos, de sistema e de aceitação têm objetivos diferentes. A regressão protege o que já funciona e precisa de manutenção contínua."
+     ]
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "testing",
+   "pt": "Definição de teste",
+   "en": "Testing",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.1",
+   "editorial_explanation": "Avaliar qualidade e reduzir riscos; testes incluem atividades estáticas e dinâmicas.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.1"
+    ],
+    "learning_objectives": [
+     "FL-1.1.1"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — contexto, riscos e estratégia; 3 — competências e custo da qualidade",
+    "practice": "Revisar uma história antes de executar o aplicativo; teste não se limita à execução."
+   },
+   "taught": "Teste de software é parte do processo de desenvolvimento, usada para avaliar a qualidade e reduzir o risco de falha em produção.",
+   "pitfall": "Reduzir teste a “rodar o sistema e ver se funciona”.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "qa-role",
+   "pt": "Responsabilidades do QA",
+   "en": "QA responsibilities",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.4.5",
+   "editorial_explanation": "Planejar, analisar, executar, reportar e acompanhar testes; papéis variam.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.1",
+     "1.4.5"
+    ],
+    "learning_objectives": [
+     "FL-1.4.5"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — contexto, riscos e estratégia; 3 — competências e custo da qualidade",
+    "practice": "Analisar critérios, preparar dados, executar e registrar desvios; distribuir responsabilidades na equipe."
+   },
+   "taught": "O QA planeja, executa, reporta e gerencia os defeitos abertos durante a execução.",
+   "pitfall": "Achar que o QA corrige defeitos ou altera requisitos por conta própria.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "roles",
+   "pt": "QA, QE e SDET",
+   "en": "QA, QE and SDET",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.2.2",
+   "editorial_explanation": "Nomenclaturas de mercado; QA é orientado a processos, QE e SDET variam por organização.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.2.2",
+     "1.4.5"
+    ],
+    "learning_objectives": [
+     "FL-1.2.2"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "parcial",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — contexto, riscos e estratégia; 3 — competências e custo da qualidade",
+    "practice": "QA, QE e SDET são títulos organizacionais; não inferir atribuições exclusivas pelo cargo."
+   },
+   "taught": "QA cuida do processo de qualidade; QE tem viés técnico/automação; SDET quase só automação — nomes de mercado.",
+   "pitfall": null,
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "objectives",
+   "pt": "Objetivos de teste",
+   "en": "Test objectives",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.1.1",
+   "editorial_explanation": "Avaliar requisitos, encontrar defeitos, fornecer informação e reduzir risco.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.1.1",
+     "5.2"
+    ],
+    "learning_objectives": [
+     "FL-1.1.1"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — contexto, riscos e estratégia; 3 — competências e custo da qualidade",
+    "practice": "Identificar risco de débito duplicado e comunicar resultados ao responsável pela entrega."
+   },
+   "taught": "Testes aumentam qualidade e confiabilidade e reduzem riscos financeiros e de reputação.",
+   "pitfall": null,
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "shift-left",
+   "pt": "Teste antecipado na esteira",
+   "en": "Shift left",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.1.5",
+   "editorial_explanation": "Participar cedo de refinamentos e revisões.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.1.5"
+    ],
+    "learning_objectives": [
+     "FL-2.1.5"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — gestão em modelos de ciclo de vida e estratégia",
+    "practice": "Questionar a regra de limite Pix durante refinamento, antes da implementação."
+   },
+   "taught": "O QA deve participar de todo o ciclo; quanto antes, melhor e mais barato.",
+   "pitfall": "Tratar os multiplicadores de custo (1×, 5×, 95×) como valores universais.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "p3",
+   "pt": "Teste antecipado",
+   "en": "Early testing saves time and money",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.3",
+   "editorial_explanation": "Antecipar atividades pode reduzir retrabalho; multiplicadores de custo são ilustrativos, não universais.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.3",
+     "2.1.5"
+    ],
+    "learning_objectives": [
+     "FL-1.3.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — contexto, riscos e estratégia; 3 — competências e custo da qualidade",
+    "practice": "Detectar ambiguidade de requisito antes de codificar; não universalizar multiplicadores de custo."
+   },
+   "taught": "A atividade de teste deve começar o mais cedo possível, com objetivos definidos.",
+   "pitfall": null,
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "agile-flow",
+   "pt": "Testes dentro da sprint",
+   "en": "Testing in an agile iteration",
+   "guide_section": "agile",
+   "editorial_explanation": "Fluxo da aula em oito etapas: análise das histórias, estimativa, Gherkin, preparação, execução, report de defeitos, regressão e UAT antes do release.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.1.3",
+     "2.1.5"
+    ],
+    "learning_objectives": [
+     "FL-2.1.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "mapeamento editorial; conferir no syllabus oficial",
+    "practice": "Participar do refinamento escrevendo critérios de aceite antes do desenvolvimento."
+   },
+   "taught": "Diagrama do ciclo: backlog → refinamento → preparação → execução → report → regressão → UAT → release, com a daily ao centro.",
+   "pitfall": null,
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "bdd",
+   "pt": "BDD e Gherkin",
+   "en": "Behavior-driven development",
+   "guide_section": "agile",
+   "ctfl_candidate": "2.1.3",
+   "editorial_explanation": "BDD é abordagem colaborativa; Gherkin é linguagem de especificação, não sinônimo de BDD.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.1.3",
+     "4.5.2"
+    ],
+    "learning_objectives": [
+     "FL-2.1.3",
+     "FL-4.5.2"
+    ],
+    "k_levels": [
+     "K1",
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — contexto e estratégia; 3 — relacionamento com stakeholders",
+    "practice": "Especificar comportamento em Given/When/Then com negócio; Gherkin não é a metodologia inteira."
+   },
+   "taught": "Casos de teste escritos em Gherkin, com a metodologia BDD (Funcionalidade, Contexto, Cenário; Dado/Quando/Então).",
+   "pitfall": "Usar BDD e Gherkin como sinônimos.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "regression",
+   "pt": "Teste de regressão",
+   "en": "Regression testing",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.2.3",
+   "editorial_explanation": "Detectar consequências adversas de mudanças, inclusive em partes relacionadas.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.3"
+    ],
+    "learning_objectives": [
+     "FL-2.2.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — gestão em modelos de ciclo de vida e estratégia",
+    "practice": "Verificar que a correção não afetou saldo, extrato ou outras transferências."
+   },
+   "taught": "Garante que versões novas não criem defeitos em componentes já analisados; costuma ser automatizado na esteira.",
+   "pitfall": null,
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "uat",
+   "pt": "Aceitação do usuário",
+   "en": "User acceptance testing",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Validar necessidades de negócio e prontidão; UAT é uma forma de aceitação.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — gestão em modelos de ciclo de vida e estratégia",
+    "practice": "Usuários de negócio validam adequação ao uso; UAT é uma modalidade de aceitação."
+   },
+   "taught": "UAT, teste de aceitação e homologação são a mesma validação, feita antes de ir para produção.",
+   "pitfall": null,
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "hybrid",
+   "pt": "Ciclo híbrido",
+   "en": "Hybrid lifecycle",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.1",
+   "editorial_explanation": "Combinar práticas iterativas e sequenciais conforme contexto.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.1.1",
+     "2.1.2"
+    ],
+    "learning_objectives": [
+     "FL-2.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — gestão em modelos de ciclo de vida e estratégia",
+    "practice": "Adaptar revisões e execução a entregas iterativas com aprovação formal."
+   },
+   "taught": "A maioria dos projetos é uma mistura de ágil com cascata, com cerimônias adaptadas.",
+   "pitfall": null,
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "ethics",
+   "pt": "Ética e evidências",
+   "en": "Testing ethics",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.5.1",
+   "editorial_explanation": "Reportar resultados reais e riscos sem adulteração.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.5.1",
+     "5.3.3"
+    ],
+    "learning_objectives": [
+     "FL-5.3.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — contexto, riscos e estratégia; 3 — competências e custo da qualidade",
+    "practice": "Registrar falha real mesmo sob pressão; separar observação de hipótese."
+   },
+   "taught": "O QA precisa ser ético: forjar evidência é grave; melhor atrasar do que entregar com erro.",
+   "pitfall": null,
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "suite",
+   "pt": "Suíte de testes",
+   "en": "Test suite",
+   "guide_section": "artifacts",
+   "ctfl_candidate": "1.4.3",
+   "editorial_explanation": "Conjunto de testes agrupados para execução ou organização.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.3"
+    ],
+    "learning_objectives": [
+     "FL-1.4.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — processo de teste; 2 — relatórios e gestão de defeitos",
+    "practice": "Agrupar login válido, senha inválida e conta bloqueada."
+   },
+   "taught": "Agrupamento das situações que um requisito pode apresentar, com os cenários de todos os fluxos possíveis.",
+   "pitfall": null,
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "case",
+   "pt": "Caso e cenário de teste",
+   "en": "Test case and scenario",
+   "guide_section": "artifacts",
+   "ctfl_candidate": "1.4.3",
+   "editorial_explanation": "Caso especifica condições, entradas e resultados esperados; cenário pode representar fluxo amplo.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.3",
+     "4.2"
+    ],
+    "learning_objectives": [
+     "FL-1.4.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — processo de teste; 2 — relatórios e gestão de defeitos",
+    "practice": "Distinguir condição de teste de caso com entradas e resultado esperado; cenário é termo contextual."
+   },
+   "taught": "Condição particular a testar, com valores de entrada, restrições de execução e resultado esperado.",
+   "pitfall": "Escrever caso sem resultado esperado verificável.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "script",
+   "pt": "Roteiro de teste",
+   "en": "Test script",
+   "guide_section": "artifacts",
+   "ctfl_candidate": "1.4.3",
+   "editorial_explanation": "Sequência de ações para execução manual ou automatizada.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.3"
+    ],
+    "learning_objectives": [
+     "FL-1.4.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — processo de teste; 2 — relatórios e gestão de defeitos",
+    "practice": "Ordenar passos e preparar pré-condições; script automatizado pode implementar procedimento."
+   },
+   "taught": "Passos necessários para executar um caso de teste, com ação e resultado esperado de cada passo.",
+   "pitfall": null,
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "evidence",
+   "pt": "Evidência de teste",
+   "en": "Test evidence",
+   "guide_section": "artifacts",
+   "ctfl_candidate": "1.4.3",
+   "editorial_explanation": "Registros de execução, resultados, logs e capturas com rastreabilidade.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.3",
+     "1.4.4",
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-1.4.4"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — processo de teste; 2 — relatórios e gestão de defeitos",
+    "practice": "Vincular execução, versão, dados mascarados e log ao defeito."
+   },
+   "taught": "Artefato que comprova o teste realizado, mostrando sucesso ou erro.",
+   "pitfall": "Evidência sem versão, ambiente ou data não permite reproduzir o resultado.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "ownership",
+   "pt": "Responsabilidade por artefatos",
+   "en": "Artifact ownership",
+   "guide_section": "artifacts",
+   "ctfl_candidate": "1.4.5",
+   "editorial_explanation": "Responsabilidade por mudanças depende de papéis e governança; não é proibição universal.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.5",
+     "1.5.2"
+    ],
+    "learning_objectives": [
+     "FL-1.4.5"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — processo de teste; 2 — relatórios e gestão de defeitos",
+    "practice": "Propor correção de requisito e acordar responsável pela mudança."
+   },
+   "taught": "No quiz, “o QA altera o documento funcional” foi considerado falso.",
+   "pitfall": null,
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "principles",
+   "pt": "Sete princípios",
+   "en": "Testing principles",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.3",
+   "editorial_explanation": "Visão geral dos princípios.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.3"
+    ],
+    "learning_objectives": [
+     "FL-1.3.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — contexto, riscos e estratégia; 3 — competências e custo da qualidade",
+    "practice": "Usar os sete princípios para justificar a estratégia de testes."
+   },
+   "taught": null,
+   "pitfall": null,
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "p1",
+   "pt": "Presença de defeitos",
+   "en": "Testing shows presence of defects",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.3",
+   "editorial_explanation": "Testes não demonstram ausência total de defeitos.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.3"
+    ],
+    "learning_objectives": [
+     "FL-1.3.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — contexto, riscos e estratégia; 3 — competências e custo da qualidade",
+    "practice": "Todos os testes passaram, mas risco residual permanece."
+   },
+   "taught": "Teste pode demonstrar a presença de defeitos, mas não provar que eles não existem.",
+   "pitfall": null,
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "p2",
+   "pt": "Teste exaustivo impossível",
+   "en": "Exhaustive testing is impossible",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.3",
+   "editorial_explanation": "Priorizar por risco e técnicas de teste.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.3",
+     "5.2.3"
+    ],
+    "learning_objectives": [
+     "FL-1.3.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — contexto, riscos e estratégia; 3 — competências e custo da qualidade",
+    "practice": "Selecionar classes e limites em vez de todas as combinações de valores."
+   },
+   "taught": "Testar tudo só é viável em casos triviais; riscos e prioridades orientam o esforço.",
+   "pitfall": null,
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "p4",
+   "pt": "Agrupamento de defeitos",
+   "en": "Defects cluster together",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.3",
+   "editorial_explanation": "Defeitos tendem a concentrar-se em poucos componentes.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.3",
+     "5.2.3"
+    ],
+    "learning_objectives": [
+     "FL-1.3.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — contexto, riscos e estratégia; 3 — competências e custo da qualidade",
+    "practice": "Investigar concentração de defeitos no módulo de pagamentos sem abandonar outros módulos."
+   },
+   "taught": "Poucos módulos concentram a maioria dos defeitos descobertos ou das falhas em operação.",
+   "pitfall": null,
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "p5",
+   "pt": "Testes se desgastam",
+   "en": "Tests wear out",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.3",
+   "editorial_explanation": "Revisar testes para descobrir novos defeitos; regressão repetida continua útil.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.3"
+    ],
+    "learning_objectives": [
+     "FL-1.3.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — contexto, riscos e estratégia; 3 — competências e custo da qualidade",
+    "practice": "Adicionar novas variações de dados à regressão, preservando casos úteis."
+   },
+   "taught": "Chamado de “paradoxo do pesticida”: testes repetidos deixam de achar defeitos novos e precisam ser revisados.",
+   "pitfall": null,
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "p6",
+   "pt": "Dependência de contexto",
+   "en": "Testing is context dependent",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.3",
+   "editorial_explanation": "Adaptar estratégia ao domínio e risco.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.3"
+    ],
+    "learning_objectives": [
+     "FL-1.3.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — contexto, riscos e estratégia; 3 — competências e custo da qualidade",
+    "practice": "Ajustar rigor e evidências à criticidade do domínio."
+   },
+   "taught": "Software crítico de segurança é testado de forma diferente de um comércio eletrônico.",
+   "pitfall": null,
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "p7",
+   "pt": "Falácia da ausência de defeitos",
+   "en": "Absence-of-defects fallacy",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.3",
+   "editorial_explanation": "Software sem defeitos conhecidos pode não atender necessidades reais.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.3"
+    ],
+    "learning_objectives": [
+     "FL-1.3.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — contexto, riscos e estratégia; 3 — competências e custo da qualidade",
+    "practice": "Validar necessidade do usuário mesmo quando requisitos implementados passam."
+   },
+   "taught": "Encontrar e corrigir defeitos não ajuda se o sistema não atende às expectativas e necessidades.",
+   "pitfall": null,
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "pyramid",
+   "pt": "Pirâmide de testes",
+   "en": "Test pyramid",
+   "guide_section": "management",
+   "ctfl_candidate": "5.1.6",
+   "editorial_explanation": "Distribuir testes por granularidade, custo e velocidade; não é proporção obrigatória.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.1.6"
+    ],
+    "learning_objectives": [
+     "FL-5.1.6"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — riscos e estratégia; 2 — métricas e relatórios",
+    "practice": "Concentrar regras em testes pequenos e reservar E2E para jornadas críticas; sem proporção obrigatória."
+   },
+   "taught": "Define níveis e dá um norte sobre a quantidade de testes em cada um: base, meio e topo.",
+   "pitfall": "Impor uma proporção fixa entre os níveis.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "unit",
+   "pt": "Teste unitário",
+   "en": "Component testing",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Testar componentes isolados.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — gestão em modelos de ciclo de vida e estratégia",
+    "practice": "Testar cálculo de tarifa isoladamente com JUnit."
+   },
+   "taught": "Testam a menor parte testável (método ou função); são pequenos, rápidos e independentes.",
+   "pitfall": null,
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "integration",
+   "pt": "Teste de integração",
+   "en": "Integration testing",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Validar interfaces entre componentes ou sistemas.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — gestão em modelos de ciclo de vida e estratégia",
+    "practice": "Verificar integração entre serviço e banco; distinguir integração de componentes e de sistemas."
+   },
+   "taught": "Verificam a interação entre módulos; casos comuns são banco de dados e microsserviços; exigem mais infraestrutura.",
+   "pitfall": null,
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "e2e",
+   "pt": "Teste ponta a ponta",
+   "en": "End-to-end testing",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Validar jornada completa; E2E não é nível formal independente no CTFL.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1",
+     "5.1.6"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — gestão em modelos de ciclo de vida e estratégia",
+    "practice": "Validar jornada Pix completa; E2E não é um sexto nível oficial."
+   },
+   "taught": "Testam um fluxo completo do usuário; são termômetro da saúde da aplicação, mas lentos e caros.",
+   "pitfall": null,
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "exploratory",
+   "pt": "Teste exploratório",
+   "en": "Exploratory testing",
+   "guide_section": "techniques",
+   "ctfl_candidate": "4.4.2",
+   "editorial_explanation": "Aprendizado, projeto e execução simultâneos; não equivale a todo teste manual.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.4.2"
+    ],
+    "learning_objectives": [
+     "FL-4.4.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — estratégia e contexto de teste",
+    "practice": "Usar charter de exploração de interrupções durante pagamento; manual não é sinônimo de exploratório."
+   },
+   "taught": "No topo da pirâmide, a “nuvem” representa os testes exploratórios, mais manuais.",
+   "pitfall": null,
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "functional",
+   "pt": "Testes funcionais e não funcionais",
+   "en": "Functional and non-functional testing",
+   "guide_section": "lifecycle",
+   "editorial_explanation": "Funcional avalia o que o sistema faz; não funcional avalia como ele se comporta (desempenho, segurança, usabilidade, acessibilidade…).",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "mapeamento editorial; conferir no syllabus oficial",
+    "practice": "Login aceita credencial válida (funcional); login responde em menos de 2 s com 500 usuários (não funcional)."
+   },
+   "taught": "A aula cobriu os funcionais (positivo, negativo, sistema, aceitação, regressão); os não funcionais ficaram para o encontro seguinte.",
+   "pitfall": null,
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "positive",
+   "pt": "Teste positivo",
+   "en": "Positive testing",
+   "guide_section": "techniques",
+   "ctfl_candidate": "4.2",
+   "editorial_explanation": "Validar comportamento com condições válidas.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.2.1"
+    ],
+    "learning_objectives": [
+     "FL-4.2.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — estratégia e contexto de teste",
+    "practice": "Escolher valor válido de uma classe de equivalência."
+   },
+   "taught": "Caminho feliz: cenários voltados ao acerto, conforme a especificação.",
+   "pitfall": null,
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "negative",
+   "pt": "Teste negativo",
+   "en": "Negative testing",
+   "guide_section": "techniques",
+   "ctfl_candidate": "4.2",
+   "editorial_explanation": "Validar tratamento de entradas e condições inválidas.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.2.1",
+     "4.2.2",
+     "4.4.1"
+    ],
+    "learning_objectives": [
+     "FL-4.2.1",
+     "FL-4.2.2"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — estratégia e contexto de teste",
+    "practice": "Testar valores inválidos e limites; verificar tratamento conforme contrato."
+   },
+   "taught": "Caminho infeliz: força o erro; costuma cobrir comportamentos não descritos no documento funcional.",
+   "pitfall": null,
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "system",
+   "pt": "Teste de sistema",
+   "en": "System testing",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Avaliar comportamento do sistema completo; distinto de integração de sistemas.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1",
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — gestão em modelos de ciclo de vida e estratégia",
+    "practice": "Validar comportamento do sistema completo, incluindo atributos não funcionais."
+   },
+   "taught": "Teste de sistemas ou integrado: requisitos de ponta a ponta, com o sistema completamente integrado.",
+   "pitfall": null,
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "load",
+   "pt": "Teste de carga e estresse",
+   "en": "Load and stress testing",
+   "guide_section": "nonfunctional",
+   "editorial_explanation": "Verifica requisitos de desempenho: capacidade, tempo de resposta, processamento e consumo de recursos. Estresse leva o sistema além do limite esperado.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "direta",
+    "reference_status": "mapeamento editorial; conferir no syllabus oficial",
+    "practice": "Simular o pico de acessos de uma data promocional e medir o tempo de resposta do checkout."
+   },
+   "taught": null,
+   "pitfall": "Tema da próxima aula: aqui é só uma prévia.",
+   "section": "s10",
+   "origin": "complemento",
+   "difficulty": 2
+  },
+  {
+   "id": "security",
+   "pt": "Segurança e outros tipos citados",
+   "en": "Security testing",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Testes de segurança avaliam propriedades de proteção; smoke e sanity são seleções de testes com finalidade contextual.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — estratégia e contexto de teste",
+    "practice": "Distinguir segurança como atributo não funcional de smoke/sanity como seleções de testes."
+   },
+   "taught": "Citado ao responder se teste negativo inclui colocar vírus: não; isso é teste de segurança (por exemplo, testes de invasão), tema da próxima aula.",
+   "pitfall": null,
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "accessibility",
+   "pt": "Teste de acessibilidade",
+   "en": "Accessibility testing",
+   "guide_section": "nonfunctional",
+   "editorial_explanation": "Avalia se pessoas com restrições permanentes, temporárias ou situacionais conseguem usar o sistema.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "direta",
+    "reference_status": "mapeamento editorial; conferir no syllabus oficial",
+    "practice": "Completar um cadastro só com o teclado e com leitor de tela; conferir contraste e textos alternativos."
+   },
+   "taught": null,
+   "pitfall": "Tema da próxima aula: aqui é só uma prévia.",
+   "section": "s10",
+   "origin": "complemento",
+   "difficulty": 2
+  },
+  {
+   "id": "confirmation",
+   "pt": "Teste de confirmação",
+   "en": "Confirmation testing",
+   "guide_section": "bugs",
+   "ctfl_candidate": "2.2.3",
+   "editorial_explanation": "Confirmar correção específica.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.3"
+    ],
+    "learning_objectives": [
+     "FL-2.2.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "2 — gestão de defeitos",
+    "practice": "Reexecutar cenário que revelava débito duplicado após correção."
+   },
+   "taught": "Reteste: depois que o bug é corrigido, reexecuta-se o cenário que falhou.",
+   "pitfall": null,
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "freeze",
+   "pt": "Congelamento de código",
+   "en": "Code freeze",
+   "guide_section": "automation",
+   "ctfl_candidate": "5.1",
+   "editorial_explanation": "Prática contextual de release, não exigência ISTQB.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.1.2",
+     "5.1.3",
+     "5.4"
+    ],
+    "learning_objectives": [
+     "FL-5.1.2",
+     "FL-5.1.3"
+    ],
+    "k_levels": [
+     "K1",
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — ferramentas e estratégia",
+    "practice": "Fixar versão candidata e critérios de saída definidos conforme risco e contexto; não há percentual universal no ISTQB."
+   },
+   "taught": "Dias antes do release, o ambiente de homologação é congelado e roda-se a regressão; o percentual mínimo citado (85%) é de um projeto específico.",
+   "pitfall": null,
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "maintenance",
+   "pt": "Testes de manutenção",
+   "en": "Maintenance testing",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.3",
+   "editorial_explanation": "Selecionar regressão por análise de impacto e risco, inclusive mudanças de configuração.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.3"
+    ],
+    "learning_objectives": [
+     "FL-2.3.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "editorial; capítulos 4 e 5 conferidos em excertos oficiais, demais pendentes de conferência integral",
+    "ctal_tm_theme": "1 — gestão em modelos de ciclo de vida e estratégia",
+    "practice": "Analisar impacto de mudança de parâmetro e selecionar regressão proporcional ao risco."
+   },
+   "taught": "Na sustentação, uma correção pontual sobe numa janela menor com regressão seletiva onde o componente é compartilhado.",
+   "pitfall": null,
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 3
+  }
+ ],
+ "questions": [
+  {
+   "id": "a01-q01",
+   "concept_id": "qa-role",
+   "question": "O QA pode participar da escrita das histórias e propor mudanças quando um teste falha?",
+   "answer": "Depende da abordagem do projeto, não da senioridade. Em projetos com shift left, o QA participa do refinamento e até escreve histórias e critérios de aceite junto com o PO; em outros, recebe só o caderno de testes para executar. Em um dos projetos citados, todos os QAs júnior participam do refinamento. Quem está começando entra acompanhado por um líder.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q02",
+   "concept_id": "roles",
+   "question": "Qual a diferença entre QA e QE?",
+   "answer": "QA (Quality Assurance) garante o processo de qualidade como um todo na esteira. QE (Quality Engineer) tem viés mais técnico, mais próximo de automação e regressão. SDET é o perfil quase só de automação. São nomenclaturas de mercado e de currículo: no dia a dia dos projetos, a diferença quase não aparece.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q03",
+   "concept_id": "shift-left",
+   "question": "O QA participar desde o refinamento atrasa o projeto?",
+   "answer": "Não. A participação depende de como o projeto foi contratado (às vezes o time atua como “fábrica de testes”, com a quantidade de testes já definida). Mesmo com caderno fechado, o QA pode sugerir testes adicionais ao líder. Quanto antes o QA entra, melhor; se esquecerem de chamá-lo para o refinamento, vale pedir.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q04",
+   "concept_id": "shift-left",
+   "question": "O que define o momento em que o QA entra no projeto?",
+   "answer": "O contrato e a negociação: prazo, custo e modelo comercial. Às vezes a área de desenvolvimento monta o cronograma, reserva um percentual para testes e só depois contrata o time de QA, que pode entrar no começo ou com o sistema já desenvolvido. Em projetos puramente de teste, a gerência de testes negocia direto.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q05",
+   "concept_id": "objectives",
+   "question": "O cliente define a quantidade de testes?",
+   "answer": "Dependendo do projeto, sim: o escopo contratado pode estabelecer um mínimo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q06",
+   "concept_id": "roles",
+   "question": "Existe uma ordem fixa: primeiro o QA, depois o QE?",
+   "answer": "Não. O título não determina a função. Alguém com cargo de QE pode fazer teste funcional, e um QA pode fazer funcional e depois automação. Não fixe a terminologia como definição do que você vai fazer.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q07",
+   "concept_id": "qa-role",
+   "question": "Quais ferramentas de gestão de testes e defeitos são usadas?",
+   "answer": "Foram citadas Jira e ferramentas de ALM como exemplos, com mais detalhes prometidos para outra aula. A escolha depende do projeto.",
+   "editorial_status": "reformulação didática",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q08",
+   "concept_id": "ethics",
+   "question": "Serão mostrados exemplos reais de testes de projetos?",
+   "answer": "Informações de clientes não podem ser compartilhadas, mas a turma faria exemplos e escrita de cenários juntos, e mais adiante automatizaria cenários. A ideia é entender o conceito com exemplos montados.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q09",
+   "concept_id": "bdd",
+   "question": "O roteiro de teste é o cenário em Gherkin? A evidência é como uma nota fiscal?",
+   "answer": "O exemplo em Gherkin (Dado/Quando/Então) é um caso de teste escrito no formato BDD; o roteiro é o passo a passo. A comparação da evidência com uma nota fiscal vale: ela comprova que o teste foi feito. Na abertura de um bug, o passo a passo detalhado evita dúvidas sobre o caminho seguido; num problema em produção, a evidência mostra o que foi testado e com qual massa.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q10",
+   "concept_id": "objectives",
+   "question": "Subir um erro conhecido não pode gerar um problema maior no futuro?",
+   "answer": "É um erro controlado: já foi identificado, o desenvolvimento analisa onde impacta e a criticidade do bug orienta a decisão. A área cliente avalia se sobe assim (com a correção na próxima janela) ou se precisa corrigir antes, mesmo atrasando. O papel do QA é agir com ética e mostrar o que realmente está com problema.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q11",
+   "concept_id": "evidence",
+   "question": "Quais evidências são aceitas?",
+   "answer": "Varia por projeto. As mais comuns são prints da ferramenta com o passo a passo. Alguns clientes exigem vídeo (em apps, para ver o tempo de abertura das telas). Geralmente há um template, por exemplo em Word, e o líder orienta no início.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q12",
+   "concept_id": "confirmation",
+   "question": "Os testes são feitos individualmente ou em grupo? E os retestes?",
+   "answer": "Normalmente a execução é individual, com apoio de alguém mais experiente no começo. Mas são comuns salas virtuais em que QA, desenvolvedor e às vezes o gerente analisam um bug juntos, ao vivo. Reteste acontece quando um bug é corrigido. A regressão garante que o que já funcionava continua funcionando.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q13",
+   "concept_id": "roles",
+   "question": "O QA precisa dominar a stack do desenvolvedor (por exemplo, Java com Spring Boot e AWS)?",
+   "answer": "Não necessariamente. O foco do QA é o processo de qualidade e o produto. Ele precisa da tecnologia que a automação de testes usa: se a regressão é em Java, Java; se é Playwright ou Cypress, essas ferramentas. Banco de dados aparece com frequência, e teste mobile exige conhecimento de mobile. A automação de testes pode usar um padrão diferente do time de desenvolvimento.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q14",
+   "concept_id": "roles",
+   "question": "A equipe é montada por perfil para cada projeto?",
+   "answer": "Tenta-se alocar perfis adequados, mas não é regra: alguém com perfil de automação pode ir para um projeto só de testes funcionais. A consultoria é diversificada (telefonia hoje, financeiro amanhã). O conceito de teste se aplica em qualquer domínio, e vale sempre propor melhorias como automatizar.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q15",
+   "concept_id": "bdd",
+   "question": "Os casos em Gherkin são usados em todas as fases?",
+   "answer": "O Gherkin é orientado pela metodologia BDD e ajuda a automação, porque as ferramentas conseguem ler os passos. Ele padroniza a escrita de cenários e de critérios de aceite e facilita o entendimento do grupo. Não é obrigatório: o caso de teste descritivo também é válido.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q16",
+   "concept_id": "p2",
+   "question": "Com IA e ferramentas avançadas dá para chegar a um teste exaustivo, quase 100%?",
+   "answer": "Melhora, mas não chega a 100%. Há prazos, períodos de indisponibilidade de ambiente e limites para pensar em todos os casos possíveis, por pessoas ou por IA. A automação e a IA vieram para ajudar a performance, não para garantir cobertura total.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q17",
+   "concept_id": "p2",
+   "question": "Dá para prever todos os cenários?",
+   "answer": "Não. No dia a dia já é difícil cobrir todo o caminho crítico desenhado: bugs abertos e correções levam dias. O foco é cobrir o que é essencial para o negócio.",
+   "editorial_status": "reformulação didática",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q18",
+   "concept_id": "objectives",
+   "question": "Um projeto com muitos erros pode ter de ser refeito do zero?",
+   "answer": "Acontece. Foram citados casos de projetos refeitos depois de troca de gestão e de projetos assumidos de outro fornecedor que não conseguiu entregar. Quando é a mesma consultoria, o cliente cobra a entrega contratada; em situações graves, avaliam-se correção ou reconstrução conforme impacto, custo e risco.",
+   "editorial_status": "reformulação didática",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q19",
+   "concept_id": "p2",
+   "question": "Com pressão de prazo, dá para deixar de testar? E os testes com agentes de IA?",
+   "answer": "Deixar de testar não é mais opção: o mínimo de teste tem que acontecer, seja dentro do squad ou num teste integrado em outro ambiente. O que se faz é acelerar com estratégia: concentrar onde há maior risco. Com agentes de IA e uma base de conhecimento, o agente pode gerar scripts a partir dos passos já construídos e executá-los. Não faz sentido automatizar uma aplicação ainda instável.",
+   "editorial_status": "reformulação didática",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q20",
+   "concept_id": "objectives",
+   "question": "Se teste não prova ausência de defeitos, qual o critério para dizer que está pronto para produção?",
+   "answer": "Os cenários se baseiam em histórias, especificação e critérios de aceite, e passam por aprovação da área cliente, que fecha o caderno de testes. Muitos clientes exigem um percentual mínimo de testes aprovados. Subir fora do padrão exige aprovação de um nível superior, como um diretor.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q21",
+   "concept_id": "uat",
+   "question": "Quem dá a palavra final sobre a subida: o cliente ou o gerente do projeto?",
+   "answer": "Geralmente o cliente (pode ser um gerente, mas da área cliente), com base nas evidências e nos artefatos apresentados. É ele quem conhece o impacto e assume o risco. O PO pode até ser um terceiro, mas representa a área usuária.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q22",
+   "concept_id": "bdd",
+   "question": "Como lidar com um cliente que não entende de teste e quer poucos testes?",
+   "answer": "Hoje é mais comum o contrário: o cliente quer testar tudo, e é preciso priorizar dentro do prazo. Metodologias como ágil e BDD (com Gherkin) existem para incluir pessoas não técnicas (marketing, financeiro) no processo, com uma linguagem de comportamento que todos entendem.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q23",
+   "concept_id": "hybrid",
+   "question": "A maioria dos projetos usa Scrum puro ou uma mistura?",
+   "answer": "Uma mistura de ágil e cascata. Os projetos adotam cerimônias como daily e refinamento, mas não aplicam 100% do Scrum: nem sempre há review e retrospectiva, e o timebox costuma passar dos 15 minutos. Quase sempre há histórias e casos de uso; projeto 100% cascata é raro hoje.",
+   "editorial_status": "reformulação didática",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q24",
+   "concept_id": "objectives",
+   "question": "E se o cliente não ficar satisfeito no fim, mesmo com tudo testado no prazo?",
+   "answer": "É negociável. Os cenários foram aprovados antes, então o risco é compartilhado. Se sobrar tempo, cabem testes exploratórios; se o cliente lembrar de um cenário importante, repriorizam-se os testes ou ele entra no regressivo da próxima sprint. Quem bate o martelo é o cliente, no UAT. Se ele testar fora do caderno, pode encontrar bugs que não estavam no escopo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q25",
+   "concept_id": "hybrid",
+   "question": "As aplicações ficam na nuvem do cliente ou da consultoria (AWS, Azure)?",
+   "answer": "Depende do projeto. Hoje, na maioria dos casos, o cliente contrata a estrutura em nuvem e disponibiliza o ambiente aos fornecedores, mas há projetos em que a consultoria sustenta o ambiente.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q26",
+   "concept_id": "p3",
+   "question": "Dá para voltar ao slide dos princípios para anotar?",
+   "answer": "Sim: foi pedido para rever os princípios. Use a seção 7 do caderno e os flashcards para revisar os sete princípios com o nome da aula e o nome no ISTQB.",
+   "editorial_status": "reformulação didática",
+   "origin": "complemento"
+  },
+  {
+   "id": "a01-q27",
+   "concept_id": "ownership",
+   "question": "O papel do QA é identificar as falhas, não corrigi-las?",
+   "answer": "Isso. O QA identifica e aponta falhas e desvios; a correção do bug é do desenvolvimento, e a do requisito, de quem é dono dele.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q28",
+   "concept_id": "ownership",
+   "question": "Quem altera o documento funcional ou o requisito?",
+   "answer": "Geralmente o analista funcional ou de negócio. Se o projeto não tem um funcional, pode ser o PO.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q29",
+   "concept_id": "ownership",
+   "question": "O que o QA pode alterar?",
+   "answer": "Somente os artefatos de QA: o caderno de testes, os cenários, as evidências e os scripts de automação.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q30",
+   "concept_id": "case",
+   "question": "Qual a diferença entre caso de teste e cenário de teste?",
+   "answer": "Na explicação da aula: dentro da suíte (ou caderno) estão os casos de teste; o cenário é o macro, e os casos são as variações para testá-lo. No dia a dia os termos se misturam, e há quem use ao contrário.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q31",
+   "concept_id": "system",
+   "question": "O teste ponta a ponta é um teste de sistema? É maior que os outros?",
+   "answer": "Sim: é o teste do sistema pronto, com escopo maior que o unitário (uma classe) e que os de integração (componentes, banco, API, que não exigem o sistema completo). Também é mais caro e mais demorado, porque um erro encontrado nele obriga a voltar todas as etapas.",
+   "editorial_status": "reformulação didática",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q32",
+   "concept_id": "pyramid",
+   "question": "O QA precisa seguir a pirâmide camada por camada?",
+   "answer": "Há uma relação lógica (um unitário mais completo evitaria erros que aparecem no teste de sistema), mas não é obrigatório seguir à risca. Em geral, o desenvolvimento faz o unitário e o QA atua no teste de sistema e integrado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q33",
+   "concept_id": "security",
+   "question": "É comum colocar um vírus no teste negativo para testar a fragilidade do software?",
+   "answer": "Não. Isso se aproxima de teste de segurança, como testes de invasão (pentest), que seriam vistos adiante, e não de teste funcional negativo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q34",
+   "concept_id": "negative",
+   "question": "No teste negativo, um CPF com 7 dígitos sempre gera mensagem de erro?",
+   "answer": "Depende do que foi especificado. Mensagens específicas costumam estar na história; campos como CPF e CEP têm regras-padrão e boas práticas (máscara, dígitos verificadores) que devem ser cobertas. Cabe ao QA explorar cenários não previstos; é comum encontrar erro 500 sem tratamento.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q35",
+   "concept_id": "uat",
+   "question": "O protótipo é obrigatório no teste de aceitação?",
+   "answer": "Não. O protótipo, quando existe, vem antes, quando ainda não há aplicação pronta.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q36",
+   "concept_id": "uat",
+   "question": "O UAT acontece antes de colocar em produção? É a mesma coisa que homologação?",
+   "answer": "Sim, antes: o usuário precisa dar o aceite para subir. UAT (User Acceptance Test), teste de aceitação e homologação são a mesma validação. Geralmente o usuário espera o QA terminar o teste de sistema integrado para evitar retrabalho.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q37",
+   "concept_id": "p5",
+   "question": "Como evitar o paradoxo do pesticida na regressão?",
+   "answer": "Fazendo manutenção: cada pacote novo leva seus cenários para a regressão; scripts são ajustados quando a tela muda; e, se uma área está estável demais, escrevem-se cenários novos e incluem-se funcionalidades usadas que ainda não são regredidas. Antes de rodar, analisa-se o que o desenvolvimento alterou.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q38",
+   "concept_id": "regression",
+   "question": "A regressão é sempre ponta a ponta?",
+   "answer": "Não, depende da estratégia. É possível combinar jornadas completas com validações isoladas de regras de negócio críticas, como uma etapa de cadastro, sem ir até o pagamento.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q39",
+   "concept_id": "script",
+   "question": "É comum pedir para outro QA revisar os cenários?",
+   "answer": "Pedir ajuda é normal. Também existe peer review como processo: principalmente para quem está começando, um líder revisa os cenários e as evidências antes de subir para a ferramenta.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q40",
+   "concept_id": "positive",
+   "question": "Depois do quiz, como revisar o que errei?",
+   "answer": "Volte aos conceitos correspondentes e refaça as questões erradas. Na aula, as dúvidas do quiz (alterar documento funcional, caso × cenário, evidência) foram explicadas logo após cada pergunta.",
+   "editorial_status": "reformulação didática",
+   "origin": "complemento"
+  },
+  {
+   "id": "a01-q41",
+   "concept_id": "regression",
+   "question": "Todo projeto precisa de teste de regressão?",
+   "answer": "É aconselhável. Se o projeto não tem, o QA pode orientar e até começar a automatizar por conta própria, pedindo espaço no repositório do time. Depende do prazo e da frequência das subidas.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q42",
+   "concept_id": "freeze",
+   "question": "Em que momento a regressão roda: a cada alteração ou antes da entrega?",
+   "answer": "Depende do projeto. Em geral, na janela antes do release: o ambiente é congelado (freeze) e roda-se a regressão para garantir que nada quebrou, inclusive o que não foi alterado. Também se regride a cada mudança de esteira (QA 1, 2, 3…), e smoke, sanity e health check ajudam nessas migrações.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q43",
+   "concept_id": "bdd",
+   "question": "As aulas terão parte prática?",
+   "answer": "Sim: todas as aulas terão uma parte prática, com desafios e entregas, especialmente a partir de BDD e nas disciplinas mais técnicas.",
+   "editorial_status": "reformulação didática",
+   "origin": "complemento"
+  },
+  {
+   "id": "a01-q44",
+   "concept_id": "maintenance",
+   "question": "Com prazo curto, faz-se regressão só dos módulos impactados?",
+   "answer": "No fluxo normal, a regressão segue as janelas obrigatórias de release. Para correções pontuais (sustentação, depois de um incidente em produção), roda-se uma regressão seletiva onde o componente alterado é compartilhado. Às vezes nem é necessária, como numa simples mudança de parâmetro.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q45",
+   "concept_id": "pyramid",
+   "question": "Existem ferramentas específicas para cada nível da pirâmide?",
+   "answer": "Não há ferramenta fixa: às vezes o cliente escolhe, às vezes a consultoria sugere. Ferramentas como o Playwright cobrem vários níveis (interface, API, integração). O Tosca é muito usado em ERP e também atende API e web. Existe um conjunto de recomendações internas, mas pesam as licenças que o cliente já tem e a abertura a open source.",
+   "origin": "aula"
+  },
+  {
+   "id": "a01-q46",
+   "concept_id": "qa-role",
+   "question": "Quem paga a licença das ferramentas?",
+   "answer": "Geralmente se recomenda que a licença seja do cliente. Em alguns casos, ela é incluída no preço da proposta, às vezes com desconto por parcerias com fornecedores.",
+   "origin": "aula"
+  }
+ ],
+ "examples": [
+  {
+   "concept_id": "testing",
+   "title": "Suporte e Smart TV",
+   "summary": "Verificar suporte e funções do aparelho.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "testing",
+   "title": "Prova do sal",
+   "summary": "Avaliar resultado durante preparo.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "suite",
+   "title": "Login",
+   "summary": "Agrupar sucesso, usuário inexistente e senha inválida.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "ethics",
+   "title": "Comunicação de risco",
+   "summary": "Exemplo didático: comunicar um defeito conhecido e seu impacto antes de decidir sobre a entrega.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "objectives",
+   "title": "Decisão de correção",
+   "summary": "Exemplo didático: comparar correção incremental e reconstrução conforme custo, impacto e risco.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "unit",
+   "title": "Soma Java",
+   "summary": "Isolar função e comparar retorno esperado.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "pyramid",
+   "title": "Venda e fatura",
+   "summary": "Detectar defeito cedo reduz retrabalho.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "e2e",
+   "title": "Pix",
+   "summary": "Fluxo crítico E2E e variações em níveis inferiores.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "negative",
+   "title": "CPF e CEP",
+   "summary": "Validar formato e contrato; CEP não possui dígito verificador geral.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "regression",
+   "title": "Suíte corporativa",
+   "summary": "Manutenção de regressão; números e metas são contextuais.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "case",
+   "title": "CT-001 — Senha inválida",
+   "summary": "Caso de teste completo em tabela: pré-condição, procedimento, dados, resultado esperado e ambiente.",
+   "origin": "aula",
+   "section": "s06"
+  },
+  {
+   "concept_id": "bdd",
+   "title": "Login em Gherkin",
+   "summary": "O mesmo comportamento descrito em cenários Dado/Quando/Então: login válido e senha incorreta.",
+   "origin": "aula",
+   "section": "s06"
+  },
+  {
+   "concept_id": "unit",
+   "title": "Conta com saldo",
+   "summary": "Teste unitário de um método que informa se a conta tem saldo, com caso positivo e negativo (slide da próxima aula, reescrito em JUnit).",
+   "origin": "complemento",
+   "section": "s10"
+  },
+  {
+   "concept_id": "shift-left",
+   "title": "Custo do erro por fase",
+   "summary": "Tabela ilustrativa: o mesmo erro custa 1× nos requisitos e até 95× em produção.",
+   "origin": "aula",
+   "section": "s03"
+  },
+  {
+   "concept_id": "accessibility",
+   "title": "Restrição situacional",
+   "summary": "Usar o aplicativo com uma só mão porque a outra segura uma criança (prévia da próxima aula).",
+   "origin": "complemento",
+   "section": "s10"
+  },
+  {
+   "concept_id": "regression",
+   "title": "Regressão antes do release",
+   "summary": "Homologação congelada dias antes da subida, regressão de mais de mil casos e meta mínima de aprovação definida pelo projeto.",
+   "origin": "aula",
+   "section": "s12"
+  },
+  {
+   "concept_id": "ethics",
+   "title": "Evidência forjada",
+   "summary": "Caso real (anônimo) de evidência montada para parecer que funcionava: grave, porque esconde o estado real da qualidade.",
+   "origin": "aula",
+   "section": "s06"
+  },
+  {
+   "concept_id": "integration",
+   "title": "Banco de dados e microsserviços",
+   "summary": "Casos comuns de integração: a aplicação gravando e lendo do banco; um serviço chamando outro.",
+   "origin": "aula",
+   "section": "s08"
+  }
+ ],
+ "tools": [
+  {
+   "name": "Jira",
+   "context": "Gestão de trabalho e defeitos"
+  },
+  {
+   "name": "ALM",
+   "context": "Gestão de ciclo de vida; produto exato não confirmado"
+  },
+  {
+   "name": "Playwright",
+   "context": "Automação web e API"
+  },
+  {
+   "name": "Cypress",
+   "context": "Automação web"
+  },
+  {
+   "name": "Tricentis Tosca",
+   "context": "Automação corporativa"
+  },
+  {
+   "name": "Swagger",
+   "context": "Documentação de contratos de API"
+  },
+  {
+   "name": "Kahoot",
+   "context": "Plataforma de quiz usada na revisão em grupo"
+  },
+  {
+   "name": "Java",
+   "context": "Linguagem"
+  },
+  {
+   "name": "Spring Boot",
+   "context": "Framework de desenvolvimento"
+  },
+  {
+   "name": "SQL",
+   "context": "Consulta a dados"
+  },
+  {
+   "name": "SAP",
+   "context": "ERP"
+  },
+  {
+   "name": "AWS",
+   "context": "Cloud"
+  },
+  {
+   "name": "Azure",
+   "context": "Cloud"
+  },
+  {
+   "name": "Git",
+   "context": "Controle de versão"
+  },
+  {
+   "name": "JUnit",
+   "context": "Framework de testes unitários em Java (complemento do exemplo de conta)"
+  },
+  {
+   "name": "Gherkin / Cucumber",
+   "context": "Linguagem e ferramenta para cenários BDD"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ex1",
+   "level": 1,
+   "title": "Verdadeiro ou falso: princípios",
+   "concepts": [
+    "p1",
+    "p2",
+    "p5",
+    "p7"
+   ],
+   "prompt": "Classifique cada afirmação e justifique:\n1. “Se todos os testes passaram, o sistema não tem defeitos.”\n2. “Com automação suficiente dá para testar todas as combinações.”\n3. “Uma regressão que nunca falha há meses deve ser revisada.”\n4. “Sistema sem defeitos conhecidos sempre atende o usuário.”",
+   "answer": "1. Falso — teste mostra presença, não ausência (P1).\n2. Falso — o exaustivo é inviável fora de casos triviais; priorize por risco (P2).\n3. Verdadeiro — pode ser o desgaste dos testes (paradoxo do pesticida, P5); acrescente variações.\n4. Falso — ilusão da ausência de erros (P7)."
+  },
+  {
+   "id": "ex2",
+   "level": 1,
+   "title": "Qual artefato?",
+   "concepts": [
+    "suite",
+    "case",
+    "script",
+    "evidence"
+   ],
+   "prompt": "Associe cada item a suíte, caso, roteiro ou evidência:\nA. Vídeo da execução mostrando a mensagem de erro.\nB. “Recuperação de senha”: e-mail válido, inexistente, em branco, formato inválido.\nC. “Entrada: e-mail inexistente. Esperado: mensagem genérica, sem revelar se o e-mail existe.”\nD. “1. Acessar ‘Esqueci a senha’ · 2. Informar o e-mail · 3. Confirmar · 4. Verificar a mensagem”.",
+   "answer": "A — evidência · B — suíte · C — caso · D — roteiro (script)."
+  },
+  {
+   "id": "ex3",
+   "level": 2,
+   "title": "Escreva um caso de teste",
+   "concepts": [
+    "case"
+   ],
+   "prompt": "Requisito fictício: “O cadastro aceita senhas de 8 a 20 caracteres, com ao menos um número.” Escreva um caso de teste completo (id, pré-condição, procedimento, dados, resultado esperado, ambiente) para uma senha de 7 caracteres.",
+   "answer": "CT-010 — Senha abaixo do mínimo. Pré-condição: tela de cadastro aberta. Procedimento: preencher os campos obrigatórios válidos; informar a senha “abc1234” (7 caracteres); confirmar. Dados: senha com 7 caracteres e um número. Resultado esperado: cadastro bloqueado, com mensagem informando o tamanho mínimo. Ambiente: navegador, versão da aplicação e ambiente de teste registrados. Dica: o valor 7 está logo abaixo do limite 8 (análise de valor-limite)."
+  },
+  {
+   "id": "ex4",
+   "level": 2,
+   "title": "Do caso ao Gherkin",
+   "concepts": [
+    "bdd"
+   ],
+   "prompt": "Reescreva o caso do exercício 3 como cenário Gherkin em português.",
+   "answer": "Cenário: Cadastro com senha abaixo do tamanho mínimo\n  Dado que estou na tela de cadastro\n  E preenchi os dados obrigatórios corretamente\n  Quando informo a senha \"abc1234\"\n  E confirmo o cadastro\n  Então vejo a mensagem de que a senha deve ter ao menos 8 caracteres\n  E o cadastro não é concluído"
+  },
+  {
+   "id": "ex5",
+   "level": 2,
+   "title": "Monte a pirâmide",
+   "concepts": [
+    "pyramid",
+    "unit",
+    "integration",
+    "e2e"
+   ],
+   "prompt": "Em que nível cada teste ficaria melhor?\nA. Cálculo do frete por faixa de CEP.\nB. Serviço de pedidos gravando o pedido no banco.\nC. Jornada completa: busca, carrinho, pagamento e confirmação.\nD. Função que valida o formato de um e-mail.",
+   "answer": "A e D — unitário (regras isoláveis, base). B — integração (meio). C — E2E (topo; poucos, para fluxos críticos)."
+  },
+  {
+   "id": "ex6",
+   "level": 3,
+   "title": "Classifique os tipos de teste",
+   "concepts": [
+    "functional",
+    "load",
+    "security",
+    "accessibility",
+    "regression",
+    "confirmation",
+    "uat"
+   ],
+   "prompt": "Classifique:\nA. Reexecutar o cenário que falhou, depois da correção.\nB. Rodar a suíte de pagamentos após mudar o cálculo de impostos.\nC. Medir o tempo de resposta com 1.000 usuários simultâneos.\nD. Navegar só pelo teclado até finalizar a compra.\nE. O responsável de negócio valida o fluxo antes do release.\nF. Tentar acessar a conta de outro usuário trocando o id na URL.",
+   "answer": "A — confirmação (reteste). B — regressão. C — carga (não funcional). D — acessibilidade. E — aceitação (UAT). F — segurança."
+  },
+  {
+   "id": "ex7",
+   "level": 3,
+   "title": "Prazo curto, regressão longa",
+   "concepts": [
+    "regression",
+    "p2",
+    "p4",
+    "maintenance"
+   ],
+   "prompt": "A regressão completa leva 3 dias e a release sai amanhã. A mudança alterou o cálculo de juros do módulo de empréstimos, que concentrou a maioria dos defeitos nos últimos meses. Proponha uma seleção de testes e explique com os princípios.",
+   "answer": "Priorize: (1) casos do cálculo de juros alterado e das regras que dependem dele; (2) as áreas do módulo de empréstimos com histórico de defeitos (agrupamento, P4); (3) jornadas E2E críticas que usam o cálculo (contratação, simulação); (4) um smoke amplo. Justificativa: o exaustivo é inviável (P2), o risco orienta o esforço e o contexto define o rigor (P6). Comunique o que ficou de fora como risco residual para a decisão de release."
+  }
+ ],
+ "competencies": [
+  {
+   "id": "c1",
+   "text": "Explico o que é teste de software sem reduzir teste a “executar o sistema”."
+  },
+  {
+   "id": "c2",
+   "text": "Descrevo as atividades do QA e onde ele atua no fluxo da sprint."
+  },
+  {
+   "id": "c3",
+   "text": "Justifico o shift left com a tendência de custo do defeito, sem tratar os números como lei."
+  },
+  {
+   "id": "c4",
+   "text": "Diferencio suíte, caso, roteiro e evidência e escrevo um caso de teste completo."
+  },
+  {
+   "id": "c5",
+   "text": "Converto um caso de teste em cenários Gherkin e explico a diferença entre BDD e Gherkin."
+  },
+  {
+   "id": "c6",
+   "text": "Cito e aplico os sete princípios do teste a situações reais."
+  },
+  {
+   "id": "c7",
+   "text": "Posiciono testes na pirâmide e explico os custos de cada nível."
+  },
+  {
+   "id": "c8",
+   "text": "Diferencio teste positivo e negativo, aceitação e sistema, e regressão e confirmação."
+  },
+  {
+   "id": "c9",
+   "text": "Explico quando a regressão roda (janela de release, freeze, troca de esteira) e como mantê-la útil."
+  }
+ ],
+ "next_topics": [
+  "Testes não funcionais: carga e estresse, segurança, acessibilidade (a aula parou antes)",
+  "Testes de integração e unitários como tipos de teste",
+  "Modelos de testes (citado no roteiro)",
+  "Ferramentas de gestão de bugs e defeitos, como Jira e ALM (citado no roteiro)"
+ ],
+ "ctfl_status": "partial_official_verification",
+ "source_status": "Caderno de estudos organizado a partir da aula, com complementos identificados.",
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno ou prévia de tema da próxima aula; “ISTQB” = referência ao syllabus. As perguntas e respostas resumem a discussão da aula com nossas palavras, sem nomes de pessoas ou de clientes."
+}
