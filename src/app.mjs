@@ -172,11 +172,11 @@ function acervoRow() {
     let seen = ''; try { seen = localStorage.getItem(ACERVO_SEEN) || ''; } catch {}
     const href = last ? (last.url || last.path || '') : '';
     const isNew = !!last && href !== seen;
-    const tg = last ? tagOf(href) : null;
+    const tg = last ? typeOf(last) : null;
     a.replaceChildren(
       h('span', {class: 'prog-ic', 'aria-hidden': 'true'}, icon('library', 18)),
       h('span', {class: 'prog-name'}, 'Acervo dos alunos', isNew ? h('span', {class: 'acv-new'}, 'Novo') : null),
-      last ? h('span', {class: 'acv-latest'}, h('span', {class: 'acv-tag t-' + tg}, TAGS[tg]),
+      last ? h('span', {class: 'acv-latest'}, h('span', {class: 'acv-tag t-' + tg}, typeLabel(last)),
         h('span', {class: 'acv-latest-t', title: last.title}, h('span', {class: 'sr-only'}, 'Mais recente: '), last.title, last.shared_by ? h('small', {}, ` · ${last.shared_by}`) : null))
         : h('span', {class: 'acv-latest muted'}, 'Nenhum material ainda'),
       h('span', {class: 'prog-num'}, h('strong', {}, String(total)), ' ', h('small', {}, total === 1 ? 'material' : 'materiais')));
@@ -253,7 +253,7 @@ function review() {
 /* ---------- Acervo ---------- */
 // O Acervo lê direto a planilha do Google (compartilhada com "qualquer pessoa com o link"): tudo que está nela aparece aqui, sem revisão.
 const ACERVO_PLANILHA = 'https://docs.google.com/spreadsheets/d/1etiP2OOxIFtwA3XbQOXDklKZnmOAHEr6WSM02tUSeMg/edit?gid=0#gid=0';
-const ACERVO_CSV = 'https://docs.google.com/spreadsheets/d/1etiP2OOxIFtwA3XbQOXDklKZnmOAHEr6WSM02tUSeMg/gviz/tq?tqx=out:csv&gid=0';
+const ACERVO_CSV = 'https://docs.google.com/spreadsheets/d/1etiP2OOxIFtwA3XbQOXDklKZnmOAHEr6WSM02tUSeMg/gviz/tq?tqx=out:csv&headers=1&gid=0';
 const ACERVO_CACHE = 'guia-qa-acervo-planilha-v1';
 function parseCsv(text) {
   const rows = []; let row = [], cell = '', q = false;
@@ -270,16 +270,18 @@ function parseCsv(text) {
 }
 // Só links http/https viram botão: qualquer outro esquema (javascript:, data:…) é descartado, porque a planilha é aberta para edição por terceiros.
 function safeUrl(v) { try { const u = new URL(String(v).trim()); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null; } catch { return null; } }
-function kindOf(host) {
-  const hh = host.replace(/^www\./, '');
-  if (/(^|\.)(youtube\.com|youtu\.be)$/.test(hh)) return 'Vídeo';
-  if (hh === 'drive.google.com' || hh === 'docs.google.com') return 'Arquivo';
-  if (/notion\.(com|site)$/.test(hh)) return 'Anotações';
-  if (hh.endsWith('quizlet.com')) return 'Flashcards';
-  return 'Link';
-}
 /* Tipo do material, pelo endereço do link: vira a tag e a cor do cartão no Acervo. */
-const TAGS = {youtube: 'YouTube', pdf: 'PDF', quizlet: 'Quizlet', notion: 'Notion', drive: 'Drive', site: 'Site'};
+const TAGS = {youtube: 'YouTube', pdf: 'PDF', doc: 'Doc', quizlet: 'Quizlet', notion: 'Notion', spotify: 'Spotify', drive: 'Drive', site: 'Site'};
+/* Tipo escrito na coluna da planilha (entre "Conteúdo" e "Descrição") → tag do site. Valor desconhecido vira tag cinza com o próprio texto. */
+const TYPE_ALIASES = {pdf: 'pdf', site: 'site', link: 'site', web: 'site', plataforma: 'site', youtube: 'youtube', yt: 'youtube', video: 'youtube',
+  doc: 'doc', docs: 'doc', documento: 'doc', 'google docs': 'doc', word: 'doc', quizlet: 'quizlet', flashcards: 'quizlet', notion: 'notion',
+  spotify: 'spotify', podcast: 'spotify', drive: 'drive'};
+// categorias que a versão antiga adivinhava pelo endereço: não aparecem mais (a tag já diz o tipo)
+const GUESSED = new Set(['Vídeo', 'Arquivo', 'Anotações', 'Flashcards', 'Link']);
+const typeKey = v => { const k = norm(String(v || '').trim()); return k ? (TYPE_ALIASES[k] || 'outro') : ''; };
+/** Tipo de um material: o da planilha, quando preenchido; senão, o que o endereço do link indica. */
+function typeOf(x) { const k = typeKey(x.tipo); return k || tagOf(x.url || x.path || ''); }
+function typeLabel(x) { const k = typeOf(x); return k === 'outro' ? String(x.tipo).trim().slice(0, 16) : TAGS[k]; }
 function tagOf(href) {
   let u; try { u = new URL(href, location.href); } catch { return 'site'; }
   const host = u.hostname.replace(/^www\./, ''), path = u.pathname.toLowerCase();
@@ -293,12 +295,20 @@ function tagOf(href) {
 function sheetItems(csv) {
   const rows = parseCsv(csv).filter(r => r.some(x => x.trim()));
   const head = (rows[0] || []).map(norm);
-  const col = (name, fb) => { const i = head.findIndex(x => x.startsWith(name)); return i >= 0 ? i : fb; };
-  const iA = col('aluno', 0), iC = col('conteudo', 1), iD = col('descricao', 2), seen = new Set(), out = [];
+  const col = (names, fb) => { const i = head.findIndex(x => names.some(n => x.startsWith(n))); return i >= 0 ? i : fb; };
+  const iA = col(['aluno', 'nome'], 0), iC = col(['conteudo', 'link'], 1);
+  // coluna do tipo: pelo cabeçalho ("Tipo", "Categoria", "Formato") ou, com o cabeçalho vazio, pela coluna cujos valores são tipos conhecidos
+  let iT = col(['tipo', 'categoria', 'formato'], -1);
+  if (iT < 0) {
+    const data = rows.slice(1); let best = -1, bestN = 0;
+    (rows[0] || []).forEach((_, j) => { if (j === iA || j === iC) return; const vals = data.map(r => (r[j] || '').trim()).filter(Boolean); const n = vals.filter(v => TYPE_ALIASES[norm(v)]).length; if (vals.length && n / vals.length >= .5 && n > bestN) { best = j; bestN = n; } });
+    iT = best;
+  }
+  const iD = col(['descricao'], iT === 2 ? 3 : 2), seen = new Set(), out = [];
   for (const r of rows.slice(1)) {
     const url = safeUrl(r[iC] || ''); if (!url || seen.has(url)) continue; seen.add(url);
     const host = new URL(url).hostname.replace(/^www\./, '');
-    out.push({title: (r[iD] || '').trim().slice(0, 200) || host, shared_by: (r[iA] || '').trim().slice(0, 80), category: kindOf(host), host, url});
+    out.push({title: (r[iD] || '').trim().slice(0, 200) || host, shared_by: (r[iA] || '').trim().slice(0, 80), category: '', tipo: iT >= 0 ? (r[iT] || '').trim().slice(0, 30) : '', host, url});
   }
   return out;
 }
@@ -330,15 +340,15 @@ function acervo() {
     h('p', {}, 'Quando alguém acrescentar um link na planilha, ele aparece nesta página.'));
   root.append(h('div', {class: 'filters'}, q, cat), list, empty);
   // filtro pelos tipos que existem na lista (na ordem da legenda), com a contagem de cada um
-  const fillCats = () => { const cur = cat.value; const n = {}; items.forEach(x => { const t = tagOf(x.url || x.path || ''); n[t] = (n[t] || 0) + 1; });
-    cat.replaceChildren(h('option', {value: ''}, 'Todos os tipos'), ...Object.keys(TAGS).filter(t => n[t]).map(t => h('option', {value: t}, `${TAGS[t]} (${n[t]})`))); cat.value = n[cur] ? cur : ''; };
+  const fillCats = () => { const cur = cat.value; const n = {}; items.forEach(x => { const t = typeOf(x); n[t] = (n[t] || 0) + 1; });
+    cat.replaceChildren(h('option', {value: ''}, 'Todos os tipos'), ...[...Object.keys(TAGS), 'outro'].filter(t => n[t]).map(t => h('option', {value: t}, `${t === 'outro' ? 'Outros' : TAGS[t]} (${n[t]})`))); cat.value = n[cur] ? cur : ''; };
   const draw = () => {
     list.replaceChildren();
-    const shown = items.filter(x => { const t = tagOf(x.url || x.path || ''); return norm([x.title, x.shared_by, x.category, x.description, x.host, TAGS[t], ...(x.tags || [])].join(' ')).includes(norm(q.value)) && (!cat.value || t === cat.value); });
-    shown.forEach(x => { const tg = tagOf(x.url || x.path || '');
-      list.append(h('article', {class: 'card acervo-card tag-' + tg}, h('span', {class: 'acv-tag'}, TAGS[tg]), h('h3', {}, x.title), h('p', {class: 'meta'}, [x.category, x.host, S.lessons.find(l => l.lesson_id === x.lesson_id)?.title].filter(Boolean).join(' · ')), x.description ? h('p', {}, x.description) : null,
+    const shown = items.filter(x => { const t = typeOf(x); return norm([x.title, x.shared_by, x.category, x.description, x.host, typeLabel(x), ...(x.tags || [])].join(' ')).includes(norm(q.value)) && (!cat.value || t === cat.value); });
+    shown.forEach(x => { const tg = typeOf(x), tl = typeLabel(x);
+      list.append(h('article', {class: 'card acervo-card tag-' + tg}, h('span', {class: 'acv-tag'}, tl), h('h3', {}, x.title), h('p', {class: 'meta'}, [GUESSED.has(x.category) ? null : x.category, x.host, S.lessons.find(l => l.lesson_id === x.lesson_id)?.title].filter(Boolean).join(' · ')), x.description ? h('p', {}, x.description) : null,
         x.shared_by ? h('small', {class: 'muted'}, 'Compartilhado por ' + x.shared_by) : null, h('div', {class: 'chips'}, (x.tags || []).map(t => badge(t))),
-        h('a', {class: 'btn ghost sm', href: x.url || x.path, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Abrir material: ${x.title} (${TAGS[tg]}, abre em nova aba)`}, 'Abrir material'))); });
+        h('a', {class: 'btn ghost sm', href: x.url || x.path, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Abrir material: ${x.title} (${tl}, abre em nova aba)`}, 'Abrir material'))); });
     empty.hidden = shown.length > 0 || status.dataset.state === 'loading';
   };
   const apply = (v, note) => { items = [...(idx?.contributions || []), ...(idx?.links || []), ...v.items]; status.dataset.state = 'done'; status.textContent = note; fillCats(); draw();

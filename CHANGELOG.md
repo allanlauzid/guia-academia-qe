@@ -3,6 +3,18 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões do app seguem [SemVer](https://semver.org/lang/pt-BR/).
 A versão do conteúdo didático é separada (aparece em "Sobre o aplicativo" e nos PDFs) e muda sem exigir nova versão do app.
 
+## [0.7.6] - 2026-12-10
+
+### Changed
+- Acervo dos alunos: o tipo de cada material vem da nova coluna da planilha (entre "Conteúdo" e "Descrição"). A coluna é achada pelo cabeçalho ("Tipo", "Categoria" ou "Formato") ou, com o cabeçalho vazio, pelos valores. Sem tipo preenchido, vale o que o endereço do link indica.
+- Novos tipos: Doc (azul-petróleo #0E7490) e Spotify (verde #1A7F37). Drive passa a cinza-azulado (#4F5D75); um tipo desconhecido aparece com o próprio nome em cinza (#6B6B7B).
+- Leitura da planilha pede explicitamente uma linha de cabeçalho (`headers=1`), para a primeira linha nunca ser confundida com material.
+
+## [0.7.5] - 2026-12-10
+
+### Changed
+- Acervo dos alunos: a tag e a faixa de "Site" passam a ser amarelo-dourado (#E3A008, texto escuro); no tema escuro, a faixa é #F2C14E.
+
 ## [0.7.4] - 2026-12-10
 
 ### Added

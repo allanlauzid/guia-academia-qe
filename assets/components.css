@@ -248,25 +248,31 @@
   .pick-go{grid-column:3;grid-row:1/3}
 }
 
-/* Acervo dos alunos: cada material leva a tag do tipo (Site, PDF, YouTube, Quizlet, Notion, Drive) e uma faixa no alto com a cor da tag.
-   A tag diz o tipo em texto; a cor só reforça. Tags com texto branco a 5:1 ou mais. */
-.acervo-card{--tone:#4F5D75;--tone-line:#4F5D75;position:relative;overflow:hidden;padding-top:24px}
+/* Acervo dos alunos: cada material leva a tag do tipo (coluna "Tipo" da planilha ou, sem ela, o endereço do link) e uma faixa no alto com a cor da tag.
+   A tag diz o tipo em texto; a cor só reforça. Texto branco a 5:1 ou mais; no amarelo-dourado do Site, texto escuro (7:1). */
+.acervo-card{--tone:#E3A008;--tone-line:#E3A008;--tone-ink:#2E2100;position:relative;overflow:hidden;padding-top:24px}
 .acervo-card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--tone-line)}
-.acervo-card.tag-pdf{--tone:#B4441C;--tone-line:#B4441C}
-.acervo-card.tag-youtube{--tone:#C4302B;--tone-line:#C4302B}
-.acervo-card.tag-quizlet{--tone:#3B4FD8;--tone-line:#3B4FD8}
-.acervo-card.tag-notion{--tone:#37352F;--tone-line:#37352F}
-.acervo-card.tag-drive{--tone:#1E7E45;--tone-line:#1E7E45}
-[data-theme=dark] .acervo-card{--tone-line:#A3B1C9}
+.acervo-card.tag-pdf{--tone:#B4441C;--tone-line:#B4441C;--tone-ink:#fff}
+.acervo-card.tag-youtube{--tone:#C4302B;--tone-line:#C4302B;--tone-ink:#fff}
+.acervo-card.tag-quizlet{--tone:#3B4FD8;--tone-line:#3B4FD8;--tone-ink:#fff}
+.acervo-card.tag-notion{--tone:#37352F;--tone-line:#37352F;--tone-ink:#fff}
+.acervo-card.tag-doc{--tone:#0E7490;--tone-line:#0E7490;--tone-ink:#fff}
+.acervo-card.tag-spotify{--tone:#1A7F37;--tone-line:#1A7F37;--tone-ink:#fff}
+.acervo-card.tag-drive{--tone:#4F5D75;--tone-line:#4F5D75;--tone-ink:#fff}
+.acervo-card.tag-outro{--tone:#6B6B7B;--tone-line:#6B6B7B;--tone-ink:#fff}
+[data-theme=dark] .acervo-card{--tone-line:#F2C14E}
 [data-theme=dark] .acervo-card.tag-pdf{--tone-line:#EE9A62}
 [data-theme=dark] .acervo-card.tag-youtube{--tone-line:#F08A84}
 [data-theme=dark] .acervo-card.tag-quizlet{--tone-line:#8F9CF5}
 [data-theme=dark] .acervo-card.tag-notion{--tone-line:#D6D3CC}
-[data-theme=dark] .acervo-card.tag-drive{--tone-line:#6FCB97}
-.acv-tag{align-self:flex-start;display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;background:var(--tone);color:#fff;font-size:12.5px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
+[data-theme=dark] .acervo-card.tag-doc{--tone-line:#5BC0D8}
+[data-theme=dark] .acervo-card.tag-spotify{--tone-line:#5FD48A}
+[data-theme=dark] .acervo-card.tag-drive{--tone-line:#A3B1C9}
+[data-theme=dark] .acervo-card.tag-outro{--tone-line:#B5B4C4}
+.acv-tag{align-self:flex-start;display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;background:var(--tone);color:var(--tone-ink,#fff);font-size:12.5px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
 [data-theme=dark] .acv-tag{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 /* a mesma tag fora do cartão do Acervo (linha do Início) */
-.acv-tag.t-site{background:#4F5D75}.acv-tag.t-pdf{background:#B4441C}.acv-tag.t-youtube{background:#C4302B}.acv-tag.t-quizlet{background:#3B4FD8}.acv-tag.t-notion{background:#37352F}.acv-tag.t-drive{background:#1E7E45}
+.acv-tag.t-site{background:#E3A008;color:#2E2100}.acv-tag.t-pdf{background:#B4441C}.acv-tag.t-youtube{background:#C4302B}.acv-tag.t-quizlet{background:#3B4FD8}.acv-tag.t-notion{background:#37352F}.acv-tag.t-doc{background:#0E7490}.acv-tag.t-spotify{background:#1A7F37}.acv-tag.t-drive{background:#4F5D75}.acv-tag.t-outro{background:#6B6B7B}
 .acervo-card h3{color:var(--ink)}
 }
 
