@@ -68,11 +68,14 @@ export function viewTepow() {
     nextDoor(55);
   }
   const theme = () => THEMES[st.theme];
-  function words(q) { return q.question.split(/\s+/).length; }
+  const words = q => statement(q).trim().split(/\s+/).filter(Boolean).length;
+  // Tempo até a porta: a afirmação mais curta do banco recebe o tempo de antes +20%; as outras, proporcional ao número de palavras.
+  const MIN_WORDS = Math.max(1, Math.min(30, ...pool({type: "tf"}).map(words)));
+  const READ_BASE = Math.max(5, Math.min(11, 3.2 + MIN_WORDS * .3)) * 1.2;
   function nextDoor(minAhead) {
     let q = st.qs.pop(); if (!q) { st.qs = tfPool(); q = st.qs.pop(); }
     q = shuffled(q);
-    const read = Math.max(5, Math.min(11, 3.2 + words(q) * .3));
+    const read = READ_BASE * words(q) / MIN_WORDS;
     const z = Math.max(minAhead, st.speed * read);
     const vLeft = Math.random() < .5;
     st.entities.push({type: 'door', z, q, vLeft, open: 0, decided: null});

@@ -82,7 +82,7 @@ export function viewKaRoop() {
       function answer(j) {
         if (done) return; done = true; clearInterval(timer);
         const secs = Math.min(TIME, elapsed); times.push(secs);
-        const ok = j === q.correct_index; const btns = [...opts.children];
+        const ok = j === q.correct_index; const btns = [...opts.children]; opts.classList.add('answered');
         btns.forEach((b, k) => { b.disabled = true; const mark = b.querySelector('.kr-k'); if (k === q.correct_index) { b.classList.add('right'); mark.textContent = '✓'; } else if (k === j) { b.classList.add('wrong'); mark.textContent = '✗'; } else b.classList.add('dim'); });
         let pts = 0;
         const before = score;

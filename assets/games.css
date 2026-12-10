@@ -70,7 +70,7 @@ html.gm main{padding:0!important;max-width:none!important}
 .gm-ic:hover{background:rgba(255,255,255,.22)}.gm-ic:active{transform:scale(.94)}
 .gm-ic:focus-visible,.gm-root .btn:focus-visible,.kr-opt:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .gm-ic[aria-pressed=true]{background:rgba(255,255,255,.3)}
-.gm-stage{position:relative;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:8px 16px 20px;z-index:1;scroll-behavior:smooth}
+.gm-stage{position:relative;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:8px 16px 20px;z-index:1;scroll-behavior:smooth}
 .gm-root .btn.primary{background:#fff;color:#2A1B4A;border-color:#fff}
 .gm-root .btn.primary:hover{background:#F3EEFF}
 .gm-root .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.08)}
@@ -395,4 +395,49 @@ html.gm main{padding:0!important;max-width:none!important}
   .tp-chip{font-size:14px;padding:4px 9px}
 }
 @media (max-width:640px) and (orientation:portrait){.gm-root .kr-text{margin-top:auto}}
+
+/* Tela fixa (src/games/common.mjs, fitScreens): a área não rola; o conteúdo é reduzido para caber.
+   Só volta a rolar em espaços atípicos (redução abaixo de 55%). */
+.gm-stage.gm-scroll{overflow:auto}
+.gm-stage>*{flex:none}
+.gm-stage>.tp-wrap{flex:1}
+.gm-intro-head,.gm-intro-body,.gm-intro-foot{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.res-main,.res-side{min-width:0}
+/* telas baixas: depois de responder, ficam só a alternativa certa e a escolhida, para a explicação caber sem encolher o texto */
+@media (max-height:720px){
+  .kr-opts.answered .kr-opt:not(.right):not(.wrong){display:none}
+  .kr-opts.answered .kr-opt{min-height:52px}
+  .kr-opts.tf.answered .kr-opt{min-height:64px}
 }
+/* celular em pé com tela baixa: resultado mais compacto, para o texto não encolher demais */
+@media (max-height:700px) and (orientation:portrait){
+  .res-wrap{padding-top:22px}
+  .res-card{padding:28px 14px 14px}
+  .res-score{font-size:60px}
+  .res-head{font-size:22px}
+  .res-stats{margin:8px 0}.res-stats li{padding:8px 6px}
+  .res-actions{margin:10px 0 4px}.res-actions .btn.lg{min-height:44px;padding:8px 14px;font-size:15px}
+  .gm-intro{gap:10px}.gm-intro-head,.gm-intro-body,.gm-intro-foot{gap:10px}
+  .gm-logo{font-size:44px}
+  .gm-rules{gap:6px}.gm-rules li{padding:8px 12px;font-size:14.5px;line-height:1.4}
+}
+/* celular deitado (e janelas baixas e largas): introdução e resultado em duas colunas */
+@media (max-height:520px) and (min-aspect-ratio:4/3){
+  .gm-intro{max-width:960px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"head body" "foot foot";column-gap:28px;row-gap:14px;align-items:center}
+  .gm-intro-head{grid-area:head;gap:6px}.gm-intro-body{grid-area:body;gap:8px}
+  .gm-intro-foot{grid-area:foot;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px}
+  .gm-intro-foot>p{margin:0}
+  .gm-logo{font-size:52px}.gm-tag{font-size:16px}
+  .gm-rules li{padding:8px 12px;font-size:14.5px;line-height:1.4}
+  .res-wrap{max-width:900px;padding-top:20px}
+  .res-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:24px;align-items:center;padding:22px 22px 18px}
+  .res-side .res-stats{margin-top:0}
+  .res-side .res-actions{justify-content:flex-start}
+  .res-side .res-extra{margin:8px 0}
+  .kr-q{gap:10px}.kr-text{font-size:19px}
+  .kr-opts .kr-opt{min-height:48px;padding:8px 12px;font-size:15px}.kr-opts.tf .kr-opt{min-height:64px;font-size:18px;flex-direction:row}
+  .kr-opts.tf .kr-k{width:36px;height:36px;font-size:18px}
+  .kr-fbox{padding:10px 14px}.kr-fbox p{margin:4px 0 6px}
+}
+}
+

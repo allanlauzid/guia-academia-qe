@@ -116,6 +116,52 @@ export const touchFirst = () => matchMedia('(pointer: coarse)').matches || (navi
 export const portrait = () => matchMedia('(orientation: portrait)').matches;
 
 /* ---------- Moldura do jogo (imersiva, sem a navegação do site) ---------- */
+/* ---------- Tela fixa ----------
+   A área do jogo não rola: cada tela (introdução, pergunta, resultado, pergunta bônus, pausa) é reduzida com CSS zoom
+   o necessário para caber inteira no espaço disponível, em tela cheia ou não. Recalcula quando a área muda de tamanho
+   ou quando entram/saem elementos (o texto do cronômetro mudando não conta). Abaixo de 55% (tela dividida, janela
+   minúscula), para de reduzir e deixa rolar, para o texto não ficar ilegível. */
+const FIT_MIN = .55;
+function fitOne(el, box) {
+  el.style.zoom = '';
+  const mh = el.style.minHeight; el.style.minHeight = '0px';
+  const cs = getComputedStyle(box);
+  const W = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const H = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  if (W <= 0 || H <= 0) return 1;
+  let s = 1;
+  for (let i = 0; i < 4; i++) { // o texto quebra diferente depois de reduzir: refina algumas vezes
+    const r = el.getBoundingClientRect();
+    const k = Math.min(H / r.height, W / r.width);
+    if (k >= .995 && i) break;
+    s = Math.max(FIT_MIN, Math.min(1, s * k * (i ? 1 : .995)));
+    el.style.zoom = s < 1 ? String(s) : '';
+    if (s === 1 || s === FIT_MIN) break;
+  }
+  el.style.minHeight = mh;
+  if (s < 1) el.dataset.fitScale = s.toFixed(2); else delete el.dataset.fitScale;
+  return s;
+}
+export function fitScreens(stage) {
+  let raf = 0;
+  const run = () => {
+    raf = 0;
+    let min = 1;
+    for (const el of stage.children) if (!el.matches('.tp-wrap')) min = Math.min(min, fitOne(el, stage));
+    stage.querySelectorAll('.tp-overlay:not([hidden]) > *').forEach(el => fitOne(el, el.parentElement));
+    stage.classList.toggle('gm-scroll', min <= FIT_MIN && stage.scrollHeight > stage.clientHeight + 1);
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(run); };
+  const ro = new ResizeObserver(ask); ro.observe(stage);
+  const mo = new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes, ...m.removedNodes].some(n => n.nodeType === 1) || (m.type === 'attributes' && m.attributeName === 'hidden'))) ask(); });
+  mo.observe(stage, {childList: true, subtree: true, attributes: true, attributeFilter: ['hidden']});
+  // telas que entram com animação de escala (pergunta bônus, resultado) são medidas de novo quando a animação termina
+  stage.addEventListener('animationend', ask);
+  document.fonts?.ready.then(ask);
+  ask();
+  return () => { ro.disconnect(); mo.disconnect(); cancelAnimationFrame(raf); stage.removeEventListener('animationend', ask); };
+}
+
 export function gameFrame(game, {landscape = false, onPause = () => {}, onResume = () => {}} = {}) {
   document.documentElement.classList.add('gm');
   const soundBtn = h('button', {class: 'gm-ic', type: 'button', 'aria-pressed': String(soundOn()), 'aria-label': 'Som'}, icon(soundOn() ? 'sound' : 'mute', 20));
@@ -144,7 +190,9 @@ export function gameFrame(game, {landscape = false, onPause = () => {}, onResume
   document.addEventListener('visibilitychange', vis);
   const fsChange = () => fsBtn.replaceChildren(icon(isFs() ? 'shrink' : 'expand', 20));
   document.addEventListener('fullscreenchange', fsChange);
+  const stopFit = fitScreens(stage);
   const cleanup = () => {
+    stopFit();
     setTimeout(() => { if (!document.querySelector('main .gm-root')) document.documentElement.classList.remove('gm'); }, 450);
     mq.removeEventListener?.('change', checkRotate); removeEventListener('mg-sound', syncSound);
     removeEventListener('pointerdown', unlock, {capture: true}); removeEventListener('keydown', unlock, {capture: true});
@@ -206,18 +254,21 @@ export function showResults(container, o) {
   const nStars = o.stars ?? starsFor(o.ratio ?? 0);
   const stars = h('div', {class: 'res-stars', role: 'img', 'aria-label': `${nStars} de 3 estrelas`}, [0, 1, 2].map(i => h('span', {class: 'res-star' + (i < nStars ? ' on' : ''), html: STAR_SVG})));
   const card = h('section', {class: 'res-card', role: 'dialog', 'aria-label': 'Resultado'},
+    h('div', {class: 'res-main'},
     h('p', {class: 'res-kicker'}, game.title),
     stars,
     h('h2', {class: 'res-head'}, o.headline || 'Fim de jogo'),
     num, h('p', {class: 'res-unit'}, 'pontos'),
     practice ? h('p', {class: 'res-best muted'}, 'Partida sem tempo (treino): não conta para recorde nem ranking.') : isBest && o.score > 0 ? h('p', {class: 'res-best'}, icon('sparkle', 16), ' Novo recorde pessoal!') : h('p', {class: 'res-best muted'}, `Seu recorde: ${bestOf(o.game).toLocaleString('pt-BR')}`),
+    ),
+    h('div', {class: 'res-side'},
     h('ul', {class: 'res-stats'}, (o.stats || []).map(s => h('li', {}, h('strong', {}, String(s.value)), h('span', {}, s.label)))),
     o.extra || null,
     h('div', {class: 'res-actions'},
       h('button', {class: 'btn primary lg', type: 'button', onclick: () => { sfx('click'); o.onReplay(); }}, icon('replay', 18), 'Jogar de novo'),
       h('button', {class: 'btn ghost lg', type: 'button', onclick: () => shareScore(o, nick())}, icon('share', 18), 'Compartilhar'),
       h('a', {class: 'btn ghost lg', href: '#minigames'}, 'Outros jogos')),
-    practice ? null : rankingBox(o, id));
+    practice ? null : rankingBox(o, id)));
   container.replaceChildren(h('div', {class: 'res-wrap'}, card));
   countUp(num, o.score);
   // estrelas acendem uma a uma, cada uma um tom acima; recorde ganha o próprio som
@@ -330,14 +381,17 @@ function prefs(timed = false) {
 }
 export function intro(stage, game, {rules, controls, options = null, onStart, timed = false}) {
   stage.replaceChildren(h('div', {class: 'gm-intro'},
-    h('div', {class: 'gm-logo', 'aria-hidden': 'true'}, game.title),
-    h('p', {class: 'gm-tag'}, game.tagline),
-    h('ul', {class: 'gm-rules'}, rules.map(r => h('li', {}, r))),
-    controls ? h('p', {class: 'gm-controls muted small'}, controls) : null,
-    options,
-    prefs(timed),
-    timed ? h('p', {class: 'muted small'}, 'Sem tempo: jogue no seu ritmo. A partida não conta para recorde nem ranking.') : null,
-    h('p', {class: 'muted small'}, `Seu recorde: ${bestOf(game.id).toLocaleString('pt-BR')} pontos`),
-    h('button', {class: 'btn primary lg gm-start', type: 'button', onclick: onStart}, icon('play', 18), 'Começar')));
+    h('div', {class: 'gm-intro-head'},
+      h('div', {class: 'gm-logo', 'aria-hidden': 'true'}, game.title),
+      h('p', {class: 'gm-tag'}, game.tagline)),
+    h('div', {class: 'gm-intro-body'},
+      h('ul', {class: 'gm-rules'}, rules.map(r => h('li', {}, r))),
+      controls ? h('p', {class: 'gm-controls muted small'}, controls) : null),
+    h('div', {class: 'gm-intro-foot'},
+      options,
+      prefs(timed),
+      timed ? h('p', {class: 'muted small'}, 'Sem tempo: jogue no seu ritmo. A partida não conta para recorde nem ranking.') : null,
+      h('p', {class: 'muted small'}, `Seu recorde: ${bestOf(game.id).toLocaleString('pt-BR')} pontos`),
+      h('button', {class: 'btn primary lg gm-start', type: 'button', onclick: onStart}, icon('play', 18), 'Começar'))));
   stage.querySelector('.gm-start').focus({preventScroll: true});
 }

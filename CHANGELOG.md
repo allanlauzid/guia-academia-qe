@@ -3,6 +3,14 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões do app seguem [SemVer](https://semver.org/lang/pt-BR/).
 A versão do conteúdo didático é separada (aparece em "Sobre o aplicativo" e nos PDFs) e muda sem exigir nova versão do app.
 
+## [0.7.7] - 2026-12-10
+
+### Changed
+- Tepow Ran: mais tempo para ler. A afirmação mais curta do banco (5 palavras) leva 6 s até a porta (20% a mais que antes) e as outras, proporcional ao número de palavras (1,2 s por palavra: 12 palavras, 14,4 s; 18 palavras, 21,6 s).
+- Minigames com tela fixa: a área do jogo não rola mais, em tela cheia ou não. Cada tela (introdução, pergunta, resultado, pausa, pergunta bônus) é reduzida o necessário para caber no espaço disponível e se ajusta quando a janela muda. Só volta a rolar em espaços atípicos, como tela dividida, quando precisaria encolher abaixo de 55%.
+- Celular deitado: introdução e resultado dos jogos em duas colunas. Em telas baixas, depois de responder no KaRoop, ficam só a alternativa certa e a escolhida, para a explicação caber.
+- Acervo dos alunos: o material mais recente (a última linha da planilha) fica no topo; o mais antigo, no fim.
+
 ## [0.7.6] - 2026-12-10
 
 ### Changed

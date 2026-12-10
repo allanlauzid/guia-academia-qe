@@ -351,7 +351,8 @@ function acervo() {
         h('a', {class: 'btn ghost sm', href: x.url || x.path, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Abrir material: ${x.title} (${tl}, abre em nova aba)`}, 'Abrir material'))); });
     empty.hidden = shown.length > 0 || status.dataset.state === 'loading';
   };
-  const apply = (v, note) => { items = [...(idx?.contributions || []), ...(idx?.links || []), ...v.items]; status.dataset.state = 'done'; status.textContent = note; fillCats(); draw();
+  // a planilha cresce para baixo: a última linha é o material mais novo, que fica no topo
+  const apply = (v, note) => { items = [...v.items].reverse().concat(idx?.contributions || [], idx?.links || []); status.dataset.state = 'done'; status.textContent = note; fillCats(); draw();
     const last = v.items.at(-1); if (last) try { localStorage.setItem(ACERVO_SEEN, last.url || last.path || ''); } catch {} };
   const when = iso => { try { return new Date(iso).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'}); } catch { return ''; } };
   q.oninput = cat.onchange = draw;
