@@ -7,8 +7,22 @@
       "date": "2026-12-07",
       "path": "data/aula-01.json",
       "visibility": "approved"
+    },
+    {
+      "id": "qe-aula-02",
+      "title": "Testes não funcionais, ciclo de vida, riscos e gestão de defeitos",
+      "date": "2026-12-09",
+      "path": "data/aula-02.json",
+      "visibility": "approved"
     }
   ],
   "contributions": [],
-  "links": []
+  "links": [],
+  "upcoming": [
+    {
+      "n": 3,
+      "date": "2026-12-10",
+      "title": "Ferramentas de gestão, BDD e Gherkin"
+    }
+  ]
 }

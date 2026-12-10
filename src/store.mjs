@@ -4,7 +4,7 @@ import {put} from './study.mjs';
 import {reconcileLegacy} from './legacy-metrics.mjs';
 import {syncLegacyProgress, writeLegacyProgress} from './release-fixes.mjs';
 
-export const S = {repo: null, state: null, catalog: [], lessons: [], acervo: null, bank: {questions: [], cards: []}, legacyBank: null, undo: null, release: null, error: ''};
+export const S = {repo: null, state: null, catalog: [], lessons: [], acervo: null, bank: {questions: [], cards: []}, legacyBank: null, undo: null, release: null, build: null, guia: null, glossary: null, changelog: null, error: ''};
 export const bus = new EventTarget();
 const loadJSON = p => fetch(p).then(r => (r.ok ? r.json() : null)).catch(() => null);
 
@@ -16,14 +16,18 @@ export function syncFromLegacy(s) { return reconcile(syncLegacyProgress(s, legac
 export { legacyDone };
 
 export async function init() {
-  const [catalog, acervo, legacyBank, bank, release] = await Promise.all([
-    loadJSON('data/catalog.json'), loadJSON('data/content-index.json'), loadJSON('data/legacy-bank.json'), loadJSON('data/review.json'), loadJSON('data/release.json')]);
-  if (!catalog) throw Error('Catálogo indisponível. Verifique a conexão ou reinstale o conteúdo offline.');
-  Object.assign(S, {catalog, acervo, legacyBank, bank: bank || {questions: [], cards: []}, release});
-  S.lessons = (await Promise.all((acervo?.lessons || []).map(async e => {
+  // as aulas dependem só do índice: começam a baixar assim que ele chega, sem esperar o banco de questões e os demais arquivos
+  const acervoP = loadJSON('data/content-index.json');
+  const lessonsP = acervoP.then(acervo => Promise.all((acervo?.lessons || []).map(async e => {
     if (!/^data\/aula-[0-9]+\.json$/.test(e.path)) return null;
     const l = await loadJSON(e.path); return l?.lesson_id === e.id ? l : null;
-  }))).filter(Boolean).sort((a, b) => a.date.localeCompare(b.date));
+  })));
+  const [catalog, acervo, legacyBank, bank, release, build, guia, glossary, changelog, lessons] = await Promise.all([
+    loadJSON('data/catalog.json'), acervoP, loadJSON('data/legacy-bank.json'), loadJSON('data/review.json'), loadJSON('data/release.json'),
+    loadJSON('data/build-info.json'), loadJSON('data/guia/index.json'), loadJSON('data/glossary.json'), loadJSON('data/changelog.json'), lessonsP]);
+  if (!catalog) throw Error('Catálogo indisponível. Verifique a conexão ou reinstale o conteúdo offline.');
+  Object.assign(S, {catalog, acervo, legacyBank, bank: bank || {questions: [], cards: []}, release, build, guia, glossary, changelog});
+  S.lessons = lessons.filter(Boolean).sort((a, b) => a.date.localeCompare(b.date));
   try {
     S.repo = await openStudy();
     S.state = await S.repo.change(s => syncFromLegacy(s));

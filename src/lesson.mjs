@@ -2,9 +2,10 @@
 import {h, md, icon, bar, badge, originBadge, accordion, reveal, norm, toast, fmtDate, reduced, whenMounted} from './ui.mjs';
 import {S, K, isDone, setDone, get, save, rec, lessonStats, nextSection, weakConcepts} from './store.mjs';
 import {mountPractice} from './practice.mjs';
+import {exportButton} from './export.mjs';
 
 const TABS = [['visao', 'Visão geral'], ['caderno', 'Caderno'], ['conceitos', 'Conceitos'], ['perguntas', 'Perguntas'], ['praticar', 'Praticar'], ['exemplos', 'Exemplos e ferramentas']];
-const SCHEDULE = [{n: 2, date: '2026-12-09', title: 'Próxima aula prevista'}];
+const SCHEDULE = () => { const today = new Date().toISOString().slice(0, 10); return (S.acervo?.upcoming || []).filter(u => u.date >= today); };
 
 /** Trilha de seções: um segmento por seção, preenchido quando estudada. É o indicador de progresso da Academia. */
 export function sectionTrack(l, {links = true, cls = ''} = {}) {
@@ -41,7 +42,7 @@ export function viewAcademy() {
           h('div', {class: 'chips'}, badge(`${st.sections} seções`), badge(`${st.conceptTotal} conceitos`), badge(`${st.questionTotal} questões`), badge(`${st.exTotal} exercícios`)),
           h('div', {class: 'lesson-card-progress'}, sectionTrack(l, {links: false}), h('small', {class: 'muted'}, nx ? `${st.studied} de ${st.sections} seções estudadas · próxima: ${nx.title}` : 'Caderno concluído'))))));
   }
-  for (const s of SCHEDULE.filter(x => !S.lessons.some(l => l.number === x.n))) {
+  for (const s of SCHEDULE().filter(x => !S.lessons.some(l => l.number === x.n))) {
     tl.append(h('li', {class: 'tl-item upcoming', 'data-reveal': ''}, h('div', {class: 'tl-dot'}, h('span', {}, String(s.n))),
       h('div', {class: 'card ghost-card'}, h('h2', {}, `Aula ${String(s.n).padStart(2, '0')} · ${s.title}`), h('p', {class: 'meta'}, fmtDate(s.date)), h('p', {class: 'muted'}, 'O caderno será publicado depois da aula.'))));
   }
@@ -57,11 +58,12 @@ export function viewLesson(l, sub) {
   const tab = sec ? 'caderno' : concept ? 'conceitos' : TABS.some(t => t[0] === sub) ? sub : 'visao';
   const st = lessonStats(l);
   const root = h('div', {class: 'page lesson'});
-  root.append(h('nav', {class: 'crumbs', 'aria-label': 'Trilha de navegação'}, h('a', {href: '#academy'}, 'Academia QE'), icon('chevron', 14), h('span', {'aria-current': 'page'}, `Aula ${String(l.number).padStart(2, '0')}`)));
+  root.append(h('nav', {class: 'crumbs', 'aria-label': 'Você está em'}, h('ol', {}, h('li', {}, h('a', {href: '#academy'}, 'Academia QE')), h('li', {}, h('span', {'aria-current': 'page'}, `Aula ${String(l.number).padStart(2, '0')} · ${l.title}`)))));
   root.append(h('header', {class: 'lesson-hero'},
     h('h1', {}, l.title),
     h('p', {class: 'meta'}, `Aula ${String(l.number).padStart(2, '0')} · ${fmtDate(l.date)} · ${l.duration_label || ''}`),
     h('p', {class: 'lede'}, l.overview),
+    h('div', {class: 'page-actions'}, exportButton({kind: 'aula', id: l.lesson_id})),
     h('div', {class: 'hero-progress'}, sectionTrack(l, {cls: 'lg'}),
       h('p', {class: 'meta'}, h('strong', {'data-count': l.lesson_id}, String(st.studied)), ` de ${st.sections} seções estudadas · ${st.concepts} de ${st.conceptTotal} conceitos dominados · ${st.correct} de ${st.questionTotal} questões certas`))));
   const tabs = h('div', {class: 'tabs', role: 'tablist', 'aria-label': 'Partes da aula'});
@@ -72,10 +74,15 @@ export function viewLesson(l, sub) {
   root.append(h('div', {class: 'tabs-wrap'}, tabs));
   const panel = h('section', {class: 'tab-panel', role: 'tabpanel', 'aria-label': TABS.find(t => t[0] === tab)[1]});
   root.append(panel);
+  // "Imprimir / Salvar PDF" também no fim da página; no celular, só lá (no alto ele competia com o começo da aula)
+  root.append(h('div', {class: 'page-actions end-print'}, exportButton({kind: 'aula', id: l.lesson_id})));
   ({visao: overview, caderno: notebook, conceitos: conceptsTab, perguntas: questionsTab, praticar: practiceTab, exemplos: examplesTab})[tab](panel, l, sec, concept);
   whenMounted(root, () => {
     reveal(root);
-    const on = tabs.querySelector('.on'); if (on && tabs.scrollWidth > tabs.clientWidth) on.scrollIntoView({block: 'nearest', inline: 'center'});
+    // aba ativa centralizada só na horizontal (scrollIntoView podia rolar a página) e bordas que indicam mais abas
+    const on = tabs.querySelector('.on'); if (on && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = Math.max(0, on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2);
+    const edges = () => { const m = tabs.scrollWidth - tabs.clientWidth; tabs.classList.toggle('more-l', tabs.scrollLeft > 4); tabs.classList.toggle('more-r', tabs.scrollLeft < m - 4); };
+    tabs.addEventListener('scroll', edges, {passive: true}); edges();
     if (sec) document.getElementById('sec-' + sec.id)?.scrollIntoView({behavior: 'auto', block: 'start'});
     if (concept) openConcept(l, concept.id);
   });
@@ -195,7 +202,7 @@ function renderSection(l, s, i) {
   return sec;
 }
 
-function block(b, l) {
+export function block(b, l) {
   const wrap = h('div', {class: `blk blk-${b.type}` + (b.tone ? ' tone-' + b.tone : ''), 'data-reveal': ''});
   const head = (b.title || b.origin) ? h('div', {class: 'blk-head'}, b.title ? h('h3', {}, b.title) : null, b.origin ? originBadge(b.origin) : null) : null;
   switch (b.type) {

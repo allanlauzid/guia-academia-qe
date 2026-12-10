@@ -1,0 +1,657 @@
+{
+ "schema_version": 1,
+ "ranking_endpoint": "",
+ "sons": {},
+ "note": "ranking_endpoint: URL /exec do Apps Script publicado (ver docs/ranking-minigames.md). Vazio = ranking desligado, recordes só no aparelho.",
+ "forca": [
+  {
+   "id": "f01",
+   "lesson": "qe-aula-01",
+   "palavra": "REGRESSÃO",
+   "tema": "Tipos de teste",
+   "dicas": [
+    "Verifica se o que já funcionava continua funcionando depois de uma mudança.",
+    "Costuma rodar automatizada na esteira a cada entrega.",
+    "Rima com “progressão”, mas olha para trás."
+   ]
+  },
+  {
+   "id": "f02",
+   "lesson": "qe-aula-01",
+   "palavra": "EVIDÊNCIA",
+   "tema": "Artefatos",
+   "dicas": [
+    "Registro que comprova o que foi testado e o resultado.",
+    "Um print com data, hora e ambiente serve como uma.",
+    "Sem ela, o teste “não aconteceu” para o cliente."
+   ]
+  },
+  {
+   "id": "f03",
+   "lesson": "qe-aula-01",
+   "palavra": "SUÍTE",
+   "tema": "Artefatos",
+   "dicas": [
+    "Agrupamento de casos de teste relacionados.",
+    "Pode existir uma de smoke e outra de regressão.",
+    "Em hotel, é um quarto maior; em QA, um conjunto de testes."
+   ]
+  },
+  {
+   "id": "f04",
+   "lesson": "qe-aula-01",
+   "palavra": "ROTEIRO",
+   "tema": "Artefatos",
+   "dicas": [
+    "Passo a passo para executar um caso de teste.",
+    "Cada passo tem ação e resultado esperado.",
+    "Também usado no cinema para guiar as cenas."
+   ]
+  },
+  {
+   "id": "f05",
+   "lesson": "qe-aula-01",
+   "palavra": "HOMOLOGAÇÃO",
+   "tema": "Níveis de teste",
+   "dicas": [
+    "Validação final feita pelo cliente antes de produção.",
+    "Também chamada de UAT ou teste de aceitação.",
+    "Começa com “homo” e termina com “ação”."
+   ]
+  },
+  {
+   "id": "f06",
+   "lesson": "qe-aula-01",
+   "palavra": "PIRÂMIDE",
+   "tema": "Estratégia",
+   "dicas": [
+    "Modelo que orienta a quantidade de testes por nível.",
+    "Base larga de unitários, topo estreito de ponta a ponta.",
+    "Forma geométrica famosa no Egito."
+   ]
+  },
+  {
+   "id": "f07",
+   "lesson": "qe-aula-01",
+   "palavra": "UNITÁRIO",
+   "tema": "Níveis de teste",
+   "dicas": [
+    "Teste da menor parte testável do código.",
+    "Fica na base da pirâmide e é feito pelo desenvolvedor.",
+    "Vem de “unidade”."
+   ]
+  },
+  {
+   "id": "f08",
+   "lesson": "qe-aula-01",
+   "palavra": "INTEGRAÇÃO",
+   "tema": "Níveis de teste",
+   "dicas": [
+    "Teste da comunicação entre módulos ou sistemas.",
+    "Sistema conversando com banco de dados ou API.",
+    "O meio da pirâmide; vem do verbo “integrar”."
+   ]
+  },
+  {
+   "id": "f09",
+   "lesson": "qe-aula-01",
+   "palavra": "PESTICIDA",
+   "tema": "Princípios",
+   "dicas": [
+    "Paradoxo: testes repetidos deixam de achar defeitos novos.",
+    "A solução é revisar e variar os testes.",
+    "Produto usado contra pragas na lavoura."
+   ]
+  },
+  {
+   "id": "f10",
+   "lesson": "qe-aula-01",
+   "palavra": "CONTEXTO",
+   "tema": "Princípios",
+   "dicas": [
+    "Princípio: o jeito de testar depende do tipo de sistema.",
+    "Aviação e loja virtual são testadas de formas diferentes.",
+    "Em Gherkin, também é a palavra das pré-condições comuns."
+   ]
+  },
+  {
+   "id": "f11",
+   "lesson": "qe-aula-01",
+   "palavra": "GHERKIN",
+   "tema": "BDD",
+   "dicas": [
+    "Linguagem usada para escrever cenários em BDD.",
+    "Usa Dado, Quando e Então.",
+    "Nome de um pepino em conserva em inglês."
+   ]
+  },
+  {
+   "id": "f12",
+   "lesson": "qe-aula-01",
+   "palavra": "CENÁRIO",
+   "tema": "Artefatos",
+   "dicas": [
+    "Situação a ser testada, geralmente mais ampla que um caso.",
+    "Em Gherkin, cada um começa com essa palavra-chave.",
+    "No teatro, é onde a peça acontece."
+   ]
+  },
+  {
+   "id": "f13",
+   "lesson": "qe-aula-01",
+   "palavra": "POSITIVO",
+   "tema": "Tipos de teste",
+   "dicas": [
+    "Teste que segue o caminho feliz, com dados válidos.",
+    "Login com usuário e senha corretos.",
+    "O contrário de negativo."
+   ]
+  },
+  {
+   "id": "f14",
+   "lesson": "qe-aula-01",
+   "palavra": "NEGATIVO",
+   "tema": "Tipos de teste",
+   "dicas": [
+    "Teste que força o erro com dados inválidos.",
+    "Tentar salvar o cadastro com e-mail sem @.",
+    "O contrário de positivo."
+   ]
+  },
+  {
+   "id": "f15",
+   "lesson": "qe-aula-01",
+   "palavra": "SPRINT",
+   "tema": "Ágil",
+   "dicas": [
+    "Ciclo curto de trabalho em que o time entrega um incremento.",
+    "Costuma durar duas semanas.",
+    "No atletismo, é uma corrida curta e rápida."
+   ]
+  },
+  {
+   "id": "f16",
+   "lesson": "qe-aula-01",
+   "palavra": "REFINAMENTO",
+   "tema": "Ágil",
+   "dicas": [
+    "Cerimônia em que o time detalha e entende as histórias.",
+    "O QA tira dúvidas sobre critérios de aceite aqui.",
+    "Vem de “refinar”, deixar mais fino."
+   ]
+  },
+  {
+   "id": "f17",
+   "lesson": "qe-aula-01",
+   "palavra": "RETESTE",
+   "tema": "Defeitos",
+   "dicas": [
+    "Reexecutar o cenário que falhou depois da correção.",
+    "No ISTQB, é chamado de teste de confirmação.",
+    "“Re” + “teste”."
+   ]
+  },
+  {
+   "id": "f18",
+   "lesson": "qe-aula-01",
+   "palavra": "CONGELAMENTO",
+   "tema": "Release",
+   "dicas": [
+    "Período antes do release em que o ambiente para de receber mudanças.",
+    "Dá estabilidade para rodar a regressão.",
+    "O que acontece com a água no freezer."
+   ]
+  },
+  {
+   "id": "f19",
+   "lesson": "qe-aula-01",
+   "palavra": "SUSTENTAÇÃO",
+   "tema": "Manutenção",
+   "dicas": [
+    "Fase em que o sistema já está em produção e recebe correções.",
+    "Uma correção pontual sobe com regressão seletiva.",
+    "Sinônimo de dar suporte, manter de pé."
+   ]
+  },
+  {
+   "id": "f20",
+   "lesson": "qe-aula-01",
+   "palavra": "SHIFT LEFT",
+   "tema": "Estratégia",
+   "dicas": [
+    "Trazer o teste para o início do ciclo.",
+    "O QA participa já dos requisitos.",
+    "Em inglês: “deslocar para a esquerda”."
+   ]
+  },
+  {
+   "id": "f21",
+   "lesson": "qe-aula-01",
+   "palavra": "PONTA A PONTA",
+   "tema": "Níveis de teste",
+   "dicas": [
+    "Teste de um fluxo completo do usuário.",
+    "Do login até a confirmação do pagamento.",
+    "Também chamado de E2E."
+   ]
+  },
+  {
+   "id": "f22",
+   "lesson": "qe-aula-01",
+   "palavra": "CASO DE TESTE",
+   "tema": "Artefatos",
+   "dicas": [
+    "Condição a testar com entradas, restrições e resultado esperado.",
+    "Sem resultado esperado, não dá para dizer se passou.",
+    "“Test case” em português."
+   ]
+  },
+  {
+   "id": "f23",
+   "lesson": "qe-aula-02",
+   "palavra": "PERFORMANCE",
+   "tema": "Não funcionais",
+   "dicas": [
+    "Família de testes que mede tempo de resposta, capacidade e recursos.",
+    "Carga e estresse fazem parte dela.",
+    "Palavra também usada para o desempenho de um atleta."
+   ]
+  },
+  {
+   "id": "f24",
+   "lesson": "qe-aula-02",
+   "palavra": "ESTRESSE",
+   "tema": "Não funcionais",
+   "dicas": [
+    "Teste que leva o sistema além do limite previsto.",
+    "Simular o pico de uma grande promoção.",
+    "O que você sente na véspera da prova."
+   ]
+  },
+  {
+   "id": "f25",
+   "lesson": "qe-aula-02",
+   "palavra": "CARGA",
+   "tema": "Não funcionais",
+   "dicas": [
+    "Teste que aplica o volume previsto nos requisitos.",
+    "5 mil usuários simultâneos, como especificado.",
+    "O que um caminhão transporta."
+   ]
+  },
+  {
+   "id": "f26",
+   "lesson": "qe-aula-02",
+   "palavra": "SEGURANÇA",
+   "tema": "Não funcionais",
+   "dicas": [
+    "Tipo de teste que procura vulnerabilidades.",
+    "Dado sensível exposto é um problema dessa área.",
+    "O que o cinto oferece no carro."
+   ]
+  },
+  {
+   "id": "f27",
+   "lesson": "qe-aula-02",
+   "palavra": "PENTEST",
+   "tema": "Não funcionais",
+   "dicas": [
+    "Teste em que um especialista tenta invadir o sistema.",
+    "Exige ferramentas e ambiente próprios.",
+    "Junção de “penetration” e “test”."
+   ]
+  },
+  {
+   "id": "f28",
+   "lesson": "qe-aula-02",
+   "palavra": "ACESSIBILIDADE",
+   "tema": "Não funcionais",
+   "dicas": [
+    "Avalia se pessoas com restrições conseguem usar o sistema.",
+    "Alto contraste e ajuste de fonte.",
+    "Rampas e elevadores também promovem isso."
+   ]
+  },
+  {
+   "id": "f29",
+   "lesson": "qe-aula-02",
+   "palavra": "USABILIDADE",
+   "tema": "Não funcionais",
+   "dicas": [
+    "Facilidade de uso do sistema; a acessibilidade se liga a ela.",
+    "Na v4.0.1 do CTFL, também chamada de capacidade de interação.",
+    "Vem de “usar” + “habilidade”."
+   ]
+  },
+  {
+   "id": "f30",
+   "lesson": "qe-aula-02",
+   "palavra": "EXPLORATÓRIO",
+   "tema": "Técnicas",
+   "dicas": [
+    "Teste sem roteiro formal, em que o testador aprende enquanto testa.",
+    "Digitar telefone no campo de e-mail.",
+    "Quem explora é um..."
+   ]
+  },
+  {
+   "id": "f31",
+   "lesson": "qe-aula-02",
+   "palavra": "LIMPA-TRILHO",
+   "tema": "Jargão",
+   "dicas": [
+    "Verificação rápida de que a entrega está minimamente estável.",
+    "Conferir se o login funciona antes dos testes planejados.",
+    "Deixar o caminho do trem desobstruído."
+   ]
+  },
+  {
+   "id": "f32",
+   "lesson": "qe-aula-02",
+   "palavra": "SMOKE TEST",
+   "tema": "Técnicas",
+   "dicas": [
+    "Checagem curta de que a subida não quebrou o que existia.",
+    "Roda logo depois de uma implantação em produção.",
+    "Em português: teste de fumaça."
+   ]
+  },
+  {
+   "id": "f33",
+   "lesson": "qe-aula-02",
+   "palavra": "AUTOMAÇÃO",
+   "tema": "Prática",
+   "dicas": [
+    "Deixou de ser diferencial e faz parte do trabalho do QA.",
+    "Criar a massa de teste com um script.",
+    "Fazer a máquina executar sozinha."
+   ]
+  },
+  {
+   "id": "f34",
+   "lesson": "qe-aula-02",
+   "palavra": "CASCATA",
+   "tema": "Ciclo de vida",
+   "dicas": [
+    "Modelo em que cada fase só começa depois que a anterior termina.",
+    "O cliente vê o sistema só no fim.",
+    "Queda-d’água em degraus."
+   ]
+  },
+  {
+   "id": "f35",
+   "lesson": "qe-aula-02",
+   "palavra": "ÁGIL",
+   "tema": "Ciclo de vida",
+   "dicas": [
+    "Modelo com entregas pequenas, frequentes e adaptáveis.",
+    "O cliente valida protótipos durante o projeto.",
+    "Sinônimo de rápido e leve."
+   ]
+  },
+  {
+   "id": "f36",
+   "lesson": "qe-aula-02",
+   "palavra": "BACKLOG",
+   "tema": "Ágil",
+   "dicas": [
+    "Lista de pedidos e necessidades priorizada pelo PO.",
+    "Dela saem as histórias da sprint.",
+    "Em inglês, algo como “acúmulo de pendências”."
+   ]
+  },
+  {
+   "id": "f37",
+   "lesson": "qe-aula-02",
+   "palavra": "DAILY",
+   "tema": "Ágil",
+   "dicas": [
+    "Reunião diária curta de alinhamento do time.",
+    "Cada um diz o que fez, o que vai fazer e o que trava.",
+    "Em inglês: diário."
+   ]
+  },
+  {
+   "id": "f38",
+   "lesson": "qe-aula-02",
+   "palavra": "RISCO",
+   "tema": "Gestão",
+   "dicas": [
+    "Evento que pode acontecer e afetar a qualidade.",
+    "Seu nível combina probabilidade e impacto.",
+    "Quem corre um sabe que pode dar errado."
+   ]
+  },
+  {
+   "id": "f39",
+   "lesson": "qe-aula-02",
+   "palavra": "PRODUTO",
+   "tema": "Gestão",
+   "dicas": [
+    "Tipo de risco ligado ao que será entregue.",
+    "Cálculo errado ou performance ruim.",
+    "O contrário de risco de projeto, na classificação do CTFL."
+   ]
+  },
+  {
+   "id": "f40",
+   "lesson": "qe-aula-02",
+   "palavra": "PROJETO",
+   "tema": "Gestão",
+   "dicas": [
+    "Tipo de risco ligado à condução do trabalho.",
+    "Prazo cortado ou equipe de férias.",
+    "O par de “produto” na classificação de riscos."
+   ]
+  },
+  {
+   "id": "f41",
+   "lesson": "qe-aula-02",
+   "palavra": "MANIFESTO",
+   "tema": "Ágil",
+   "dicas": [
+    "Texto com cinco preferências da mentalidade ágil de qualidade.",
+    "Prevenir bugs vale mais que encontrar bugs.",
+    "Também é uma declaração pública de ideias."
+   ]
+  },
+  {
+   "id": "f42",
+   "lesson": "qe-aula-02",
+   "palavra": "PLANEJAMENTO",
+   "tema": "Gestão de testes",
+   "dicas": [
+    "Fase em que se define a estratégia e o plano de teste.",
+    "Quanto tempo, quantas pessoas, quais aparelhos.",
+    "Primeira fase do gerenciamento de testes."
+   ]
+  },
+  {
+   "id": "f43",
+   "lesson": "qe-aula-02",
+   "palavra": "ESPECIFICAÇÃO",
+   "tema": "Gestão de testes",
+   "dicas": [
+    "Fase em que se escrevem e revisam casos e cenários.",
+    "Escrever os cenários BDD da sprint.",
+    "Vem de “especificar”."
+   ]
+  },
+  {
+   "id": "f44",
+   "lesson": "qe-aula-02",
+   "palavra": "DEFEITO",
+   "tema": "Defeitos",
+   "dicas": [
+    "Imperfeição no produto gerada por um erro humano.",
+    "O código que traz A quando o requisito pede B.",
+    "Também chamado de bug."
+   ]
+  },
+  {
+   "id": "f45",
+   "lesson": "qe-aula-02",
+   "palavra": "FALHA",
+   "tema": "Defeitos",
+   "dicas": [
+    "Resultado inesperado quando um defeito é executado.",
+    "O teste mostra um valor errado na tela.",
+    "Última etapa de erro, defeito e..."
+   ]
+  },
+  {
+   "id": "f46",
+   "lesson": "qe-aula-02",
+   "palavra": "CAUSA RAIZ",
+   "tema": "Defeitos",
+   "dicas": [
+    "Motivo fundamental que levou ao problema.",
+    "Uma regra ambígua na especificação.",
+    "Ir até a raiz da questão."
+   ]
+  },
+  {
+   "id": "f47",
+   "lesson": "qe-aula-02",
+   "palavra": "SEVERIDADE",
+   "tema": "Defeitos",
+   "dicas": [
+    "Classificação do impacto de um defeito.",
+    "Diferente de prioridade, que é a urgência.",
+    "Quanto mais grave, maior ela é."
+   ]
+  },
+  {
+   "id": "f48",
+   "lesson": "qe-aula-02",
+   "palavra": "PRIORIDADE",
+   "tema": "Defeitos",
+   "dicas": [
+    "Classificação da urgência de corrigir um defeito.",
+    "Pode ser baixa mesmo num erro grave de tela rara.",
+    "Fila de atendimento preferencial tem isso."
+   ]
+  },
+  {
+   "id": "f49",
+   "lesson": "qe-aula-02",
+   "palavra": "SHOWSTOPPER",
+   "tema": "Defeitos",
+   "dicas": [
+    "Bug crítico que trava o fluxo inteiro.",
+    "Login que não funciona para ninguém.",
+    "Em inglês: “o que para o show”."
+   ]
+  },
+  {
+   "id": "f50",
+   "lesson": "qe-aula-02",
+   "palavra": "TRIAGEM",
+   "tema": "Defeitos",
+   "dicas": [
+    "Análise inicial de um bug antes de ir para correção.",
+    "Alguns times fazem antes de passar ao dev.",
+    "Também acontece no pronto-socorro."
+   ]
+  },
+  {
+   "id": "f51",
+   "lesson": "qe-aula-02",
+   "palavra": "CANCELADO",
+   "tema": "Defeitos",
+   "dicas": [
+    "Status final quando o erro foi do próprio QA.",
+    "Massa errada ou teste mal executado.",
+    "O contrário de “confirmado”."
+   ]
+  },
+  {
+   "id": "f52",
+   "lesson": "qe-aula-02",
+   "palavra": "LOG",
+   "tema": "Defeitos",
+   "dicas": [
+    "Registro técnico do que o sistema fez em cada momento.",
+    "Anexar o do horário da falha ajuda o dev.",
+    "Diário de bordo do sistema, em inglês."
+   ]
+  },
+  {
+   "id": "f53",
+   "lesson": "qe-aula-02",
+   "palavra": "AMBIENTE",
+   "tema": "Defeitos",
+   "dicas": [
+    "Tipo de defeito quando servidor ou banco estão fora do ar.",
+    "Erro 500 porque o banco caiu.",
+    "Também é onde o sistema roda: QA, homologação..."
+   ]
+  },
+  {
+   "id": "f54",
+   "lesson": "qe-aula-02",
+   "palavra": "MASSA DE TESTE",
+   "tema": "Prática",
+   "dicas": [
+    "Dados preparados para executar os cenários.",
+    "Um cliente com cartão válido para testar o pagamento.",
+    "Não é de pão, é de dados."
+   ]
+  },
+  {
+   "id": "f55",
+   "lesson": "qe-aula-02",
+   "palavra": "PASSAGEM DE CONHECIMENTO",
+   "tema": "Prática",
+   "dicas": [
+    "Sessão em que alguém explica o sistema para quem chega.",
+    "A sigla em inglês é KT.",
+    "Knowledge Transfer em português."
+   ]
+  },
+  {
+   "id": "f56",
+   "lesson": "qe-aula-02",
+   "palavra": "PRÉ-PRODUÇÃO",
+   "tema": "Ambientes",
+   "dicas": [
+    "Ambiente controlado, parecido com o de produção.",
+    "Melhor lugar para medir performance.",
+    "Vem logo antes da produção."
+   ]
+  },
+  {
+   "id": "f57",
+   "lesson": "qe-aula-02",
+   "palavra": "CRITICIDADE",
+   "tema": "Defeitos",
+   "dicas": [
+    "Nome usado em muitos projetos para a gravidade do bug.",
+    "Crítico, alto, médio e baixo.",
+    "Vem de “crítico”."
+   ]
+  },
+  {
+   "id": "f58",
+   "lesson": "qe-aula-02",
+   "palavra": "EVANGELIZADOR",
+   "tema": "Ágil",
+   "dicas": [
+    "Papel do QA ao defender a qualidade dentro do time.",
+    "Insistir em testar primeiro o cenário crítico.",
+    "Quem espalha uma ideia com fervor."
+   ]
+  },
+  {
+   "id": "f59",
+   "lesson": "qe-aula-02",
+   "palavra": "RESPONSIVIDADE",
+   "tema": "Técnicas",
+   "dicas": [
+    "Capacidade da tela de se adaptar a tamanhos diferentes.",
+    "Simular um celular nas ferramentas do navegador.",
+    "Vem de “responder” ao tamanho da tela."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+/* Guia Academia QE — template editorial de impressão / PDF.
+   Fundo branco, tinta moderada; a cor do ambiente de origem aparece só em títulos e fios.
+   Cabeçalho/rodapé e numeração de páginas vêm de @page (definido em export.mjs com o título do documento). */
+@media print{
+  body.printing>*:not(#print-root){display:none!important}
+  body.printing #print-root{display:block}
+  html,body{background:#fff!important;color:#111!important}
+  #print-root{font:10.5pt/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif;color:#111}
+  #print-root .pd-chapter[data-area=guia],#print-root .pd-toc li[data-area=guia]{--pd:#1E3A8A;--pd-soft:#EFF6FF}
+  #print-root .pd-chapter[data-area=academia],#print-root .pd-toc li[data-area=academia]{--pd:#581C87;--pd-soft:#FAF5FF}
+  #print-root .pd-chapter[data-area=alunos],#print-root .pd-toc li[data-area=alunos]{--pd:#134E4A;--pd-soft:#F0FDFA}
+  #print-root .guide-body,#print-root .prose{font-size:10.5pt;line-height:1.5;max-width:none}
+  #print-root .guide-body p,#print-root .guide-body ul,#print-root .guide-body ol{max-width:none}
+  #print-root .lede{font-size:11pt;color:#333}
+  #print-root .pd-chapter{break-before:page}
+  #print-root .pd-chapter:first-child{break-before:auto}
+  #print-root .pd-cover{break-after:page;padding-top:40mm}
+  #print-root .pd-cover h1{font:700 28pt/1.15 "Bricolage Grotesque",sans-serif;margin:6mm 0 3mm}
+  #print-root .pd-toc{padding-left:6mm}
+  #print-root .pd-toc li{margin:2mm 0}
+  #print-root .pd-toc-area{display:inline-block;font-size:8.5pt;font-weight:700;color:var(--pd);border:1px solid var(--pd);border-radius:3pt;padding:0 4pt}
+  #print-root .pd-head{border-bottom:2pt solid var(--pd);padding-bottom:3mm;margin-bottom:5mm}
+  #print-root .pd-kicker{font-size:8.5pt;font-weight:700;color:var(--pd,#333);margin:0}
+  #print-root h1{font:700 20pt/1.2 "Bricolage Grotesque",sans-serif;color:#111;margin:2mm 0}
+  #print-root .pd-sub{font-size:11pt;color:#444;margin:0 0 2mm}
+  #print-root .pd-meta{font-size:7.5pt;color:#555;margin:2mm 0 0;word-break:break-all}
+  #print-root .pd-meta a{color:#555}
+  #print-root h2{font:700 14pt/1.25 "Bricolage Grotesque",sans-serif;color:var(--pd,#111);margin:7mm 0 2mm;break-after:avoid}
+  #print-root h3{font:700 12pt/1.3 "Bricolage Grotesque",sans-serif;color:#111;margin:5mm 0 2mm;break-after:avoid}
+  #print-root h4{font-size:10.5pt;margin:4mm 0 1mm;break-after:avoid}
+  #print-root p,#print-root li{orphans:3;widows:3}
+  #print-root a{color:inherit;text-decoration:none}
+  #print-root a.gloss-term{text-decoration:underline dotted}
+  #print-root table{width:100%;border-collapse:collapse;font-size:9pt;margin:3mm 0;break-inside:auto}
+  #print-root thead{display:table-header-group}
+  #print-root tr{break-inside:avoid}
+  #print-root th,#print-root td{border:0.5pt solid #999;padding:1.5mm 2mm;text-align:left;vertical-align:top}
+  #print-root th{background:var(--pd-soft,#f2f2f2)}
+  #print-root .table-scroll,#print-root .table-wrap{overflow:visible;border:0}
+  #print-root pre,#print-root .code{font:8.5pt/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word;border:0.5pt solid #999;padding:2.5mm;break-inside:avoid;background:#fafafa}
+  #print-root .insight,#print-root .callout,#print-root .blk-callout,#print-root .pd-aside,#print-root .summary-box{border-left:2pt solid var(--pd,#333);background:var(--pd-soft,#f6f6f6);padding:2.5mm 3.5mm;margin:3mm 0;break-inside:avoid}
+  #print-root .artifact-map,#print-root .vmodel,#print-root .pyramid,#print-root .quad,#print-root .numberline,#print-root svg{break-inside:avoid}
+  #print-root .am-box{border:0.5pt solid #777;padding:1.5mm 3mm;display:inline-block;margin:1mm;text-align:center}
+  #print-root .am-suite{border:1.5pt solid var(--pd)}
+  #print-root .am-row{text-align:center}
+  #print-root .am-arrow{text-align:center;color:#555;font-size:8.5pt}
+  #print-root .pyramid div,#print-root .pyr-layer{background:#fff!important;color:#111!important;border:0.8pt solid var(--pd)}
+  #print-root .numberline span{background:#fff;border:0.8pt solid #777}
+  #print-root .pd-ex{border:0.5pt solid #bbb;border-radius:2pt;padding:2.5mm 3mm;margin:3mm 0;break-inside:avoid}
+  #print-root .pd-key{font-size:9.5pt;color:#333;border-top:0.5pt dashed #999;margin-top:2mm;padding-top:1.5mm}
+  #print-root .pd-lines{height:calc(var(--n) * 8mm);background:repeating-linear-gradient(to bottom,transparent 0 7.6mm,#bbb 7.6mm 8mm);margin:2mm 0}
+  #print-root .pd-notes.page{break-before:page}
+  #print-root .pd-note{font-size:9pt;color:#444;font-style:italic}
+  #print-root .pd-legal{font-size:7.5pt;color:#666;margin-top:8mm;border-top:0.5pt solid #ccc;padding-top:2mm}
+  #print-root .origin,#print-root .badge{border:0.5pt solid #777;background:#fff;color:#333;font-size:7.5pt;padding:0 3pt;border-radius:2pt}
+  #print-root .steps li,#print-root .principle{break-inside:avoid}
+  #print-root button,#print-root .copy{display:none!important}
+  #print-root .principle{display:block;border:0;background:none;text-align:left;color:#111;padding:1mm 0}
+  #print-root dl.defs dt{font-weight:700;margin-top:2mm}
+  #print-root dl.defs dd{margin:0 0 1mm 4mm}
+  #print-root.economy th,#print-root.economy .insight,#print-root.economy .summary-box,#print-root.economy .pd-aside{background:#fff!important}
+  #print-root.economy{--pd-soft:#fff}
+  #print-root.economy .pd-chapter{--pd:#222!important}
+}

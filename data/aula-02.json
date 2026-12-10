@@ -1,0 +1,3047 @@
+{
+ "schema_version": "2.0",
+ "lesson_id": "qe-aula-02",
+ "number": 2,
+ "title": "Testes não funcionais, ciclo de vida, riscos e gestão de defeitos",
+ "date": "2026-12-09",
+ "visibility": "approved",
+ "duration_label": "≈ 3 h de aula",
+ "overview": "Segunda aula da Academia: testes não funcionais (performance, carga, estresse, segurança e acessibilidade), teste exploratório e smoke test, automação no dia a dia, modelos cascata e ágil, o papel do QA no time ágil, riscos de qualidade, fases do gerenciamento de testes e o ciclo de vida do bug.",
+ "objectives": [
+  "Diferenciar teste de performance, de carga e de estresse a partir do objetivo e do volume aplicado num cenário descrito.",
+  "Classificar exemplos de teste como funcionais ou não funcionais, apontando a característica avaliada (performance, segurança, acessibilidade).",
+  "Indicar, numa situação de projeto, quando usar teste exploratório, limpa-trilho ou smoke test.",
+  "Comparar os modelos cascata e ágil quanto ao momento das entregas, ao contato com o cliente e à integração entre dev e QA.",
+  "Descrever como o QA colabora com o PO e com os desenvolvedores num time ágil, citando pelo menos quatro habilidades esperadas.",
+  "Classificar uma lista de riscos em risco de produto ou de projeto e reordenar cenários de teste com base no risco.",
+  "Relacionar cada fase do gerenciamento de testes ao seu responsável típico.",
+  "Distinguir erro, defeito e falha num caso de bug descrito.",
+  "Atribuir criticidade a bugs e indicar o próximo status no ciclo de vida a partir de uma situação.",
+  "Redigir um relatório de bug com passos, resultado esperado e obtido, evidência com data e hora e log."
+ ],
+ "prerequisites": [
+  "Aula 01: tipos de teste funcionais, pirâmide de testes e regressão.",
+  "Noção básica de sprint, história de usuário e critério de aceite."
+ ],
+ "sections": [
+  {
+   "id": "s01",
+   "title": "Abertura e mapa da aula",
+   "minutes": 3,
+   "summary": "A aula retomou os tipos de teste de onde a Aula 01 parou e avançou para não funcionais, ciclo de vida, o QA no time ágil, riscos, gestão de testes e gestão de defeitos.",
+   "concepts": [],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A segunda aula começou exatamente onde a primeira parou: depois dos testes **funcionais** (aceitação, regressão, integração e sistema), entram os **não funcionais**. Em seguida vieram uma revisão rápida de tipos de teste, os **testes exploratórios**, um quiz em grupo, os **modelos de ciclo de vida**, o **papel do QA no time ágil**, os **riscos de qualidade**, o **gerenciamento de testes** e a **gestão de defeitos**."
+    },
+    {
+     "type": "list",
+     "origin": "complemento",
+     "title": "Mapa da aula",
+     "items": [
+      "Testes não funcionais: performance, carga e estresse; segurança; acessibilidade.",
+      "Unitário, integração e performance revisitados.",
+      "Teste exploratório, limpa-trilho e smoke test.",
+      "Manual × automação no dia a dia.",
+      "Quiz de revisão dos tipos de teste.",
+      "Modelos de ciclo de vida: cascata, V e ágil.",
+      "O QA no time ágil: equipe inteira, habilidades, colaboração com PO e dev.",
+      "Riscos de qualidade: produto e projeto.",
+      "Manifesto de testes e fases do gerenciamento de testes.",
+      "Erro, defeito e falha; tipos, classificação e ciclo de vida do bug."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Como ler esta aula",
+     "text": "Boa parte do encontro foi de perguntas da turma. As respostas estão resumidas nas seções e na aba **Perguntas**, com nossas palavras e sem nomes. A resposta mais repetida foi **“depende do projeto”**: guarde o conceito e espere variações de um projeto para outro."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Performance, carga e estresse",
+   "minutes": 16,
+   "summary": "Teste não funcional avalia como o sistema se comporta. Performance é a família; carga testa o volume previsto e estresse passa do limite de propósito.",
+   "concepts": [
+    "nf-testing",
+    "performance",
+    "load",
+    "stress"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Teste **não funcional** avalia *como* o sistema se comporta (desempenho, segurança, usabilidade), e não *o que* ele faz. O primeiro grupo da aula foi o de **performance (desempenho)**: verificar se o sistema cumpre os requisitos especificados de **capacidade**, **tempo de resposta**, **processamento** e **consumo de recursos**."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Três testes da mesma família",
+     "items": [
+      {
+       "t": "Teste de performance (Performance testing)",
+       "d": "Mede o desempenho de uma ação contra um requisito. Exemplo simples: concluir uma venda deve levar no máximo dois minutos, do início ao retorno de sucesso. Dá até para medir manualmente."
+      },
+      {
+       "t": "Teste de carga (Load testing)",
+       "d": "Verifica se o sistema atende à carga **prevista nos requisitos**. Se a especificação fala em 5 mil acessos simultâneos, o teste aplica essa carga e observa comportamento, tempo de resposta e quedas."
+      },
+      {
+       "t": "Teste de estresse (Stress testing)",
+       "d": "Leva o sistema **além do limite previsto** para ver onde ele quebra, como se comporta no pico e quanto tempo leva para se recuperar. Pense numa promoção ou numa divulgação que faz a média de mil usuários saltar para bem mais de 5 mil."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Performance é o guarda-chuva",
+     "text": "Carga e estresse são **tipos de teste de performance**. Carga confere o que foi prometido; estresse passa do prometido de propósito para conhecer o ponto de ruptura e o plano de recuperação."
+    },
+    {
+     "type": "table",
+     "origin": "complemento",
+     "title": "Carga × estresse",
+     "head": [
+      "Aspecto",
+      "Carga",
+      "Estresse"
+     ],
+     "rows": [
+      [
+       "Volume aplicado",
+       "O previsto nos requisitos",
+       "Acima do previsto"
+      ],
+      [
+       "Pergunta",
+       "Aguenta o que foi prometido?",
+       "Onde quebra e como se recupera?"
+      ],
+      [
+       "Resultado típico",
+       "Atende ou não atende",
+       "Ponto de ruptura e tempo de recuperação"
+      ],
+      [
+       "Exemplo",
+       "5 mil usuários simultâneos, como especificado",
+       "Pico de uma promoção muito acima da média"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Na prática dos projetos",
+     "items": [
+      "Há ferramentas específicas, como o **JMeter**.",
+      "Não é todo projeto que faz teste de performance. O ambiente de QA costuma ser bem menor que o de produção; o teste exige um **ambiente controlado e estável**, como uma pré-produção, muitas vezes em horário combinado.",
+      "É comum existirem **times especializados** em performance e segurança. Isso não impede o QA de estudar e atuar nesses testes.",
+      "A maior parte dos projetos gira em torno de testes funcionais, integrados, de aceitação (UAT) e regressão; pedidos de performance e segurança vêm crescendo."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "E se o sistema aguentou 1.500 usuários?",
+     "text": "Dúvida da turma: o que se promete ao cliente? A especificação traz um **mínimo garantido**, muitas vezes ligado à infraestrutura contratada (hoje, em nuvem). O sistema pode aguentar mais; é o teste de estresse que mostra até onde."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "No CTFL, **eficiência de desempenho** (*performance efficiency*) é uma das características não funcionais da ISO/IEC 25010 (seção 2.2.2; p. 29–30 da v4.0.1; p. 27 da BSTQB v4.0, que traduz como “Eficiência de Performance”). O syllabus também avisa que teste não funcional pode exigir **ambiente específico** e que descobrir defeito não funcional tarde ameaça o projeto. Carga e estresse não são detalhados no CTFL: o ISTQB tem um syllabus próprio de teste de performance."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Diferença entre versões",
+     "text": "A lista de características não funcionais mudou: a **v4.0.1** (inglês) traz oito, incluindo *safety* (proteção) e os nomes alternativos *interaction capability* para usabilidade e *flexibility* para portabilidade. A **BSTQB v4.0** traz sete (eficiência de performance, compatibilidade, usabilidade, confiabilidade, segurança, capacidade de manutenção e portabilidade)."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Segurança e os limites do QA",
+   "minutes": 13,
+   "summary": "Teste de segurança procura vulnerabilidades. O QA cobre o que aparece no teste funcional; testes de invasão ficam com especialistas. Qualidade e segurança são do time inteiro.",
+   "concepts": [
+    "security",
+    "pentest"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "O teste de **segurança** procura **vulnerabilidades**: falhas, do código à rede, que permitam acesso indevido, vazamento ou uso malicioso do sistema."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Do básico ao especializado",
+     "items": [
+      {
+       "t": "Verificações no próprio teste funcional",
+       "d": "Mascaramento de dados e boas práticas, que podem entrar como **critérios de aceite**. Testando o que vê e digita na tela, o QA pega os problemas mais grosseiros."
+      },
+      {
+       "t": "Varredura de vulnerabilidades",
+       "d": "Ferramentas que ajudam a identificar vulnerabilidades conhecidas."
+      },
+      {
+       "t": "Pentest — Penetration test (teste de invasão)",
+       "d": "Um especialista tenta de fato invadir o ambiente. Exige máquinas, ferramentas e ambientes próprios; é pouco comum fora de projetos específicos."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Qualidade é do time",
+     "text": "Até onde vai o QA em segurança? A resposta da aula: a qualidade, segurança incluída, é **responsabilidade do time inteiro** e começa na escrita dos requisitos. Desenvolvedores seguem frameworks e boas práticas; o QA foca no funcional; testes de vulnerabilidade específicos ficam com especialistas."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Quem cuida do quê",
+     "items": [
+      "O cliente pode ter **área de segurança própria**, que monitora e às vezes submete o código a critérios automáticos.",
+      "Erro de pessoa também gera vulnerabilidade. Exemplo citado, sem nomes: coleções de requisições de API salvas em modo **público** numa ferramenta de testes de API deixaram à mostra o que a equipe fazia. A boa prática é manter as coleções privadas.",
+      "Se o QA desconfia de algo inseguro, o caminho depende do projeto: equipe de desenvolvimento, área de segurança do cliente ou time especializado."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Limitações se negociam",
+     "text": "Nem tudo dá para testar: faltam aparelhos móveis recentes, ambiente estável para performance, ferramentas. Isso se alinha em contrato ou na entrada da equipe de teste. O QA expõe a limitação e pergunta a expectativa: “consigo fazer o teste de performance, mas preciso de um ambiente estável”."
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Conceito antes de ferramenta",
+     "text": "Recado dos instrutores: não se preocupe em dominar todas as ferramentas. Entenda o conceito, aplique-o com as ferramentas do projeto e procure melhorias para o ciclo de testes, inclusive com IA."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "**Segurança** (*security*) também é característica não funcional da ISO/IEC 25010 no CTFL (2.2.2). Vulnerabilidades de segurança aparecem como exemplo de **risco de produto** (5.2.2; p. 52 da v4.0.1; p. 46 da BSTQB v4.0)."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Acessibilidade",
+   "minutes": 10,
+   "summary": "Acessibilidade avalia se pessoas com restrições permanentes, temporárias ou situacionais conseguem usar o sistema. O QA costuma validar a parte funcional dela.",
+   "concepts": [
+    "accessibility"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "O teste de **acessibilidade** avalia se pessoas com algum tipo de restrição conseguem usar o sistema. Ele está ligado à **usabilidade**."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Três tipos de restrição",
+     "items": [
+      {
+       "t": "Permanente",
+       "d": "Uma deficiência física, visual ou auditiva."
+      },
+      {
+       "t": "Temporária",
+       "d": "Um dedo quebrado, um braço imobilizado."
+      },
+      {
+       "t": "Situacional",
+       "d": "Usar o aplicativo segurando uma criança no colo."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Como aparece nos projetos",
+     "items": [
+      "O QA costuma validar a parte **funcional**: alto contraste (tela escura com letras amarelas), aumentar e diminuir a fonte.",
+      "Empresas com equipe de UX podem ter especialistas em acessibilidade, que transformam o tema em **critérios de aceite** e requisitos.",
+      "Algumas empresas montam equipes de teste com pessoas com deficiência: ninguém avalia melhor a experiência do que quem a vive.",
+      "Aplicativos costumam receber mais cuidado nesse ponto."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Quem decide se o sistema terá acessibilidade?",
+     "text": "Depende do projeto: pode vir do cliente, de norma interna ou da preocupação crescente das empresas com o tema. Na aula foi lembrada a existência de uma lei de inclusão."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "complemento",
+     "title": "Para conferir na lei",
+     "text": "A **Lei Brasileira de Inclusão** (Lei nº 13.146/2015), no art. 63, torna obrigatória a acessibilidade nos sites mantidos por empresas com sede ou representação comercial no país e por órgãos de governo. Leia o texto oficial e a regulamentação vigente antes de citar em trabalho."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Acessibilidade se relaciona à característica **usabilidade** da ISO/IEC 25010. A v4.0.1 do CTFL chama a usabilidade também de *interaction capability* (capacidade de interação); a BSTQB v4.0 usa só “Usabilidade”. O CTFL lembra que teste de usabilidade pode exigir ambiente próprio, como um laboratório (2.2.2)."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Unitário, integração e performance revisitados",
+   "minutes": 5,
+   "summary": "Unitário testa a menor parte do código; integração testa as partes juntas; performance mede capacidade e tempo contra o especificado.",
+   "concepts": [
+    "unit",
+    "integration"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Antes de seguir, a aula revisou três tipos já citados no primeiro encontro."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Revisão rápida",
+     "items": [
+      {
+       "t": "Teste unitário (Unit test)",
+       "d": "Valida a **menor parte** do sistema, normalmente uma função ou um método, a partir de entradas e saídas. Quem faz é o desenvolvedor, olhando o código (caixa branca)."
+      },
+      {
+       "t": "Teste de integração (Integration test)",
+       "d": "Verifica se unidades já testadas funcionam **juntas**: o módulo conversando com o banco de dados, com uma API, com outro sistema."
+      },
+      {
+       "t": "Teste de performance",
+       "d": "Mede capacidade, tempo de resposta e processamento contra o especificado, por exemplo quanto tempo leva para cadastrar um cliente."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "No CTFL, o unitário corresponde ao nível **teste de componente**, e a integração se divide em **integração de componentes** e **integração de sistemas** (2.2.1; p. 28 da v4.0.1; p. 26 da BSTQB v4.0). Caixa-branca é um **tipo** de teste, baseado na estrutura interna (2.2.2)."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Teste exploratório, limpa-trilho e smoke test",
+   "minutes": 22,
+   "summary": "O exploratório não segue roteiro: o testador aprende enquanto testa e procura o que os casos não previram. Limpa-trilho e smoke test são verificações rápidas de estabilidade.",
+   "concepts": [
+    "exploratory",
+    "limpa-trilho",
+    "smoke",
+    "kt",
+    "bug-metrics"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "No topo da pirâmide de testes, na “nuvem”, ficam os **testes exploratórios**: o testador explora o sistema sem um roteiro formal e aprende enquanto testa."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Quando usar",
+     "items": [
+      "Não há requisitos, ou há muito poucos.",
+      "O tempo é curto.",
+      "Há defeitos críticos ou comportamentos inesperados para investigar.",
+      "O sistema ainda não está estável ou foi liberado em partes.",
+      "Você acabou de chegar ao projeto e precisa entender o sistema."
+     ]
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Três termos que andam juntos",
+     "items": [
+      {
+       "t": "Teste exploratório (Exploratory testing)",
+       "d": "Sem roteiro formal: o testador usa o sistema como um cliente imprevisível (telefone no campo de e-mail, e-mail com dois @) para achar o que os casos de teste não previram."
+      },
+      {
+       "t": "Limpa-trilho",
+       "d": "Jargão de projeto para a verificação rápida de que uma entrega, mesmo parcial, está **minimamente estável**: o login funciona, a tela não foge muito do protótipo, a massa de teste é reconhecida. Abre caminho para os testes planejados."
+      },
+      {
+       "t": "Smoke test (teste de fumaça)",
+       "d": "Sequência curta para garantir que **o que subiu não quebrou o que já existia**. Usado sobretudo em implantações em produção."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Exploratório não parte de requisito",
+     "text": "Dúvida comum: o exploratório testa os requisitos? Não diretamente. Ele não se baseia num requisito formal; procura justamente a **lacuna** que os casos de teste não previram, inclusive problemas **legados** (que já existiam no sistema)."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Exploratório em momentos diferentes",
+     "items": [
+      "**Projeto novo**: a tela de login acabou de ser liberada. Além do requisito, explore o componente inteiro, inclusive a responsividade (nas ferramentas do desenvolvedor do navegador, simule a tela de um celular).",
+      "**Durante o refinamento**: explore a área que será alterada para achar algo já quebrado antes de o time desenvolver em cima.",
+      "**Chegada de um QA novo**: depois da passagem de conhecimento, percorrer sozinho um fluxo de ponta a ponta (do login ao pagamento) com uma massa de teste e voltar com dúvidas.",
+      "**Em torno de uma subida para produção**: dentro do smoke test e dos limites do ambiente."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Como medir a cobertura?",
+     "text": "Não é tão controlável quanto um escopo com casos definidos. Alguns projetos usam um caderno de limpa-trilho e separam os bugs de limpa-trilho dos bugs dos cenários planejados, que têm outra prioridade."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Experiência conta",
+     "text": "Com o tempo, o QA aprende onde os problemas costumam aparecer num tipo de sistema e vai direto a eles. Sem conhecer nada, o exploratório é mais livre; com experiência, fica mais certeiro."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Existe meta de bugs?",
+     "text": "Não. Se não funciona como a história descreve, é bug, e a qualidade vem antes de qualquer disputa entre dev e QA. Líderes acompanham **quantos bugs** cada time abre para entender a causa (um requisito mal escrito, por exemplo), não para cobrar quantidade."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Sigla do dia a dia",
+     "items": [
+      {
+       "t": "KT — Knowledge Transfer (passagem de conhecimento)",
+       "d": "Sessão em que alguém que conhece o sistema explica como ele funciona para quem está chegando. A documentação precisa acompanhar cada evolução do sistema."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "No CTFL, o teste exploratório é uma técnica **baseada na experiência** (4.4.2; p. 44 da v4.0.1; p. 39 da BSTQB v4.0). O syllabus descreve a forma **baseada em sessão**: tempo definido, um *test charter* com objetivos e uma conversa final com os interessados. É útil com especificação pobre ou tempo curto, e rende mais com testador experiente. Smoke tests aparecem como exemplo de critério de entrada (5.1.3) e no quadrante Q4 (5.1.7). “Limpa-trilho” não é termo do ISTQB."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Manual e automação no dia a dia",
+   "minutes": 10,
+   "summary": "Automação deixou de ser diferencial e faz parte do trabalho do QA, mas nem tudo compensa automatizar.",
+   "concepts": [
+    "automation-role",
+    "automation-limits"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Os testes são mais manuais ou automatizados? Não dá para cravar. Mas a aula foi clara: **automação deixou de ser diferencial** e passou a fazer parte do dia a dia do QA."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Oportunidades mesmo num projeto manual",
+     "items": [
+      "Um regressivo automatizado, que pode até convencer o cliente a contratar uma frente de regressão.",
+      "Criação automática da **massa de teste** que você refaz todo dia.",
+      "Automação do **status** diário enviado ao time."
+     ]
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Por que nem tudo se automatiza",
+     "items": [
+      "**Dependência humana do outro lado**: uma rotina que exige ação manual de um parceiro só se automatiza se o parceiro também automatizar.",
+      "**Ambiente**: um ambiente que não aguenta a execução, ou um ambiente de desenvolvimento sem janela de implantação, mudando a toda hora.",
+      "**Escopo contratado**: projetos de automação têm meta (por exemplo, automatizar metade dos cenários de um sistema); fora disso, a iniciativa é de quem enxerga a oportunidade."
+     ]
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Duas formas de organizar a automação",
+     "left": {
+      "label": "Times separados",
+      "items": [
+       "O QA testa na sprint e monta o backlog de automação",
+       "Um time de automação pega esse backlog depois",
+       "A regressão sustenta os scripts"
+      ]
+     },
+     "right": {
+      "label": "Sprint + 1",
+      "items": [
+       "O QA que testou automatiza na sprint seguinte",
+       "Aproveita o conhecimento funcional de quem testou",
+       "O time de regressão só faz a sustentação"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Testar e automatizar juntos",
+     "text": "Também dá para testar e automatizar na mesma sprint, como no **BDD**, em que o cenário escrito já orienta a automação. BDD é tema da próxima aula."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "O CTFL trata benefícios e riscos da automação em 6.2 (p. 58–59 da v4.0.1; p. 52–53 da BSTQB v4.0) e lembra que projetos ágeis favorecem automação extensa para facilitar a regressão (2.1.1)."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Revisão ativa: quiz de tipos de teste",
+   "minutes": 10,
+   "summary": "Um quiz em grupo revisou os tipos de teste; as confusões mais comuns foram regressão só automatizada, nível × tipo e unitário × integração.",
+   "concepts": [
+    "uat"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "No meio da aula, um quiz em grupo revisou os tipos de teste. Os pontos que mais geraram dúvida:"
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "O que o quiz deixou claro",
+     "items": [
+      "Regressão **não** precisa ser automatizada: sempre dá para fazer manualmente.",
+      "**Positivo** e **negativo** não são tipos de teste não funcional: dizem se o teste usa dados válidos ou inválidos.",
+      "Quem valida que o software atende aos **critérios do usuário** é o teste de **aceitação**, a entrega final.",
+      "Unitário **não** garante a comunicação entre componentes: isso é papel do teste de integração.",
+      "Capacidade, tempo de resposta, processamento e consumo de recursos são características de **performance**.",
+      "O exploratório não se baseia em requisitos formais."
+     ]
+    },
+    {
+     "type": "defs",
+     "origin": "complemento",
+     "title": "Sigla",
+     "items": [
+      {
+       "t": "UAT — User Acceptance Testing (teste de aceitação do usuário)",
+       "d": "O cliente ou usuário confirma que o que pediu foi entregue e dá o aceite para subir em produção. Também chamado de **homologação**; às vezes é uma revisão com o PO em reunião."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "No CTFL, aceitação é um **nível** de teste, não um tipo (2.2.1). Os tipos no syllabus são quatro: funcional, não funcional, caixa-preta e caixa-branca (2.2.2). Confundir nível com tipo é erro clássico de prova."
+    },
+    {
+     "type": "practice-link",
+     "origin": "complemento",
+     "text": "Refaça essas perguntas, com justificativa em cada resposta, na aba **Praticar** (modo Revisão da aula)."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Modelos de ciclo de vida: cascata, V e ágil",
+   "minutes": 16,
+   "summary": "O cascata avança fase por fase e mostra o sistema ao cliente só no fim; o ágil entrega em pedaços, aproxima dev e QA e deixa o PO priorizar o backlog.",
+   "concepts": [
+    "waterfall",
+    "v-model",
+    "agile",
+    "self-org",
+    "backlog-po"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Quem estuda Análise e Desenvolvimento de Sistemas já viu modelos de ciclo de vida. A aula comparou o **cascata**, com o **modelo V** citado como parte da mesma família, e o **ágil**."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Os modelos",
+     "items": [
+      {
+       "t": "Modelo cascata (Waterfall)",
+       "d": "Fase por fase: uma só começa quando a anterior termina. Também chamado de ciclo de vida **clássico** ou **tradicional**. Funciona melhor com requisitos bem compreendidos e estáveis: ajustes num sistema existente, uma mudança exigida por lei ou por agência reguladora, uma funcionalidade bem definida."
+      },
+      {
+       "t": "Modelo V (V-model)",
+       "d": "Citado na aula como um ciclo de vida da família do cascata."
+      },
+      {
+       "t": "Ágil (Agile)",
+       "d": "Entregas pequenas e frequentes, prazos curtos, alta capacidade de resposta a mudanças, colaboração durante todo o processo e equipes auto-organizadas."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "O modelo V em uma frase",
+     "text": "Cada fase de desenvolvimento tem um nível de teste correspondente (requisitos ↔ aceitação, desenho ↔ integração, código ↔ unitário), e o teste é planejado desde o começo, embora a execução venha no fim."
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Cascata × ágil",
+     "left": {
+      "label": "Cascata",
+      "items": [
+       "O cliente vê o sistema só no fim, às vezes depois de um ano",
+       "Times separados; havia até a ideia de que o dev não podia influenciar o QA",
+       "Cada um na sua caixinha"
+      ]
+     },
+     "right": {
+      "label": "Ágil",
+      "items": [
+       "O cliente vê protótipos e partes do sistema durante o projeto",
+       "Dev e QA juntos em dailies e refinamentos",
+       "Qualidade é compromisso do time inteiro"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Cascata puro é raro",
+     "text": "Hoje é difícil achar projeto 100% cascata. Mesmo com fases e cronograma, quase sempre se usa algo do ágil, como histórias e testes em paralelo."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Termos do ágil que apareceram",
+     "items": [
+      {
+       "t": "Equipe auto-organizada (Self-organizing team)",
+       "d": "O próprio time participa da daily, propõe soluções, estima, pontua e move as tarefas no quadro (kanban). Todo mundo sabe o que cada um está fazendo."
+      },
+      {
+       "t": "Backlog",
+       "d": "Lista de pedidos e necessidades dos clientes e usuários."
+      },
+      {
+       "t": "PO — Product Owner (dono do produto)",
+       "d": "Recolhe as solicitações e, com a área de negócio, **prioriza** o backlog. Do backlog priorizado saem as histórias, que são os requisitos do sistema."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Mentalidades que se completam",
+     "text": "Surgiu na conversa uma ideia útil: o QA tende a olhar para o **problema** (faz o papel de advogado do diabo) e o dev, para a **solução**. As duas visões juntas melhoram o produto."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "O CTFL explica como o modelo de desenvolvimento muda o teste (2.1.1; p. 25 da v4.0.1; p. 23 da BSTQB v4.0): em modelos **sequenciais**, o teste dinâmico só acontece tarde; em modelos **iterativos e incrementais**, cada entrega permite teste estático e dinâmico em todos os níveis; o ágil favorece documentação leve e muita automação de regressão."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "O QA no time ágil",
+   "minutes": 20,
+   "summary": "No ágil, o teste é contínuo e a qualidade é do time. O QA participa desde os requisitos, colabora com PO e dev e precisa de habilidades além da técnica.",
+   "concepts": [
+    "agile-testing",
+    "whole-team",
+    "qa-skills",
+    "tester-vs-qa",
+    "qa-po-dev"
+   ],
+   "blocks": [
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Testes ágeis",
+     "items": [
+      "Teste é **processo contínuo**, acompanhando cada pedaço entregue.",
+      "Dev e QA trabalham integrados; cai o tabu de que o dev “contamina” o teste.",
+      "O objetivo é garantir que a qualidade atende às expectativas do cliente.",
+      "Sinergia, colaboração, comprometimento e comunicação."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Abordagem da equipe inteira",
+     "text": "Não há departamentos: o time se compromete a entregar mais e melhor **como equipe**. O QA é o **evangelizador da qualidade**: defende boas práticas e não aceita, por exemplo, deixar o cenário crítico para o fim ou pular um teste importante."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "O QA desde o início",
+     "items": [
+      "Participa do levantamento de requisitos e da priorização do backlog.",
+      "Na escrita da história, levanta a mão quando um critério de aceite não está claro ou contradiz outra história.",
+      "Já anota macro cenários, a massa de teste necessária e equipamentos especiais.",
+      "Se entrou depois, marca reuniões de entendimento com o PO ou o usuário-chave (*key user*)."
+     ]
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Habilidades do QA",
+     "items": [
+      {
+       "t": "Ser positivo e orientado a resolver problemas",
+       "d": "Aberto, comunicativo, sem resistência a problemas."
+      },
+      {
+       "t": "Pensar de forma crítica e cética",
+       "d": "Não aceitar o “parece que funciona”; olhar com visão de usuário."
+      },
+      {
+       "t": "Buscar informação com as partes interessadas",
+       "d": "Entender o sistema conversando com usuários-chave e PO; o teste precisa fazer sentido para você."
+      },
+      {
+       "t": "Colaborar com a equipe",
+       "d": "Com QAs, PO e devs, pelo bem do projeto."
+      },
+      {
+       "t": "Ajudar a definir histórias e critérios testáveis",
+       "d": "Participar dos refinamentos e apontar o que não está claro."
+      },
+      {
+       "t": "Planejar e organizar o próprio trabalho",
+       "d": "Evidências passo a passo, logs e ferramentas atualizadas."
+      },
+      {
+       "t": "Responder rápido às mudanças",
+       "d": "No ágil, o sistema muda a cada dia."
+      },
+      {
+       "t": "Avaliar e relatar com precisão",
+       "d": "Status, progresso e qual bug mais impacta: “se este sair primeiro, destrava o fluxo crítico”."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Do testador ao QA",
+     "text": "No começo, é natural ser **testador**: receber um caderno e executar o planejado. A chave vira quando você passa a pensar em **garantir a qualidade** da entrega como um todo, e não só o requisito pedido. Não é defeito, é amadurecimento. E em TI o estudo não para: ferramentas mudam rápido, ainda mais com IA."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Como o QA ajuda PO e dev",
+     "items": [
+      {
+       "t": "Com o PO",
+       "d": "Levantamento de requisitos, histórias e critérios de aceite; análise de dependências e efeitos colaterais; cenários com **BDD — Behavior-Driven Development (desenvolvimento orientado por comportamento)**; priorização e identificação de cenários de regressão."
+      },
+      {
+       "t": "Com o dev",
+       "d": "Levar a cultura de teste ágil ao time, incentivar ferramentas, ser ponto focal funcional e ajudar a achar a **causa raiz**: especificação mal escrita, massa errada, código, banco."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Formas de alocação do QA",
+     "items": [
+      "**Pontual**: um ou mais QAs dentro de uma equipe de desenvolvimento.",
+      "**Sob demanda** nos dias finais da sprint, para reforçar o time.",
+      "**Equipe ágil de longo prazo**: o QA faz parte do time e acompanha as sprints (por exemplo, de 15 dias)."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Sem duplicidade",
+     "text": "Dev e QA têm tarefas diferentes; o alinhamento diário e o líder evitam que duas pessoas façam a mesma coisa. Quem entra no time recebe KT e acompanhamento de alguém mais experiente."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Habilidades genéricas do testador: 1.5.1 (p. 21–22 da v4.0.1; p. 19 da BSTQB v4.0). **Abordagem de equipe completa** (*whole team approach*): 1.5.2 (p. 22; p. 20 da BSTQB), em que todos são responsáveis pela qualidade. O syllabus lembra que o testador costuma trazer más notícias e por isso precisa comunicar defeitos de forma construtiva. A escrita colaborativa de histórias está em 4.5.1."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Riscos de qualidade",
+   "minutes": 12,
+   "summary": "Riscos podem vir do produto, do processo, da equipe, das ferramentas ou do cliente. Eles são compartilhados, monitorados o tempo todo e orientam a prioridade dos testes.",
+   "concepts": [
+    "quality-risk",
+    "product-project-risk",
+    "risk-prioritization"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Risco de qualidade é qualquer situação que possa comprometer a qualidade do que será entregue. Os riscos são **compartilhados** com o projeto inteiro: cliente, PO, usuários-chave, desenvolvimento e qualidade."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Exemplos de risco por origem",
+     "head": [
+      "Origem",
+      "Exemplo"
+     ],
+     "rows": [
+      [
+       "Produto",
+       "Não atende aos requisitos, performance inadequada, não atende ao mercado"
+      ],
+      [
+       "Processo",
+       "Equipes fora do processo; tempo de teste menor que o estimado (três semanas em vez de cinco)"
+      ],
+      [
+       "Equipe",
+       "Conhecimento concentrado numa pessoa; férias, licenças, saída sem passagem de conhecimento"
+      ],
+      [
+       "Ferramentas e infraestrutura",
+       "Ambiente que não atende, ferramenta ruim para documentar os testes"
+      ],
+      [
+       "Cliente",
+       "Não participa das reuniões, escreve histórias sem chamar ninguém"
+      ]
+     ]
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Duas grandes famílias",
+     "items": [
+      {
+       "t": "Risco de produto (Product risk)",
+       "d": "Ligado ao que será entregue: requisitos, performance, adequação ao uso."
+      },
+      {
+       "t": "Risco de projeto (Project risk)",
+       "d": "Ligado à condução do projeto: pessoas, prazos, cliente, infraestrutura."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Como lidar",
+     "items": [
+      "A avaliação é **contínua**: durante todo o projeto, todos monitoram e levantam novos riscos.",
+      "Considere a **magnitude**: a tendência de o risco virar problema.",
+      "Priorize os cenários pelo **valor para o cliente** e pelo **risco**, junto com PO e usuários. Comece pelo mais crítico.",
+      "A identificação e a avaliação dos riscos definem a **extensão** dos testes.",
+      "As atividades de teste **mitigam** riscos: evitam defeito crítico em produção, custo alto de correção e perda de credibilidade."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Exemplo de priorização",
+     "text": "Na sprint passada, um cenário parecido foi o último a fechar, depois de vários bugs. Nesta sprint, ele é o primeiro a ser testado."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "CTFL 5.2 (p. 52–53 da v4.0.1; p. 46–47 da BSTQB v4.0). **Nível de risco** combina **probabilidade** e **impacto**. Riscos de **projeto** tratam da gestão (questões organizacionais, de pessoas, técnicas e de fornecedores); riscos de **produto**, das características de qualidade. Atenção: no syllabus, prazo curto, falta de pessoal e ferramenta ruim são riscos de **projeto**; na aula, processo, equipe e ferramentas apareceram como origens separadas."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "Manifesto de testes e gerenciamento de testes",
+   "minutes": 12,
+   "summary": "Cinco preferências resumem a mentalidade ágil de qualidade. O gerenciamento de testes passa por planejamento, preparação, especificação, execução e entrega, com responsáveis diferentes.",
+   "concepts": [
+    "testing-manifesto",
+    "test-process"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Um **manifesto de testes** resumiu a mentalidade ágil de qualidade em cinco preferências: valorizar mais o item da esquerda do que o da direita."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Valorizamos mais… do que…",
+     "head": [
+      "Mais isto",
+      "Do que isto"
+     ],
+     "rows": [
+      [
+       "Testar em todas as etapas",
+       "Testar só no fim"
+      ],
+      [
+       "Prevenir bugs",
+       "Encontrar bugs"
+      ],
+      [
+       "Testar o entendimento",
+       "Só checar funcionalidades"
+      ],
+      [
+       "Construir o melhor sistema",
+       "Quebrar o sistema"
+      ],
+      [
+       "Time responsável pela qualidade",
+       "Qualidade só dos testadores"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "De onde vem",
+     "text": "Esse manifesto circula na comunidade ágil e costuma ser atribuído a Karen Greaves e Samantha Laing (Growing Agile)."
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Fases do gerenciamento de testes",
+     "items": [
+      {
+       "t": "Planejamento",
+       "d": "Estratégia e plano de teste a partir dos requisitos: quanto tempo, quantas pessoas, quais aparelhos."
+      },
+      {
+       "t": "Preparação",
+       "d": "Ambiente, equipamentos, pessoas, ferramentas e massa de teste."
+      },
+      {
+       "t": "Especificação",
+       "d": "Escrever e revisar casos de teste e cenários BDD."
+      },
+      {
+       "t": "Execução",
+       "d": "Executar e registrar os resultados, na fase de teste integrado e na de aceitação (UAT)."
+      },
+      {
+       "t": "Entrega",
+       "d": "Aceite do usuário, documentação finalizada e arquivada, evidências guardadas na ferramenta e não na sua máquina."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Quem faz o quê",
+     "head": [
+      "Atividade",
+      "Responsável"
+     ],
+     "rows": [
+      [
+       "Análise de requisitos",
+       "Compartilhada entre PO, dev e QA"
+      ],
+      [
+       "Planejamento e estimativa de teste",
+       "Equipe de teste"
+      ],
+      [
+       "Design de teste (cenários e suítes)",
+       "Equipe de teste"
+      ],
+      [
+       "Configuração do ambiente",
+       "Geralmente dev e equipe de ambiente; o QA diz o que precisa (um APK, um ambiente estável)"
+      ],
+      [
+       "Execução",
+       "Equipe de teste"
+      ],
+      [
+       "Relatórios (status, indicadores, dashboards)",
+       "Costuma ser do QA"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Fases × dia a dia",
+     "text": "No ágil, essas fases se repetem a cada sprint: analisar, escrever cenários, testar, entregar, e de novo. A estimativa de teste é da equipe de teste, mesmo quando o prazo final acaba negociado."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "O CTFL organiza o processo de teste em planejamento, monitoramento e controle, análise, modelagem, implementação, execução e conclusão (1.4.1; p. 18–19 da v4.0.1; p. 17 da BSTQB v4.0), atividades que podem ser iterativas ou paralelas. As fases da aula agrupam essas atividades com outros nomes: especificação ≈ análise + modelagem; preparação ≈ implementação; entrega ≈ conclusão."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "title": "Erro, defeito e falha; tipos de defeito",
+   "minutes": 18,
+   "summary": "Uma pessoa erra, o erro vira defeito e a execução do defeito revela a falha. Bugs bem documentados, com evidência e log, e a origem do defeito definem quem corrige.",
+   "concepts": [
+    "error-defect-failure",
+    "evidence-logs",
+    "prod-bug",
+    "defect-types",
+    "ai-qa"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Para o conceito: uma **pessoa comete um erro**, que gera um **defeito** no software; quando o defeito é executado, aparece a **falha**."
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Da causa ao sintoma",
+     "items": [
+      {
+       "t": "Erro (Error)",
+       "d": "Alguém entende errado: o requisito pedia B e o dev entendeu A."
+      },
+      {
+       "t": "Defeito (Defect, bug)",
+       "d": "O software é construído para trazer A. O defeito está lá, mesmo que ninguém o tenha visto."
+      },
+      {
+       "t": "Falha (Failure)",
+       "d": "O testador executa o cenário e o resultado não é o esperado: a falha revela o defeito."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "No dia a dia, é tudo bug",
+     "text": "Nos projetos, erro, defeito, falha e bug viram sinônimos e ninguém cobra a definição. Entenda a sequência para a prova e para analisar causas."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Bug bem aberto, diagnóstico rápido",
+     "items": [
+      "O QA **abre** o bug; normalmente não analisa nem corrige o código.",
+      "Evidência com **print da tela inteira, com data e hora**: ajuda o dev (e você) a achar o log daquele momento.",
+      "Passo a passo, passo que falhou, print e **log** com horário. Em sistemas web, a requisição que falhou pode ser copiada pelas ferramentas do navegador (F12) e anexada.",
+      "Sem log, o dev pode não reproduzir: passos diferentes ou massa em outro estado dão outro resultado.",
+      "Quando não dá para resolver separado, dev e QA analisam juntos, numa “sala de guerra”."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Bug que só o cliente pegou",
+     "text": "Raro, mas acontece: tudo funcionou em homologação e o problema surgiu ao juntar com o que já existia em produção. A atitude é aprender e pensar no cenário que faltou."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Bug crítico em produção",
+     "text": "Faz-se uma **análise de impacto**. Se envolve dinheiro ou segurança, abre-se uma **mudança emergencial**: dev, QA e gestão mobilizados, teste focado no problema, muitas vezes sem tempo para regressão. Se o impacto é baixo, a correção sobe numa janela programada, em horário de pouco uso."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Tipos de defeito por origem",
+     "head": [
+      "Tipo",
+      "Exemplo"
+     ],
+     "rows": [
+      [
+       "Ambiente e infraestrutura",
+       "Sistema fora do ar, erro 500, banco de dados indisponível"
+      ],
+      [
+       "Integração",
+       "Sistemas que não conversam; contrato de API divergente (um lado espera texto, o outro envia número)"
+      ],
+      [
+       "Código",
+       "Erro de codificação"
+      ],
+      [
+       "Configuração",
+       "Parâmetros de tabela ou de ambiente; nem tudo é código"
+      ],
+      [
+       "Dados",
+       "Massa de teste sem a condição de que o cenário precisa"
+      ],
+      [
+       "Documentação",
+       "Especificação alterada, que gera nova versão e retrabalho"
+      ],
+      [
+       "Execução",
+       "O próprio QA executou o teste de forma errada"
+      ],
+      [
+       "Performance",
+       "Uma ação que demora demais ou estoura erro"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Ambiente ou integração?",
+     "text": "Na prática, o que importa é **quem vai corrigir**: ambiente fora do ar vai para a equipe de ambiente; contrato divergente vai para o desenvolvimento ou a especificação."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "E a IA?",
+     "text": "A IA aumentou a produtividade do QA: agentes que redigem o bug e o registram na ferramenta de gestão, que geram a suíte de casos a partir das histórias (o QA revisa e completa), que ajudam a montar evidências e dashboards. O tempo ganho vai para melhorias, como refinamentos melhores."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "CTFL 1.2.3 (p. 17 da v4.0.1; p. 16 da BSTQB v4.0): erro (*error*, equívoco) → defeito (*defect*, falta, bug) → falha (*failure*). O syllabus acrescenta a **causa raiz**, lembra que falhas também podem vir de condições do ambiente e que há defeitos em documentos, achados em revisões. Os campos de um bom relatório de defeito estão em 5.5 (p. 56–57 da v4.0.1; p. 50 da BSTQB v4.0). Correção emergencial em produção se relaciona ao **teste de manutenção** (2.3)."
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "title": "Classificação e ciclo de vida do bug",
+   "minutes": 15,
+   "summary": "Bugs são classificados por severidade, prioridade ou criticidade e percorrem um fluxo até o fechamento. O status final é do QA.",
+   "concepts": [
+    "severity-priority",
+    "defect-lifecycle",
+    "bug-closure"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Para facilitar a gestão, os bugs são classificados. Cada projeto usa **severidade**, **prioridade**, **criticidade** ou mais de uma ao mesmo tempo."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Uma escala comum",
+     "head": [
+      "Nível",
+      "Quando usar"
+     ],
+     "rows": [
+      [
+       "Crítico (showstopper)",
+       "Trava o fluxo inteiro ou o caminho crítico que o PO pediu para priorizar"
+      ],
+      [
+       "Alto",
+       "Impacta muitos cenários, mas alguns fluxos seguem"
+      ],
+      [
+       "Médio",
+       "Impacta alguns cenários; dá para seguir"
+      ],
+      [
+       "Baixo",
+       "Cenário muito específico; pode esperar"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Por que classificar",
+     "items": [
+      "Sem criticidade, o dev tende a corrigir na **ordem de abertura**, que nem sempre reflete o que mais trava o teste.",
+      "Alguns projetos têm **SLA** (acordo de nível de serviço) de tratamento, como crítico em horas e baixo em uma semana, e até multa se não cumprir.",
+      "Prioridade em **casos de teste** não é obrigatória; em bugs, quase toda ferramenta tem o campo."
+     ]
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Um fluxo típico de bug",
+     "items": [
+      {
+       "t": "Novo (New)",
+       "d": "O QA abre o bug."
+      },
+      {
+       "t": "Em análise",
+       "d": "Um dev ou uma triagem analisa."
+      },
+      {
+       "t": "Rejeitado",
+       "d": "Volta ao QA, que confirma o próprio engano e cancela, ou contesta com evidências."
+      },
+      {
+       "t": "Em resolução",
+       "d": "O dev corrige. Se depende de outra área, como uma especificação, o bug fica em espera (on hold)."
+      },
+      {
+       "t": "Reteste",
+       "d": "O QA testa a correção."
+      },
+      {
+       "t": "Fechado ou reaberto",
+       "d": "Passou: fecha. Não passou: reabre e volta ao fluxo."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Cancelado × fechado",
+     "left": {
+      "label": "Cancelado",
+      "items": [
+       "Erro do QA: teste, massa ou entendimento errado",
+       "Pesa negativamente nos indicadores do QA",
+       "Status final: não se reabre"
+      ]
+     },
+     "right": {
+      "label": "Fechado",
+      "items": [
+       "Houve correção: de código, especificação ou ambiente",
+       "O bug estava certo",
+       "Status final"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "QA abre, QA fecha",
+     "text": "O status final é do QA: quem abriu, ou outro QA, confirma o reteste ou o cancelamento. O dev não deveria cancelar ou fechar sozinho. Se o dev diz que não reproduz e você reproduz, façam juntos; se no reteste o problema realmente sumiu, feche."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "CTFL 5.5 (p. 56–57 da v4.0.1; p. 50 da BSTQB v4.0): o relatório de defeito traz **severidade** (grau de impacto) e **prioridade** (urgência da correção) como campos distintos, e status como aberto, adiado, duplicado, aguardando teste de confirmação, reaberto, fechado e rejeitado. O reteste é o **teste de confirmação** (2.2.3). Os nomes de status variam de ferramenta para ferramenta."
+    },
+    {
+     "type": "list",
+     "origin": "complemento",
+     "title": "Síntese da aula em oito frases",
+     "items": [
+      "Não funcional avalia *como* o sistema se comporta; performance, segurança e acessibilidade são exemplos.",
+      "Performance é a família: carga confere o previsto, estresse passa do limite para ver a ruptura e a recuperação.",
+      "Segurança e qualidade são do time inteiro; o QA cobre o funcional e chama especialistas quando preciso.",
+      "O exploratório não segue roteiro e procura o que os casos não previram; limpa-trilho e smoke test checam estabilidade.",
+      "Automação faz parte do trabalho do QA, mas nem tudo compensa automatizar.",
+      "No ágil, o QA participa desde os requisitos e colabora com PO e dev; cascata puro é raro.",
+      "Riscos orientam a prioridade e a extensão dos testes e são monitorados o tempo todo.",
+      "Erro gera defeito, que gera falha; o bug percorre um fluxo e o status final é do QA."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Próxima aula (10/12)",
+     "text": "Começa pelo quiz que ficou pendente, passa rapidamente por ferramentas de gestão de testes e defeitos e entra em **BDD** e **Gherkin**, com um desafio de escrita de cenários para entregar."
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "nf-testing",
+   "pt": "Teste não funcional",
+   "en": "Non-functional testing",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Avalia como o sistema se comporta (desempenho, segurança, usabilidade, entre outras características), e não o que ele faz.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30, e na BSTQB v4.0, p. 27; a v4.0.1 lista oito características (inclui safety); a BSTQB v4.0 lista sete",
+    "practice": "Para cada requisito, perguntar também “quão bem?”: em quanto tempo, para quantos usuários, com que segurança."
+   },
+   "taught": "Depois dos funcionais, a aula entrou nos não funcionais: performance, carga e estresse, segurança e acessibilidade.",
+   "pitfall": "Achar que não funcional é “menos importante” ou que só se testa no fim; defeito não funcional descoberto tarde pode inviabilizar a entrega.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "performance",
+   "pt": "Teste de performance",
+   "en": "Performance testing",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Verifica se o sistema cumpre requisitos de capacidade, tempo de resposta, processamento e consumo de recursos. É a família que inclui carga e estresse.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30, e na BSTQB v4.0, p. 27; CTFL fala em “eficiência de desempenho”; detalhes ficam no syllabus de Performance Testing",
+    "practice": "Escrever um critério de aceite mensurável: “a consulta retorna em até 3 segundos com 200 usuários simultâneos”."
+   },
+   "taught": "Um teste simples de performance mede, por exemplo, se uma venda é concluída em até dois minutos. Carga e estresse são tipos de teste de performance.",
+   "pitfall": "Tratar performance, carga e estresse como três coisas sem relação.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "load",
+   "pt": "Teste de carga",
+   "en": "Load testing",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Aplica a carga prevista nos requisitos (por exemplo, número de usuários simultâneos) e observa se o sistema atende: comportamento, tempo de resposta, quedas.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30, e na BSTQB v4.0, p. 27; o termo aparece no Glossário ISTQB, não no corpo do CTFL",
+    "practice": "Montar o cenário com o volume do requisito, medir tempos e comparar com o critério de aceite."
+   },
+   "taught": "Se o sistema foi especificado para 5 mil acessos simultâneos, o teste de carga verifica o comportamento com esses 5 mil.",
+   "pitfall": "Confundir carga com estresse: carga fica no volume prometido; estresse passa dele.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "stress",
+   "pt": "Teste de estresse",
+   "en": "Stress testing",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Leva o sistema além do limite previsto para descobrir onde ele quebra, como se comporta no pico e quanto tempo leva para se recuperar.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30, e na BSTQB v4.0, p. 27; o termo aparece no Glossário ISTQB, não no corpo do CTFL",
+    "practice": "Aumentar a carga em degraus até a ruptura, registrar o ponto de quebra e cronometrar a recuperação."
+   },
+   "taught": "Exemplo de pico: uma promoção ou divulgação que leva a média de mil usuários para muito além de 5 mil. Interessa ver até onde aguenta e o plano de recuperação.",
+   "pitfall": "Achar que o estresse “falhou” porque o sistema caiu: derrubar o sistema faz parte do objetivo.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "security",
+   "pt": "Teste de segurança",
+   "en": "Security testing",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Procura vulnerabilidades que permitam acesso indevido, vazamento ou uso malicioso, do código à rede.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2",
+     "5.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2",
+     "FL-5.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30 e 52, e na BSTQB v4.0, p. 27 e 46",
+    "practice": "Incluir critérios de segurança nas histórias: dado sensível mascarado, sessão que expira, permissão por perfil."
+   },
+   "taught": "O QA pega problemas grosseiros no teste funcional (máscaras, boas práticas como critério de aceite); vulnerabilidades específicas exigem ferramentas e especialistas. Segurança é responsabilidade do time.",
+   "pitfall": "Achar que segurança é só do QA, ou só do time de segurança. Começa nos requisitos e envolve todos.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "pentest",
+   "pt": "Pentest (teste de invasão)",
+   "en": "Penetration testing",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Tentativa controlada de invadir o sistema, feita por especialista, para revelar vulnerabilidades exploráveis.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "indireta",
+    "reference_status": "não detalhado no CTFL; ligado à característica segurança (2.2.2); há syllabus ISTQB de Security Testing",
+    "practice": "Saber quando escalar: se o requisito pede teste de invasão, é trabalho de time especializado e precisa estar no escopo."
+   },
+   "taught": "Exige máquinas, ferramentas e ambientes próprios; é pouco comum fora de projetos específicos de segurança.",
+   "pitfall": "Confundir pentest com varredura automática de vulnerabilidades.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "accessibility",
+   "pt": "Teste de acessibilidade",
+   "en": "Accessibility testing",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Avalia se pessoas com restrições permanentes, temporárias ou situacionais conseguem usar o sistema. Ligado à usabilidade.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30, e na BSTQB v4.0, p. 27; acessibilidade se relaciona à usabilidade (interaction capability na v4.0.1)",
+    "practice": "Testar a tela com alto contraste, fonte ampliada e navegação só por teclado."
+   },
+   "taught": "Restrição permanente (deficiência), temporária (dedo quebrado) e situacional (segurando uma criança). O QA costuma validar alto contraste e tamanho da fonte.",
+   "pitfall": "Achar que acessibilidade é opcional ou só “visual”; também envolve teclado, leitor de tela, som e legendas.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "unit",
+   "pt": "Teste unitário",
+   "en": "Unit testing",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Valida a menor parte do sistema, normalmente uma função ou método, comparando entradas e saídas. Feito pelo desenvolvedor, com acesso ao código.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 28, e na BSTQB v4.0, p. 26; no CTFL o nível se chama teste de componente",
+    "practice": "Ler um teste unitário e identificar a entrada, a saída esperada e a unidade testada."
+   },
+   "taught": "Revisado nesta aula: menor parte do código, caixa branca, feito pelo dev.",
+   "pitfall": "Achar que o unitário garante a integração entre componentes.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "integration",
+   "pt": "Teste de integração",
+   "en": "Integration testing",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Verifica se unidades já testadas funcionam juntas: comunicação com banco de dados, APIs e outros sistemas.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 28, e na BSTQB v4.0, p. 26; o CTFL separa integração de componentes e integração de sistemas",
+    "practice": "Testar o fluxo em que o sistema chama uma API externa e trata a resposta e o erro."
+   },
+   "taught": "Revisado nesta aula: sair da “classezinha” e testar a conversa com banco, API e outros sistemas.",
+   "pitfall": "Achar que basta cada parte funcionar sozinha.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "exploratory",
+   "pt": "Teste exploratório",
+   "en": "Exploratory testing",
+   "guide_section": "techniques",
+   "ctfl_candidate": "4.4.2",
+   "editorial_explanation": "O testador projeta, executa e avalia os testes ao mesmo tempo, aprendendo sobre o sistema e procurando o que os casos de teste não previram.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.4.2"
+    ],
+    "learning_objectives": [
+     "FL-4.4.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 44, e na BSTQB v4.0, p. 39; o CTFL descreve a forma baseada em sessão, com test charter",
+    "practice": "Fazer uma sessão de 30 minutos com um objetivo escrito e anotar descobertas e dúvidas."
+   },
+   "taught": "Sem requisito formal: explorar como um cliente imprevisível. Útil sem requisitos, com pouco tempo, em sistema instável, em projeto novo ou na chegada a um projeto.",
+   "pitfall": "Achar que exploratório é “testar de qualquer jeito”. Ele pode ser estruturado em sessões com objetivo e tempo definidos.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "limpa-trilho",
+   "pt": "Limpa-trilho",
+   "en": "Initial stability check (project jargon)",
+   "guide_section": "techniques",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Jargão de projeto para a verificação rápida de que uma entrega, mesmo parcial, está minimamente estável antes dos testes planejados.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "sem correspondência direta no CTFL; termo de mercado (parecido com uma verificação de critério de entrada, CTFL 5.1.3)",
+    "practice": "Antes de começar uma rodada de testes, checar em minutos se o ambiente e a entrega permitem testar."
+   },
+   "taught": "Exemplos: o login funciona, a tela não foge do protótipo, a massa de teste é reconhecida. Bugs de limpa-trilho podem ser separados dos bugs dos cenários.",
+   "pitfall": "Usar o termo fora do projeto como se fosse padrão do mercado ou do ISTQB.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "smoke",
+   "pt": "Smoke test (teste de fumaça)",
+   "en": "Smoke testing",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "5.1.3",
+   "editorial_explanation": "Sequência curta de testes para garantir que o que foi implantado não quebrou o que já existia.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.1.3",
+     "5.1.7"
+    ],
+    "learning_objectives": [
+     "FL-5.1.3",
+     "FL-5.1.7"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 49 e 51; aparece como exemplo de critério de entrada e no quadrante Q4",
+    "practice": "Montar uma lista de 5 a 10 verificações críticas para rodar logo após cada implantação."
+   },
+   "taught": "Usado sobretudo em subidas para produção; não é para decidir se vale investir num módulo, e sim para ver se nada quebrou.",
+   "pitfall": "Confundir smoke test com regressão completa.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "kt",
+   "pt": "Passagem de conhecimento (KT)",
+   "en": "Knowledge Transfer",
+   "guide_section": "management",
+   "ctfl_candidate": "5.2.2",
+   "editorial_explanation": "Sessão em que quem conhece o sistema explica como ele funciona para quem está chegando ao projeto.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.2.2"
+    ],
+    "learning_objectives": [
+     "FL-5.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "termo de mercado; falta de pessoal e problemas de comunicação são riscos de projeto (CTFL 5.2.2, p. 52)",
+    "practice": "Depois de um KT, percorrer o fluxo principal sozinho e listar as dúvidas."
+   },
+   "taught": "Quem chega a um projeto recebe KT e depois explora o sistema; a documentação precisa acompanhar cada evolução.",
+   "pitfall": "Concentrar o conhecimento numa pessoa só, que vira risco para o projeto.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "bug-metrics",
+   "pt": "Métricas de bugs sem meta",
+   "en": "Defect metrics",
+   "guide_section": "management",
+   "ctfl_candidate": "5.3.1",
+   "editorial_explanation": "Acompanhar quantos bugs cada time abre serve para entender causas, não para cobrar quantidade.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.3.1"
+    ],
+    "learning_objectives": [
+     "FL-5.3.1"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 54; métricas de defeito aparecem entre as métricas de teste",
+    "practice": "Ao ver um pico de bugs, agrupar por causa (requisito, código, ambiente, dados) antes de concluir algo."
+   },
+   "taught": "Não existe meta de bugs. Muitos bugs num time levam o líder a investigar a causa, como um requisito mal escrito.",
+   "pitfall": "Achar que bom QA é o que abre mais bugs.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "automation-role",
+   "pt": "Automação no dia a dia do QA",
+   "en": "Test automation",
+   "guide_section": "automation",
+   "ctfl_candidate": "6.2",
+   "editorial_explanation": "Automação deixou de ser diferencial e faz parte do trabalho do QA, mesmo em projeto manual.",
+   "istqb": {
+    "ctfl_sections": [
+     "6.2"
+    ],
+    "learning_objectives": [
+     "FL-6.2.1"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 58–59, e na BSTQB v4.0, p. 52–53",
+    "practice": "Listar tarefas repetitivas da sua semana e escolher uma para automatizar."
+   },
+   "taught": "Oportunidades: regressivo, criação de massa de teste, status diário. Uma estratégia citada é o QA que testou automatizar na sprint seguinte.",
+   "pitfall": "Esperar o cliente contratar automação para começar a enxergar oportunidades.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "automation-limits",
+   "pt": "Limites da automação",
+   "en": "Automation constraints",
+   "guide_section": "automation",
+   "ctfl_candidate": "6.2",
+   "editorial_explanation": "Nem todo teste compensa automatizar: dependências humanas, ambiente instável e escopo influenciam.",
+   "istqb": {
+    "ctfl_sections": [
+     "6.2"
+    ],
+    "learning_objectives": [
+     "FL-6.2.1"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 58–59, e na BSTQB v4.0, p. 52–53; o CTFL lista riscos da automação, como expectativas irreais e manutenção",
+    "practice": "Antes de automatizar, perguntar: o teste roda sem intervenção humana? O ambiente é estável? Vai ser repetido muitas vezes?"
+   },
+   "taught": "Exemplos: rotina que depende de ação manual de um parceiro, ambiente que não aguenta a execução, ambiente de desenvolvimento mudando o tempo todo.",
+   "pitfall": "Automatizar algo que sempre vai travar numa etapa manual.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "uat",
+   "pt": "Teste de aceitação do usuário (UAT)",
+   "en": "User Acceptance Testing",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "O cliente ou usuário confirma que o que pediu foi entregue e dá o aceite para subir em produção.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 28–29, e na BSTQB v4.0, p. 26",
+    "practice": "Separar, num plano, o que é teste integrado do QA e o que é aceitação do usuário."
+   },
+   "taught": "No quiz, aceitação foi a resposta para “valida os critérios do usuário”. Também chamado de homologação; pode ser uma revisão com o PO.",
+   "pitfall": "Classificar aceitação como tipo de teste não funcional; no CTFL, aceitação é nível de teste.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "waterfall",
+   "pt": "Modelo cascata",
+   "en": "Waterfall model",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.1.1",
+   "editorial_explanation": "Ciclo de vida sequencial: cada fase começa só quando a anterior termina. Também chamado de clássico ou tradicional.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.1.1"
+    ],
+    "learning_objectives": [
+     "FL-2.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 25, e na BSTQB v4.0, p. 23; o CTFL fala em modelos sequenciais",
+    "practice": "Explicar por que o cliente só vê o sistema no fim e que risco isso traz."
+   },
+   "taught": "Indicado com requisitos bem compreendidos e estáveis, como ajustes em sistema existente ou mudança exigida por lei. Hoje quase sempre se mistura com práticas ágeis.",
+   "pitfall": "Achar que no cascata não há teste até o fim; o teste estático (revisões) pode começar cedo.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "v-model",
+   "pt": "Modelo V",
+   "en": "V-model",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.1.1",
+   "editorial_explanation": "Modelo sequencial em que cada fase de desenvolvimento tem um nível de teste correspondente, planejado desde o início.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.1.1"
+    ],
+    "learning_objectives": [
+     "FL-2.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 25, e na BSTQB v4.0, p. 23; o CTFL cita o modelo V como exemplo de modelo sequencial na seção 2.1",
+    "practice": "Desenhar o V ligando requisitos, desenho e código aos níveis de aceitação, sistema/integração e componente."
+   },
+   "taught": "Só citado como parte da família do cascata.",
+   "pitfall": "Achar que no modelo V o teste é planejado só no fim.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "agile",
+   "pt": "Desenvolvimento ágil",
+   "en": "Agile development",
+   "guide_section": "agile",
+   "ctfl_candidate": "2.1.1",
+   "editorial_explanation": "Entregas pequenas e frequentes, prazos curtos, resposta rápida a mudanças, colaboração constante e equipes auto-organizadas.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.1.1"
+    ],
+    "learning_objectives": [
+     "FL-2.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 25, e na BSTQB v4.0, p. 23",
+    "practice": "Comparar o que o cliente vê na sprint 2 de um projeto ágil e no mês 2 de um projeto cascata."
+   },
+   "taught": "O cliente vê protótipos e partes do sistema durante o projeto, em vez de esperar até o fim.",
+   "pitfall": "Achar que ágil dispensa documentação ou planejamento.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "self-org",
+   "pt": "Equipe auto-organizada",
+   "en": "Self-organizing team",
+   "guide_section": "agile",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O time define como fazer o trabalho: participa da daily, estima, pontua e move as próprias tarefas.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "conceito do ágil; o CTFL trata o contexto ágil em 2.1 e 1.5.2",
+    "practice": "Na daily, falar o que fez, o que vai fazer e o que está impedindo, incluindo bugs bloqueantes."
+   },
+   "taught": "No cascata, cada um ficava na sua caixinha; na equipe auto-organizada, todos sabem o que cada um está fazendo.",
+   "pitfall": "Achar que auto-organizada significa sem liderança.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "backlog-po",
+   "pt": "Backlog e priorização pelo PO",
+   "en": "Product backlog and Product Owner",
+   "guide_section": "agile",
+   "ctfl_candidate": "5.1.2",
+   "editorial_explanation": "O PO reúne pedidos de clientes e usuários no backlog e, com a área de negócio, decide a prioridade. Do backlog saem as histórias.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.1.2"
+    ],
+    "learning_objectives": [
+     "FL-5.1.2"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 48, e na BSTQB v4.0, p. 43; o CTFL trata a contribuição do testador no planejamento de iteração e release",
+    "practice": "Ao ler uma história nova, perguntar ao PO o valor dela para o usuário e o que acontece se atrasar."
+   },
+   "taught": "Quem prioriza as entregas é o PO junto com a área usuária; a consultoria contribui com a visão técnica.",
+   "pitfall": "Achar que o time de desenvolvimento decide sozinho a ordem das entregas.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "agile-testing",
+   "pt": "Testes ágeis",
+   "en": "Agile testing",
+   "guide_section": "agile",
+   "ctfl_candidate": "2.1.1",
+   "editorial_explanation": "Teste como processo contínuo, integrado ao desenvolvimento, que acompanha cada entrega e busca as expectativas do cliente.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.1.1",
+     "2.1.5"
+    ],
+    "learning_objectives": [
+     "FL-2.1.1",
+     "FL-2.1.5"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 25 e 27, e na BSTQB v4.0, p. 23",
+    "practice": "Planejar o teste de uma história no refinamento, não depois que o código chega."
+   },
+   "taught": "Dev e QA integrados; cai o tabu de que o dev influenciar o QA é ruim.",
+   "pitfall": "Deixar o teste para o fim da sprint.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "whole-team",
+   "pt": "Abordagem de equipe completa",
+   "en": "Whole team approach",
+   "guide_section": "agile",
+   "ctfl_candidate": "1.5.2",
+   "editorial_explanation": "Todos no time são responsáveis pela qualidade e podem fazer qualquer tarefa para a qual tenham conhecimento.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.5.2"
+    ],
+    "learning_objectives": [
+     "FL-1.5.2"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 22, e na BSTQB v4.0, p. 20; a BSTQB traduz como “abordagem de equipe completa”",
+    "practice": "Num refinamento, propor critérios de aceite testáveis junto com o PO e o dev."
+   },
+   "taught": "Sem departamentos: o QA é o evangelizador da qualidade e defende, por exemplo, testar primeiro o cenário crítico.",
+   "pitfall": "Concluir que, se a qualidade é de todos, o QA perde importância.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "qa-skills",
+   "pt": "Habilidades do QA",
+   "en": "Tester skills",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.5.1",
+   "editorial_explanation": "Comunicação, pensamento crítico e cético, colaboração, organização, resposta rápida a mudanças e relato preciso de resultados.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.5.1"
+    ],
+    "learning_objectives": [
+     "FL-1.5.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 21–22, e na BSTQB v4.0, p. 19",
+    "practice": "Reescrever um relato de bug de forma construtiva, focada no comportamento e não na pessoa."
+   },
+   "taught": "A aula listou oito habilidades, do “positivo e orientado a resolver problemas” ao “avaliar e relatar com precisão”.",
+   "pitfall": "Achar que só conhecimento técnico basta.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "tester-vs-qa",
+   "pt": "Do testador ao QA",
+   "en": "From tester to QA mindset",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.2.2",
+   "editorial_explanation": "O testador executa o planejado; o QA pensa em garantir a qualidade da entrega como um todo.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.2.2"
+    ],
+    "learning_objectives": [
+     "FL-1.2.2"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "indireta",
+    "reference_status": "o CTFL distingue teste (orientado ao produto) de garantia da qualidade (orientada ao processo) em 1.2.2",
+    "practice": "Ao terminar um caderno de testes, anotar um risco que ninguém pediu para testar."
+   },
+   "taught": "É natural começar como testador, recebendo um caderno de testes. A chave vira quando você passa a pensar na qualidade geral do sistema.",
+   "pitfall": "Tratar o início como “testador” como defeito, e não como etapa.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "qa-po-dev",
+   "pt": "Colaboração do QA com PO e dev",
+   "en": "QA, PO and developer collaboration",
+   "guide_section": "agile",
+   "ctfl_candidate": "4.5.1",
+   "editorial_explanation": "Papéis diferentes, objetivo comum: com o PO, requisitos, critérios de aceite e cenários BDD; com o dev, cultura de teste e causa raiz.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.1",
+     "1.5.2"
+    ],
+    "learning_objectives": [
+     "FL-4.5.1",
+     "FL-1.5.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 45 e 22, e na BSTQB v4.0, p. 40 e 20; na comunidade, a conversa entre os três papéis é chamada de Three Amigos",
+    "practice": "Levar ao refinamento uma pergunta de efeito colateral: “se mudar isso, o que mais é afetado?”."
+   },
+   "taught": "PO, desenvolvedores e testers com pontos de vista diferentes colaboram melhor. O QA ajuda o dev a descobrir a causa raiz de um problema.",
+   "pitfall": "Ver o PO e o dev como “o outro lado”.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "quality-risk",
+   "pt": "Risco de qualidade",
+   "en": "Quality risk",
+   "guide_section": "management",
+   "ctfl_candidate": "5.2.1",
+   "editorial_explanation": "Situação que pode comprometer a qualidade da entrega. Pode vir do produto, do processo, da equipe, das ferramentas ou do cliente.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.2.1"
+    ],
+    "learning_objectives": [
+     "FL-5.2.1"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 52, e na BSTQB v4.0, p. 46; nível de risco = probabilidade e impacto",
+    "practice": "Para um risco, estimar probabilidade e impacto (baixo, médio, alto) e decidir o que testar primeiro."
+   },
+   "taught": "Os riscos são compartilhados com o projeto inteiro e monitorados o tempo todo; a magnitude indica a tendência de virar problema.",
+   "pitfall": "Tratar risco como problema que já aconteceu.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "product-project-risk",
+   "pt": "Risco de produto × risco de projeto",
+   "en": "Product risk vs. project risk",
+   "guide_section": "management",
+   "ctfl_candidate": "5.2.2",
+   "editorial_explanation": "Risco de produto diz respeito ao que será entregue (requisitos, performance); risco de projeto, à condução (pessoas, prazos, cliente, infraestrutura).",
+   "istqb": {
+    "ctfl_sections": [
+     "5.2.2"
+    ],
+    "learning_objectives": [
+     "FL-5.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 52, e na BSTQB v4.0, p. 46",
+    "practice": "Classificar uma lista de riscos em produto ou projeto e justificar cada um."
+   },
+   "taught": "Dúvida da turma: produto é o que será entregue; projeto é a gestão do todo, como férias, ausências e cliente que não participa.",
+   "pitfall": "Classificar prazo curto ou ferramenta ruim como risco de produto; no CTFL são riscos de projeto.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "risk-prioritization",
+   "pt": "Priorização baseada em risco",
+   "en": "Risk-based prioritization",
+   "guide_section": "management",
+   "ctfl_candidate": "5.2.3",
+   "editorial_explanation": "Os cenários são escolhidos e ordenados pelo valor para o cliente e pelo risco; a análise de riscos define a extensão dos testes.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.2.3",
+     "5.1.5"
+    ],
+    "learning_objectives": [
+     "FL-5.2.3",
+     "FL-5.1.5"
+    ],
+    "k_levels": [
+     "K2",
+     "K3"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 52–53 e 50, e na BSTQB v4.0, p. 47 e 45",
+    "practice": "Dado um prazo menor que o estimado, reordenar os cenários e dizer o que fica de fora e por quê."
+   },
+   "taught": "Com tempo curto, começar pelos cenários mais críticos e pelos que historicamente dão mais problema.",
+   "pitfall": "Testar na ordem em que os casos foram escritos.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "testing-manifesto",
+   "pt": "Manifesto de testes",
+   "en": "Testing Manifesto",
+   "guide_section": "agile",
+   "ctfl_candidate": "1.5.2",
+   "editorial_explanation": "Cinco preferências da mentalidade ágil de qualidade: testar sempre, prevenir, entender, construir o melhor sistema e qualidade do time.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.5.2",
+     "2.1.5"
+    ],
+    "learning_objectives": [
+     "FL-1.5.2",
+     "FL-2.1.5"
+    ],
+    "k_levels": [
+     "K1",
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "não está no CTFL; dialoga com equipe completa (1.5.2) e shift left (2.1.5)",
+    "practice": "Escolher uma das cinco preferências e descrever uma atitude concreta que a aplica."
+   },
+   "taught": "Apresentado como resumo do que se espera do QA no ágil.",
+   "pitfall": "Ler “prevenir mais do que encontrar” como “não procurar bugs”.",
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "test-process",
+   "pt": "Fases do gerenciamento de testes",
+   "en": "Test process",
+   "guide_section": "management",
+   "ctfl_candidate": "1.4.1",
+   "editorial_explanation": "Planejamento, preparação, especificação, execução e entrega, cada uma com responsáveis definidos e repetidas a cada sprint no ágil.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.1"
+    ],
+    "learning_objectives": [
+     "FL-1.4.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 18–19, e na BSTQB v4.0, p. 17; o CTFL usa sete grupos de atividades com nomes diferentes",
+    "practice": "Mapear as fases da aula para as atividades do CTFL (análise, modelagem, implementação etc.)."
+   },
+   "taught": "A estimativa e a execução são da equipe de teste; a configuração do ambiente costuma ser de dev e equipe de ambiente; relatórios costumam ser do QA.",
+   "pitfall": "Achar que configurar o ambiente é sempre tarefa do QA.",
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "error-defect-failure",
+   "pt": "Erro, defeito e falha",
+   "en": "Error, defect and failure",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.2.3",
+   "editorial_explanation": "Uma pessoa comete um erro, que gera um defeito no produto; quando o defeito é executado, pode causar uma falha.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.2.3"
+    ],
+    "learning_objectives": [
+     "FL-1.2.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 17, e na BSTQB v4.0, p. 16; o CTFL acrescenta causa raiz",
+    "practice": "Num relato de bug, identificar qual foi o erro humano provável, onde está o defeito e como a falha apareceu."
+   },
+   "taught": "Exemplo: o requisito pedia B, o dev entendeu A (erro), construiu A (defeito) e o teste falhou (falha). No dia a dia, tudo vira “bug”.",
+   "pitfall": "Achar que todo defeito sempre causa falha, ou que toda falha vem de defeito no código.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "evidence-logs",
+   "pt": "Evidências e logs no bug",
+   "en": "Defect report evidence",
+   "guide_section": "bugs",
+   "ctfl_candidate": "5.5",
+   "editorial_explanation": "Um bug bem aberto traz passo a passo, passo que falhou, print com data e hora, log do horário e, se possível, a requisição que falhou.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 56–57, e na BSTQB v4.0, p. 50",
+    "practice": "Abrir um bug com título, ambiente, passos, esperado × obtido, evidência e log."
+   },
+   "taught": "Sem log, o dev pode não reproduzir. O print inteiro com data e hora ajuda a achar o log.",
+   "pitfall": "Abrir bug só com um print do erro.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "prod-bug",
+   "pt": "Bug em produção e correção emergencial",
+   "en": "Production defect and hotfix",
+   "guide_section": "bugs",
+   "ctfl_candidate": "2.3",
+   "editorial_explanation": "Defeito encontrado em produção passa por análise de impacto; se crítico, entra numa mudança emergencial; se não, numa janela programada.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.3"
+    ],
+    "learning_objectives": [
+     "FL-2.3.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "relaciona-se ao teste de manutenção (CTFL 2.3); análise de impacto é citada no syllabus",
+    "practice": "Dado um bug em produção, decidir entre correção emergencial e janela programada, justificando pelo impacto."
+   },
+   "taught": "Bugs que envolvem dinheiro ou segurança mobilizam dev, QA e gestão; o teste foca no problema, muitas vezes sem regressão completa.",
+   "pitfall": "Achar que todo bug em produção exige parar o sistema na hora.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "defect-types",
+   "pt": "Tipos de defeito por origem",
+   "en": "Defect categories",
+   "guide_section": "bugs",
+   "ctfl_candidate": "5.5",
+   "editorial_explanation": "Defeitos podem vir de ambiente, integração, código, configuração, dados, documentação, execução do teste ou performance.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "o CTFL fala em classificar defeitos (5.5) sem fixar categorias",
+    "practice": "Classificar cinco bugs pela origem e indicar a equipe que deve tratar cada um."
+   },
+   "taught": "Na prática, a origem importa porque define quem vai corrigir.",
+   "pitfall": "Achar que todo bug é erro de código.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "ai-qa",
+   "pt": "IA no trabalho do QA",
+   "en": "AI-assisted testing",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Ferramentas de IA aceleram a escrita de bugs, a geração de suítes a partir de histórias, evidências e dashboards; o QA revisa o resultado.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0; o ISTQB tem syllabus próprio de teste com IA",
+    "practice": "Pedir a uma IA casos de teste para uma história e listar o que ela esqueceu."
+   },
+   "taught": "A IA aumentou a produtividade; o tempo ganho vai para melhorias. O perfil do QA evoluiu e o estudo é contínuo.",
+   "pitfall": "Aceitar sem revisão o que a IA gerou.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "severity-priority",
+   "pt": "Severidade, prioridade e criticidade",
+   "en": "Severity and priority",
+   "guide_section": "bugs",
+   "ctfl_candidate": "5.5",
+   "editorial_explanation": "Classificações que ajudam a decidir o que corrigir primeiro. Severidade é o impacto; prioridade é a urgência; criticidade é o nome usado em muitos projetos.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 57, e na BSTQB v4.0, p. 50",
+    "practice": "Dar severidade e prioridade a três bugs e explicar um caso em que as duas divergem."
+   },
+   "taught": "Escala comum: crítico (showstopper), alto, médio e baixo. Alguns projetos têm SLA e multa.",
+   "pitfall": "Usar severidade e prioridade como sinônimos quando o projeto as separa.",
+   "section": "s14",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "defect-lifecycle",
+   "pt": "Ciclo de vida do bug",
+   "en": "Defect lifecycle",
+   "guide_section": "bugs",
+   "ctfl_candidate": "5.5",
+   "editorial_explanation": "Fluxo de status de um bug: novo, em análise, rejeitado ou em resolução, em espera, reteste e fechado ou reaberto.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.5",
+     "2.2.3"
+    ],
+    "learning_objectives": [
+     "FL-5.5.1",
+     "FL-2.2.3"
+    ],
+    "k_levels": [
+     "K3",
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 56–57 e 30, e na BSTQB v4.0, p. 50",
+    "practice": "Desenhar o fluxo de status da ferramenta do seu projeto e marcar quem move cada etapa."
+   },
+   "taught": "Os nomes mudam por ferramenta, mas a lógica se mantém.",
+   "pitfall": "Fechar o bug sem reteste.",
+   "section": "s14",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "bug-closure",
+   "pt": "Cancelado × fechado (QA abre, QA fecha)",
+   "en": "Defect closure ownership",
+   "guide_section": "bugs",
+   "ctfl_candidate": "5.5",
+   "editorial_explanation": "Cancelado indica erro do QA; fechado indica que houve correção. O status final cabe ao QA.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "o CTFL lista os status (5.5, p. 57), sem atribuir dono; a regra é prática de projeto",
+    "practice": "Diante de um “não reproduzível”, reexecutar, anexar log e propor uma sessão conjunta."
+   },
+   "taught": "Bug cancelado pesa nos indicadores do QA; por isso o QA confere antes de aceitar. Se o dev não reproduz e o QA sim, fazem juntos.",
+   "pitfall": "Deixar o dev cancelar o bug sem conferir.",
+   "section": "s14",
+   "origin": "aula",
+   "difficulty": 2
+  }
+ ],
+ "questions": [
+  {
+   "id": "a02-q01",
+   "concept_id": "performance",
+   "question": "Qual a diferença entre teste de performance e testes de carga e estresse?",
+   "answer": "Performance é a família: verifica capacidade, tempo de resposta, processamento e consumo de recursos. Carga e estresse são tipos de teste de performance. Carga aplica o volume previsto nos requisitos; estresse passa desse volume para ver onde o sistema quebra e como se recupera.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q02",
+   "concept_id": "stress",
+   "question": "Dê um exemplo de situação que pede teste de estresse.",
+   "answer": "Uma promoção ou divulgação que pode levar a média de mil usuários simultâneos para muito além do limite de 5 mil. O teste mostra até onde o sistema aguenta, como se comporta no pico e quanto tempo leva para voltar ao normal.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q03",
+   "concept_id": "load",
+   "question": "Se o teste mostrou que o sistema aguenta 1.500 usuários simultâneos, é isso que se promete ao cliente?",
+   "answer": "A especificação define um mínimo garantido, muitas vezes ligado à infraestrutura contratada. O sistema pode aguentar mais. O teste de carga confirma o mínimo prometido; o de estresse mostra até onde vai.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q04",
+   "concept_id": "performance",
+   "question": "Por que nem todo projeto faz teste de performance?",
+   "answer": "Porque exige ambiente controlado e estável, parecido com produção (uma pré-produção, em horário combinado), ferramentas específicas e, muitas vezes, times especializados. O ambiente de QA comum costuma não aguentar nem representar a produção.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q05",
+   "concept_id": "security",
+   "question": "Até onde vai a responsabilidade do QA nos testes de segurança?",
+   "answer": "A qualidade, segurança incluída, é do time inteiro e começa nos requisitos. O QA foca no funcional e pega problemas grosseiros, inclusive com critérios de aceite de segurança. Testes de vulnerabilidade específicos, como pentest, ficam com especialistas e ambientes próprios.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q06",
+   "concept_id": "security",
+   "question": "Se o QA percebe que algo funciona, mas parece inseguro, para quem leva?",
+   "answer": "Depende do projeto. Pode ir para a equipe de desenvolvimento, para a área de segurança do cliente (que muitas vezes já monitora o código) ou para um time especializado. O importante é não guardar a dúvida.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q07",
+   "concept_id": "pentest",
+   "question": "O que é pentest e por que é pouco comum nos projetos?",
+   "answer": "É o teste de invasão: um especialista tenta de fato invadir o sistema para achar vulnerabilidades exploráveis. Exige máquinas, ferramentas e ambientes próprios e precisa estar no escopo contratado, por isso aparece mais em projetos específicos de segurança.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q08",
+   "concept_id": "nf-testing",
+   "question": "Existe um padrão para executar testes não funcionais?",
+   "answer": "Cada tipo tem exigências próprias de ferramenta, ambiente e equipamento. O que vale para todos: alinhar a expectativa, garantir o ambiente adequado e expor as limitações. A maioria dos projetos gira em torno de testes funcionais, integrados, de aceitação e regressão.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q09",
+   "concept_id": "accessibility",
+   "question": "Quais são os três tipos de restrição considerados em acessibilidade?",
+   "answer": "Permanente (uma deficiência física, visual ou auditiva), temporária (um dedo quebrado) e situacional (usar o aplicativo segurando uma criança).",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q10",
+   "concept_id": "accessibility",
+   "question": "Quem decide se um sistema terá acessibilidade?",
+   "answer": "Depende: pode ser exigência do cliente, norma interna ou decisão de produto, e as empresas estão cada vez mais atentas. Há também a Lei Brasileira de Inclusão, que trata de acessibilidade em sites de empresas e órgãos públicos. Quando é requisito, vira critério de aceite.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q11",
+   "concept_id": "unit",
+   "question": "Por que o teste unitário não garante a integração?",
+   "answer": "Porque ele valida cada unidade isolada. Duas unidades podem funcionar sozinhas e falhar ao conversar (formato de dado diferente, chamada errada). Quem verifica essa conversa é o teste de integração.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q12",
+   "concept_id": "exploratory",
+   "question": "O teste exploratório testa os requisitos?",
+   "answer": "Não diretamente. Ele não parte de um requisito formal: o testador explora o sistema para achar o que os casos de teste não previram, inclusive problemas legados. Pode até estar perto de uma funcionalidade nova, mas o foco é a lacuna.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q13",
+   "concept_id": "exploratory",
+   "question": "Como medir a cobertura de testes exploratórios sem engessar o testador?",
+   "answer": "Não é tão controlável quanto um escopo com casos definidos. Ajuda separar os bugs do exploratório (ou do limpa-trilho) dos bugs dos cenários planejados e, se preciso, usar um caderno ou sessões com objetivo e tempo definidos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q14",
+   "concept_id": "limpa-trilho",
+   "question": "O que é limpa-trilho?",
+   "answer": "Jargão de projeto para a verificação rápida de que uma entrega, mesmo parcial, está minimamente estável: o login funciona, a tela não foge do protótipo, a massa é reconhecida. Abre caminho para os testes planejados.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q15",
+   "concept_id": "smoke",
+   "question": "O smoke test serve para decidir se vale investir em um módulo?",
+   "answer": "Não. Serve para garantir rapidamente que o que foi implantado não quebrou o que já existia. É usado sobretudo em subidas para produção.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q16",
+   "concept_id": "exploratory",
+   "question": "Em que momentos do ciclo cabe um teste exploratório?",
+   "answer": "Em vários: no início de um projeto ou de uma entrega instável, durante o refinamento (para achar algo já quebrado na área que vai mudar), na chegada de um QA novo e até em torno de uma subida para produção, junto do smoke test.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q17",
+   "concept_id": "kt",
+   "question": "O que é KT e por que a documentação precisa ser atualizada?",
+   "answer": "KT é a passagem de conhecimento: alguém que conhece o sistema explica como ele funciona para quem chega. Como o sistema evolui a cada entrega, a documentação fica obsoleta se não acompanhar.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q18",
+   "concept_id": "bug-metrics",
+   "question": "Existe meta de quantidade de bugs para o QA?",
+   "answer": "Não. A qualidade vem primeiro: se não funciona como a história descreve, é bug. Líderes acompanham quantos bugs cada time abre para entender a causa, não para cobrar quantidade.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q19",
+   "concept_id": "exploratory",
+   "question": "Dá para dizer que o exploratório é feito “no feeling”?",
+   "answer": "Em parte. Sem conhecer nada do sistema, é bem livre. Com experiência num tipo de sistema, o QA aprende onde os problemas costumam aparecer e vai direto a eles.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q20",
+   "concept_id": "automation-role",
+   "question": "Os testes são mais manuais ou automatizados?",
+   "answer": "Não dá para cravar. Mas automação deixou de ser diferencial: faz parte do trabalho do QA. Mesmo em projeto manual dá para automatizar regressivos, criação de massa ou relatórios de status.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q21",
+   "concept_id": "automation-limits",
+   "question": "Existe teste que não pode ser automatizado?",
+   "answer": "Depende do projeto. Se uma etapa depende de ação humana do outro lado, ou se o ambiente não suporta a execução (ou muda o tempo todo), a automação não compensa até que essas condições mudem.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q22",
+   "concept_id": "automation-role",
+   "question": "Num projeto, existe um time de automação separado do manual?",
+   "answer": "Em alguns sim, em outros não. Um modelo citado propõe que o QA que testou na sprint automatize na sprint seguinte, aproveitando o conhecimento funcional, e que a regressão apenas sustente os scripts.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q23",
+   "concept_id": "uat",
+   "question": "O teste de aceitação é um tipo de teste não funcional?",
+   "answer": "Não. Aceitação valida que o software atende aos critérios do usuário e, no ISTQB, é um nível de teste. Os tipos de teste no CTFL são funcional, não funcional, caixa-preta e caixa-branca.",
+   "origin": "complemento"
+  },
+  {
+   "id": "a02-q24",
+   "concept_id": "waterfall",
+   "question": "Quando o modelo cascata ainda faz sentido?",
+   "answer": "Quando os requisitos são bem compreendidos e estáveis: um ajuste num sistema existente, uma mudança exigida por lei ou por agência reguladora, uma funcionalidade bem definida. Mesmo assim, hoje quase sempre se mistura com práticas ágeis.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q25",
+   "concept_id": "self-org",
+   "question": "O que significa equipe auto-organizada?",
+   "answer": "O próprio time participa da daily, propõe soluções, estima, pontua e move as tarefas no quadro. Todos sabem o que cada um está fazendo, ao contrário de equipes isoladas em que cada um fica na sua caixinha.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q26",
+   "concept_id": "backlog-po",
+   "question": "Quem decide o que é entregue primeiro num projeto ágil?",
+   "answer": "O PO, junto com a área de negócio do cliente. Ele reúne os pedidos no backlog, prioriza e, dali, saem as histórias. A consultoria contribui com a visão técnica e de risco.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q27",
+   "concept_id": "qa-po-dev",
+   "question": "Como evitar que dev e QA façam o mesmo trabalho?",
+   "answer": "Com tarefas bem definidas e alinhamento diário. O líder distribui as atividades; se duas pessoas trabalham no mesmo sistema, cada uma pega cenários diferentes.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q28",
+   "concept_id": "agile-testing",
+   "question": "O QA pode conversar com o cliente para definir a abordagem de teste?",
+   "answer": "Sim. No ágil, o ideal é o QA participar desde o levantamento de requisitos e da escrita das histórias, perguntar quando um critério não está claro e já pensar em cenários, massa e equipamentos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q29",
+   "concept_id": "qa-skills",
+   "question": "O que se espera de um QA além do conhecimento técnico?",
+   "answer": "Ser positivo e orientado a resolver problemas, pensar de forma crítica e cética, buscar informação com as partes interessadas, colaborar, ajudar a definir critérios testáveis, organizar o próprio trabalho, responder rápido a mudanças e relatar com precisão.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q30",
+   "concept_id": "tester-vs-qa",
+   "question": "Qual a diferença entre ser testador e ser QA, na visão da aula?",
+   "answer": "O testador executa o caderno de testes planejado. O QA pensa em garantir a qualidade da entrega como um todo. Começar como testador é natural; a chave vira com experiência e entendimento do sistema.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q31",
+   "concept_id": "product-project-risk",
+   "question": "Qual a diferença entre risco de qualidade do produto e do projeto?",
+   "answer": "O de produto diz respeito ao que será entregue: requisitos, performance, adequação. O de projeto, à condução do todo: pessoas de férias ou doentes, cliente que não participa, prazos, infraestrutura.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q32",
+   "concept_id": "risk-prioritization",
+   "question": "O que fazer quando o tempo de teste é menor do que o estimado?",
+   "answer": "Expor o risco, negociar e priorizar com PO e usuários: começar pelos cenários mais críticos e pelos que historicamente dão mais problema, deixando para depois o que não trava nenhum fluxo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q33",
+   "concept_id": "test-process",
+   "question": "O que é a fase de UAT dentro do gerenciamento de testes?",
+   "answer": "É a aceitação, ou homologação: o cliente confirma que o pedido foi atendido e dá o aceite para subir em produção. Pode ser um teste formal ou uma revisão com o PO.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q34",
+   "concept_id": "test-process",
+   "question": "Quem configura o ambiente de teste?",
+   "answer": "Geralmente o desenvolvimento junto com uma equipe de ambiente, muitas vezes do cliente. O QA informa o que precisa: um APK para instalar, um ambiente estável para performance, uma configuração específica.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q35",
+   "concept_id": "error-defect-failure",
+   "question": "Erro, defeito e falha são a mesma coisa?",
+   "answer": "São etapas de uma sequência: uma pessoa comete um erro, que gera um defeito no software; ao executar, o defeito causa a falha. No dia a dia, todos viram “bug”.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q36",
+   "concept_id": "evidence-logs",
+   "question": "Sem acesso ao código, como o QA ajuda a investigar um bug?",
+   "answer": "O QA não corrige o código; ele abre o bug com passo a passo, print com data e hora, log do horário e, em sistemas web, a requisição que falhou. Com isso o dev localiza o problema. Se precisar, fazem juntos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q37",
+   "concept_id": "prod-bug",
+   "question": "É comum um bug passar por dev e QA e só o usuário final pegar?",
+   "answer": "É raro, mas acontece. Um caso típico: tudo funciona em homologação, mas o problema aparece ao juntar com o que já está em produção. A atitude é aprender com o caso e melhorar os cenários.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q38",
+   "concept_id": "prod-bug",
+   "question": "Para corrigir um bug crítico em produção, o sistema é tirado do ar?",
+   "answer": "Faz-se uma análise de impacto. Se envolve dinheiro ou segurança, abre-se uma mudança emergencial, com equipe mobilizada e teste focado no problema. Se o impacto é baixo, a correção sobe numa janela programada, em horário de pouco uso.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q39",
+   "concept_id": "defect-types",
+   "question": "Banco de dados fora do ar é defeito de ambiente ou de integração?",
+   "answer": "Na teoria, de ambiente. Integração é quando os sistemas não conversam, como um contrato de API divergente. Na prática, o que importa é quem vai corrigir: ambiente vai para a equipe de ambiente; contrato vai para desenvolvimento ou especificação.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q40",
+   "concept_id": "ai-qa",
+   "question": "A IA aumentou o trabalho do QA?",
+   "answer": "Aumentou a produtividade. Agentes ajudam a escrever bugs, gerar suítes a partir de histórias e montar evidências e dashboards; o QA revisa. O tempo ganho vai para melhorias no processo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q41",
+   "concept_id": "severity-priority",
+   "question": "Todo caso de teste precisa ter prioridade?",
+   "answer": "Não é obrigatório. Muitas vezes os cenários são priorizados quando o prazo aperta. Já nos bugs, quase toda ferramenta tem o campo de criticidade, e alguns projetos têm SLA de tratamento.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q42",
+   "concept_id": "severity-priority",
+   "question": "Por que a criticidade do bug importa se o dev pode seguir a ordem de abertura?",
+   "answer": "Porque o primeiro bug aberto pode ser de baixa criticidade e travar um cenário só, enquanto outro trava um fluxo crítico inteiro. A criticidade diz ao time o que corrigir primeiro.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q43",
+   "concept_id": "bug-closure",
+   "question": "Se o dev diz que não consegue reproduzir o bug, o que fazer?",
+   "answer": "Se você reproduz, o bug existe: reexecute, anexe evidência e log e proponha fazer junto. Se no reteste o problema realmente não acontece mais, feche. Cancelar só quando o erro foi do QA.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q44",
+   "concept_id": "bug-closure",
+   "question": "Por que o status final do bug deve ser do QA?",
+   "answer": "Porque cancelado e fechado significam coisas diferentes: cancelado indica erro do QA e pesa nos indicadores; fechado indica que houve correção. Quem abriu (ou outro QA) confere antes de aceitar.",
+   "origin": "aula"
+  },
+  {
+   "id": "a02-q45",
+   "concept_id": "defect-lifecycle",
+   "question": "O que acontece com um bug que depende de uma alteração na especificação?",
+   "answer": "Ele sai da resolução e fica em espera (on hold) enquanto a área de especificação define o caminho correto. Depois volta para o dev corrigir, segue para reteste e é fechado ou reaberto.",
+   "origin": "aula"
+  }
+ ],
+ "examples": [
+  {
+   "concept_id": "performance",
+   "title": "Venda em até dois minutos",
+   "summary": "Teste simples de performance: medir se o fluxo de venda termina dentro do tempo exigido.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "load",
+   "title": "5 mil acessos simultâneos",
+   "summary": "Teste de carga: aplicar o volume previsto nos requisitos e observar o comportamento.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "stress",
+   "title": "Pico de promoção",
+   "summary": "Divulgação que leva a média de mil usuários muito além do limite; o sistema cai e o time mede a recuperação.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "security",
+   "title": "Coleção de API pública",
+   "summary": "Requisições salvas em modo público numa ferramenta de testes de API expuseram o trabalho da equipe; boa prática é manter privado.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "pentest",
+   "title": "Hardware para quebrar senha",
+   "summary": "Em pentest, quebrar criptografia pode exigir equipamento com muito poder de processamento.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "accessibility",
+   "title": "Alto contraste e fonte",
+   "summary": "Tela escura com letras amarelas e opção de aumentar e diminuir a fonte, validadas como teste funcional.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "exploratory",
+   "title": "Telefone no campo de e-mail",
+   "summary": "Agir como cliente imprevisível: dado no campo errado, e-mail com dois @.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "exploratory",
+   "title": "Responsividade pelo navegador",
+   "summary": "Simular a tela de um celular nas ferramentas do desenvolvedor para ver se a página se ajusta.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "kt",
+   "title": "Do login ao pagamento",
+   "summary": "Depois do KT, o QA novo percorre sozinho a jornada completa com uma massa de teste e volta com dúvidas.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "automation-limits",
+   "title": "Etapa manual do parceiro",
+   "summary": "Uma rotina que depende de confirmação humana de outra empresa não compensa automatizar até o parceiro automatizar.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "waterfall",
+   "title": "Mudança regulatória",
+   "summary": "Uma agência reguladora exige alteração num sistema existente: requisito claro e estável, bom caso para fases sequenciais.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "risk-prioritization",
+   "title": "Três semanas em vez de cinco",
+   "summary": "Prazo menor que o estimado vira risco; a saída é priorizar os cenários críticos com o PO.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "quality-risk",
+   "title": "Conhecimento numa pessoa só",
+   "summary": "Se a única pessoa que conhece o sistema sai de férias, o time trava: risco de equipe.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "error-defect-failure",
+   "title": "Pediu B, entregou A",
+   "summary": "O dev entende errado o requisito (erro), constrói A (defeito) e o teste falha (falha).",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "evidence-logs",
+   "title": "Requisição anexada",
+   "summary": "Copiar pelas ferramentas do navegador (F12) a requisição que falhou e anexá-la ao bug junto com o log do horário.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "prod-bug",
+   "title": "Falha em pagamento instantâneo",
+   "summary": "Bug em produção que envolve dinheiro: mudança emergencial, equipe mobilizada, teste focado no problema.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "defect-types",
+   "title": "Texto × número na API",
+   "summary": "Um sistema espera texto e o outro envia número: defeito de integração por contrato divergente.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "severity-priority",
+   "title": "Showstopper",
+   "summary": "Bug que trava o caminho crítico pedido pelo PO: crítico, precisa sair antes dos outros.",
+   "origin": "aula"
+  }
+ ],
+ "tools": [
+  {
+   "name": "JMeter",
+   "context": "Teste de performance, carga e estresse (só citado)"
+  },
+  {
+   "name": "Ferramenta de testes de API (por exemplo, Postman)",
+   "context": "Citada no exemplo de boa prática: coleções devem ficar privadas"
+  },
+  {
+   "name": "Ferramentas do desenvolvedor do navegador (F12)",
+   "context": "Simular tela de celular (responsividade) e copiar a requisição que falhou"
+  },
+  {
+   "name": "Jira",
+   "context": "Ferramenta de gestão onde se registram evidências e bugs (citada)"
+  },
+  {
+   "name": "Azure DevOps",
+   "context": "Citado como alternativa para registrar evidências e bugs"
+  },
+  {
+   "name": "Planilha (Excel)",
+   "context": "Ainda usada em alguns projetos para evidências; já foi o lugar dos cenários de teste"
+  },
+  {
+   "name": "Ferramenta de monitoramento e logs (por exemplo, Dynatrace)",
+   "context": "Citada como fonte de log a que às vezes só o dev tem acesso"
+  },
+  {
+   "name": "Swagger",
+   "context": "Contrato de API; divergência gera defeito de integração"
+  },
+  {
+   "name": "Assistentes de IA (ChatGPT, Claude)",
+   "context": "Apoio para entender código, gerar suítes e redigir bugs; o QA revisa"
+  },
+  {
+   "name": "Microsoft Teams",
+   "context": "Citado em automação que avisa o time quando um bug é aberto"
+  },
+  {
+   "name": "Trello",
+   "context": "Comparação: quem já usou quadro de tarefas se adapta às ferramentas de gestão"
+  },
+  {
+   "name": "Kahoot",
+   "context": "Plataforma do quiz de revisão em grupo"
+  },
+  {
+   "name": "Selenium, Cypress, Playwright, Robot Framework",
+   "context": "Ferramentas de automação citadas numa trajetória profissional"
+  },
+  {
+   "name": "Java e TypeScript/JavaScript",
+   "context": "Linguagens citadas para automação; ênfase em orientação a objetos"
+  },
+  {
+   "name": "Tricentis Tosca",
+   "context": "Citado ao falar de referências em automação"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ex1",
+   "level": 1,
+   "title": "Verdadeiro ou falso: tipos de teste",
+   "concepts": [
+    "performance",
+    "load",
+    "stress",
+    "uat",
+    "unit"
+   ],
+   "prompt": "Classifique cada afirmação e justifique:\n1. “Carga e estresse são tipos de teste de performance.”\n2. “Regressão só pode ser feita de forma automatizada.”\n3. “Teste de aceitação é um tipo de teste não funcional.”\n4. “Testes unitários garantem a comunicação entre módulos.”\n5. “No teste de estresse, derrubar o sistema faz parte do objetivo.”",
+   "answer": "1. Verdadeiro: performance é a família.\n2. Falso: sempre dá para fazer regressão manual.\n3. Falso: aceitação valida critérios do usuário e, no CTFL, é nível de teste.\n4. Falso: isso é papel do teste de integração.\n5. Verdadeiro: o estresse busca o ponto de ruptura e mede a recuperação."
+  },
+  {
+   "id": "ex2",
+   "level": 1,
+   "title": "Funcional ou não funcional?",
+   "concepts": [
+    "nf-testing",
+    "performance",
+    "security",
+    "accessibility"
+   ],
+   "prompt": "Uma loja virtual tem estes requisitos. Diga se cada um é funcional ou não funcional e, se não funcional, qual a característica:\n1. O cliente adiciona um produto ao carrinho.\n2. A busca responde em até 2 segundos com 1.000 usuários.\n3. O número do cartão aparece mascarado na tela de confirmação.\n4. A loja oferece modo de alto contraste.\n5. O cupom de desconto é aplicado ao total.",
+   "answer": "1. Funcional.\n2. Não funcional: performance (tempo de resposta e carga).\n3. Não funcional: segurança.\n4. Não funcional: acessibilidade (usabilidade).\n5. Funcional."
+  },
+  {
+   "id": "ex3",
+   "level": 2,
+   "title": "Exploratório, limpa-trilho ou smoke?",
+   "concepts": [
+    "exploratory",
+    "limpa-trilho",
+    "smoke"
+   ],
+   "prompt": "Indique a abordagem mais adequada e justifique:\na) O time liberou a primeira versão da tela de login num ambiente que acabou de ser montado.\nb) Uma correção acabou de subir para produção às 23h.\nc) Você entrou num projeto em andamento e ainda não conhece o sistema.\nd) Não há documentação de uma funcionalidade antiga que será alterada.",
+   "answer": "a) Limpa-trilho: verificar rapidamente se a entrega e o ambiente permitem testar (login funciona, massa reconhecida), depois exploratório no componente.\nb) Smoke test: garantir que a subida não quebrou o que já existia.\nc) Exploratório depois do KT, percorrendo um fluxo de ponta a ponta.\nd) Exploratório, para entender o comportamento atual e achar problemas legados antes da alteração."
+  },
+  {
+   "id": "ex4",
+   "level": 2,
+   "title": "Classifique os riscos",
+   "concepts": [
+    "quality-risk",
+    "product-project-risk"
+   ],
+   "prompt": "Classifique cada risco como de produto ou de projeto (critério do CTFL) e diga o que você faria:\n1. Só uma pessoa conhece o módulo de faturamento.\n2. O relatório mensal pode calcular imposto errado.\n3. O tempo de teste foi cortado de cinco para três semanas.\n4. O aplicativo pode demorar mais de 10 segundos para abrir.\n5. O cliente não participa dos refinamentos.",
+   "answer": "1. Projeto (pessoas): pedir KT e documentar.\n2. Produto (cálculo incorreto): priorizar casos de cálculo e valores-limite.\n3. Projeto (organizacional): expor o risco e priorizar cenários críticos.\n4. Produto (performance): incluir critério de tempo e teste de performance.\n5. Projeto (comunicação/cliente): registrar o risco e propor reuniões curtas de validação."
+  },
+  {
+   "id": "ex5",
+   "level": 2,
+   "title": "Erro, defeito ou falha?",
+   "concepts": [
+    "error-defect-failure"
+   ],
+   "prompt": "Leia o caso e identifique o erro, o defeito e a falha: a regra dizia que clientes com mais de 60 anos têm desconto. O desenvolvedor leu “60 anos ou mais”. No teste com um cliente de exatamente 60 anos, o desconto foi aplicado, e o resultado esperado era sem desconto.",
+   "answer": "Erro: a interpretação equivocada da regra pelo desenvolvedor.\nDefeito: a condição no código (maior ou igual a 60, em vez de maior que 60).\nFalha: o desconto aplicado ao cliente de 60 anos durante o teste. Uma análise de causa raiz poderia apontar, por exemplo, regra ambígua na especificação."
+  },
+  {
+   "id": "ex6",
+   "level": 3,
+   "title": "Criticidade e próximo status",
+   "concepts": [
+    "severity-priority",
+    "defect-lifecycle",
+    "bug-closure"
+   ],
+   "prompt": "Para cada situação, dê uma criticidade (crítico, alto, médio, baixo) e o próximo status do bug:\na) O login não funciona para nenhum usuário; todos os cenários dependem dele. O bug acabou de ser aberto.\nb) Um rótulo está com erro de digitação numa tela pouco usada. O dev corrigiu.\nc) O dev rejeitou um bug dizendo “não reproduz”, mas você reproduziu com a mesma massa.\nd) O dev rejeitou um bug e você percebe que usou a massa errada.",
+   "answer": "a) Crítico (showstopper); de Novo vai para Em análise.\nb) Baixo; de Em resolução vai para Reteste e, passando, Fechado.\nc) A criticidade se mantém; você contesta com evidência e log e propõe reproduzir junto; o bug volta para análise ou resolução, não é cancelado.\nd) A criticidade deixa de importar; o QA cancela, porque o erro foi do teste."
+  },
+  {
+   "id": "ex7",
+   "level": 3,
+   "title": "Relatório de bug completo",
+   "concepts": [
+    "evidence-logs",
+    "severity-priority"
+   ],
+   "prompt": "Escreva o relatório de bug para esta situação genérica: num sistema de cadastro, ao salvar um cliente com CEP de 8 dígitos válido, aparece “Erro inesperado” e o cliente não é salvo. Inclua título, ambiente, pré-condição, passos, resultado esperado, resultado obtido, evidências e criticidade.",
+   "answer": "Título: Cadastro de cliente falha ao salvar com CEP válido.\nAmbiente: QA, versão do build, navegador.\nPré-condição: usuário com perfil de cadastro.\nPassos: 1. Acessar Clientes > Novo. 2. Preencher os campos obrigatórios com CEP válido de 8 dígitos. 3. Clicar em Salvar.\nEsperado: cliente salvo e mensagem de sucesso.\nObtido: mensagem “Erro inesperado”; cliente não salvo.\nEvidências: print da tela inteira com data e hora, log do horário, requisição que falhou copiada pelas ferramentas do navegador.\nCriticidade: alta se bloqueia cadastros (crítica se for o caminho crítico da sprint)."
+  },
+  {
+   "id": "ex8",
+   "level": 3,
+   "title": "Priorização com prazo curto",
+   "concepts": [
+    "risk-prioritization",
+    "whole-team",
+    "test-process"
+   ],
+   "prompt": "Você estimou cinco semanas de teste, mas recebeu três. A sprint tem 30 cenários: 8 de pagamento, 10 de cadastro, 7 de relatórios e 5 de ajustes visuais. Na sprint passada, pagamento concentrou os bugs mais graves. Descreva como você conduziria a situação.",
+   "answer": "Expor o risco ao time e ao PO com a estimativa original. Priorizar com o PO pelo valor e pelo risco: pagamento primeiro (crítico e com histórico de bugs), depois o cadastro que alimenta o pagamento, depois relatórios; ajustes visuais por último ou em paralelo. Registrar o que fica sem testar e o risco residual, reportar o progresso e renegociar se aparecer bug crítico."
+  }
+ ],
+ "competencies": [
+  {
+   "id": "c1",
+   "text": "Explico a diferença entre performance, carga e estresse com um exemplo de cada."
+  },
+  {
+   "id": "c2",
+   "text": "Classifico requisitos como funcionais ou não funcionais e aponto a característica avaliada."
+  },
+  {
+   "id": "c3",
+   "text": "Sei onde termina o papel do QA em segurança e quando acionar especialistas."
+  },
+  {
+   "id": "c4",
+   "text": "Incluo verificações de acessibilidade (contraste, fonte, teclado) nos meus testes."
+  },
+  {
+   "id": "c5",
+   "text": "Escolho entre exploratório, limpa-trilho e smoke test conforme o momento da entrega."
+  },
+  {
+   "id": "c6",
+   "text": "Enxergo oportunidades de automação e reconheço quando ela não compensa."
+  },
+  {
+   "id": "c7",
+   "text": "Comparo cascata e ágil e explico o que muda para o QA."
+  },
+  {
+   "id": "c8",
+   "text": "Participo do refinamento ajudando a escrever critérios de aceite testáveis."
+  },
+  {
+   "id": "c9",
+   "text": "Classifico riscos em produto ou projeto e priorizo testes pelo risco."
+  },
+  {
+   "id": "c10",
+   "text": "Distingo erro, defeito e falha e abro bugs com evidência, log e criticidade."
+  },
+  {
+   "id": "c11",
+   "text": "Conduzo um bug pelo ciclo de vida até o status final, sem aceitar cancelamento indevido."
+  }
+ ],
+ "next_topics": [
+  "Quiz de revisão que ficou pendente (início da Aula 03)",
+  "Ferramentas de gestão de testes e defeitos, como Jira e ALM (visão rápida)",
+  "BDD: metodologia, fases e colaboração",
+  "Gherkin: escrita de cenários e desafio para entrega"
+ ],
+ "ctfl_status": "official_sections_checked",
+ "source_status": "Caderno de estudos organizado a partir da gravação da aula de 09/12/2026, transcrita e revisada fora do repositório, com complementos identificados.",
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL (v4.0.1 em inglês e tradução BSTQB v4.0), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório."
+}

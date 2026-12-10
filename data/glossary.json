@@ -1,0 +1,902 @@
+{
+ "schema_version": 1,
+ "source": "Guia QA v0.5",
+ "terms": [
+  {
+   "id": 0,
+   "term": "QA — Quality Assurance",
+   "pt": "Garantia da qualidade",
+   "definition": "Práticas orientadas à melhoria de processos e prevenção de problemas.",
+   "example": "Revisar critérios antes de implementar."
+  },
+  {
+   "id": 1,
+   "term": "QC — Quality Control",
+   "pt": "Controle da qualidade",
+   "definition": "Avaliação da qualidade de produtos e resultados.",
+   "example": "Inspecionar um relatório gerado."
+  },
+  {
+   "id": 2,
+   "term": "QE — Quality Engineering",
+   "pt": "Engenharia da qualidade",
+   "definition": "Integra engenharia e qualidade ao ciclo de entrega.",
+   "example": "Automatizar validação e monitorar produção."
+  },
+  {
+   "id": 3,
+   "term": "Testing",
+   "pt": "Testes",
+   "definition": "Atividades para avaliar qualidade e descobrir defeitos.",
+   "example": "Revisar requisitos e executar casos."
+  },
+  {
+   "id": 4,
+   "term": "Debugging",
+   "pt": "Depuração",
+   "definition": "Investigar e corrigir causas de falhas.",
+   "example": "Localizar condição incorreta no código."
+  },
+  {
+   "id": 5,
+   "term": "Error",
+   "pt": "Erro",
+   "definition": "Ação humana que produz resultado incorreto.",
+   "example": "Interpretar limite de forma equivocada."
+  },
+  {
+   "id": 6,
+   "term": "Defect",
+   "pt": "Defeito",
+   "definition": "Imperfeição em artefato de trabalho.",
+   "example": "Operador de comparação incorreto."
+  },
+  {
+   "id": 7,
+   "term": "Failure",
+   "pt": "Falha",
+   "definition": "Comportamento observado diferente do esperado.",
+   "example": "Cobrança duplicada."
+  },
+  {
+   "id": 8,
+   "term": "Root Cause",
+   "pt": "Causa raiz",
+   "definition": "Fator fundamental associado ao problema.",
+   "example": "Requisito de retry não definido."
+  },
+  {
+   "id": 9,
+   "term": "Verification",
+   "pt": "Verificação",
+   "definition": "Avaliar conformidade com requisitos especificados.",
+   "example": "Conferir limite implementado."
+  },
+  {
+   "id": 10,
+   "term": "Validation",
+   "pt": "Validação",
+   "definition": "Avaliar adequação ao uso pretendido.",
+   "example": "Confirmar que fluxo resolve necessidade do cliente."
+  },
+  {
+   "id": 11,
+   "term": "Test Basis",
+   "pt": "Base de teste",
+   "definition": "Fonte usada para análise e projeto dos testes.",
+   "example": "Contrato de API."
+  },
+  {
+   "id": 12,
+   "term": "Test Object",
+   "pt": "Objeto de teste",
+   "definition": "Artefato ou sistema avaliado.",
+   "example": "Serviço de pagamento."
+  },
+  {
+   "id": 13,
+   "term": "Test Oracle",
+   "pt": "Oráculo de teste",
+   "definition": "Fonte para determinar resultado esperado.",
+   "example": "Regra de cálculo da tarifa."
+  },
+  {
+   "id": 14,
+   "term": "Testware",
+   "pt": "Artefatos de teste",
+   "definition": "Produtos de trabalho das atividades de teste.",
+   "example": "Dados, casos e relatórios."
+  },
+  {
+   "id": 15,
+   "term": "Whole Team Approach",
+   "pt": "Abordagem de equipe inteira",
+   "definition": "Responsabilidade compartilhada pela qualidade.",
+   "example": "QA e desenvolvedor refinam critérios juntos."
+  },
+  {
+   "id": 16,
+   "term": "SDLC — Software Development Life Cycle",
+   "pt": "Ciclo de vida de desenvolvimento de software",
+   "definition": "Organiza criação, evolução e retirada do software.",
+   "example": "Planejar, implementar, operar e manter uma API."
+  },
+  {
+   "id": 17,
+   "term": "STLC — Software Testing Life Cycle",
+   "pt": "Ciclo de vida de testes de software",
+   "definition": "Organiza atividades de teste, com modelos variáveis.",
+   "example": "Analisar, projetar, executar e concluir."
+  },
+  {
+   "id": 18,
+   "term": "Waterfall",
+   "pt": "Cascata",
+   "definition": "Modelo predominantemente sequencial.",
+   "example": "Concluir especificação antes da implementação."
+  },
+  {
+   "id": 19,
+   "term": "V-model",
+   "pt": "Modelo em V",
+   "definition": "Relaciona bases de desenvolvimento a níveis de teste.",
+   "example": "Planejar aceitação a partir de requisitos."
+  },
+  {
+   "id": 20,
+   "term": "Shift-left",
+   "pt": "Antecipação dos testes",
+   "definition": "Realizar atividades de qualidade mais cedo.",
+   "example": "Revisar história antes de programar."
+  },
+  {
+   "id": 21,
+   "term": "Shift-right",
+   "pt": "Testes e feedback em operação",
+   "definition": "Obter evidência e feedback após implantação.",
+   "example": "Monitorar latência de serviço."
+  },
+  {
+   "id": 22,
+   "term": "Static Testing",
+   "pt": "Teste estático",
+   "definition": "Avaliar sem executar o objeto de teste.",
+   "example": "Revisão de requisitos."
+  },
+  {
+   "id": 23,
+   "term": "Dynamic Testing",
+   "pt": "Teste dinâmico",
+   "definition": "Avaliar mediante execução do objeto de teste.",
+   "example": "Enviar uma requisição HTTP."
+  },
+  {
+   "id": 24,
+   "term": "Component Testing",
+   "pt": "Teste de componente",
+   "definition": "Validar partes individuais.",
+   "example": "Testar função de desconto."
+  },
+  {
+   "id": 25,
+   "term": "Component Integration Testing",
+   "pt": "Teste de integração de componentes",
+   "definition": "Validar interfaces entre componentes.",
+   "example": "Serviço e repositório de contas."
+  },
+  {
+   "id": 26,
+   "term": "System Testing",
+   "pt": "Teste de sistema",
+   "definition": "Avaliar o sistema como um todo.",
+   "example": "Executar fluxo de compra."
+  },
+  {
+   "id": 27,
+   "term": "System Integration Testing",
+   "pt": "Teste de integração de sistemas",
+   "definition": "Avaliar interações entre sistemas.",
+   "example": "Loja e gateway externo."
+  },
+  {
+   "id": 28,
+   "term": "Acceptance Testing",
+   "pt": "Teste de aceitação",
+   "definition": "Avaliar prontidão para uso e necessidades.",
+   "example": "Operador valida estorno."
+  },
+  {
+   "id": 29,
+   "term": "UAT — User Acceptance Testing",
+   "pt": "Teste de aceitação do usuário",
+   "definition": "Aceitação realizada sob perspectiva dos usuários.",
+   "example": "Cliente valida tarefas reais."
+  },
+  {
+   "id": 30,
+   "term": "Functional Testing",
+   "pt": "Teste funcional",
+   "definition": "Avaliar o que o sistema faz.",
+   "example": "Calcular desconto."
+  },
+  {
+   "id": 31,
+   "term": "Non-functional Testing",
+   "pt": "Teste não funcional",
+   "definition": "Avaliar características de qualidade.",
+   "example": "Medir latência."
+  },
+  {
+   "id": 32,
+   "term": "Confirmation Testing",
+   "pt": "Teste de confirmação",
+   "definition": "Verificar correção de defeito específico.",
+   "example": "Reexecutar caso que falhou."
+  },
+  {
+   "id": 33,
+   "term": "Regression Testing",
+   "pt": "Teste de regressão",
+   "definition": "Buscar efeitos adversos de alterações.",
+   "example": "Validar compra após alterar estoque."
+  },
+  {
+   "id": 34,
+   "term": "Maintenance Testing",
+   "pt": "Teste de manutenção",
+   "definition": "Testar mudanças em sistemas existentes.",
+   "example": "Validar migração de banco."
+  },
+  {
+   "id": 35,
+   "term": "Smoke Testing",
+   "pt": "Teste de fumaça",
+   "definition": "Verificação ampla e inicial de funções essenciais.",
+   "example": "Abrir aplicação e autenticar."
+  },
+  {
+   "id": 36,
+   "term": "Sanity Testing",
+   "pt": "Teste de sanidade",
+   "definition": "Verificação focal e rápida, com uso variável no mercado.",
+   "example": "Validar alteração pontual de cupom."
+  },
+  {
+   "id": 37,
+   "term": "Review",
+   "pt": "Revisão",
+   "definition": "Avaliação humana de artefatos.",
+   "example": "Ler história de usuário."
+  },
+  {
+   "id": 38,
+   "term": "Static Analysis",
+   "pt": "Análise estática",
+   "definition": "Analisar artefatos sem execução, frequentemente com ferramentas.",
+   "example": "Detectar código inalcançável."
+  },
+  {
+   "id": 39,
+   "term": "Inspection",
+   "pt": "Inspeção",
+   "definition": "Revisão formal com processo definido.",
+   "example": "Inspecionar especificação crítica."
+  },
+  {
+   "id": 40,
+   "term": "Walkthrough",
+   "pt": "Revisão guiada",
+   "definition": "Revisão conduzida pelo autor.",
+   "example": "Autor apresenta fluxo a colegas."
+  },
+  {
+   "id": 41,
+   "term": "Technical Review",
+   "pt": "Revisão técnica",
+   "definition": "Revisão por participantes tecnicamente qualificados.",
+   "example": "Avaliar arquitetura de integração."
+  },
+  {
+   "id": 42,
+   "term": "EP — Equivalence Partitioning",
+   "pt": "Particionamento de equivalência",
+   "definition": "Dividir entradas ou saídas em grupos tratados de forma equivalente.",
+   "example": "Idade abaixo, dentro e acima da faixa."
+  },
+  {
+   "id": 43,
+   "term": "BVA — Boundary Value Analysis",
+   "pt": "Análise de valor-limite",
+   "definition": "Selecionar valores nas fronteiras de partições ordenadas.",
+   "example": "17, 18, 65, 66."
+  },
+  {
+   "id": 44,
+   "term": "Decision Table Testing",
+   "pt": "Teste de tabela de decisão",
+   "definition": "Representar combinações de condições e ações.",
+   "example": "Saldo e autenticação determinam autorização."
+  },
+  {
+   "id": 45,
+   "term": "State Transition Testing",
+   "pt": "Teste de transição de estados",
+   "definition": "Derivar testes de estados, eventos e transições.",
+   "example": "Pedido pago pode ser estornado."
+  },
+  {
+   "id": 46,
+   "term": "Black-box Testing",
+   "pt": "Teste de caixa-preta",
+   "definition": "Derivar testes de comportamento especificado.",
+   "example": "Validar saída sem conhecer código."
+  },
+  {
+   "id": 47,
+   "term": "White-box Testing",
+   "pt": "Teste de caixa-branca",
+   "definition": "Derivar testes da estrutura interna.",
+   "example": "Exercitar ramos de uma condição."
+  },
+  {
+   "id": 48,
+   "term": "Statement Coverage",
+   "pt": "Cobertura de instruções",
+   "definition": "Percentual de instruções executáveis exercitadas.",
+   "example": "8 de 10 instruções = 80%."
+  },
+  {
+   "id": 49,
+   "term": "Branch Coverage",
+   "pt": "Cobertura de ramos",
+   "definition": "Percentual de ramos exercitados.",
+   "example": "3 de 4 ramos = 75%."
+  },
+  {
+   "id": 50,
+   "term": "Error Guessing",
+   "pt": "Suposição de erros",
+   "definition": "Usar experiência para prever defeitos prováveis.",
+   "example": "Testar duplo clique em pagamento."
+  },
+  {
+   "id": 51,
+   "term": "Exploratory Testing",
+   "pt": "Teste exploratório",
+   "definition": "Aprender, projetar e executar testes de forma integrada.",
+   "example": "Explorar recuperação de senha com missão."
+  },
+  {
+   "id": 52,
+   "term": "Checklist-Based Testing",
+   "pt": "Teste baseado em lista de verificação",
+   "definition": "Guiar testes com uma lista de aspectos relevantes.",
+   "example": "Verificar campos obrigatórios e teclado."
+  },
+  {
+   "id": 53,
+   "term": "Test Strategy",
+   "pt": "Estratégia de testes",
+   "definition": "Orientação geral da abordagem de testes.",
+   "example": "Priorizar automação de API e risco financeiro."
+  },
+  {
+   "id": 54,
+   "term": "Test Plan",
+   "pt": "Plano de teste",
+   "definition": "Documento que organiza objetivos, recursos, abordagem e critérios.",
+   "example": "Definir escopo e saída para Pix."
+  },
+  {
+   "id": 55,
+   "term": "Test Condition",
+   "pt": "Condição de teste",
+   "definition": "Aspecto testável identificado na análise.",
+   "example": "Limite diário de transferência."
+  },
+  {
+   "id": 56,
+   "term": "Test Scenario",
+   "pt": "Cenário de teste",
+   "definition": "Descrição de situação a validar, geralmente em alto nível.",
+   "example": "Transferir acima do limite."
+  },
+  {
+   "id": 57,
+   "term": "Test Case",
+   "pt": "Caso de teste",
+   "definition": "Conjunto de precondições, entradas, ações e resultados esperados.",
+   "example": "Enviar 1001 com limite 1000 e esperar rejeição."
+  },
+  {
+   "id": 58,
+   "term": "Test Suite",
+   "pt": "Suíte de testes (no syllabus em português: conjunto de testes)",
+   "definition": "Casos ou procedimentos de teste reunidos para serem executados juntos, com um propósito comum (CTFL v4.0.1, §1.4.1).",
+   "example": "Suíte de regressão do Pix, executada antes de cada release."
+  },
+  {
+   "id": 59,
+   "term": "Test Script",
+   "pt": "Roteiro de teste",
+   "definition": "Instruções para executar testes, manuais ou automatizados.",
+   "example": "Script de verificação de login."
+  },
+  {
+   "id": 60,
+   "term": "Test Data",
+   "pt": "Dados de teste",
+   "definition": "Informações necessárias para execução.",
+   "example": "Conta sintética com saldo 100."
+  },
+  {
+   "id": 61,
+   "term": "Test Evidence",
+   "pt": "Evidência de teste",
+   "definition": "Registro que sustenta conclusão sobre a execução.",
+   "example": "Resposta JSON e captura de tela."
+  },
+  {
+   "id": 62,
+   "term": "RTM — Requirements Traceability Matrix",
+   "pt": "Matriz de rastreabilidade de requisitos",
+   "definition": "Relaciona requisitos a testes e outros itens.",
+   "example": "REQ-01 ligado a TC-01 e BUG-01."
+  },
+  {
+   "id": 63,
+   "term": "Entry Criteria",
+   "pt": "Critérios de entrada",
+   "definition": "Condições para iniciar uma atividade.",
+   "example": "Ambiente disponível e versão instalada."
+  },
+  {
+   "id": 64,
+   "term": "Exit Criteria",
+   "pt": "Critérios de saída",
+   "definition": "Condições para concluir uma atividade.",
+   "example": "Riscos críticos avaliados e resultados reportados."
+  },
+  {
+   "id": 65,
+   "term": "Risk-based Testing",
+   "pt": "Testes baseados em risco",
+   "definition": "Orientar testes segundo riscos do produto.",
+   "example": "Priorizar débito duplicado."
+  },
+  {
+   "id": 66,
+   "term": "Product Risk",
+   "pt": "Risco de produto",
+   "definition": "Possibilidade de problema de qualidade do produto.",
+   "example": "Exposição de dados."
+  },
+  {
+   "id": 67,
+   "term": "Project Risk",
+   "pt": "Risco de projeto",
+   "definition": "Ameaça ao sucesso do projeto.",
+   "example": "Ambiente indisponível."
+  },
+  {
+   "id": 68,
+   "term": "Residual Risk",
+   "pt": "Risco residual",
+   "definition": "Risco que permanece após tratamento.",
+   "example": "Compatibilidade ainda não verificada."
+  },
+  {
+   "id": 69,
+   "term": "Test Monitoring",
+   "pt": "Monitoramento de testes",
+   "definition": "Observar e relatar andamento.",
+   "example": "Comparar execução real com planejada."
+  },
+  {
+   "id": 70,
+   "term": "Test Control",
+   "pt": "Controle de testes",
+   "definition": "Tomar ações corretivas diante de desvios.",
+   "example": "Realocar esforço para risco crítico."
+  },
+  {
+   "id": 71,
+   "term": "Test Completion",
+   "pt": "Conclusão de testes",
+   "definition": "Consolidar resultados, artefatos e lições.",
+   "example": "Relatar riscos pendentes."
+  },
+  {
+   "id": 72,
+   "term": "Test Pyramid",
+   "pt": "Pirâmide de testes",
+   "definition": "Modelo de granularidade e distribuição de testes.",
+   "example": "Muitos unitários, menos ponta a ponta."
+  },
+  {
+   "id": 73,
+   "term": "Testing Quadrants",
+   "pt": "Quadrantes de testes",
+   "definition": "Classificação por orientação e propósito.",
+   "example": "Q4 avalia atributos tecnológicos."
+  },
+  {
+   "id": 74,
+   "term": "Severity",
+   "pt": "Severidade",
+   "definition": "Magnitude do impacto de um defeito.",
+   "example": "Perda de saldo é grave."
+  },
+  {
+   "id": 75,
+   "term": "Priority",
+   "pt": "Prioridade",
+   "definition": "Urgência ou ordem de tratamento.",
+   "example": "Corrigir erro de marca antes de campanha."
+  },
+  {
+   "id": 76,
+   "term": "Bug Report",
+   "pt": "Relatório de defeito",
+   "definition": "Registro reproduzível de anomalia observada.",
+   "example": "Informar ambiente, passos e evidência."
+  },
+  {
+   "id": 77,
+   "term": "DLC — Defect Life Cycle",
+   "pt": "Ciclo de vida do defeito",
+   "definition": "Fluxo de tratamento de defeitos definido pela organização.",
+   "example": "Novo, corrigido, confirmação, fechado."
+  },
+  {
+   "id": 78,
+   "term": "Defect Triage",
+   "pt": "Triagem de defeitos",
+   "definition": "Avaliar validade, impacto e tratamento.",
+   "example": "Decidir responsável e prioridade."
+  },
+  {
+   "id": 79,
+   "term": "RCA — Root Cause Analysis",
+   "pt": "Análise de causa raiz",
+   "definition": "Investigar fatores fundamentais de um problema.",
+   "example": "Identificar ausência de regra de idempotência."
+  },
+  {
+   "id": 80,
+   "term": "Agile",
+   "pt": "Ágil",
+   "definition": "Abordagem adaptativa e colaborativa de desenvolvimento.",
+   "example": "Entregar incrementos e obter feedback."
+  },
+  {
+   "id": 81,
+   "term": "Scrum",
+   "pt": "Scrum",
+   "definition": "Framework leve para problemas complexos.",
+   "example": "Equipe inspeciona incremento na revisão."
+  },
+  {
+   "id": 82,
+   "term": "Product Backlog",
+   "pt": "Lista de trabalho do produto",
+   "definition": "Lista emergente e ordenada de trabalho.",
+   "example": "Itens de login e pagamento."
+  },
+  {
+   "id": 83,
+   "term": "Sprint Backlog",
+   "pt": "Lista de trabalho da Sprint",
+   "definition": "Meta, itens selecionados e plano de entrega.",
+   "example": "Implementar e testar autenticação."
+  },
+  {
+   "id": 84,
+   "term": "Increment",
+   "pt": "Incremento",
+   "definition": "Resultado utilizável que atende à definição de pronto.",
+   "example": "Fluxo de compra integrado."
+  },
+  {
+   "id": 85,
+   "term": "DoD — Definition of Done",
+   "pt": "Definição de pronto",
+   "definition": "Descrição formal do estado de qualidade exigido do incremento.",
+   "example": "Testes necessários aprovados."
+  },
+  {
+   "id": 86,
+   "term": "DoR — Definition of Ready",
+   "pt": "Definição de preparado",
+   "definition": "Prática opcional para avaliar preparação de itens.",
+   "example": "Critérios claros e dependências conhecidas."
+  },
+  {
+   "id": 87,
+   "term": "TDD — Test-Driven Development",
+   "pt": "Desenvolvimento orientado a testes",
+   "definition": "Ciclo teste falhando, implementação e refatoração.",
+   "example": "Testar cálculo antes de codificar."
+  },
+  {
+   "id": 88,
+   "term": "ATDD — Acceptance Test-Driven Development",
+   "pt": "Desenvolvimento orientado a testes de aceitação",
+   "definition": "Definir testes de aceitação colaborativamente antes da implementação.",
+   "example": "Exemplos de limite acordados com negócios."
+  },
+  {
+   "id": 89,
+   "term": "BDD — Behavior-Driven Development",
+   "pt": "Desenvolvimento orientado por comportamento",
+   "definition": "Usar exemplos para construir entendimento compartilhado.",
+   "example": "Conversar sobre saldo insuficiente."
+  },
+  {
+   "id": 90,
+   "term": "Gherkin",
+   "pt": "Linguagem de especificação por exemplos",
+   "definition": "Sintaxe estruturada para descrever comportamento.",
+   "example": "Given saldo 100; When enviar 101; Then rejeitar."
+  },
+  {
+   "id": 91,
+   "term": "WIP — Work in Progress",
+   "pt": "Trabalho em andamento",
+   "definition": "Itens iniciados e ainda não concluídos.",
+   "example": "Três tarefas em teste."
+  },
+  {
+   "id": 92,
+   "term": "API — Application Programming Interface",
+   "pt": "Interface de programação de aplicações",
+   "definition": "Contrato de interação entre componentes.",
+   "example": "API de transferências."
+  },
+  {
+   "id": 93,
+   "term": "REST — Representational State Transfer",
+   "pt": "Transferência de estado representacional",
+   "definition": "Estilo arquitetural com restrições para sistemas distribuídos.",
+   "example": "Recursos identificados por URI."
+  },
+  {
+   "id": 94,
+   "term": "HTTP — Hypertext Transfer Protocol",
+   "pt": "Protocolo de transferência de hipertexto",
+   "definition": "Protocolo de mensagens da web.",
+   "example": "GET /contas/1."
+  },
+  {
+   "id": 95,
+   "term": "Endpoint",
+   "pt": "Ponto de acesso",
+   "definition": "Local de acesso a uma operação ou recurso.",
+   "example": "POST /transferencias."
+  },
+  {
+   "id": 96,
+   "term": "Payload",
+   "pt": "Conteúdo transportado",
+   "definition": "Dados úteis transportados em uma mensagem.",
+   "example": "JSON com valor e destino."
+  },
+  {
+   "id": 97,
+   "term": "Authentication",
+   "pt": "Autenticação",
+   "definition": "Verificar identidade.",
+   "example": "Validar token."
+  },
+  {
+   "id": 98,
+   "term": "Authorization",
+   "pt": "Autorização",
+   "definition": "Verificar permissão para ação ou recurso.",
+   "example": "Bloquear acesso à conta de terceiros."
+  },
+  {
+   "id": 99,
+   "term": "Idempotency",
+   "pt": "Idempotência",
+   "definition": "Repetir operação preserva o efeito pretendido.",
+   "example": "Retry não cria outro débito sob contrato idempotente."
+  },
+  {
+   "id": 100,
+   "term": "Contract Testing",
+   "pt": "Teste de contrato",
+   "definition": "Verificar acordo de interface entre consumidor e provedor.",
+   "example": "Conferir campos obrigatórios da API."
+  },
+  {
+   "id": 101,
+   "term": "Mock",
+   "pt": "Dublê para verificar interações",
+   "definition": "Objeto de teste que permite verificar chamadas esperadas.",
+   "example": "Verificar que gateway foi chamado uma vez."
+  },
+  {
+   "id": 102,
+   "term": "Stub",
+   "pt": "Dublê de resposta preparada",
+   "definition": "Fornece respostas controladas.",
+   "example": "Retornar timeout simulado."
+  },
+  {
+   "id": 103,
+   "term": "Fake",
+   "pt": "Dublê funcional simplificado",
+   "definition": "Implementação simplificada para testes.",
+   "example": "Repositório em memória."
+  },
+  {
+   "id": 104,
+   "term": "Flaky Test",
+   "pt": "Teste instável",
+   "definition": "Teste com resultados inconsistentes sem mudança relevante.",
+   "example": "Falhar por espera inadequada."
+  },
+  {
+   "id": 105,
+   "term": "POM — Page Object Model",
+   "pt": "Modelo de objetos de página",
+   "definition": "Encapsular interações com páginas.",
+   "example": "LoginPage abstrai seletores."
+  },
+  {
+   "id": 106,
+   "term": "CI — Continuous Integration",
+   "pt": "Integração contínua",
+   "definition": "Integrar mudanças frequentemente e validar automaticamente.",
+   "example": "Executar testes em cada integração."
+  },
+  {
+   "id": 107,
+   "term": "Continuous Delivery",
+   "pt": "Entrega contínua",
+   "definition": "Manter mudanças prontas para liberação.",
+   "example": "Artefato aprovado aguarda decisão."
+  },
+  {
+   "id": 108,
+   "term": "Continuous Deployment",
+   "pt": "Implantação contínua",
+   "definition": "Implantar automaticamente mudanças que passam pelos controles.",
+   "example": "Pipeline libera versão aprovada."
+  },
+  {
+   "id": 109,
+   "term": "Build",
+   "pt": "Construção ou artefato gerado",
+   "definition": "Processo de preparar software ou seu resultado.",
+   "example": "Empacotar aplicação JavaScript."
+  },
+  {
+   "id": 110,
+   "term": "E2E — End-to-End",
+   "pt": "Ponta a ponta",
+   "definition": "Validar fluxo integrado de início ao fim.",
+   "example": "Comprar, pagar e receber confirmação."
+  },
+  {
+   "id": 111,
+   "term": "Load Testing",
+   "pt": "Teste de carga",
+   "definition": "Avaliar sob carga prevista.",
+   "example": "500 usuários simultâneos."
+  },
+  {
+   "id": 112,
+   "term": "Stress Testing",
+   "pt": "Teste de estresse",
+   "definition": "Avaliar além de condições previstas.",
+   "example": "Aumentar carga até saturação controlada."
+  },
+  {
+   "id": 113,
+   "term": "Spike Testing",
+   "pt": "Teste de pico",
+   "definition": "Avaliar mudança abrupta de demanda.",
+   "example": "Salto de 100 para 1000 usuários."
+  },
+  {
+   "id": 114,
+   "term": "Endurance Testing",
+   "pt": "Teste de resistência",
+   "definition": "Avaliar estabilidade por tempo prolongado.",
+   "example": "Executar carga durante 12 horas."
+  },
+  {
+   "id": 115,
+   "term": "Throughput",
+   "pt": "Vazão",
+   "definition": "Quantidade processada por unidade de tempo.",
+   "example": "100 requisições por segundo."
+  },
+  {
+   "id": 116,
+   "term": "Latency",
+   "pt": "Latência",
+   "definition": "Tempo para completar uma interação conforme medida definida.",
+   "example": "Resposta HTTP em 200 ms."
+  },
+  {
+   "id": 117,
+   "term": "Accessibility",
+   "pt": "Acessibilidade",
+   "definition": "Adequação de uso por pessoas com diferentes capacidades.",
+   "example": "Navegar por teclado."
+  },
+  {
+   "id": 118,
+   "term": "Usability",
+   "pt": "Usabilidade",
+   "definition": "Efetividade, eficiência e satisfação no uso.",
+   "example": "Usuário conclui compra sem ajuda."
+  },
+  {
+   "id": 119,
+   "term": "Configuration Management",
+   "pt": "Gerenciamento de configuração",
+   "definition": "Identificar e controlar versões de itens.",
+   "example": "Vincular execução ao commit."
+  },
+  {
+   "id": 120,
+   "term": "Test Progress Report",
+   "pt": "Relatório de progresso de testes",
+   "definition": "Comunicar estado e desvios durante testes.",
+   "example": "80% executados; ambiente bloqueado."
+  },
+  {
+   "id": 121,
+   "term": "Test Completion Report",
+   "pt": "Relatório de conclusão de testes",
+   "definition": "Consolidar resultados, riscos e lições.",
+   "example": "Informar cobertura e pendências."
+  },
+  {
+   "id": 122,
+   "term": "Data-Driven Testing",
+   "pt": "Testes orientados a dados",
+   "definition": "Executar lógica de teste com diferentes conjuntos de dados.",
+   "example": "Validar várias faixas de idade."
+  },
+  {
+   "id": 123,
+   "term": "Keyword-Driven Testing",
+   "pt": "Testes orientados por palavras-chave",
+   "definition": "Descrever ações por palavras associadas a implementações.",
+   "example": "LOGIN, TRANSFERIR, VALIDAR."
+  },
+  {
+   "id": 124,
+   "term": "SDET — Software Development Engineer in Test",
+   "pt": "Engenheiro de desenvolvimento de software em testes",
+   "definition": "Papel voltado à engenharia de ferramentas e automação de qualidade.",
+   "example": "Construir infraestrutura de testes."
+  },
+  {
+   "id": 125,
+   "term": "INVEST",
+   "pt": "Critérios de qualidade de histórias",
+   "definition": "Independente, negociável, valiosa, estimável, pequena e testável.",
+   "example": "Dividir história ampla em entregas testáveis."
+  },
+  {
+   "id": 126,
+   "term": "Silos",
+   "pt": "Silos organizacionais",
+   "definition": "Isolamento entre equipes que dificulta comunicação e qualidade compartilhada.",
+   "example": "QA recebe mudanças somente após desenvolvimento."
+  },
+  {
+   "id": 127,
+   "term": "Test Procedure",
+   "pt": "Procedimento de teste",
+   "definition": "Sequência de casos de teste e das ações para executá-los; procedimentos costumam ser reunidos em suítes (CTFL v4.0.1, §1.4.1).",
+   "example": "Preparar conta, executar TC-001 e TC-002, limpar dados."
+  }
+ ]
+}

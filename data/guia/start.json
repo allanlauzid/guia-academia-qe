@@ -1,0 +1,7 @@
+{
+ "schema_version": 1,
+ "id": "start",
+ "number": "00",
+ "title": "Como estudar",
+ "html": "<p>Priorize os módulos 01 a 08, especialmente design (projeto) de <a class=\"gloss-term\" data-term=\"3\" href=\"#glossario/3\">testes</a>, artefatos, riscos e defeitos. Em seguida, revise API, automação e <a class=\"gloss-term\" data-term=\"80\" href=\"#glossario/80\">Agile</a> (Ágil). Feche com o case (estudo de caso) e o quiz (questionário).</p><div class=\"insight\"><b>Na dinâmica:</b> transforme qualquer problema em objetivo, riscos, cenários, evidências e decisão. Não presuma que o desafio será técnico; o formato exato da turma não foi confirmado.</div><p><b>Roteiro de 3 horas:</b> 45 min fundamentos e técnicas; 45 min artefatos; 30 min API e automação; 30 min gestão de riscos; 30 min case (estudo de caso) e quiz (questionário).</p>"
+}

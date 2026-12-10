@@ -1,10 +1,7 @@
 {
- "app_version": "7.0.0",
- "content_revision": "6298c033bdfd",
- "schema_version": 2,
- "changes": [
-  "Aula 01 reorganizada em caderno cronológico com 11 seções",
-  "Conceitos, quiz, flashcards e exercícios ampliados",
-  "Nova interface com busca global, prática ativa e animações"
- ]
+ "app_version": "0.6.2",
+ "channel": "estável",
+ "created_at": "2026-12-07",
+ "schema_version": 3,
+ "note": "Fonte única da versão do app. A versão do conteúdo, o build e os horários são gerados por tools/build.py em data/build-info.json."
 }

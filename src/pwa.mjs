@@ -24,7 +24,7 @@ net();
 function offerUpdate() {
   const bar = $('update-bar'); if (!bar || !registration?.waiting || !navigator.serviceWorker.controller) return;
   bar.hidden = false;
-  bar.replaceChildren(icon('sparkle', 16), h('span', {}, 'Há uma versão nova do Guia.'), h('button', {class: 'btn sm light', onclick: async () => {
+  bar.replaceChildren(icon('sparkle', 16), h('span', {}, 'Há uma versão nova do Guia. Seu progresso, favoritos e anotações são mantidos.'), h('button', {class: 'btn sm light', onclick: async () => {
     if (await confirmDialog({title: 'Atualizar agora?', body: 'A página será recarregada. Seu progresso está salvo; só textos que você estiver digitando agora podem se perder.', confirm: 'Atualizar'})) { reloading = true; registration.waiting.postMessage({type: 'SKIP_WAITING'}); }
   }}, 'Atualizar'), h('button', {class: 'icon-btn sm', 'aria-label': 'Dispensar', onclick: () => { bar.hidden = true; }}, icon('x', 16)));
 }
@@ -34,6 +34,20 @@ if ('serviceWorker' in navigator) {
     registration = reg; offerUpdate();
     reg.addEventListener('updatefound', () => reg.installing?.addEventListener('statechange', offerUpdate));
   }).catch(() => {});
+}
+
+/** Estado de atualização: versão carregada x versão nova aguardando ativação. */
+export function updateState() {
+  const waiting = !!(registration?.waiting && navigator.serviceWorker?.controller);
+  return {waiting, standalone: installed(), label: !('serviceWorker' in navigator) ? 'Atualização automática indisponível neste navegador' : waiting ? 'Uma versão nova foi baixada e aguarda ativação (use "Atualizar" na barra superior)' : registration ? 'Nenhuma versão nova aguardando ativação' : 'Service Worker ainda não registrado'};
+}
+export async function checkForUpdate() {
+  if (!registration) return updateState().label;
+  if (!navigator.onLine) return 'Sem conexão: não é possível verificar agora';
+  try { await registration.update(); } catch { return 'Não foi possível verificar agora'; }
+  await new Promise(r => setTimeout(r, 1200));
+  offerUpdate();
+  return registration.waiting ? 'Há uma versão nova pronta para ativar' : registration.installing ? 'Baixando uma versão nova…' : 'Você já está na versão mais recente publicada';
 }
 
 export async function mountOffline(root) {

@@ -1,0 +1,256 @@
+{
+ "schema_version": 1,
+ "version": "0.5.0",
+ "levels": {
+  "fundamentos": "Fundamentos",
+  "iniciante": "Iniciante",
+  "intermediario": "Intermediário",
+  "avancado": "Avançado",
+  "aplicacao": "Aplicação profissional",
+  "revisao": "Revisão",
+  "referencia": "Referência"
+ },
+ "groups": [
+  {
+   "id": "inicio",
+   "title": "Comece aqui",
+   "modules": [
+    "start"
+   ]
+  },
+  {
+   "id": "fundamentos",
+   "title": "Fundamentos",
+   "modules": [
+    "fund",
+    "lifecycle",
+    "static"
+   ]
+  },
+  {
+   "id": "tecnicas",
+   "title": "Técnicas e artefatos",
+   "modules": [
+    "techniques",
+    "artifacts",
+    "bugs"
+   ]
+  },
+  {
+   "id": "gestao",
+   "title": "Gestão e processos",
+   "modules": [
+    "management",
+    "agile"
+   ]
+  },
+  {
+   "id": "automacao",
+   "title": "API, automação e não funcionais",
+   "modules": [
+    "api",
+    "automation",
+    "nonfunctional"
+   ]
+  },
+  {
+   "id": "aplicacao",
+   "title": "Aplicação e revisão",
+   "modules": [
+    "case",
+    "quick"
+   ]
+  },
+  {
+   "id": "referencias",
+   "title": "Referências",
+   "modules": [
+    "sources"
+   ]
+  }
+ ],
+ "modules": {
+  "start": {
+   "level": "fundamentos",
+   "prereq": []
+  },
+  "fund": {
+   "level": "fundamentos",
+   "prereq": [
+    "start"
+   ]
+  },
+  "lifecycle": {
+   "level": "iniciante",
+   "prereq": [
+    "fund"
+   ]
+  },
+  "static": {
+   "level": "iniciante",
+   "prereq": [
+    "fund"
+   ]
+  },
+  "techniques": {
+   "level": "intermediario",
+   "prereq": [
+    "fund"
+   ]
+  },
+  "artifacts": {
+   "level": "iniciante",
+   "prereq": [
+    "fund",
+    "techniques"
+   ]
+  },
+  "bugs": {
+   "level": "iniciante",
+   "prereq": [
+    "fund"
+   ]
+  },
+  "management": {
+   "level": "intermediario",
+   "prereq": [
+    "artifacts"
+   ]
+  },
+  "agile": {
+   "level": "iniciante",
+   "prereq": [
+    "lifecycle"
+   ]
+  },
+  "api": {
+   "level": "intermediario",
+   "prereq": [
+    "techniques"
+   ]
+  },
+  "automation": {
+   "level": "intermediario",
+   "prereq": [
+    "api",
+    "lifecycle"
+   ]
+  },
+  "nonfunctional": {
+   "level": "intermediario",
+   "prereq": [
+    "lifecycle"
+   ]
+  },
+  "case": {
+   "level": "aplicacao",
+   "prereq": [
+    "artifacts",
+    "management",
+    "bugs"
+   ]
+  },
+  "quick": {
+   "level": "revisao",
+   "prereq": []
+  },
+  "sources": {
+   "level": "referencia",
+   "prereq": []
+  }
+ },
+ "tools": [
+  {
+   "id": "quiz",
+   "number": "13",
+   "title": "Simulado técnico",
+   "href": "classico.html#quiz"
+  },
+  {
+   "id": "lab",
+   "number": "15",
+   "title": "Oficina de artefatos (geradores)",
+   "href": "classico.html#lab"
+  },
+  {
+   "id": "cards",
+   "number": "16",
+   "title": "Flashcards e revisão ativa",
+   "href": "classico.html#cards"
+  },
+  {
+   "id": "glossary",
+   "number": "17",
+   "title": "Glossário bilíngue",
+   "href": "#glossario"
+  },
+  {
+   "id": "extraquiz",
+   "number": "18",
+   "title": "Banco de questões e caderno de erros",
+   "href": "classico.html#extraquiz"
+  },
+  {
+   "id": "study",
+   "number": "19",
+   "title": "Caderno de estudo e backup",
+   "href": "classico.html#study"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "qe",
+   "title": "Quality Engineering (completa)",
+   "modules": [
+    "start",
+    "fund",
+    "lifecycle",
+    "static",
+    "techniques",
+    "artifacts",
+    "bugs",
+    "management",
+    "agile",
+    "api",
+    "automation",
+    "nonfunctional",
+    "case",
+    "quick"
+   ]
+  },
+  {
+   "id": "ctfl",
+   "title": "Apoio ao ISTQB CTFL",
+   "note": "Apoio, não cobertura completa do syllabus.",
+   "modules": [
+    "fund",
+    "lifecycle",
+    "static",
+    "techniques",
+    "management",
+    "bugs"
+   ]
+  },
+  {
+   "id": "tm",
+   "title": "Gestão de testes",
+   "modules": [
+    "artifacts",
+    "management",
+    "bugs",
+    "case"
+   ]
+  },
+  {
+   "id": "pratica",
+   "title": "Prática profissional",
+   "modules": [
+    "techniques",
+    "artifacts",
+    "api",
+    "automation",
+    "case"
+   ]
+  }
+ ]
+}

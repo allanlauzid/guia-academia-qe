@@ -78,11 +78,12 @@ function quiz(stage, {questions, lesson, refresh}) {
     ['aula', 'Revisão da aula', 'As perguntas do quiz feito em aula, com justificativa', questions.filter(q => q.kind === 'aula')],
     ['sit', 'Situações práticas', 'Cenários do dia a dia do QA', questions.filter(q => q.kind === 'situacional')],
     ['conc', 'Conceitos', 'Definições e distinções importantes', questions.filter(q => q.kind === 'conceitual' || !q.kind)],
+    ['vf', 'Verdadeiro ou falso', 'Afirmações rápidas sobre as aulas; 15 por rodada', questions.filter(q => q.kind === 'vf')],
     ['mix', 'Misturado', '10 questões sorteadas de todos os temas', null],
     ['err', 'Meus erros', 'Só o que você errou da última vez', null]];
   const pick = h('div', {class: 'quiz-sets'});
   for (const [id, title, desc, list] of sets) {
-    const items = id === 'mix' ? shuffle([...questions]).slice(0, 10) : id === 'err' ? wrong() : list;
+    const items = id === 'mix' ? shuffle([...questions]).slice(0, 10) : id === 'err' ? wrong() : id === 'vf' ? shuffle([...list]).slice(0, 15) : list;
     pick.append(h('button', {class: 'set-card', 'data-reveal': '', disabled: !items.length, onclick: () => run(id === 'mix' ? items : shuffleOptions(items), title)},
       h('strong', {}, title), h('span', {}, desc), h('small', {}, items.length ? `${items.length} questões` : id === 'err' ? 'Nenhum erro registrado' : 'Indisponível')));
   }
@@ -102,7 +103,8 @@ function quiz(stage, {questions, lesson, refresh}) {
       area.append(h('div', {class: 'quiz-top'}, h('button', {class: 'btn ghost sm', onclick: () => { stage.replaceChildren(); quiz(stage, {questions, lesson, refresh}); }}, icon('back', 14), title), h('span', {class: 'muted small'}, `${i + 1} de ${list.length}`)),
         h('div', {class: 'bar thin'}, h('span', {style: {transform: `scaleX(${i / list.length})`}})),
         h('h3', {class: 'quiz-q'}, q.question), opts, fb);
-      q.options.forEach((o, j) => opts.append(h('button', {class: 'opt', onclick: () => answer(j)}, h('span', {class: 'opt-k'}, 'ABCD'[j]), h('span', {}, o))));
+      const tf = q.options.length === 2;
+      q.options.forEach((o, j) => opts.append(h('button', {class: 'opt' + (tf ? ' opt-tf' : ''), onclick: () => answer(j)}, h('span', {class: 'opt-k', 'aria-hidden': tf ? 'true' : null}, tf ? (j ? '✗' : '✓') : 'ABCDE'[j]), h('span', {}, o))));
       async function answer(j) {
         const btns = [...opts.children]; btns.forEach(b => b.disabled = true);
         const ok = j === q.correct_index;
