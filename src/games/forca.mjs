@@ -1,7 +1,7 @@
 // Forca: 5 rodadas com termos das aulas, três dicas, ajudas e o boneco da Sala de Estudo (em roxo).
 // Cada rodada começa com 1.000 pontos: erros, tempo, dicas extras e ajudas descontam. 45 s por tentativa; se o tempo acabar, conta como erro.
 import {h, icon, reduced, norm} from '../ui.mjs';
-import {GAMES, gameFrame, intro, showResults, loadMinigames, shuffle, sfx, vibrate, enterFs, touchFirst} from './common.mjs';
+import {GAMES, gameFrame, intro, isUntimed, showResults, loadMinigames, shuffle, sfx, vibrate, enterFs, touchFirst} from './common.mjs';
 import {POSES, PIECE_ORDER} from './forca-poses.mjs';
 import {flyText, rollTo, shake, burst} from './juice.mjs';
 
@@ -69,6 +69,7 @@ export function viewForca() {
     const errEl = h('span', {class: 'fc-err'}, `0/${MAX_ERR} erros`);
     const tbar = h('div', {class: 'fc-timer', role: 'progressbar', 'aria-label': 'Tempo para a próxima letra', 'aria-valuemax': TURN}, h('span'));
     const tsec = h('span', {class: 'fc-tsec'}, `${TURN}s`);
+    if (isUntimed()) { tbar.hidden = true; tsec.textContent = 'Sem tempo'; }
     const msg = h('p', {class: 'fc-msg', 'aria-live': 'polite'});
     const kb = h('div', {class: 'fc-kb', role: 'group', 'aria-label': 'Teclado'}, ROWS.map(r => h('div', {class: 'fc-row'}, [...r].map(L => h('button', {type: 'button', class: 'fc-key', 'data-l': L, onclick: () => guess(L)}, L)))));
     const panel = h('div', {class: 'fc-panel'},
@@ -168,8 +169,8 @@ export function viewForca() {
     timer = setInterval(() => {
       const now = performance.now(), dt = (now - lastT) / 1000; lastT = now;
       if (paused || over || f.needsRotate()) return;
-      elapsed += dt; turn -= dt;
-      tbar.firstChild.style.transform = `scaleX(${Math.max(0, turn) / TURN})`; tsec.textContent = `${Math.max(0, Math.ceil(turn))}s`; tbar.classList.toggle('low', turn <= 10);
+      elapsed += dt; if (!isUntimed()) turn -= dt;
+      tbar.firstChild.style.transform = `scaleX(${Math.max(0, turn) / TURN})`; if (!isUntimed()) tsec.textContent = `${Math.max(0, Math.ceil(turn))}s`; tbar.classList.toggle('low', turn <= 10);
       if (turn <= 5 && Math.ceil(turn) !== Math.ceil(turn + dt)) sfx('tick');
       if (Math.floor(elapsed) !== Math.floor(elapsed - dt)) paint();
       if (turn <= 0) timeout();
@@ -180,7 +181,7 @@ export function viewForca() {
   function finish() {
     f.slot.replaceChildren();
     const won = results.filter(r => r.won).length, errs = results.reduce((a, r) => a + r.errors, 0);
-    showResults(f.stage, {game: 'forca', score: total, hits: won, ratio: won / ROUNDS, duration: (Date.now() - t0) / 1000,
+    showResults(f.stage, {game: 'forca', practice: isUntimed(), score: total, hits: won, ratio: won / ROUNDS, duration: (Date.now() - t0) / 1000,
       headline: won === ROUNDS ? 'Salvou todos!' : won >= 3 ? 'Mandou bem!' : 'Bora mais uma?',
       stats: [{label: 'Palavras certas', value: `${won} de ${ROUNDS}`}, {label: 'Erros', value: errs}, {label: 'Ajudas usadas', value: results.filter(r => r.aid).length}],
       extra: h('div', {class: 'res-extra ok'}, h('p', {}, h('strong', {}, 'Palavras: '), results.map(r => `${r.word}${r.won ? ' ✓' : ' ✗'}`).join(' · '))),
@@ -190,6 +191,6 @@ export function viewForca() {
   intro(f.stage, game, {
     rules: ['5 palavras das aulas. Cada uma começa valendo 1.000 pontos.', `Cada erro desenha um membro do boneco e tira ${COST.error} pontos. No 6º erro, a rodada acaba.`, `Você tem ${TURN} segundos para cada letra; se o tempo acabar, conta como erro. Demorar também desconta pontos.`, 'Use a dica, peça mais dicas ou escolha uma ajuda por palavra (cada uma custa pontos).'],
     controls: touchFirst() ? 'No celular, o jogo fica na horizontal. Toque nas letras.' : 'Digite as letras no teclado ou clique nelas.',
-    onStart: () => { if (touchFirst()) enterFs({landscape: true}); begin(); }});
+    onStart: () => { if (touchFirst()) enterFs({landscape: true}); begin(); }, timed: true});
   return f.root;
 }

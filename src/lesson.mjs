@@ -4,7 +4,7 @@ import {S, K, isDone, setDone, get, save, rec, lessonStats, nextSection, weakCon
 import {mountPractice} from './practice.mjs';
 import {exportButton} from './export.mjs';
 
-const TABS = [['visao', 'Visão geral'], ['caderno', 'Caderno'], ['conceitos', 'Conceitos'], ['perguntas', 'Perguntas'], ['praticar', 'Praticar'], ['exemplos', 'Exemplos e ferramentas']];
+const TABS = [['visao', 'Visão geral'], ['caderno', 'Caderno'], ['conceitos', 'Conceitos'], ['perguntas', 'Perguntas'], ['praticar', 'Praticar'], ['exemplos', 'Exemplos']];
 const SCHEDULE = () => { const today = new Date().toISOString().slice(0, 10); return (S.acervo?.upcoming || []).filter(u => u.date >= today); };
 
 /** Trilha de seções: um segmento por seção, preenchido quando estudada. É o indicador de progresso da Academia. */
@@ -66,13 +66,14 @@ export function viewLesson(l, sub) {
     h('div', {class: 'page-actions'}, exportButton({kind: 'aula', id: l.lesson_id})),
     h('div', {class: 'hero-progress'}, sectionTrack(l, {cls: 'lg'}),
       h('p', {class: 'meta'}, h('strong', {'data-count': l.lesson_id}, String(st.studied)), ` de ${st.sections} seções estudadas · ${st.concepts} de ${st.conceptTotal} conceitos dominados · ${st.correct} de ${st.questionTotal} questões certas`))));
-  const tabs = h('div', {class: 'tabs', role: 'tablist', 'aria-label': 'Partes da aula'});
+  const tabs = h('nav', {class: 'tabs', 'aria-label': 'Partes da aula'});
   for (const [id, label] of TABS) {
-    const a = h('a', {role: 'tab', href: `#academy/${l.lesson_id}/${id}`, 'aria-selected': String(id === tab), class: id === tab ? 'on' : ''}, label);
+    const a = h('a', {href: `#academy/${l.lesson_id}/${id}`, 'aria-current': id === tab ? 'page' : null, class: id === tab ? 'on' : ''}, label);
     tabs.append(a);
   }
   root.append(h('div', {class: 'tabs-wrap'}, tabs));
-  const panel = h('section', {class: 'tab-panel', role: 'tabpanel', 'aria-label': TABS.find(t => t[0] === tab)[1]});
+  const panel = h('section', {class: 'tab-panel', 'aria-label': TABS.find(t => t[0] === tab)[1]});
+  root.dataset.part = TABS.find(t => t[0] === tab)[1];
   root.append(panel);
   // "Imprimir / Salvar PDF" também no fim da página; no celular, só lá (no alto ele competia com o começo da aula)
   root.append(h('div', {class: 'page-actions end-print'}, exportButton({kind: 'aula', id: l.lesson_id})));
@@ -304,7 +305,7 @@ function questionsTab(p, l) {
     const order = l.concepts.map(c => c.pt);
     for (const [k, qs] of [...groups.entries()].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]))) {
       const cid = qs[0].concept_id;
-      list.append(h('div', {class: 'qa-group', 'data-reveal': ''}, h('div', {class: 'qa-group-head'}, h('h3', {}, k), h('button', {class: 'btn ghost sm', onclick: () => openConcept(l, cid)}, 'Ver conceito')),
+      list.append(h('div', {class: 'qa-group', 'data-reveal': ''}, h('div', {class: 'qa-group-head'}, h('h2', {}, k), h('button', {class: 'btn ghost sm', onclick: () => openConcept(l, cid)}, 'Ver conceito')),
         qs.map(x => accordion(x.question, h('div', {}, h('p', {}, x.answer), h('p', {class: 'muted small'}, 'Resposta resumida do registro do caderno.'))))));
     }
     reveal(list);

@@ -2,9 +2,10 @@
    Cada ambiente muda só o destaque; base neutra, tipografia, grid e componentes são os mesmos.
    O ambiente ativo vem de <html data-area="guia|academia|alunos|neutro">, definido pelo roteador.
    Contraste verificado por tools/contrast.py (WCAG 2.2 AA). */
-/* guia-claro */ :root[data-area=guia]{--ctx-accent:#2563EB;--ctx-accent-hover:#1D4ED8;--ctx-accent-active:#1E40AF;--ctx-accent-subtle:#EFF6FF;--ctx-accent-fg:#FFFFFF;--ctx-accent-border:#BFDBFE;--ctx-accent-muted:#1E3A8A;--ctx-focus:#2563EB}
-/* academia-claro */ :root[data-area=academia],:root{--ctx-accent:#9333EA;--ctx-accent-hover:#7E22CE;--ctx-accent-active:#6B21A8;--ctx-accent-subtle:#FAF5FF;--ctx-accent-fg:#FFFFFF;--ctx-accent-border:#E9D5FF;--ctx-accent-muted:#581C87;--ctx-focus:#9333EA}
-/* alunos-claro */ :root[data-area=alunos]{--ctx-accent:#0F766E;--ctx-accent-hover:#115E59;--ctx-accent-active:#134E4A;--ctx-accent-subtle:#F0FDFA;--ctx-accent-fg:#FFFFFF;--ctx-accent-border:#99F6E4;--ctx-accent-muted:#134E4A;--ctx-focus:#0F766E}
+@layer tokens{
+/* guia-claro */ :root[data-area=guia]{--ctx-accent:#2F5FD0;--ctx-accent-hover:#264FB0;--ctx-accent-active:#1F4290;--ctx-accent-subtle:#EFF6FF;--ctx-accent-fg:#FFFFFF;--ctx-accent-border:#BFDBFE;--ctx-accent-muted:#1E3A8A;--ctx-focus:#2F5FD0}
+/* academia-claro */ :root[data-area=academia],:root{--ctx-accent:#6E45C2;--ctx-accent-hover:#5B36A8;--ctx-accent-active:#4C2D8F;--ctx-accent-subtle:#F3EEFB;--ctx-accent-fg:#FFFFFF;--ctx-accent-border:#E1D5F6;--ctx-accent-muted:#4C2D8F;--ctx-focus:#6E45C2}
+/* alunos-claro */ :root[data-area=alunos]{--ctx-accent:#1D6F68;--ctx-accent-hover:#165A54;--ctx-accent-active:#124A45;--ctx-accent-subtle:#F0FDFA;--ctx-accent-fg:#FFFFFF;--ctx-accent-border:#99F6E4;--ctx-accent-muted:#124A45;--ctx-focus:#1D6F68}
 /* neutro-claro */ :root[data-area=neutro]{--ctx-accent:#475569;--ctx-accent-hover:#334155;--ctx-accent-active:#1E293B;--ctx-accent-subtle:#F1F5F9;--ctx-accent-fg:#FFFFFF;--ctx-accent-border:#CBD5E1;--ctx-accent-muted:#1E293B;--ctx-focus:#475569}
 /* guia-dark */ :root[data-theme=dark][data-area=guia]{--ctx-accent:#60A5FA;--ctx-accent-hover:#93C5FD;--ctx-accent-active:#BFDBFE;--ctx-accent-subtle:#172554;--ctx-accent-fg:#0B1530;--ctx-accent-border:#1E3A8A;--ctx-accent-muted:#BFDBFE;--ctx-focus:#60A5FA}
 /* academia-dark */ :root[data-theme=dark][data-area=academia],:root[data-theme=dark]{--ctx-accent:#C084FC;--ctx-accent-hover:#D8B4FE;--ctx-accent-active:#E9D5FF;--ctx-accent-subtle:#2E1065;--ctx-accent-fg:#1E0B33;--ctx-accent-border:#581C87;--ctx-accent-muted:#E9D5FF;--ctx-focus:#C084FC}
@@ -13,5 +14,8 @@
 
 /* Mapeamento para os tokens já usados pelos componentes (sem duplicar cores nos componentes). */
 :root,:root[data-theme=dark]{--hero:color-mix(in srgb,var(--ctx-accent-active) 55%,#0E0E16);--primary:var(--ctx-accent);--primary-2:var(--ctx-accent-hover);--primary-ink:var(--ctx-accent-fg);--accent:var(--ctx-accent-subtle);--accent-ink:var(--ctx-accent-muted)}
+/* Tema escuro: --ctx-accent-active é claro, então a mistura acima ficaria cinza médio; a barra "versão nova" usa um tom escuro fixo. */
+:root[data-theme=dark]{--hero:#1E1B2E}
 /* Cores funcionais universais: não mudam com o ambiente (definidas em app.css: --ok, --warn, --err, --info). */
 @media (prefers-reduced-motion:no-preference){.topbar,.side .nav-item,.btn.primary,.area-chip{transition:background-color .25s,color .25s,border-color .25s}}
+}

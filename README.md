@@ -10,7 +10,7 @@ Projeto educacional independente, sem vínculo oficial com a Accenture ou com o 
 |---|---|---|---|
 | Academia QE | `#academy` | roxo | cronológica, por aula, com selos "Aula", "Complemento" e "ISTQB" |
 | Guia QA | `#guia` | azul | por tema, nível e pré-requisito; glossário em `#glossario` |
-| Material dos alunos | `#acervo` | verde-petróleo | contribuições revisadas e autorizadas |
+| Acervo dos alunos | `#acervo` | verde-petróleo | contribuições revisadas e autorizadas |
 
 ## Estrutura
 
@@ -39,10 +39,11 @@ Nunca edite `sw.js`, `data/build-info.json`, `data/catalog.json` ou `data/change
 
 - [Arquitetura e mapa do site](docs/arquitetura.md)
 - [Design system e cores por ambiente](docs/design-system.md)
+- [DESIGN.md: regras de estilo para novas telas](docs/DESIGN.md)
 - [Versionamento e atualização do PWA](docs/versionamento.md)
 - [Exportação em PDF e Minha apostila](docs/exportacao-pdf.md)
 - [Como incluir aulas e módulos](docs/novos-conteudos.md)
-- [Material dos alunos: contribuições](docs/contribuicoes.md)
+- [Acervo dos alunos: contribuições](docs/contribuicoes.md)
 - [Relatório da versão 0.5.0](docs/relatorio-0.5.0.md)
 - [CHANGELOG](CHANGELOG.md)
 

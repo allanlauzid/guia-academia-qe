@@ -5,7 +5,7 @@
 | Peça | Hoje | Destino |
 | --- | --- | --- |
 | Corredor do Tepow Ran | Desenhado em código (`drawPlayer` em `src/games/tepow.mjs`): contorno escuro, faixa dourada, 2 poses de corrida | Folhas P1 a P3 (corrida de 8 quadros, pulo, pouso, batida, comemoração) |
-| Portas V/F, barreira, tronco, estrela | Desenhados em código, com placa ✓/✗ sobre a porta | Folha P4 |
+| Portas V/F, caixa de madeira, moeda "?" | Desenhados em código, com placa ✓/✗ sobre a porta | Folha P4 |
 | Objetos de cenário (22 temas) | Desenhados em código (`drawProp`) | Folhas P5 e P6 |
 | Cartões da central | Ícones em CSS | P7 (Tepow Ran) e P8 (KaRoop); a Forca usa o mascote em SVG |
 | Mascote da Forca | SVG do projeto Sala de Estudo, recolorido em roxo (`src/games/forca-poses.mjs`) | Fica como está |

@@ -199,7 +199,8 @@ export async function fetchRanking(game) {
  */
 export function showResults(container, o) {
   const game = GAMES[o.game];
-  const isBest = keepRecord(o.game, o.score);
+  const practice = !!o.practice;
+  const isBest = practice ? false : keepRecord(o.game, o.score);
   const id = crypto.randomUUID();
   const num = h('strong', {class: 'res-score'}, '0');
   const nStars = o.stars ?? starsFor(o.ratio ?? 0);
@@ -209,14 +210,14 @@ export function showResults(container, o) {
     stars,
     h('h2', {class: 'res-head'}, o.headline || 'Fim de jogo'),
     num, h('p', {class: 'res-unit'}, 'pontos'),
-    isBest && o.score > 0 ? h('p', {class: 'res-best'}, icon('sparkle', 16), ' Novo recorde pessoal!') : h('p', {class: 'res-best muted'}, `Seu recorde: ${bestOf(o.game).toLocaleString('pt-BR')}`),
+    practice ? h('p', {class: 'res-best muted'}, 'Partida sem tempo (treino): não conta para recorde nem ranking.') : isBest && o.score > 0 ? h('p', {class: 'res-best'}, icon('sparkle', 16), ' Novo recorde pessoal!') : h('p', {class: 'res-best muted'}, `Seu recorde: ${bestOf(o.game).toLocaleString('pt-BR')}`),
     h('ul', {class: 'res-stats'}, (o.stats || []).map(s => h('li', {}, h('strong', {}, String(s.value)), h('span', {}, s.label)))),
     o.extra || null,
     h('div', {class: 'res-actions'},
       h('button', {class: 'btn primary lg', type: 'button', onclick: () => { sfx('click'); o.onReplay(); }}, icon('replay', 18), 'Jogar de novo'),
       h('button', {class: 'btn ghost lg', type: 'button', onclick: () => shareScore(o, nick())}, icon('share', 18), 'Compartilhar'),
       h('a', {class: 'btn ghost lg', href: '#minigames'}, 'Outros jogos')),
-    rankingBox(o, id));
+    practice ? null : rankingBox(o, id));
   container.replaceChildren(h('div', {class: 'res-wrap'}, card));
   countUp(num, o.score);
   // estrelas acendem uma a uma, cada uma um tom acima; recorde ganha o próprio som
@@ -315,22 +316,27 @@ export function countdown(stage, done) {
 }
 const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
 /** Ajustes rápidos na tela inicial de cada jogo: som e tremor da tela. */
-function prefs() {
+/* Modo "Sem tempo (treino)": desliga o cronômetro (WCAG 2.2.1); a partida não conta para recorde nem ranking. */
+let untimed = false;
+export const isUntimed = () => untimed;
+function prefs(timed = false) {
   const tog = (label, get, set) => { const b = h('button', {type: 'button', class: 'chip gm-pref', role: 'switch', 'aria-checked': String(get())}, label);
     b.onclick = () => { set(!get()); b.setAttribute('aria-checked', String(get())); if (get()) sfx('click'); }; return b; };
   const snd = tog('Som', soundOn, setSound);
   const sync = () => { if (!snd.isConnected) return removeEventListener('mg-sound', sync); snd.setAttribute('aria-checked', String(soundOn())); };
   addEventListener('mg-sound', sync);
-  return h('div', {class: 'gm-prefs', role: 'group', 'aria-label': 'Ajustes'}, snd, reduced() ? null : tog('Tremor da tela', shakeOn, setShake));
+  return h('div', {class: 'gm-prefs', role: 'group', 'aria-label': 'Ajustes'}, snd, reduced() ? null : tog('Tremor da tela', shakeOn, setShake),
+    timed ? tog('Sem tempo (treino)', () => untimed, v => { untimed = v; }) : null);
 }
-export function intro(stage, game, {rules, controls, options = null, onStart}) {
+export function intro(stage, game, {rules, controls, options = null, onStart, timed = false}) {
   stage.replaceChildren(h('div', {class: 'gm-intro'},
     h('div', {class: 'gm-logo', 'aria-hidden': 'true'}, game.title),
     h('p', {class: 'gm-tag'}, game.tagline),
     h('ul', {class: 'gm-rules'}, rules.map(r => h('li', {}, r))),
     controls ? h('p', {class: 'gm-controls muted small'}, controls) : null,
     options,
-    prefs(),
+    prefs(timed),
+    timed ? h('p', {class: 'muted small'}, 'Sem tempo: jogue no seu ritmo. A partida não conta para recorde nem ranking.') : null,
     h('p', {class: 'muted small'}, `Seu recorde: ${bestOf(game.id).toLocaleString('pt-BR')} pontos`),
     h('button', {class: 'btn primary lg gm-start', type: 'button', onclick: onStart}, icon('play', 18), 'Começar')));
   stage.querySelector('.gm-start').focus({preventScroll: true});

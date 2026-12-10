@@ -1,7 +1,7 @@
 // Guia Academia QE — shell, roteamento e telas gerais. Local First: todo progresso fica neste navegador.
-import {h, md, icon, bar, badge, toast, confirmDialog, reveal, norm, download, fmtDate, reduced, whenMounted} from './ui.mjs';
+import {h, md, icon, bar, badge, toast, confirmDialog, reveal, norm, download, fmtDate, reduced, whenMounted, stackTables} from './ui.mjs';
 import {S, bus, init, change, save, rec, isDone, setDone, get, K, lessonStats, nextSection, weakConcepts, syncFromLegacy, legacyDone, reconcile} from './store.mjs';
-import {viewAcademy, viewLesson, sectionTrack} from './lesson.mjs';
+import {viewAcademy, viewLesson} from './lesson.mjs';
 import {mountPractice} from './practice.mjs';
 import {reset, merge} from './study.mjs';
 import {snapshot, bundle, decode, restoreLegacy, replacement, factory} from './compat.mjs';
@@ -9,7 +9,7 @@ import {legacyMetrics, clearLegacyMetrics} from './legacy-metrics.mjs';
 import {clearLearningLegacy, clearOffline, rememberReading, restoreReading} from './release-fixes.mjs';
 import {rememberRoute, migrateCompletions} from './finalize.mjs';
 import {dueCards, competence} from './adaptive.mjs';
-import {mountOffline} from './pwa.mjs';
+import {mountOffline, forceUpdate} from './pwa.mjs';
 import {viewGuide, viewModule, viewGlossary, guideMeta} from './guide.mjs';
 import {aboutButton, viewChangelog} from './about.mjs';
 import {viewApostila} from './export.mjs';
@@ -17,7 +17,7 @@ import {viewApostila} from './export.mjs';
 const $ = id => document.getElementById(id);
 const main = $('main');
 const NAV = [
-  ['home', 'Início', 'home'], ['academy', 'Academia QE', 'academy'], ['acervo', 'Material dos alunos', 'library'], ['guia', 'Guia QA', 'guide'],
+  ['home', 'Início', 'home'], ['academy', 'Academia QE', 'academy'], ['acervo', 'Acervo dos alunos', 'library'], ['guia', 'Guia QA', 'guide'],
   ['review', 'Revisar', 'review'], ['minigames', 'Minigames', 'game'], ['study', 'Meu estudo', 'user'], ['apostila', 'Minha apostila', 'book'], ['help', 'Ajuda', 'help']];
 const MOBILE = {home: 'Início', academy: 'Academia', guia: 'Guia QA', review: 'Revisar'};
 
@@ -37,7 +37,8 @@ function openMore() {
   const items = NAV.filter(([id]) => !MOBILE[id]);
   const d = h('dialog', {class: 'dlg more-sheet', 'aria-label': 'Mais opções'},
     h('nav', {'aria-label': 'Mais opções'}, items.map(([id, label, ic]) => h('a', {class: 'nav-item', href: '#' + id, onclick: () => d.close()}, icon(ic), h('span', {}, label))),
-      h('button', {class: 'nav-item', type: 'button', onclick: () => { d.close(); document.getElementById('about')?.click(); }}, icon('info'), h('span', {}, 'Sobre o aplicativo'))),
+      h('button', {class: 'nav-item', type: 'button', onclick: () => { d.close(); document.getElementById('about')?.click(); }}, icon('info'), h('span', {}, 'Sobre o aplicativo')),
+      h('button', {class: 'nav-item', type: 'button', onclick: () => { d.close(); forceUpdate(); }}, icon('replay'), h('span', {}, 'Atualizar o app'))),
     h('p', {class: 'muted small'}, `Versão ${S.build?.app_version || ''} · conteúdo ${S.build?.content_version || ''}`),
     h('form', {method: 'dialog'}, h('button', {class: 'btn ghost', style: {width: '100%'}}, 'Fechar')));
   d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d) d.close(); });
@@ -60,7 +61,7 @@ function applyTheme(v) {
 function themePref() { try { return localStorage.getItem('guia-qa-theme') || 'light'; } catch { return 'light'; } }
 
 /* ---------- Roteamento com transição ---------- */
-let current = '';
+let current = '', renderDone = Promise.resolve();
 const route = () => decodeURIComponent(location.hash.slice(1)) || 'home';
 function render() {
   const r = route(); const [base, a, b] = r.split('/');
@@ -82,17 +83,20 @@ function render() {
     else view = ({home, academy: viewAcademy, acervo, guia: () => viewGuide('modulos'), 'guia-trilhas': () => viewGuide('trilhas'), 'guia-ferramentas': () => viewGuide('ferramentas'), glossario: () => viewGlossary(a), changelog: viewChangelog, apostila: viewApostila, review, adaptive: review, practice: review, minigames: () => lazyMinigames(a), study, help})[base]?.() || notFound();
   } catch (e) { console.error(e); view = h('div', {class: 'page'}, h('h1', {}, 'Algo deu errado'), h('p', {}, e.message)); }
   const sameLesson = base === 'academy' && a && current.split('/')[1] === a;
-  const swap = () => { main.replaceChildren(view); document.title = (view.querySelector('h1')?.textContent || 'Início') + ' · Guia Academia QE'; };
+  const swap = () => { main.replaceChildren(view); stackTables(main); document.title = [view.dataset.part, view.querySelector('h1')?.textContent || 'Início', 'Guia Academia QE'].filter(Boolean).join(' · '); };
   if (document.startViewTransition && !reduced() && current) {
     document.documentElement.dataset.vt = sameLesson ? 'tab' : 'page';
-    document.startViewTransition(swap);
-  } else swap();
+    renderDone = document.startViewTransition(swap).updateCallbackDone.catch(() => {});
+  } else { swap(); renderDone = Promise.resolve(); }
   current = r;
   updateDue();
 }
-const AREAS = {guia: ['Guia QA', 'guide'], academia: ['Academia QE', 'academy'], alunos: ['Material dos alunos', 'library'], neutro: ['', 'home']};
+const AREAS = {guia: ['Guia QA', 'guide'], academia: ['Academia QE', 'academy'], alunos: ['Acervo dos alunos', 'library'], neutro: ['', 'home']};
 function AREA_OF(base) { return base === 'academy' ? 'academia' : base.startsWith('guia') || base === 'glossario' ? 'guia' : base === 'acervo' ? 'alunos' : 'neutro'; }
 const notFound = () => h('div', {class: 'page'}, h('h1', {}, 'Página não encontrada'), h('p', {}, 'O endereço pode ter mudado.'), h('a', {class: 'btn primary', href: '#home'}, 'Ir para o início'));
+
+// Tabelas que aparecem depois (abas da aula, seções abertas, diálogos) também ganham o formato de cartão no celular.
+new MutationObserver(muts => { if (muts.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.tagName === 'TABLE' || n.querySelector?.('table'))))) stackTables(main); }).observe(main, {childList: true, subtree: true});
 
 /* ---------- Início ---------- */
 function nextLesson() { const today = new Date().toISOString().slice(0, 10); return (S.acervo?.upcoming || []).filter(u => u.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0] || null; }
@@ -101,41 +105,21 @@ function home() {
   const root = h('div', {class: 'page home'});
   const l = S.lessons.at(-1);
   const isNew = !(S.state?.records || []).some(r => ['progress', 'attempts', 'reviews', 'history'].includes(r.kind));
+  root.append(envTiles(l));
   root.append(h('header', {class: 'page-head'},
     h('h1', {}, isNew ? 'Seu caderno de estudos de QA' : `${greet()}. Vamos continuar?`),
     h('p', {class: 'lede'}, isNew ? 'As aulas da Academia em cadernos, prática ativa e um guia de referência. Sem cadastro: tudo fica salvo neste navegador.' : 'Seu progresso está salvo neste dispositivo.')));
-  if (isNew) root.append(h('ol', {class: 'onboard', 'data-reveal': ''},
+  if (l) root.append(lessonNews(l));
+  root.append(progressPanel(), practiceSplit());
+  if (isNew) root.append(h('ol', {class: 'onboard', 'data-reveal': '', 'aria-label': 'Como usar o Guia'},
     h('li', {}, h('span', {}, '1'), h('div', {}, h('strong', {}, 'Leia o caderno da aula'), h('small', {}, 'Na ordem em que os temas foram apresentados.'))),
     h('li', {}, h('span', {}, '2'), h('div', {}, h('strong', {}, 'Pratique'), h('small', {}, 'Flashcards, quiz e exercícios com resposta-modelo.'))),
     h('li', {}, h('span', {}, '3'), h('div', {}, h('strong', {}, 'Revise em dias diferentes'), h('small', {}, 'O app avisa quando um cartão volta para revisão.')))));
-  if (l) {
-    const st = lessonStats(l), nx = nextSection(l);
-    let resume = null; try { resume = localStorage.getItem('guia-qa-resume-academy'); } catch {}
-    const target = nx ? `#academy/${l.lesson_id}/${nx.id}` : `#academy/${l.lesson_id}/praticar`;
-    root.append(h('section', {class: 'hero-card', 'data-reveal': ''},
-      h('div', {class: 'hero-copy'},
-        h('h2', {}, l.title),
-        h('p', {class: 'hero-meta'}, `Aula ${String(l.number).padStart(2, '0')} · ${fmtDate(l.date)}`),
-        h('p', {}, nx ? `Próxima seção: ${nx.title}` : 'Caderno concluído. Hora de praticar.'),
-        h('div', {class: 'row'}, h('a', {class: 'btn light', href: target}, nx && st.studied ? 'Continuar estudando' : nx ? 'Começar o caderno' : 'Praticar agora', icon('chevron', 16)),
-          resume && '#' + resume !== target && /^academy\/[^/]+\/./.test(resume) ? h('a', {class: 'btn on-dark', href: '#' + resume}, 'Voltar ao último ponto') : null)),
-      h('div', {class: 'hero-progress'}, sectionTrack(l, {cls: 'on-dark lg'}),
-        h('p', {}, h('strong', {}, `${st.studied} de ${st.sections}`), ' seções estudadas · ', h('strong', {}, String(st.concepts)), ` de ${st.conceptTotal} conceitos dominados`))));
-  }
-  const due = S.state ? dueCards(S.bank.cards, S.state).length : 0;
   const weak = l ? weakConcepts(l, 3) : [];
   root.append(h('h2', {class: 'section-title'}, 'Para hoje'), h('ul', {class: 'today'},
-    h('li', {}, h('span', {class: 'today-ic'}, icon('review', 18)), h('div', {}, h('strong', {}, due ? `${due} ${due === 1 ? 'cartão' : 'cartões'} para revisar` : 'Revisão em dia'), h('small', {}, due ? 'Poucos minutos de flashcards. Lembrar sem consultar fixa mais do que reler.' : 'Faça um quiz misturado para manter a memória ativa.')),
-      h('a', {class: 'btn ' + (due ? 'primary' : 'ghost') + ' sm', href: '#review'}, due ? 'Revisar agora' : 'Abrir quiz')),
     h('li', {}, h('span', {class: 'today-ic'}, icon('flame', 18)), h('div', {}, h('strong', {}, weak.length ? 'Pontos para reforçar' : 'Nenhuma dificuldade registrada'),
       weak.length ? h('div', {class: 'chips'}, weak.map(c => h('a', {class: 'chip', href: `#academy/${l.lesson_id}/${c.id}`}, c.pt))) : h('small', {}, 'Erros em quizzes e cartões marcados como difíceis aparecem aqui.'))),
     nextLesson() ? h('li', {}, h('span', {class: 'today-ic'}, icon('academy', 18)), h('div', {}, h('strong', {}, `Próxima aula prevista: ${fmtDate(nextLesson().date)}`), h('small', {}, 'O caderno da aula é publicado depois do encontro.'))) : null));
-  const n = S.catalog.filter(c => isDone(c.id)).length;
-  root.append(h('h2', {class: 'section-title'}, 'Ambientes'));
-  root.append(h('div', {class: 'envs'},
-    env('#academy', 'academy', 'Academia QE', 'Cadernos das aulas, com prática.', l ? `${S.lessons.length} aula${S.lessons.length > 1 ? 's' : ''} · ${lessonStats(l).studied}/${lessonStats(l).sections} seções` : 'Em breve', 'primary'),
-    env('#guia', 'guide', 'Guia QA', 'Base de conhecimento de QA e QE, por tema e nível.', `${guideMeta().groups.flatMap(g => g.modules).filter(isDone).length}/${guideMeta().groups.flatMap(g => g.modules).length} módulos`, 'guia'),
-    env('#acervo', 'library', 'Material dos alunos', 'Resumos e materiais compartilhados pela turma.', `${(S.acervo?.contributions?.length || 0) + (cachedSheet()?.items.length || 0)} materiais`, 'alunos')));
   if (!isNew && S.state) {
     let last = 0; try { last = Number(localStorage.getItem('guia-qa-last-backup') || 0); } catch {}
     if (Date.now() - last > 7 * 864e5) root.append(h('div', {class: 'notice soft'}, icon('download', 18), h('span', {}, last ? 'Seu último backup tem mais de uma semana.' : 'Você ainda não exportou um backup do seu progresso.'), h('a', {class: 'link', href: '#study'}, 'Fazer backup')));
@@ -143,7 +127,111 @@ function home() {
   whenMounted(root, () => reveal(root));
   return root;
 }
-const env = (href, ic, t, d, meta, tone = '') => h('a', {class: 'env ' + tone, href}, h('span', {class: 'env-ic'}, icon(ic, 20)), h('span', {class: 'env-t'}, h('strong', {}, t), h('span', {}, d)), h('small', {}, meta), h('span', {class: 'env-go'}, icon('chevron', 18)));
+/* Aviso da aula mais recente publicada, com o ponto de onde continuar. */
+function lessonNews(l) {
+  const st = lessonStats(l), nx = nextSection(l), nn = String(l.number).padStart(2, '0');
+  let resume = null; try { resume = localStorage.getItem('guia-qa-resume-academy'); } catch {}
+  const target = nx ? `#academy/${l.lesson_id}/${nx.id}` : `#academy/${l.lesson_id}/praticar`;
+  return h('section', {class: 'news-card', 'data-reveal': '', 'aria-labelledby': 'news-t'},
+    h('div', {class: 'news-copy'},
+      h('p', {class: 'news-tag'}, icon('sparkle', 16), h('span', {}, `Aula ${nn} disponível!`)),
+      h('h2', {id: 'news-t'}, l.title),
+      h('p', {class: 'news-meta'}, `${fmtDate(l.date)} · ${st.sections} seções · ${st.conceptTotal} conceitos`),
+      h('p', {class: 'news-next'}, nx ? (st.studied ? `Continue em: ${nx.title}` : `Comece por: ${nx.title}`) : 'Caderno concluído. Hora de praticar.')),
+    h('div', {class: 'news-actions'},
+      h('a', {class: 'btn primary', href: target}, nx && st.studied ? 'Continuar estudando' : nx ? 'Abrir a aula' : 'Praticar agora', icon('chevron', 16)),
+      resume && '#' + resume !== target && /^academy\/[^/]+\/./.test(resume) ? h('a', {class: 'btn ghost', href: '#' + resume}, 'Voltar ao último ponto') : null));
+}
+/* Duas barras de progresso: Academia QE (seções estudadas em todas as aulas) e Guia QA (módulos concluídos). */
+function progressPanel() {
+  const secs = S.lessons.reduce((a, l) => { const st = lessonStats(l); return [a[0] + st.studied, a[1] + st.sections]; }, [0, 0]);
+  const mods = guideMeta().groups.flatMap(g => g.modules), done = mods.filter(isDone).length;
+  const row = (href, ic, tone, name, n, total, unit) => {
+    const pct = total ? Math.round(n / total * 100) : 0;
+    return h('a', {class: 'prog-row ' + tone, href},
+      h('span', {class: 'prog-ic', 'aria-hidden': 'true'}, icon(ic, 18)),
+      h('span', {class: 'prog-name'}, name),
+      h('span', {class: 'prog-bar', 'aria-hidden': 'true'}, h('span', {style: {'--p': pct / 100}})),
+      h('span', {class: 'prog-num'}, h('strong', {}, `${pct}%`), ' ', h('small', {}, `${n} de ${total} ${unit}`)));
+  };
+  return h('section', {class: 'prog-panel', 'data-reveal': '', 'aria-label': 'Seu progresso e novidades'},
+    row('#academy', 'academy', 'academia', 'Academia QE', secs[0], secs[1], 'seções'),
+    row('#guia', 'guide', 'guia', 'Guia QA', done, mods.length, 'módulos'),
+    acervoRow());
+}
+/* Terceira linha: o material mais recente do Acervo dos alunos (a última linha preenchida da planilha).
+   Mostra a cópia guardada na hora e confere a planilha em segundo plano (no máximo a cada 10 min). "Novo" some depois que a pessoa abre o Acervo. */
+const ACERVO_SEEN = 'guia-qa-acervo-visto';
+function acervoRow() {
+  const a = h('a', {class: 'prog-row alunos acv-row', href: '#acervo'});
+  const fill = v => {
+    const local = [...(S.acervo?.contributions || []), ...(S.acervo?.links || [])];
+    const sheet = v?.items || [];
+    const last = sheet.at(-1) || local.at(-1) || null;
+    const total = local.length + sheet.length;
+    let seen = ''; try { seen = localStorage.getItem(ACERVO_SEEN) || ''; } catch {}
+    const href = last ? (last.url || last.path || '') : '';
+    const isNew = !!last && href !== seen;
+    const tg = last ? tagOf(href) : null;
+    a.replaceChildren(
+      h('span', {class: 'prog-ic', 'aria-hidden': 'true'}, icon('library', 18)),
+      h('span', {class: 'prog-name'}, 'Acervo dos alunos', isNew ? h('span', {class: 'acv-new'}, 'Novo') : null),
+      last ? h('span', {class: 'acv-latest'}, h('span', {class: 'acv-tag t-' + tg}, TAGS[tg]),
+        h('span', {class: 'acv-latest-t', title: last.title}, h('span', {class: 'sr-only'}, 'Mais recente: '), last.title, last.shared_by ? h('small', {}, ` · ${last.shared_by}`) : null))
+        : h('span', {class: 'acv-latest muted'}, 'Nenhum material ainda'),
+      h('span', {class: 'prog-num'}, h('strong', {}, String(total)), ' ', h('small', {}, total === 1 ? 'material' : 'materiais')));
+  };
+  const cached = cachedSheet();
+  fill(cached);
+  if (navigator.onLine && (!cached || Date.now() - new Date(cached.at).getTime() > 10 * 60e3))
+    loadSheet().then(v => { if (a.isConnected) fill(v); }).catch(() => {});
+  return a;
+}
+/* Barra dividida: Revisão | Minigames, cada lado com o resumo do que há para fazer. */
+function practiceSplit() {
+  const due = S.state ? dueCards(S.bank.cards, S.state).length : 0;
+  let rec = {}; try { rec = JSON.parse(localStorage.getItem('guia-qa-mg-records') || '{}') || {}; } catch {}
+  const plays = Object.values(rec).reduce((a, r) => a + (r?.plays || 0), 0);
+  const best = Math.max(0, ...Object.values(rec).map(r => r?.best || 0));
+  return h('nav', {class: 'split-bar', 'data-reveal': '', 'aria-label': 'Praticar'},
+    h('a', {class: 'split-side review', href: '#review'},
+      h('span', {class: 'split-ic', 'aria-hidden': 'true'}, icon('review', 20)),
+      h('span', {class: 'split-t'}, h('strong', {}, 'Revisão'),
+        h('small', {}, due ? `${due} ${due === 1 ? 'cartão' : 'cartões'} para revisar` : 'Revisão em dia'),
+        h('small', {}, `${S.bank.questions.length} questões no quiz`))),
+    h('a', {class: 'split-side games', href: '#minigames'},
+      h('span', {class: 'split-ic', 'aria-hidden': 'true'}, icon('game', 20)),
+      h('span', {class: 'split-t'}, h('strong', {}, 'Minigames'),
+        h('small', {}, 'KaRoop · Tepow Ran · Forca'),
+        h('small', {}, plays ? `Recorde: ${best.toLocaleString('pt-BR')} pts · ${plays} ${plays === 1 ? 'partida' : 'partidas'}` : 'Treine jogando'))));
+}
+/* Ambientes: três botões quadrados no alto do início, cada um com a cor do ambiente.
+   A descrição aparece ao passar o mouse ou ao focar pelo teclado; no toque, o primeiro toque mostra a descrição e o segundo abre. */
+function envTiles(l) {
+  const mods = guideMeta().groups.flatMap(g => g.modules);
+  const items = [
+    ['#academy', 'academy', 'Academia QE', 'Cadernos das aulas, com prática.', l ? `${S.lessons.length} aula${S.lessons.length > 1 ? 's' : ''} · ${lessonStats(l).studied}/${lessonStats(l).sections} seções` : 'Em breve', 'academia'],
+    ['#guia', 'guide', 'Guia QA', 'Referência de QA e QE por tema.', `${mods.filter(isDone).length}/${mods.length} módulos`, 'guia'],
+    ['#acervo', 'library', 'Acervo dos alunos', 'Materiais da turma.', `${(S.acervo?.contributions?.length || 0) + (cachedSheet()?.items.length || 0)} materiais`, 'alunos']];
+  const nav = h('nav', {class: 'env-tiles', 'aria-label': 'Ambientes'});
+  let touch = false;
+  const closeAll = except => nav.querySelectorAll('.env-tile.open').forEach(t => t !== except && t.classList.remove('open'));
+  items.forEach(([href, ic, t, d, meta, tone], i) => {
+    const a = h('a', {class: 'env-tile ' + tone, href, style: {'--i': i}, 'aria-label': `${t}: ${d}`},
+      h('span', {class: 'env-tile-ic', 'aria-hidden': 'true'}, icon(ic, 30)),
+      h('strong', {class: 'env-tile-t'}, t),
+      h('span', {class: 'env-tile-d', 'aria-hidden': 'true'}, h('span', {class: 'env-tile-in'}, h('span', {}, d), h('small', {}, meta))));
+    a.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch' || e.pointerType === 'pen'; });
+    a.addEventListener('click', e => {
+      if (!touch || a.classList.contains('open')) return;
+      e.preventDefault(); closeAll(a); a.classList.add('open');
+    });
+    nav.append(a);
+  });
+  const outside = e => { if (!nav.isConnected) return document.removeEventListener('pointerdown', outside); if (!nav.contains(e.target)) closeAll(); };
+  document.addEventListener('pointerdown', outside);
+  return nav;
+}
 
 /* ---------- Revisar ---------- */
 function review() {
@@ -190,6 +278,18 @@ function kindOf(host) {
   if (hh.endsWith('quizlet.com')) return 'Flashcards';
   return 'Link';
 }
+/* Tipo do material, pelo endereço do link: vira a tag e a cor do cartão no Acervo. */
+const TAGS = {youtube: 'YouTube', pdf: 'PDF', quizlet: 'Quizlet', notion: 'Notion', drive: 'Drive', site: 'Site'};
+function tagOf(href) {
+  let u; try { u = new URL(href, location.href); } catch { return 'site'; }
+  const host = u.hostname.replace(/^www\./, ''), path = u.pathname.toLowerCase();
+  if (/(^|\.)(youtube\.com|youtu\.be)$/.test(host)) return 'youtube';
+  if (host === 'quizlet.com' || host.endsWith('.quizlet.com')) return 'quizlet';
+  if (/(^|\.)notion\.(so|site|com)$/.test(host)) return 'notion';
+  if (path.endsWith('.pdf')) return 'pdf';
+  if (host === 'drive.google.com' || host === 'docs.google.com') return 'drive';
+  return 'site';
+}
 function sheetItems(csv) {
   const rows = parseCsv(csv).filter(r => r.some(x => x.trim()));
   const head = (rows[0] || []).map(norm);
@@ -218,28 +318,31 @@ function acervo() {
   const idx = S.acervo;
   const root = h('div', {class: 'page'});
   const status = h('p', {class: 'muted small', role: 'status'}, 'Carregando a planilha…');
-  root.append(h('header', {class: 'page-head'}, h('h1', {}, 'Material dos alunos'),
+  root.append(h('header', {class: 'page-head'}, h('h1', {}, 'Acervo dos alunos'),
     h('p', {class: 'lede'}, 'Resumos, mapas mentais, exercícios resolvidos e links compartilhados pela turma. A lista vem direto da planilha do Acervo: o que for adicionado lá aparece aqui. O crédito indica quem compartilhou, não necessariamente quem é o autor.'),
     h('p', {}, h('a', {class: 'btn primary', href: ACERVO_PLANILHA, target: '_blank', rel: 'noopener noreferrer'}, icon('library', 16), 'Abrir a planilha do Acervo (nova aba)')),
     status));
   let items = [...(idx?.contributions || []), ...(idx?.links || [])];
   const q = h('input', {type: 'search', class: 'field', placeholder: 'Buscar material, assunto ou colaborador', 'aria-label': 'Buscar no acervo'});
-  const cat = h('select', {class: 'field', 'aria-label': 'Categoria'});
+  const cat = h('select', {class: 'field', 'aria-label': 'Tipo de material'});
   const list = h('div', {class: 'example-grid'});
   const empty = h('div', {class: 'empty big'}, h('span', {class: 'empty-ic'}, icon('library', 28)), h('h2', {}, 'Nenhum material por aqui ainda'),
     h('p', {}, 'Quando alguém acrescentar um link na planilha, ele aparece nesta página.'));
   root.append(h('div', {class: 'filters'}, q, cat), list, empty);
-  const fillCats = () => { const cur = cat.value; cat.replaceChildren(h('option', {value: ''}, 'Todas as categorias'), ...[...new Set(items.map(x => x.category).filter(Boolean))].map(c => h('option', {}, c))); cat.value = cur; };
+  // filtro pelos tipos que existem na lista (na ordem da legenda), com a contagem de cada um
+  const fillCats = () => { const cur = cat.value; const n = {}; items.forEach(x => { const t = tagOf(x.url || x.path || ''); n[t] = (n[t] || 0) + 1; });
+    cat.replaceChildren(h('option', {value: ''}, 'Todos os tipos'), ...Object.keys(TAGS).filter(t => n[t]).map(t => h('option', {value: t}, `${TAGS[t]} (${n[t]})`))); cat.value = n[cur] ? cur : ''; };
   const draw = () => {
     list.replaceChildren();
-    const shown = items.filter(x => norm([x.title, x.shared_by, x.category, x.description, x.host, ...(x.tags || [])].join(' ')).includes(norm(q.value)) && (!cat.value || x.category === cat.value));
-    for (const x of shown)
-      list.append(h('article', {class: 'card'}, h('h3', {}, x.title), h('p', {class: 'meta'}, [x.category, x.host, S.lessons.find(l => l.lesson_id === x.lesson_id)?.title].filter(Boolean).join(' · ')), x.description ? h('p', {}, x.description) : null,
+    const shown = items.filter(x => { const t = tagOf(x.url || x.path || ''); return norm([x.title, x.shared_by, x.category, x.description, x.host, TAGS[t], ...(x.tags || [])].join(' ')).includes(norm(q.value)) && (!cat.value || t === cat.value); });
+    shown.forEach(x => { const tg = tagOf(x.url || x.path || '');
+      list.append(h('article', {class: 'card acervo-card tag-' + tg}, h('span', {class: 'acv-tag'}, TAGS[tg]), h('h3', {}, x.title), h('p', {class: 'meta'}, [x.category, x.host, S.lessons.find(l => l.lesson_id === x.lesson_id)?.title].filter(Boolean).join(' · ')), x.description ? h('p', {}, x.description) : null,
         x.shared_by ? h('small', {class: 'muted'}, 'Compartilhado por ' + x.shared_by) : null, h('div', {class: 'chips'}, (x.tags || []).map(t => badge(t))),
-        h('a', {class: 'btn ghost sm', href: x.url || x.path, target: '_blank', rel: 'noopener noreferrer'}, 'Abrir material')));
+        h('a', {class: 'btn ghost sm', href: x.url || x.path, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Abrir material: ${x.title} (${TAGS[tg]}, abre em nova aba)`}, 'Abrir material'))); });
     empty.hidden = shown.length > 0 || status.dataset.state === 'loading';
   };
-  const apply = (v, note) => { items = [...(idx?.contributions || []), ...(idx?.links || []), ...v.items]; status.dataset.state = 'done'; status.textContent = note; fillCats(); draw(); };
+  const apply = (v, note) => { items = [...(idx?.contributions || []), ...(idx?.links || []), ...v.items]; status.dataset.state = 'done'; status.textContent = note; fillCats(); draw();
+    const last = v.items.at(-1); if (last) try { localStorage.setItem(ACERVO_SEEN, last.url || last.path || ''); } catch {} };
   const when = iso => { try { return new Date(iso).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'}); } catch { return ''; } };
   q.oninput = cat.onchange = draw;
   status.dataset.state = 'loading'; empty.hidden = true; fillCats(); draw();
@@ -378,7 +481,7 @@ function help() {
     ['Lido, estudado, praticado, dominado: qual a diferença?', '**Lido** é marcado sozinho quando você passa um tempo na seção. **Estudado** você marca ao terminar a seção. **Praticado** vem dos quizzes e exercícios. **Dominado** e as competências você confirma quando consegue explicar ou fazer sem consultar.'],
     ['Atalhos de teclado', '**Ctrl + K** ou **/** abre a busca. Nos flashcards, **Espaço** vira o cartão e **1 a 4** avaliam.'],
     ['Isto é oficial?', 'Não. É um caderno de estudos independente, feito por um participante da Academia. Não substitui materiais oficiais nem o syllabus ISTQB.']];
-  for (const [q, a] of items) root.append(h('div', {class: 'faq', 'data-reveal': ''}, h('h3', {}, q), h('p', {html: md(a)})));
+  for (const [q, a] of items) root.append(h('div', {class: 'faq', 'data-reveal': ''}, h('h2', {}, q), h('p', {html: md(a)})));
   root.append(h('p', {class: 'muted small'}, `Versão ${S.build?.app_version || ''} · conteúdo ${S.build?.content_version || ''} · `, h('a', {class: 'link', href: '#changelog'}, 'histórico de versões')), h('p', {}, h('a', {class: 'link', href: 'classico.html'}, 'Abrir o Guia QA clássico (v0.5), com simulado, oficina de artefatos e caderno de erros')));
   whenMounted(root, () => reveal(root));
   return root;
@@ -446,6 +549,7 @@ addEventListener('hashchange', () => {
   rememberReading(localStorage, prev, scrollY);
   const r = route(), [base, a, sub] = r.split('/');
   const sameLesson = base === 'academy' && a && prev.split('/')[1] === a;
+  const prevBase = prev.split('/')[0];
   const inPage = sameLesson && /^s\d+$/.test(sub || '') && document.getElementById('sec-' + sub);
   prev = r;
   document.querySelectorAll('dialog[open]').forEach(d => { d.close(); d.remove(); });
@@ -455,14 +559,17 @@ addEventListener('hashchange', () => {
   else if (sameLesson) scrollTo({top: Math.min(scrollY, document.querySelector('.tabs-wrap')?.offsetTop - 80 || 0)});
   else if (base === 'academy' && a) scrollTo({top: 0});
   else restoreReading(localStorage, r);
-  main.focus({preventScroll: true});
+  const sameGuide = ['guia', 'guia-trilhas', 'guia-ferramentas'].includes(base) && ['guia', 'guia-trilhas', 'guia-ferramentas'].includes(prevBase);
+  // com a transição animada, a tela nova entra um instante depois: o foco espera a troca
+  renderDone.then(() => { const cur = (sameLesson || sameGuide) && document.querySelector('main .tabs a[aria-current="page"]'); (cur || main).focus({preventScroll: true}); });
 });
 addEventListener('pagehide', () => rememberReading(localStorage, prev, scrollY));
 addEventListener('pageshow', async e => { if (e.persisted && S.repo) { await change(s => syncFromLegacy(s)); render(); } });
 // Minigames só carregam o código quando alguém abre a central (não pesam na primeira visita)
 function lazyMinigames(sub) {
   const box = h('div', {class: 'page', 'aria-busy': 'true'});
-  import('./games/hub.mjs').then(m => whenMounted(box, () => box.replaceWith(m.viewMinigames(sub))))
+  box.append(h('h1', {class: 'sr-only'}, 'Minigames'));
+  import('./games/hub.mjs').then(m => whenMounted(box, () => { const v = m.viewMinigames(sub); box.replaceWith(v); document.title = ({karoop: 'KaRoop · ', tepow: 'Tepow Ran · ', forca: 'Forca · '}[sub] || '') + 'Minigames · Guia Academia QE'; }))
     .catch(e => box.replaceChildren(h('p', {}, 'Não foi possível abrir os minigames: ' + e.message)));
   return box;
 }
@@ -490,6 +597,7 @@ try { await init(); }
 catch (e) { main.replaceChildren(h('div', {class: 'page'}, h('h1', {}, 'Não foi possível carregar o conteúdo'), h('p', {}, e.message), h('button', {class: 'btn primary', onclick: () => location.reload()}, 'Tentar novamente'))); document.body.classList.remove('booting'); throw e; }
 document.body.classList.remove('booting');
 $('side-about').onclick = () => $('about').click();
+$('side-update').onclick = () => forceUpdate();
 $('side-version').textContent = S.build ? 'v' + S.build.app_version : '';
 render();
 if (!/^academy\//.test(route())) restoreReading(localStorage, route());

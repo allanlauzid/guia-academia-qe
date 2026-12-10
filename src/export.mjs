@@ -4,7 +4,7 @@
 import {h, md, icon, toast} from './ui.mjs';
 import {S} from './store.mjs';
 
-const AREA = {guia: 'Guia QA', academia: 'Academia QE', alunos: 'Material dos alunos'};
+const AREA = {guia: 'Guia QA', academia: 'Academia QE', alunos: 'Acervo dos alunos'};
 const slug = s => String(s).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 5).join('-');
 const fmt = iso => new Intl.DateTimeFormat('pt-BR', {dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Recife'}).format(new Date(iso));
 const fmtDay = iso => new Intl.DateTimeFormat('pt-BR', {dateStyle: 'long', timeZone: 'UTC'}).format(new Date(iso + 'T12:00:00Z'));

@@ -1,5 +1,6 @@
 /* Guia Academia QE — celular mais imersivo e mais fácil de ler (pensado também para TDAH):
    rolagem que "assenta" no início de cada bloco (proximity: nunca prende um bloco longo), alvos de toque maiores e foco na pergunta. */
+@layer mobile{
 @media (max-width:760px){
   html:not(.gm){scroll-snap-type:y proximity}
   /* só cartões e listas assentam; seções de texto corrido rolam livres (evita o "puxão" na leitura longa) */
@@ -26,18 +27,26 @@
   html.hide-top .topbar{transform:translateY(-100%)}
   .tabs-wrap{transition:top var(--t) var(--ease-out)}
   html.hide-top .tabs-wrap{top:0}
+  /* índice do caderno acompanha as abas: sem vão entre os dois quando a barra do alto some */
+  .mtoc{transition:top var(--t) var(--ease-out)}
+  html.hide-top .mtoc{top:50px}
+  /* menu de baixo também sai do caminho enquanto se lê, e volta ao primeiro gesto para cima */
+  .mobile{transition:transform var(--t) var(--ease-out)}
+  html.hide-top .mobile{transform:translateY(100%)}
   /* busca no celular em pé: caixa larga com o texto, não uma caixa vazia */
   .topbar .search-btn{min-width:0}
   .field,select.field,textarea.field{font-size:16px} /* abaixo de 16 px o iPhone dá zoom ao tocar no campo */
 }
 @media (max-width:640px){
   .topbar .search-btn{justify-content:flex-start;padding:0 12px;gap:8px}
-  .topbar .search-btn span{display:block;font-size:14.5px}
+  .topbar .search-btn>span{display:block;font-size:14.5px}
 }
 @media (max-width:900px) and (prefers-reduced-motion:reduce){
   .topbar{transition:opacity var(--t-fast) linear,transform 0s}
   html.hide-top .topbar{opacity:0;transition:opacity var(--t-fast) linear,transform 0s linear var(--t-fast)}
-  .tabs-wrap{transition:none}
+  .tabs-wrap,.mtoc{transition:none}
+  .mobile{transition:opacity var(--t-fast) linear,transform 0s}
+  html.hide-top .mobile{opacity:0;transition:opacity var(--t-fast) linear,transform 0s linear var(--t-fast)}
 }
 
 /* Celular deitado (tela baixa): menu de baixo compacto, ícone e nome lado a lado; abas da aula rolam com a página. */
@@ -48,13 +57,16 @@
   .page{padding-bottom:84px}
   .toasts{bottom:calc(60px + env(safe-area-inset-bottom))}
   .tabs-wrap{position:static}
+  .mtoc{top:calc(var(--topbar) + 8px)}
+  html.hide-top .mtoc{top:8px}
 }
 
 /* 320 px: nada passa da borda */
 .apost-grid>*{min-width:0}
 .apost-cat{min-inline-size:0}
 @media (max-width:420px){
-  .btn{white-space:normal;text-align:center;line-height:1.25;padding-block:8px}
+  .btn{white-space:normal;text-align:center;line-height:1.25}
+  .btn:not(.sm,.lg){padding-block:8px} /* em camadas, esta regra venceria .btn.sm e .btn.lg */
 }
 
 /* Telas de toque (celular, tablet, notebook com toque): alvos de pelo menos 44 px */
@@ -107,3 +119,39 @@
 /* Central de Minigames: cartões entram em sequência (50 ms entre eles), sem bloquear o toque */
 .mg-card{animation:fadeUp var(--t) var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 50ms)}
 @media (prefers-reduced-motion:reduce){.mg-card{animation:none}.mini-check.just input:checked + .box{animation:none}}
+
+/* ==========================================================================
+   Áreas seguras laterais (iPhone deitado com o app instalado: viewport-fit=cover)
+   ========================================================================== */
+.page{padding-left:max(clamp(18px,4vw,48px),env(safe-area-inset-left));padding-right:max(clamp(18px,4vw,48px),env(safe-area-inset-right))}
+.topbar{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.mobile{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
+
+/* Trilha de seções no topo da aula: no celular é só indicador (as abas e o índice levam às seções);
+   os segmentos ficam estreitos demais para tocar com precisão. */
+@media (max-width:640px){.lesson-hero .track a{pointer-events:none}}
+
+/* Busca: texto curto em telas estreitas */
+.search-btn .sb-short{display:none}
+@media (max-width:430px){.search-btn .sb-long{display:none}.search-btn .sb-short{display:inline}}
+
+/* Tabelas de 3 ou mais colunas viram cartões em telas estreitas (rótulo da coluna antes de cada valor).
+   As classes e os rótulos são postos por src/ui.mjs (stackTables). */
+@media (max-width:480px){
+  table.stack,table.stack tbody,table.stack tr,table.stack th,table.stack td{display:block;width:auto}
+  table.stack thead,table.stack tr.stack-head{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  table.stack tr{padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line-2)}
+  table.stack tbody tr:last-child{border-bottom:0}
+  table.stack th,table.stack td{padding:2px 0;border:0;white-space:normal}
+  table.stack tbody tr>:first-child{font-weight:650;color:var(--ink);font-size:15.5px;margin-bottom:var(--s-1)}
+  table.stack td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:13px;font-weight:650;color:var(--muted);margin-top:var(--s-2)}
+  table.stack tbody tr:hover{background:none}
+}
+
+/* Celular em pé: barra do alto com 10 px nas laterais (como antes da 0.7.0), sem perder a área segura */
+@media (max-width:640px){.topbar{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}}
+/* "Concluído" do Guia: caixa e texto no mesmo rótulo */
+.mini-check.with-text{display:inline-flex;width:auto;height:auto;min-height:44px;gap:8px;padding-inline:9px 12px;font-size:14px;color:var(--ink-2)}
+.mini-check.with-text input{inset:0}
+}
+

@@ -26,11 +26,11 @@ function breadcrumb(items) {
 }
 export {breadcrumb};
 
-function doneToggle(id, label) {
+function doneToggle(id, label, text = null) {
   const input = h('input', {type: 'checkbox', checked: isDone(id), disabled: !S.repo});
   // ao concluir, a caixa dá um pulinho (só no gesto; caixas já marcadas não animam ao abrir a página)
   input.onchange = async () => { input.parentElement.classList.toggle('just', input.checked); try { await setDone(id, input.checked); toast(input.checked ? 'Módulo concluído' : 'Módulo reaberto'); } catch (e) { input.checked = !input.checked; toast(e.message, 'err'); } };
-  return h('label', {class: 'mini-check', title: 'Marcar como concluído'}, input, h('span', {class: 'box'}, icon('check', 12)), h('span', {class: 'sr-only'}, 'Concluído: ' + label));
+  return h('label', {class: 'mini-check' + (text ? ' with-text' : ''), title: 'Marcar como concluído'}, input, h('span', {class: 'box'}, icon('check', 12)), h('span', {class: 'sr-only'}, 'Concluído: ' + label), text ? h('span', {class: 'ck-t', 'aria-hidden': 'true'}, text) : null);
 }
 
 function moduleRow(id) {
@@ -50,8 +50,9 @@ export function viewGuide(tab = 'modulos') {
       h('div', {class: 'meter wide'}, h('span', {}, 'Módulos concluídos'), bar(n, ids.length, 'Módulos do Guia'), h('small', {}, `${n}/${ids.length}`))));
   const favs = ids.filter(isFav);
   if (favs.length) root.append(h('section', {class: 'mod-group'}, h('h2', {}, 'Favoritos'), h('div', {class: 'mods'}, favs.map(moduleRow))));
-  root.append(h('div', {class: 'tabs-wrap'}, h('div', {class: 'tabs', role: 'tablist', 'aria-label': 'Visualização do Guia'},
-    [['modulos', 'Por tema'], ['trilhas', 'Trilhas'], ['ferramentas', 'Ferramentas']].map(([id, t]) => h('a', {role: 'tab', href: '#guia-' + id, class: tab === id ? 'on' : '', 'aria-selected': String(tab === id)}, t)))));
+  root.append(h('div', {class: 'tabs-wrap'}, h('nav', {class: 'tabs', 'aria-label': 'Visualização do Guia'},
+    [['modulos', 'Por tema'], ['trilhas', 'Trilhas'], ['ferramentas', 'Ferramentas']].map(([id, t]) => h('a', {href: '#guia-' + id, class: tab === id ? 'on' : '', 'aria-current': tab === id ? 'page' : null}, t)))));
+  root.dataset.part = {modulos: 'Por tema', trilhas: 'Trilhas', ferramentas: 'Ferramentas'}[tab];
   const panel = h('div', {class: 'tab-panel'}); root.append(panel);
   if (tab === 'trilhas') {
     for (const tr of G.tracks) {
@@ -99,23 +100,24 @@ export function viewModule(id) {
       h('p', {class: 'eyebrow-row'}, h('span', {class: 'chapter-n'}, 'Módulo ' + num(id)), meta.level ? h('span', {class: 'lvl lvl-' + meta.level}, levelName(id)) : null),
       h('h1', {}, title(id)),
       meta.prereq?.length ? h('p', {class: 'prereq'}, 'Antes, estude: ', meta.prereq.flatMap((p, k) => [k ? ', ' : '', h('a', {href: '#guia/' + p}, `${num(p)} · ${title(p)}`)])) : null,
-      h('div', {class: 'page-actions'}, exportButton({kind: 'guia', id}), fav, h('label', {class: 'inline-check'}, doneToggle(id, title(id)), h('span', {'aria-hidden': 'true'}, 'Concluído')))),
+      h('div', {class: 'page-actions'}, exportButton({kind: 'guia', id}), fav, h('span', {class: 'inline-check'}, doneToggle(id, title(id), 'Concluído')))),
     h('details', {class: 'toc-mobile'}, h('summary', {}, 'Nesta página'), h('div', {class: 'toc-slot'})),
-    h('div', {class: 'reading-grid'}, body, h('aside', {class: 'toc-col'}, toc)));
+    h('div', {class: 'reading-grid'}, body, h('aside', {class: 'toc-col', 'aria-label': 'Índice do módulo'}, toc)));
   const foot = h('div', {class: 'guide-foot'}); root.append(foot);
   loadModule(id).then(doc => {
     if (!doc) { body.replaceChildren(h('p', {}, 'Conteúdo indisponível. Abra o Guia com internet uma vez para guardar os módulos offline.')); return; }
     body.innerHTML = doc.html;
+    shiftHeadings(body);
     enhance(body, id, {asides: doc.asides});
     // Índice contextual a partir dos subtítulos do módulo
-    const heads = [...body.querySelectorAll('h3')];
+    const heads = [...body.querySelectorAll('h2')];
     heads.forEach((hd, k) => { if (!hd.id) hd.id = 'h-' + k; });
     const links = heads.map(hd => h('a', {href: '#guia/' + id + '/' + hd.id, onclick: e => { e.preventDefault(); hd.scrollIntoView({behavior: 'smooth'}); history.replaceState(null, '', '#guia/' + id + '/' + hd.id); }}, hd.textContent));
     if (links.length > 2) { toc.replaceChildren(h('p', {class: 'toc-t'}, 'Nesta página'), ...links); root.querySelector('.toc-slot').replaceChildren(...links.map(a => a.cloneNode(true))); root.querySelectorAll('.toc-slot a').forEach((a, k) => a.onclick = e => { e.preventDefault(); heads[k].scrollIntoView(); a.closest('details').open = false; }); }
     else root.querySelector('.toc-mobile').remove();
     const sub = location.hash.split('/')[2]; if (sub) document.getElementById(sub)?.scrollIntoView();
-    if (doc.summary?.length) body.append(h('section', {class: 'summary-box'}, h('h3', {id: 'resumo'}, 'Resumo para revisão'), h('ul', {}, doc.summary.map(s => h('li', {html: md(s)})))));
-    if (doc.references?.length) body.append(h('section', {}, h('h3', {id: 'referencias'}, 'Referências'), h('ul', {}, doc.references.map(s => h('li', {html: md(s)})))));
+    if (doc.summary?.length) body.append(h('section', {class: 'summary-box'}, h('h2', {id: 'resumo'}, 'Resumo para revisão'), h('ul', {}, doc.summary.map(s => h('li', {html: md(s)})))));
+    if (doc.references?.length) body.append(h('section', {}, h('h2', {id: 'referencias'}, 'Referências'), h('ul', {}, doc.references.map(s => h('li', {html: md(s)})))));
     // Relação com a Academia: conceitos das aulas que apontam para este módulo
     const rel = S.lessons.flatMap(l => l.concepts.filter(c => c.guide_section === id).map(c => [l, c]));
     if (rel.length) foot.append(h('section', {class: 'related'}, h('h2', {}, 'Visto na Academia QE'), h('ul', {class: 'rel-list'}, rel.map(([l, c]) => h('li', {}, h('a', {href: `#academy/${l.lesson_id}/${c.id}`}, c.pt), h('small', {}, ` · Aula ${String(l.number).padStart(2, '0')}`))))));
@@ -126,11 +128,24 @@ export function viewModule(id) {
   return root;
 }
 
+/** Os módulos chegam com subtítulos h3/h4 logo abaixo do h1 da página: na tela sobem um nível (h3→h2, h4→h3).
+    O HTML guardado não muda, então a apostila em PDF continua igual. */
+function shiftHeadings(root) {
+  const swap = (el, tag) => { const n = document.createElement(tag); for (const a of el.attributes) n.setAttribute(a.name, a.value); n.append(...el.childNodes); el.replaceWith(n); };
+  root.querySelectorAll('h3').forEach(el => swap(el, 'h2'));
+  root.querySelectorAll('h4').forEach(el => swap(el, 'h3'));
+}
+/** Texto do título mais próximo antes do elemento, para nomear tabelas e blocos de código. */
+function nearHeading(el) {
+  let n = el; while (n && n !== el.ownerDocument.body) { let p = n.previousElementSibling; while (p) { if (/^H[1-6]$/.test(p.tagName)) return p.textContent.trim().slice(0, 60); const inner = p.querySelector?.('h1,h2,h3,h4,h5,h6'); if (inner && p.tagName !== 'TABLE') { const all = p.querySelectorAll('h1,h2,h3,h4,h5,h6'); return all[all.length - 1].textContent.trim().slice(0, 60); } p = p.previousElementSibling; } n = n.parentElement; }
+  return '';
+}
 /** Liga o glossário, tabelas roláveis e as ferramentas embutidas de um módulo. Usado também na exportação. */
 export function enhance(body, id, {interactive = true, asides = {}} = {}) {
-  body.querySelectorAll('table').forEach(t => { if (!t.parentElement.classList.contains('table-scroll')) { const w = h('div', {class: 'table-scroll', tabindex: '0', role: 'region', 'aria-label': 'Tabela com rolagem'}); t.replaceWith(w); w.append(t); } });
+  let nT = 0, nP = 0;
+  body.querySelectorAll('table').forEach(t => { if (!t.parentElement.classList.contains('table-scroll')) { const w = h('div', {class: 'table-scroll', tabindex: '0', role: 'region', 'aria-label': `Tabela ${++nT}: ${nearHeading(t) || 'com rolagem'}`}); t.replaceWith(w); w.append(t); } });
   body.querySelectorAll('div.table').forEach(d => d.classList.remove('table'));
-  body.querySelectorAll('pre').forEach(p => { p.tabIndex = 0; p.setAttribute('role', 'region'); p.setAttribute('aria-label', 'Bloco de código'); });
+  body.querySelectorAll('pre').forEach(p => { p.tabIndex = 0; p.setAttribute('role', 'region'); p.setAttribute('aria-label', `Bloco de código ${++nP}: ${nearHeading(p) || 'exemplo'}`); });
   if (!interactive) {
     // Na impressão, o aparte explicativo entra como um quadro logo após o parágrafo
     body.querySelectorAll('.silos-wrap').forEach(w => { const a = w.querySelector('[data-aside]'); const par = w.closest('p') || w; const box = h('aside', {class: 'pd-aside', html: asides[a?.dataset.aside] || ''}); w.replaceWith(a?.textContent || ''); if (box.innerHTML) par.after(box); });

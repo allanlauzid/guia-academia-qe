@@ -3,7 +3,7 @@
 // que serve o restante do app: a versão exibida é a dos arquivos que o usuário está usando.
 import {h, md, icon, toast} from './ui.mjs';
 import {S} from './store.mjs';
-import {updateState, checkForUpdate} from './pwa.mjs';
+import {updateState, checkForUpdate, forceUpdate} from './pwa.mjs';
 
 const REPO = 'https://github.com/allanlauzid/guia-academia-qe';
 const local = iso => iso ? new Intl.DateTimeFormat('pt-BR', {dateStyle: 'long', timeStyle: 'short', timeZone: 'America/Recife'}).format(new Date(iso)) : 'não registrado';
@@ -28,6 +28,7 @@ export function openAbout() {
     h('div', {class: 'row wrap'},
       h('button', {class: 'btn ghost sm', onclick: async () => { const t = techInfo().map(([k, v]) => `${k}: ${v ?? '—'}`).join('\n'); try { await navigator.clipboard.writeText(t); toast('Informações técnicas copiadas'); } catch { toast('Não foi possível copiar', 'err'); } }}, 'Copiar informações técnicas'),
       h('button', {class: 'btn ghost sm', onclick: async () => { status.lastChild.textContent = 'Verificando…'; const r = await checkForUpdate(); status.lastChild.textContent = r; }}, 'Verificar atualizações'),
+      h('button', {class: 'btn ghost sm', onclick: () => { d.close(); forceUpdate(); }}, icon('replay', 14), 'Forçar atualização'),
       h('a', {class: 'btn ghost sm', href: '#changelog', onclick: () => d.close()}, 'Histórico de versões'),
       h('a', {class: 'btn ghost sm', href: REPO, target: '_blank', rel: 'noopener'}, 'Repositório público')),
     h('form', {method: 'dialog', class: 'row end'}, h('button', {class: 'btn primary'}, 'Fechar')));

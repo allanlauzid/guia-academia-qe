@@ -3,6 +3,75 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões do app seguem [SemVer](https://semver.org/lang/pt-BR/).
 A versão do conteúdo didático é separada (aparece em "Sobre o aplicativo" e nos PDFs) e muda sem exigir nova versão do app.
 
+## [0.7.4] - 2026-12-10
+
+### Added
+- Início: terceira linha no painel de progresso, "Acervo dos alunos", com o material mais recente da planilha (a última linha preenchida), a tag do tipo, quem compartilhou e o total de materiais. Mostra "Novo" até a pessoa abrir o Acervo. A planilha é conferida em segundo plano, no máximo a cada 10 minutos.
+
+## [0.7.3] - 2026-12-10
+
+### Changed
+- Acervo dos alunos: o filtro passa a ser por tipo (YouTube, PDF, Quizlet, Notion, Drive, Site), com a quantidade de cada um; a busca também encontra pelo nome do tipo.
+
+## [0.7.2] - 2026-12-10
+
+### Added
+- Acervo dos alunos: cada material mostra a tag do tipo (Site, PDF, YouTube, Quizlet, Notion ou Drive), descoberta pelo endereço do link, e a faixa do cartão ganha a cor dessa tag. "Abrir material" também diz o tipo para o leitor de tela.
+
+## [0.7.1] - 2026-12-10
+
+### Added
+- Minigames: opção "Sem tempo (treino)" no KaRoop e na Forca, para jogar no próprio ritmo. A partida não conta para recorde nem ranking.
+- Acervo dos alunos: cada material ganha uma faixa de cor no alto do cartão (oito tons em ciclo).
+
+### Fixed
+- Acessibilidade (revisão WCAG 2.2 com axe-core e checagens manuais):
+  - Flashcards: o leitor de tela lê a pergunta (antes ouvia só "Virar cartão"); a resposta fica fora da leitura até o cartão virar e é anunciada ao virar.
+  - Abas da aula, do Guia e da prática: viraram navegação por links (ou botões de alternar), com a parte ativa marcada; antes se anunciavam como abas sem funcionar como abas.
+  - Busca, marca e barras de progresso do início: o nome lido em voz alta começa pelo texto que aparece na tela (quem usa comando de voz consegue acionar); a busca anuncia o atalho Ctrl+K.
+  - Títulos sem pular nível (h1 → h2) nas perguntas da aula, na prática, na Ajuda e nos 15 módulos do Guia. Nos módulos, só a tela muda; o PDF da apostila continua igual.
+  - Título da página nos minigames (antes ficava "Início") e com a parte da aula ou do Guia ("Caderno · Aula…", "Trilhas · Guia QA…").
+  - Regiões com nome: menu lateral, índice do módulo, cada tabela e cada bloco de código.
+  - "Concluído" nos módulos do Guia com um único rótulo (havia um rótulo dentro do outro).
+  - Ao trocar de parte na mesma aula ou no Guia, o foco do teclado fica na barra de partes.
+  - Acervo: "Abrir material" diz qual material é e que abre em nova aba.
+  - Linhas dos flashcards (0.7.0) agora são uma lista válida.
+- Celular: barra do alto voltou a ter 10 px nas laterais (a 0.7.0 tinha aumentado para 18 px).
+
+## [0.7.0] - 2026-12-10
+
+### Added
+- Atualização automática: o app confere se há versão nova ao abrir, ao voltar para a aba, ao reconectar e a cada 15 minutos, e aplica sozinho num momento seguro (logo ao abrir, na troca de tela ou com a aba em segundo plano). Nunca durante um minigame, um diálogo aberto ou um texto sendo digitado.
+- "Forçar atualização": no menu lateral ("Atualizar"), no menu "Mais" do celular, em "Sobre o aplicativo" e em Meu estudo › arquivos offline. Busca a versão publicada direto do servidor e mantém progresso, favoritos e anotações.
+- Início: aviso "Aula NN disponível!" com a aula mais recente, barras de progresso da Academia QE e do Guia QA e uma barra dividida Revisão | Minigames com o resumo de cada lado.
+- Tabelas de 3 ou mais colunas viram cartões em telas de até 480 px, com o nome da coluna antes de cada valor.
+- `docs/DESIGN.md`: regras de cor, tipografia, componentes, layout, movimento e proibições.
+
+### Changed
+- Paleta menos saturada e com mais contraste: Academia #6E45C2, Guia #2F5FD0, Acervo #1D6F68. Um roxo só no app.
+- Sombras neutras no lugar dos brilhos coloridos (botão principal, quadrados de ambiente, botão de minigames).
+- Botão de minigames sem gradiente animado em loop: o movimento acontece só ao passar o mouse.
+- Leitura: corpo de 16 px em todas as telas; parágrafos de abertura e descrições das aulas com no máximo 62 caracteres por linha; textos longos em cinza escuro (cinza claro só em datas e contagens); cabeçalhos de tabela em 13,5 px, sem caixa alta.
+- Algarismos vêm da Bricolage Grotesque: a Atkinson desenha o zero cortado, que em datas lia como "Ø".
+- Início: os três passos de boas-vindas viraram lista numerada; "Para hoje" ficou com pontos para reforçar e próxima aula.
+- Flashcards: as três formas de estudar viraram linhas de uma lista com ícone.
+- Celular: o menu de baixo some ao rolar para baixo, como a barra do alto; rótulos do menu em 12 px; busca mostra "Buscar" abaixo de 430 px; o chip de ambiente sai da barra do alto; aba "Exemplos e ferramentas" passa a "Exemplos".
+- CSS organizado em camadas (`@layer base, tokens, components, games, mobile, print`), com tokens de espaço (4 a 64 px) e três raios de borda (10, 14 e 22 px).
+
+### Fixed
+- Tema escuro: o cartão do início ficava cinza médio com texto branco (contraste 3,6:1).
+- Caderno da aula no celular: o botão "Seções do caderno" ficava 60 px abaixo das abas quando a barra do alto sumia, cobrindo linhas do texto.
+- Trilha de seções do início com 14 links de 18 × 12 px: virou só indicador; no topo da aula, no celular, também.
+- iPhone deitado com o app instalado: conteúdo sob o recorte da câmera (áreas seguras laterais).
+
+## [0.6.3] - 2026-12-10
+
+### Changed
+- Início: os três ambientes viraram botões quadrados no alto da tela, antes da saudação, cada um com sua cor e ícone. A descrição aparece ao passar o mouse; no toque, o primeiro toque mostra a descrição e o segundo abre o ambiente.
+- "Material dos alunos" passa a se chamar "Acervo dos alunos".
+- Flashcards: além da revisão do dia, dá para sortear todos os cartões em ordem aleatória como exercício e ver a lista completa por aula, com filtro, "Mostrar todas as respostas" e "Sortear estes". No sorteio, "Errei" devolve o cartão para o fim da fila.
+- Tepow Ran: os obstáculos agora são caixas de madeira com volume, e o bônus raro é uma moeda dourada girando com "?" amarelo.
+
 ## [0.6.2] - 2026-12-10
 
 ### Changed

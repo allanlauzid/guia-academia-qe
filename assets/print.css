@@ -1,6 +1,7 @@
 /* Guia Academia QE — template editorial de impressão / PDF.
    Fundo branco, tinta moderada; a cor do ambiente de origem aparece só em títulos e fios.
    Cabeçalho/rodapé e numeração de páginas vêm de @page (definido em export.mjs com o título do documento). */
+@layer print{
 @media print{
   body.printing>*:not(#print-root){display:none!important}
   body.printing #print-root{display:block}
@@ -61,4 +62,5 @@
   #print-root.economy th,#print-root.economy .insight,#print-root.economy .summary-box,#print-root.economy .pd-aside{background:#fff!important}
   #print-root.economy{--pd-soft:#fff}
   #print-root.economy .pd-chapter{--pd:#222!important}
+}
 }

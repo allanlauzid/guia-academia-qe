@@ -10,7 +10,7 @@ Início (#home)                         ambiente neutro
 │   ├── Por tema / Trilhas / Ferramentas (#guia, #guia-trilhas, #guia-ferramentas)
 │   ├── Módulo (#guia/<id>[/<subtítulo>])
 │   └── Glossário (#glossario[/<n>])
-├── Material dos alunos (#acervo)      verde-petróleo · por aula e categoria
+├── Acervo dos alunos (#acervo)      verde-petróleo · por aula e categoria
 ├── Revisar (#review)                  flashcards e quizzes de todos os ambientes
 │   └── Minigames (#minigames[/karoop|tepow|forca])  jogos com as perguntas das aulas (docs/minigames.md)
 ├── Meu estudo (#study) → Minha apostila (#apostila)
@@ -55,7 +55,7 @@ Níveis: Fundamentos, Iniciante, Intermediário, Aplicação profissional, Revis
 
 - Aula → Guia: cada conceito tem `guide_section`; o módulo mostra "Visto na Academia QE" com links para os conceitos.
 - Guia → Aula: o módulo 05 cita como a Aula 01 apresentou a suíte e liga ao conceito.
-- Busca global (Ctrl+K): seções, conceitos e perguntas das aulas; módulos, ferramentas e termos do Guia; material dos alunos.
+- Busca global (Ctrl+K): seções, conceitos e perguntas das aulas; módulos, ferramentas e termos do Guia; acervo dos alunos.
 
 ## Código
 

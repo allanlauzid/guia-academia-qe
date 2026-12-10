@@ -5,7 +5,7 @@ Ficam em `#minigames`, com o botão colorido "Minigames" no topo do Revisar. Tod
 | Jogo | Regras | Pontuação |
 |---|---|---|
 | **KaRoop** | 5 perguntas (múltipla escolha e V/F), 30 s cada; no máximo 2 difíceis e 3 médias por rodada; explicação depois de cada resposta | Acerto: de 1.000 (instantâneo) a 500 (no limite), mais bônus de sequência de 100 por acerto seguido (até 300). Erro ou tempo esgotado: 0 |
-| **Tepow Ran** | Corrida com portas V e F; barreiras e troncos para pular; estrela "?" rara (em média 1 a cada 9 portas, nunca em ciclos seguidos) com pergunta difícil | 10 por metro, 250 por porta certa + 50 por acerto seguido. Estrela: acertou, +100 m e +1.000; errou, −100 m e −1.000 (nunca abaixo de zero). Errar a porta encerra a corrida, mostrando a explicação |
+| **Tepow Ran** | Corrida com portas V e F; caixas de madeira para pular; moeda dourada girando com "?" rara (em média 1 a cada 9 portas, nunca em ciclos seguidos) com pergunta difícil | 10 por metro, 250 por porta certa + 50 por acerto seguido. Moeda: acertou, +100 m e +1.000; errou, −100 m e −1.000 (nunca abaixo de zero). Errar a porta encerra a corrida, mostrando a explicação |
 | **Forca** | 5 palavras das aulas, 3 dicas, 6 erros por palavra; 45 s por tentativa (tempo esgotado = erro); uma ajuda por palavra | Cada palavra começa com 1.000: −120 por erro, −2 por segundo, −50 por dica extra, −50 por letra eliminada, −100 pela ajuda. Perder a palavra vale 0 |
 
 ## Acabamento (0.6.1)

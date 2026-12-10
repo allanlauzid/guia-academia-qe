@@ -1,7 +1,7 @@
 // KaRoop: quiz-relâmpago solo. 5 perguntas, 30 s cada, no máximo 2 difíceis e 3 médias; quanto mais rápido o acerto, mais pontos.
 import {h, icon, reduced} from '../ui.mjs';
 import {S} from '../store.mjs';
-import {GAMES, gameFrame, intro, countdown, showResults, pool, difficulty, isTF, shuffle, shuffled, recordAttempt, conceptOf, sfx, vibrate, enterFs, touchFirst, statement} from './common.mjs';
+import {GAMES, gameFrame, intro, isUntimed, countdown, showResults, pool, difficulty, isTF, shuffle, shuffled, recordAttempt, conceptOf, sfx, vibrate, enterFs, touchFirst, statement} from './common.mjs';
 import {flyText, burst, shake, rollTo} from './juice.mjs';
 
 const ROUND = 5, TIME = 30;
@@ -37,11 +37,11 @@ export function viewKaRoop() {
   const showIntro = () => intro(f.stage, game, {
     rules: ['5 perguntas de múltipla escolha e de verdadeiro ou falso.', '30 segundos para cada uma. Acertar rápido vale até 1.000 pontos.', 'Acertos seguidos dão bônus. Errar ou deixar o tempo acabar vale zero.', 'Depois de cada resposta, leia a explicação: é aí que você aprende.'],
     controls: touchFirst() ? 'Toque na alternativa.' : 'Teclado: 1 a 4 ou A a D; V ou F; Enter para continuar.',
-    options: filter, onStart: start});
+    options: filter, onStart: start, timed: true});
 
   function play() {
     const list = pickRound(pool({lesson}).filter(q => q.options.length <= 5)).map(shuffled);
-    let i = 0, score = 0, streak = 0, best = 0, hits = 0; const t0 = Date.now(); const times = [];
+    let i = 0, score = 0, streak = 0, best = 0, hits = 0; const t0 = Date.now(); const times = []; const free = isUntimed();
     const dots = h('ol', {class: 'kr-dots', 'aria-label': 'Progresso'}, list.map(() => h('li')));
     const scoreEl = h('span', {class: 'kr-score', 'aria-live': 'polite'}, '0');
     f.slot.replaceChildren(h('span', {class: 'kr-pts'}, icon('trophy', 16), scoreEl));
@@ -54,7 +54,7 @@ export function viewKaRoop() {
       const opts = h('div', {class: 'kr-opts' + (tf ? ' tf' : ''), role: 'group', 'aria-label': 'Alternativas'});
       const fb = h('div', {class: 'kr-fb', 'aria-live': 'polite'});
       const card = h('div', {class: 'kr-q'},
-        h('div', {class: 'kr-top'}, dots, h('span', {class: 'kr-diff d' + difficulty(q)}, ['', 'Fácil', 'Média', 'Difícil'][Math.min(3, difficulty(q))]), left),
+        h('div', {class: 'kr-top'}, dots, h('span', {class: 'kr-diff d' + difficulty(q)}, ['', 'Fácil', 'Média', 'Difícil'][Math.min(3, difficulty(q))]), free ? h('span', {class: 'kr-diff'}, 'Sem tempo') : left),
         h('h2', {class: 'kr-text'}, tf ? statement(q) : q.question), fb, opts);
       dots.children[i].classList.add('now');
       q.options.forEach((o, j) => opts.append(h('button', {type: 'button', class: `kr-opt c${j}`, 'data-k': tf ? (j ? 'F' : 'V') : LETTERS[j], onclick: () => answer(j)},
@@ -63,6 +63,7 @@ export function viewKaRoop() {
       const started = performance.now(); let elapsed = 0, last = started, done = false;
       timer = setInterval(() => {
         const now = performance.now(); if (!paused) elapsed += (now - last) / 1000; last = now;
+        if (free) return;
         const rem = Math.max(0, TIME - elapsed);
         left.firstChild.textContent = String(Math.ceil(rem)); left.style.setProperty('--p', (rem / TIME).toFixed(3)); left.setAttribute('aria-valuenow', Math.ceil(rem));
         left.classList.toggle('low', rem <= 5);
@@ -108,7 +109,7 @@ export function viewKaRoop() {
     const finish = () => {
       f.slot.replaceChildren();
       const avg = times.length ? (times.reduce((a, b) => a + b, 0) / times.length) : 0;
-      showResults(f.stage, {game: 'karoop', score, hits, ratio: hits / ROUND, duration: (Date.now() - t0) / 1000,
+      showResults(f.stage, {game: 'karoop', practice: free, score, hits, ratio: hits / ROUND, duration: (Date.now() - t0) / 1000,
         headline: hits === ROUND ? 'Gabaritou!' : hits >= 3 ? 'Mandou bem!' : 'Bora mais uma?',
         stats: [{label: 'Acertos', value: `${hits} de ${ROUND}`}, {label: 'Melhor sequência', value: best}, {label: 'Tempo médio', value: `${avg.toFixed(1).replace('.', ',')} s`}],
         onReplay: () => countdown(f.stage, play)});

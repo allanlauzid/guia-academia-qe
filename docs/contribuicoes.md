@@ -1,9 +1,9 @@
-# Material dos alunos: regras de contribuição
+# Acervo dos alunos: regras de contribuição
 
 1. **Autorização:** só entra material que quem compartilhou autorizou publicar, por escrito.
 2. **Crédito:** o campo `shared_by` indica quem compartilhou. Se o autor for outra pessoa, isso fica registrado na descrição.
 3. **Revisão antes de publicar:** sem nomes ou dados de clientes, sem dados pessoais, sem credenciais, sem material protegido (apostilas pagas, PDFs do ISTQB/BSTQB) e sem links privados.
-4. **Separação:** material dos alunos fica só em `#acervo` (verde-petróleo) e nunca é misturado ao conteúdo das aulas ou do Guia QA.
+4. **Separação:** o acervo dos alunos fica só em `#acervo` (verde-petróleo) e nunca é misturado ao conteúdo das aulas ou do Guia QA.
 5. **Formato:** entrada em `data/content-index.json` → `contributions` (`title`, `shared_by`, `category`, `lesson_id`, `description`, `tags`, `href`).
 6. **Exportação em PDF:** desativada para este ambiente até haver material autorizado e uma regra de licença por item.
 

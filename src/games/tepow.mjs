@@ -1,4 +1,4 @@
-// Tepow Ran: corrida em pseudo-3D com portas de verdadeiro ou falso, obstáculos para pular e um objeto bônus raro com pergunta difícil.
+// Tepow Ran: corrida em pseudo-3D com portas de verdadeiro ou falso, caixas de madeira para pular e uma moeda bônus rara com pergunta difícil.
 // Simulação em passo fixo (1/120 s) separada do desenho; canvas com densidade limitada para rodar bem no celular.
 import {h, icon, reduced} from '../ui.mjs';
 import {GAMES, gameFrame, intro, countdown, showResults, pool, difficulty, isTF, shuffle, shuffled, recordAttempt, sfx, vibrate, enterFs, touchFirst, statement} from './common.mjs';
@@ -80,7 +80,7 @@ export function viewTepow() {
     showBanner(q);
     // obstáculos entre agora e a porta, longe dela
     const gapEnd = z - 26;
-    for (let oz = 26; oz < gapEnd; oz += 30 + Math.random() * 25) if (Math.random() < .55) st.entities.push({type: 'obst', z: oz, lanes: Math.random() < .35 ? [-1, 1] : [Math.random() < .5 ? -1 : 1], kind: Math.random() < .5 ? 'wall' : 'log'});
+    for (let oz = 26; oz < gapEnd; oz += 30 + Math.random() * 25) if (Math.random() < .55) st.entities.push({type: 'obst', z: oz, lanes: Math.random() < .35 ? [-1, 1] : [Math.random() < .5 ? -1 : 1], kind: 'crate', v: Math.random()});
     // objeto bônus raro: em média 1 a cada 9 portas, nunca em ciclos seguidos
     st.cycle++;
     if (st.hq.length && st.cycle - st.lastBonusAt > 1 && Math.random() < 1 / 9 && gapEnd > 40) {
@@ -161,7 +161,7 @@ export function viewTepow() {
       } else if (e.type === 'obst') {
         if (!e.hit && Math.abs(e.z - PLAYER_Z) < .55 && e.lanes.includes(st.lane) && st.y < .55) { e.hit = true; return crash('obst', e); }
       } else if (e.type === 'bonus') {
-        e.spin += dt * 4;
+        e.spin += dt * 4.5;
         if (!e.taken && Math.abs(e.z - PLAYER_Z) < .8 && e.lane === st.lane) { e.taken = true; bonusQuestion(); }
       }
     }
@@ -304,21 +304,77 @@ export function viewTepow() {
       ctx.stroke();
     }
   }
+  // Obstáculo: caixa de madeira com volume (frente, tampa e a lateral que a câmera enxerga), tábuas, moldura e travessa em X.
+  const CRATE = {w: 1.05, h: .62, d: .85};
   function drawObst(e) {
+    const camX = st.laneX * .35;
     for (const l of e.lanes) {
-      const b = proj(l * LANE_X, 0, e.z), s = b.s, w = s * 1.3;
-      if (e.kind === 'wall') { ctx.fillStyle = '#F59E0B'; ctx.fillRect(b.x - w / 2, b.y - s * .55, w, s * .55); ctx.fillStyle = '#1F2937'; for (let i = 0; i < 4; i++) ctx.fillRect(b.x - w / 2 + i * w / 4, b.y - s * .55, w / 8, s * .55); }
-      else { ctx.fillStyle = '#78350F'; ctx.fillRect(b.x - w / 2, b.y - s * .5, w, s * .5); ctx.fillStyle = '#A16207'; ctx.beginPath(); ctx.ellipse(b.x + w / 2, b.y - s * .25, s * .16, s * .25, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(b.x - w / 2, b.y - s * .25, s * .16, s * .25, 0, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = Math.max(1, s * .04); ctx.beginPath(); ctx.moveTo(b.x - w / 2, b.y - s * .3); ctx.lineTo(b.x + w / 2, b.y - s * .3); ctx.stroke(); }
+      const x0 = l * LANE_X - CRATE.w / 2, x1 = x0 + CRATE.w, z0 = e.z, z1 = e.z + CRATE.d, H = CRATE.h;
+      if (z0 < -1.3) continue;
+      const P = (x, y, z) => proj(x, y, z);
+      const fbl = P(x0, 0, z0), fbr = P(x1, 0, z0), ftr = P(x1, H, z0), ftl = P(x0, H, z0), btl = P(x0, H, z1), btr = P(x1, H, z1), bbl = P(x0, 0, z1), bbr = P(x1, 0, z1);
+      const s = fbl.s, light = e.v > .5;
+      const wood = light ? '#C98A4B' : '#B5743A', dark = light ? '#8A5528' : '#7A4520', top = light ? '#E0A96A' : '#CF9457', side = light ? '#A86C35' : '#94592A', ink = '#3B2412';
+      const quad = (a, b, c, d, fill) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.lineTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.closePath(); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1, s * .025); ctx.lineJoin = 'round'; ctx.stroke(); };
+      // sombra no chão
+      ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.moveTo(fbl.x - s * .06, fbl.y + s * .02); ctx.lineTo(fbr.x + s * .06, fbr.y + s * .02); ctx.lineTo(bbr.x + s * .04, bbr.y); ctx.lineTo(bbl.x - s * .04, bbl.y); ctx.fill();
+      // lateral visível (a que fica do lado da câmera)
+      if (x1 < camX) quad(fbr, bbr, btr, ftr, side);
+      else if (x0 > camX) quad(fbl, bbl, btl, ftl, side);
+      // tampa com duas tábuas
+      quad(ftl, ftr, btr, btl, top);
+      ctx.strokeStyle = 'rgba(59,36,18,.45)'; ctx.lineWidth = Math.max(1, s * .02);
+      const tm1 = P((x0 + x1) / 2, H, z0), tm2 = P((x0 + x1) / 2, H, z1); ctx.beginPath(); ctx.moveTo(tm1.x, tm1.y); ctx.lineTo(tm2.x, tm2.y); ctx.stroke();
+      // frente: tábuas horizontais
+      quad(fbl, fbr, ftr, ftl, wood);
+      const fw = fbr.x - fbl.x, fh = fbl.y - ftl.y, fx = fbl.x, fy = ftl.y, b = Math.max(2, fh * .15);
+      ctx.strokeStyle = 'rgba(59,36,18,.4)'; ctx.lineWidth = Math.max(1, s * .015);
+      for (let k = 1; k < 3; k++) { const yy = fy + fh * k / 3; ctx.beginPath(); ctx.moveTo(fx + b, yy); ctx.lineTo(fx + fw - b, yy); ctx.stroke(); }
+      // moldura e travessa em X
+      ctx.fillStyle = dark;
+      ctx.fillRect(fx, fy, fw, b); ctx.fillRect(fx, fy + fh - b, fw, b); ctx.fillRect(fx, fy, b, fh); ctx.fillRect(fx + fw - b, fy, b, fh);
+      ctx.save(); ctx.beginPath(); ctx.rect(fx + b, fy + b, fw - b * 2, fh - b * 2); ctx.clip();
+      ctx.strokeStyle = dark; ctx.lineWidth = b * .9; ctx.lineCap = 'butt';
+      ctx.beginPath(); ctx.moveTo(fx + b, fy + fh - b); ctx.lineTo(fx + fw - b, fy + b); ctx.moveTo(fx + b, fy + b); ctx.lineTo(fx + fw - b, fy + fh - b); ctx.stroke();
+      ctx.restore();
+      ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1, s * .025); ctx.strokeRect(fx, fy, fw, fh); ctx.strokeRect(fx + b, fy + b, fw - b * 2, fh - b * 2);
+      // pregos nos cantos e brilho na quina de cima
+      if (s > 18) { ctx.fillStyle = '#E7E5E4'; for (const [nx, ny] of [[fx + b / 2, fy + b / 2], [fx + fw - b / 2, fy + b / 2], [fx + b / 2, fy + fh - b / 2], [fx + fw - b / 2, fy + fh - b / 2]]) { ctx.beginPath(); ctx.arc(nx, ny, Math.max(1, b * .18), 0, 7); ctx.fill(); } }
+      ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = Math.max(1, s * .02); ctx.beginPath(); ctx.moveTo(ftl.x + b * .4, ftl.y + 1); ctx.lineTo(ftr.x - b * .4, ftr.y + 1); ctx.stroke();
     }
   }
+  // Bônus raro: moeda dourada girando no próprio eixo, com "?" amarelo, brilho pulsando e faíscas.
   function drawBonus(e) {
-    const b = proj(e.lane * LANE_X, .9 + Math.sin(st.t * 4) * .15, e.z), s = b.s;
-    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(Math.sin(e.spin) * .3);
-    ctx.fillStyle = 'rgba(250,204,21,.35)'; ctx.beginPath(); ctx.arc(0, 0, s * .7, 0, 7); ctx.fill();
-    ctx.fillStyle = '#FACC15'; ctx.beginPath();
-    for (let i = 0; i < 10; i++) { const r = i % 2 ? s * .22 : s * .5, a = i * Math.PI / 5 - Math.PI / 2; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
-    ctx.fill(); ctx.fillStyle = '#7C2D12'; ctx.font = `900 ${Math.round(s * .4)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 0, s * .02);
+    const g = proj(e.lane * LANE_X, 0, e.z), b = proj(e.lane * LANE_X, 1 + Math.sin(st.t * 3) * .12, e.z), s = b.s, R = s * .5;
+    const k = Math.cos(e.spin), w = Math.max(.08, Math.abs(k)), thick = R * .17 * Math.abs(Math.sin(e.spin)), dir = k >= 0 ? 1 : -1;
+    // sombra no chão, menor quando a moeda está de lado
+    ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.beginPath(); ctx.ellipse(g.x, g.y, R * (.45 + .45 * w), R * .16, 0, 0, 7); ctx.fill();
+    ctx.save(); ctx.translate(b.x, b.y);
+    const pulse = .75 + Math.sin(st.t * 6) * .25;
+    const glow = ctx.createRadialGradient(0, 0, R * .3, 0, 0, R * 1.7); glow.addColorStop(0, `rgba(253,224,71,${.55 * pulse})`); glow.addColorStop(1, 'rgba(253,224,71,0)');
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, 0, R * 1.7, 0, 7); ctx.fill();
+    // borda (espessura da moeda) aparece quando ela gira de lado
+    if (thick > .5) { ctx.fillStyle = '#B45309'; ctx.beginPath(); ctx.ellipse(-dir * thick / 2, 0, R * w, R, 0, 0, 7); ctx.fill(); ctx.fillRect(-thick / 2, -R, thick, R * 2); }
+    ctx.translate(dir * thick / 2, 0);
+    // face
+    const face = ctx.createLinearGradient(-R, -R, R, R); face.addColorStop(0, '#FEF08A'); face.addColorStop(.45, '#FACC15'); face.addColorStop(1, '#D97706');
+    ctx.fillStyle = face; ctx.strokeStyle = '#92400E'; ctx.lineWidth = Math.max(1, s * .035);
+    ctx.beginPath(); ctx.ellipse(0, 0, R * w, R, 0, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#F59E0B'; ctx.strokeStyle = 'rgba(146,64,14,.7)'; ctx.lineWidth = Math.max(1, s * .025);
+    ctx.beginPath(); ctx.ellipse(0, 0, R * .74 * w, R * .74, 0, 0, 7); ctx.fill(); ctx.stroke();
+    // "?" amarelo com contorno, achatado junto com a face
+    ctx.save(); ctx.scale(w, 1);
+    ctx.font = `900 ${Math.round(R * 1.15)}px "Bricolage Grotesque", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = Math.max(2, s * .07); ctx.strokeStyle = '#7C2D12'; ctx.lineJoin = 'round'; ctx.strokeText('?', 0, R * .06);
+    ctx.fillStyle = '#FEF08A'; ctx.fillText('?', 0, R * .06);
     ctx.restore();
+    // reflexo que corre pela face
+    ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, R * w, R, 0, 0, 7); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; const sx = Math.sin(e.spin * 1.3) * R; ctx.fillRect(sx - R * .12, -R, R * .14, R * 2);
+    ctx.restore();
+    ctx.restore();
+    // faíscas em volta
+    if (!reduced()) { ctx.fillStyle = '#FFFBEB'; for (let i = 0; i < 4; i++) { const a = st.t * 1.6 + i * Math.PI / 2, tw = Math.max(0, Math.sin(st.t * 5 + i * 1.7)); if (tw < .2) continue; const px = b.x + Math.cos(a) * R * 1.35, py = b.y + Math.sin(a) * R * 1.15, r = s * .09 * tw; ctx.beginPath(); ctx.moveTo(px, py - r * 2); ctx.lineTo(px + r * .5, py - r * .5); ctx.lineTo(px + r * 2, py); ctx.lineTo(px + r * .5, py + r * .5); ctx.lineTo(px, py + r * 2); ctx.lineTo(px - r * .5, py + r * .5); ctx.lineTo(px - r * 2, py); ctx.lineTo(px - r * .5, py - r * .5); ctx.fill(); } }
   }
   function drawPlayer() {
     // corredor visto de costas: contorno escuro em tudo (lê bem em qualquer cenário), faixa dourada na cabeça com pontas ao vento
@@ -392,7 +448,7 @@ export function viewTepow() {
     if (kind === 'door') {
       const q = e.q; const right = q.correct_index === 0 ? 'Verdadeiro' : 'Falso';
       extra = h('div', {class: 'res-extra'}, h('p', {}, h('strong', {}, 'A afirmação: '), q.question), h('p', {}, h('strong', {}, 'Resposta: '), right), h('p', {}, q.explanation));
-    } else extra = h('div', {class: 'res-extra'}, h('p', {}, h('strong', {}, 'Tropeçou num obstáculo. '), 'Pule (seta para cima, W, espaço ou deslize para cima) quando ele chegar perto.'));
+    } else extra = h('div', {class: 'res-extra'}, h('p', {}, h('strong', {}, 'Bateu numa caixa de madeira. '), 'Pule (seta para cima, W, espaço ou deslize para cima) quando ele chegar perto.'));
     showResults(f.stage, {game: 'tepow', score, hits: st.hits, ratio: doorsRatio, duration: (Date.now() - st.startedAt) / 1000,
       headline: kind === 'door' ? 'Bateu de cara na porta!' : 'Tropeçou!',
       stats: [{label: 'Distância', value: `${Math.round(st.dist).toLocaleString('pt-BR')} m`}, {label: 'Portas certas', value: st.hits}, {label: 'Melhor sequência', value: st.best}],
@@ -416,7 +472,7 @@ export function viewTepow() {
   }
   addEventListener('hashchange', () => { running = false; cancelAnimationFrame(raf); ro.disconnect(); document.removeEventListener('keydown', keys); }, {once: true});
   intro(f.stage, game, {
-    rules: ['Leia a afirmação no alto e corra para a porta certa: V (verdadeiro) ou F (falso).', 'Acertou, a porta abre e você acelera. Errou, bate de cara e a corrida acaba.', 'Pule as barreiras e os troncos no caminho.', `Às vezes aparece uma estrela “?”: pergunta difícil. Acertou, avança ${BONUS_M} m; errou, volta ${BONUS_M} m.`],
+    rules: ['Leia a afirmação no alto e corra para a porta certa: V (verdadeiro) ou F (falso).', 'Acertou, a porta abre e você acelera. Errou, bate de cara e a corrida acaba.', 'Pule as caixas de madeira no caminho.', `Às vezes aparece uma moeda dourada girando com “?”: pergunta difícil. Acertou, avança ${BONUS_M} m; errou, volta ${BONUS_M} m.`],
     controls: touchFirst() ? 'Celular: deslize para a esquerda ou a direita para trocar de porta e para cima para pular. Tocar em cada metade da tela também troca de lado.' : 'PC: setas ← → ou A/D trocam de porta; ↑, W ou espaço pulam; P pausa.',
     onStart: () => { if (touchFirst()) enterFs(); start(); }});
   return f.root;

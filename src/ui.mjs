@@ -176,3 +176,17 @@ export function whenMounted(el, fn, tries = 60) {
   if (el.isConnected) return requestAnimationFrame(() => fn());
   if (tries > 0) requestAnimationFrame(() => whenMounted(el, fn, tries - 1));
 }
+
+/** Tabelas com 3 ou mais colunas: marca cada célula com o nome da coluna para virarem cartões em telas estreitas (CSS em mobile.css). */
+export function stackTables(root) {
+  for (const t of root.querySelectorAll('table:not([data-stacked])')) {
+    t.dataset.stacked = '';
+    const head = t.tHead?.rows[0] || (t.rows[0] && [...t.rows[0].cells].every(c => c.tagName === 'TH') ? t.rows[0] : null);
+    if (!head || head.cells.length < 3) continue;
+    if (head.parentElement !== t.tHead) head.classList.add('stack-head');
+    const labels = [...head.cells].map(c => c.textContent.trim());
+    for (const tb of t.tBodies) for (const r of tb.rows) { if (r === head) continue; [...r.cells].forEach((c, i) => { if (labels[i]) c.dataset.label = labels[i]; }); }
+    t.classList.add('stack');
+  }
+}
+
