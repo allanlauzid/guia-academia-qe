@@ -652,6 +652,171 @@
     "Simular um celular nas ferramentas do navegador.",
     "Vem de “responder” ao tamanho da tela."
    ]
+  },
+  {
+   "id": "f60",
+   "lesson": "qe-aula-03",
+   "palavra": "GHERKIN",
+   "tema": "BDD",
+   "dicas": [
+    "Linguagem para escrever cenários com Dado, Quando e Então.",
+    "Recomendada, mas não obrigatória no BDD.",
+    "Nome de um pepino pequeno, em inglês."
+   ]
+  },
+  {
+   "id": "f61",
+   "lesson": "qe-aula-03",
+   "palavra": "CUCUMBER",
+   "tema": "BDD",
+   "dicas": [
+    "Ferramenta que executa cenários escritos em Gherkin.",
+    "Usá-la não significa estar fazendo BDD.",
+    "Pepino, em inglês."
+   ]
+  },
+  {
+   "id": "f62",
+   "lesson": "qe-aula-03",
+   "palavra": "DESCOBERTA",
+   "tema": "BDD",
+   "dicas": [
+    "Primeira fase do BDD, no refinamento.",
+    "O PO apresenta a visão de negócio da história.",
+    "Ato de achar algo novo."
+   ]
+  },
+  {
+   "id": "f63",
+   "lesson": "qe-aula-03",
+   "palavra": "DEFINIÇÃO",
+   "tema": "BDD",
+   "dicas": [
+    "Fase em que o time decide regras e critérios.",
+    "O QA já esboça cenários macro e massas.",
+    "O que um dicionário traz para cada palavra."
+   ]
+  },
+  {
+   "id": "f64",
+   "lesson": "qe-aula-03",
+   "palavra": "FORMALIZAÇÃO",
+   "tema": "BDD",
+   "dicas": [
+    "Fase de escrever critérios para todos entenderem.",
+    "Hora de “bater o martelo”.",
+    "Tornar algo oficial."
+   ]
+  },
+  {
+   "id": "f65",
+   "lesson": "qe-aula-03",
+   "palavra": "ENTREGA",
+   "tema": "BDD",
+   "dicas": [
+    "Última fase do BDD, com review do PO.",
+    "Inclui monitorar o uso em produção.",
+    "O que o carteiro faz."
+   ]
+  },
+  {
+   "id": "f66",
+   "lesson": "qe-aula-03",
+   "palavra": "KANBAN",
+   "tema": "Ferramentas",
+   "dicas": [
+    "Quadro com colunas a fazer, em andamento e concluído.",
+    "Dá para treinar no Trello.",
+    "Palavra japonesa para “cartão visível”."
+   ]
+  },
+  {
+   "id": "f67",
+   "lesson": "qe-aula-03",
+   "palavra": "RASTREABILIDADE",
+   "tema": "Gestão",
+   "dicas": [
+    "Ligação entre requisitos, cenários e bugs.",
+    "Mostra quantos cenários um bug trava.",
+    "Capacidade de seguir o rastro."
+   ]
+  },
+  {
+   "id": "f68",
+   "lesson": "qe-aula-03",
+   "palavra": "TRANSPARÊNCIA",
+   "tema": "Gestão",
+   "dicas": [
+    "Todos veem o andamento na ferramenta.",
+    "Um dos três motivos da gestão no agile testing.",
+    "Qualidade do vidro limpo."
+   ]
+  },
+  {
+   "id": "f69",
+   "lesson": "qe-aula-03",
+   "palavra": "DASHBOARD",
+   "tema": "Gestão",
+   "dicas": [
+    "Painel com indicadores em tempo real.",
+    "Mostra KPIs como casos passados e falhos.",
+    "Painel de instrumentos do carro, em inglês."
+   ]
+  },
+  {
+   "id": "f70",
+   "lesson": "qe-aula-03",
+   "palavra": "MELHORIA",
+   "tema": "Defeitos",
+   "dicas": [
+    "O que não foi especificado e vira nova história.",
+    "Nem toda sugestão é bug.",
+    "Ficar melhor do que antes."
+   ]
+  },
+  {
+   "id": "f71",
+   "lesson": "qe-aula-03",
+   "palavra": "EVIDÊNCIA",
+   "tema": "Defeitos",
+   "dicas": [
+    "Anexada ao cenário e ao bug.",
+    "Print, vídeo, log ou a requisição que falhou.",
+    "Prova de que algo aconteceu."
+   ]
+  },
+  {
+   "id": "f72",
+   "lesson": "qe-aula-03",
+   "palavra": "CENÁRIO",
+   "tema": "BDD",
+   "dicas": [
+    "Um comportamento descrito com Dado, Quando e Então.",
+    "Fica agrupado dentro de uma Funcionalidade.",
+    "Também é onde se passa uma peça de teatro."
+   ]
+  },
+  {
+   "id": "f73",
+   "lesson": "qe-aula-03",
+   "palavra": "FUNCIONALIDADE",
+   "tema": "BDD",
+   "dicas": [
+    "Palavra que abre o arquivo e agrupa cenários.",
+    "Feature, em inglês.",
+    "Aquilo que o sistema faz."
+   ]
+  },
+  {
+   "id": "f74",
+   "lesson": "qe-aula-03",
+   "palavra": "REFINAMENTO",
+   "tema": "Ágil",
+   "dicas": [
+    "Cerimônia onde acontece a descoberta do BDD.",
+    "O time detalha as histórias com o PO.",
+    "Processo de deixar algo mais puro."
+   ]
   }
  ]
 }

@@ -3,6 +3,15 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões do app seguem [SemVer](https://semver.org/lang/pt-BR/).
 A versão do conteúdo didático é separada (aparece em "Sobre o aplicativo" e nos PDFs) e muda sem exigir nova versão do app.
 
+## [0.7.8] - 2026-12-11
+
+### Added
+- Aula 03 da Academia QE (10/12/2026): abertura de bugs e evidências, bug × melhoria, ferramentas de gestão (Jira, Azure DevOps, ALM Octane, Trello, ClickUp/Asana), transparência, rastreabilidade, status report e dashboard, BDD e suas quatro fases (descoberta, definição, formalização e entrega), BDD × Gherkin × Cucumber, escrita de cenários em Gherkin, quiz de revisão, prática guiada e o desafio de BDD da semana. São 13 seções, 37 conceitos com conexão ao CTFL v4.0.1 (seção e página), 43 perguntas, 17 exemplos, 13 ferramentas, 6 exercícios e 10 competências.
+- 34 questões objetivas (`aq121` a `aq150` e as difíceis `xq14` a `xq17`), 107 afirmações de verdadeiro ou falso (`vf350` a `vf456`) e 30 flashcards da Aula 03 em `data/review.json`, com a posição da resposta certa variada e a certa nunca como a alternativa mais longa.
+- 15 palavras da Aula 03 na Forca (`f60` a `f74`): Gherkin, Cucumber, as quatro fases do BDD, Kanban, rastreabilidade e outras.
+- Glossário: Cucumber, Kanban, Dashboard, KPI e Curva S.
+- Aula 04 (11/12/2026, testes de API) registrada como próxima aula.
+
 ## [0.7.7] - 2026-12-10
 
 ### Changed

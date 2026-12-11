@@ -897,6 +897,41 @@
    "pt": "Procedimento de teste",
    "definition": "Sequência de casos de teste e das ações para executá-los; procedimentos costumam ser reunidos em suítes (CTFL v4.0.1, §1.4.1).",
    "example": "Preparar conta, executar TC-001 e TC-002, limpar dados."
+  },
+  {
+   "id": 128,
+   "term": "Cucumber",
+   "pt": "Ferramenta de execução de cenários Gherkin",
+   "definition": "Ferramenta que lê cenários escritos em Gherkin e os executa como testes automatizados; usá-la não significa aplicar BDD.",
+   "example": "Rodar o cenário “Login com credenciais válidas” na esteira."
+  },
+  {
+   "id": 129,
+   "term": "Kanban",
+   "pt": "Quadro de fluxo de trabalho",
+   "definition": "Quadro com colunas (a fazer, em andamento, concluído) em que cartões representam tarefas e avançam conforme o trabalho anda.",
+   "example": "Um cartão por cenário em teste, movido até “concluído”."
+  },
+  {
+   "id": 130,
+   "term": "Dashboard",
+   "pt": "Painel de indicadores",
+   "definition": "Painel que mostra em tempo real os indicadores do teste; o CTFL o cita entre as formas de comunicar o status (§5.3.3).",
+   "example": "Casos passados, falhos e bloqueados por funcionalidade antes de uma subida."
+  },
+  {
+   "id": 131,
+   "term": "KPI — Key Performance Indicator",
+   "pt": "Indicador-chave de desempenho",
+   "definition": "Métrica escolhida para acompanhar o desempenho de um processo ou entrega.",
+   "example": "Percentual de casos de regressão executados no dia."
+  },
+  {
+   "id": 132,
+   "term": "Curva S",
+   "pt": "Planejado × realizado",
+   "definition": "Gráfico que compara o avanço planejado com o realizado ao longo do período de teste.",
+   "example": "Realizado abaixo da linha planejada indica atraso."
   }
  ]
 }

@@ -1,0 +1,2643 @@
+{
+ "schema_version": "2.0",
+ "lesson_id": "qe-aula-03",
+ "number": 3,
+ "title": "Ferramentas de gestão, BDD e Gherkin",
+ "date": "2026-12-10",
+ "visibility": "approved",
+ "duration_label": "≈ 3 h 20 min de aula",
+ "overview": "Terceira aula da Academia: abertura de bugs e evidências, bug × melhoria, ferramentas de gestão de testes (Jira, Azure DevOps, ALM, Trello), transparência e rastreabilidade com status report e dashboard, BDD e suas quatro fases, BDD × Gherkin × Cucumber, escrita de cenários em Gherkin, quiz de revisão e prática guiada, com o desafio de BDD para um e-commerce.",
+ "objectives": [
+  "Redigir um relatório de bug com título descritivo, passos, ambiente, severidade, prioridade, evidências e vínculo com a história.",
+  "Decidir, a partir dos critérios de aceite, se um comportamento observado é bug ou melhoria.",
+  "Relacionar as ferramentas Jira, Azure DevOps, ALM Octane e Trello ao uso típico de cada uma num projeto.",
+  "Explicar com um exemplo como a rastreabilidade entre bug e cenários ajuda a priorizar.",
+  "Ordenar as quatro fases do BDD e indicar a contribuição do QA em cada uma.",
+  "Distinguir BDD, Gherkin e Cucumber numa situação descrita.",
+  "Escrever cenários em Gherkin com Dado, Quando e Então corretos, em terceira pessoa e sem repetir palavras reservadas.",
+  "Escrever ao menos um cenário negativo ou alternativo para uma funcionalidade dada.",
+  "Corrigir um cenário em Gherkin com erros de estrutura."
+ ],
+ "prerequisites": [
+  "Aula 02: erro, defeito e falha; severidade, prioridade e ciclo de vida do bug; o QA no time ágil.",
+  "Noção de história de usuário e critério de aceite."
+ ],
+ "sections": [
+  {
+   "id": "s01",
+   "title": "Abertura e mapa da aula",
+   "minutes": 2,
+   "summary": "A terceira aula fechou a gestão de defeitos com as ferramentas do dia a dia e dedicou o resto do encontro ao BDD e ao Gherkin, com quiz e prática guiada.",
+   "concepts": [],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A aula começou do ponto em que a Aula 02 parou: **como abrir um bug** e **em que ferramenta** isso acontece no dia a dia. Depois vieram as ferramentas de gestão (Jira, Azure DevOps, ALM, Trello…), para que elas servem e como viram relatório e dashboard. A segunda parte foi toda de **BDD**: o que é, as quatro fases, os benefícios, a diferença entre BDD, Gherkin e Cucumber e a escrita de cenários. Fecharam o encontro dois quizzes de revisão (Aulas 01 a 03), dois exercícios de Gherkin feitos e comentados ao vivo e o lançamento do desafio da semana."
+    },
+    {
+     "type": "list",
+     "origin": "complemento",
+     "title": "Mapa da aula",
+     "items": [
+      "Campos de um bom relatório de bug e o que anexar como evidência.",
+      "Bug ou melhoria? Quando o defeito vira uma nova história.",
+      "Ferramentas de gestão: Jira, Trello, ClickUp/Asana, Azure DevOps e ALM Octane.",
+      "Para que serve a gestão: transparência, rastreabilidade e colaboração; status report e dashboard.",
+      "BDD: definição, as quatro fases (descoberta, definição, formalização e entrega) e benefícios.",
+      "BDD × Gherkin × Cucumber; Gherkin não é obrigatório e automação não é BDD.",
+      "Escrita em Gherkin: palavras reservadas, estrutura, cenários positivos e negativos.",
+      "Quiz de revisão (Kahoot) sobre papel do QA, riscos e gerenciamento de testes.",
+      "Prática guiada: cadastro e atendimento ao cliente numa loja online.",
+      "Desafio da semana: BDD de carrinho e compra num e-commerce de prática."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Como ler esta aula",
+     "text": "Quase metade do encontro foi de perguntas da turma, sobretudo sobre BDD na sprint e sobre como escrever Gherkin. As respostas estão resumidas nas seções e na aba **Perguntas**, com nossas palavras e sem nomes. De novo, a resposta mais comum foi **“depende do projeto”**: a ferramenta, o padrão de evidência e o idioma do Gherkin já costumam estar definidos quando você chega."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Abrindo um bug que o dev consegue reproduzir",
+   "minutes": 10,
+   "summary": "Título descritivo, passos (de preferência no Gherkin do cenário), ambiente, severidade e prioridade e evidências completas; e o bug sempre ligado à história.",
+   "concepts": [
+    "bug-report",
+    "bug-us-link",
+    "devtools-evidence",
+    "defect-type-phase"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Cada projeto tem sua ferramenta e seu jeito de registrar defeitos (onde pegar logs, se a evidência é PDF ou vídeo), e isso costuma ser passado na entrada. Mas o **básico de uma abertura de defeito** se repete em qualquer lugar. Quanto mais informação útil, mais rápido o desenvolvedor chega à causa."
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Campos importantes na abertura de um bug",
+     "items": [
+      {
+       "t": "Título descritivo do problema",
+       "d": "Diz o que deu errado e onde: “Erro 500 ao acessar o extrato”, “Login não conclui com usuário válido”. Nada de “erro na tela”."
+      },
+      {
+       "t": "Descrição",
+       "d": "Um resumo do que aconteceu e em que momento. Em algumas ferramentas, a descrição também leva o passo a passo."
+      },
+      {
+       "t": "Passos para reproduzir",
+       "d": "O cenário exatamente como você executou. Hoje a maioria dos cenários já está em Gherkin, então dá para colar os passos dele. Quem for reproduzir precisa seguir o mesmo caminho."
+      },
+      {
+       "t": "Ambiente onde ocorreu",
+       "d": "Às vezes há mais de um ambiente de QA; nem sempre é óbvio em qual você testou."
+      },
+      {
+       "t": "Severidade e prioridade",
+       "d": "Escolhidas numa lista da ferramenta (baixa, média, alta, crítica…), não escritas à mão. Alguns projetos usam só severidade ou nomes diferentes."
+      },
+      {
+       "t": "Evidências do problema",
+       "d": "Prints, vídeo, logs, a requisição que falhou (por exemplo, o *curl* da API): tudo o que você usou no teste ajuda."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Bug sempre ligado à história",
+     "text": "Dica do slide: respeite as vinculações do projeto e **deixe o bug vinculado à história de usuário (US)** e ao cenário. É essa ligação que permite saber que histórias e cenários um defeito está travando."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Outros campos que aparecem na tela de bug",
+     "items": [
+      {
+       "t": "Tipo de defeito",
+       "d": "Indica a fase ou origem: defeito de integração, defeito encontrado no UAT (pelo usuário) etc. Também é escolhido numa lista."
+      },
+      {
+       "t": "Status",
+       "d": "Onde o bug está no ciclo de vida (Aula 02)."
+      },
+      {
+       "t": "Responsável",
+       "d": "Quem está atuando no bug, geralmente o dev."
+      },
+      {
+       "t": "Data alvo (target)",
+       "d": "Previsão de entrega da correção, quando o projeto usa."
+      },
+      {
+       "t": "Iteração / área",
+       "d": "Costuma vir preenchida, porque o bug nasce a partir de um cenário já classificado."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Tenho acesso aos logs: coloco no bug?",
+     "text": "Dúvida da turma. **Sim.** Uma boa prática é testar com as **ferramentas do desenvolvedor do navegador (F12, DevTools)** abertas: quando algo falha, você já copia a requisição com erro e o tipo de resposta. Log de servidor, se você tiver acesso, também vai junto. Isso leva o dev direto ao ponto."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "O CTFL lista o que um relatório de defeito costuma conter (5.5; p. 56–57 da v4.0.1): identificador, título curto, data e autor, objeto e ambiente de teste, contexto (caso de teste, fase), descrição com passos e evidências (logs, prints, gravações), resultado esperado e obtido, severidade, prioridade, status e referências, como o caso de teste relacionado. Vários campos (id, data, autor, status inicial) a ferramenta preenche sozinha."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Bug ou melhoria?",
+   "minutes": 5,
+   "summary": "O que não foi pedido nem especificado tende a virar melhoria ou nova história, não bug. Cada cliente trata de um jeito.",
+   "concepts": [
+    "bug-vs-improvement"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A pergunta veio de uma ideia da aula passada: o QE busca **melhorias**, não só falhas. Primeiro esclarecimento: buscar melhoria é, antes de tudo, melhorar **o seu trabalho e o processo**. Dentro do sistema você também pode achar oportunidades, mas isso **não é automaticamente um bug**."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Como a equipe costuma tratar",
+     "items": [
+      {
+       "t": "Melhoria",
+       "d": "Algo que **não foi pedido nem especificado** e por isso não foi desenvolvido. No ágil o time foca no que está na história e nos critérios de aceite; o resto vira uma nova história para ser priorizada."
+      },
+      {
+       "t": "Bug reclassificado",
+       "d": "Você abre o bug, o time analisa e conclui que era melhoria. O bug é fechado ou convertido; alguns clientes transformam em requisito ou solicitação."
+      },
+      {
+       "t": "Bug de produção",
+       "d": "Se o problema já existia em produção, pode ser movido para outra esteira (sustentação), separada da demanda atual."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Depende do cliente",
+     "text": "Não existe regra única: há quem feche como melhoria e abra uma história, há quem converta o próprio item. O importante é registrar e deixar o time decidir com base no que foi especificado."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "No CTFL, uma anomalia relatada pode acabar não sendo defeito: pode ser um falso positivo ou uma **solicitação de mudança** (5.5; p. 56 da v4.0.1). É exatamente o caso da melhoria."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Ferramentas de gestão no agile testing",
+   "minutes": 12,
+   "summary": "Jira, Azure DevOps e ALM são licenciadas e dominam os projetos grandes; Trello, ClickUp e Asana servem para treinar o quadro Kanban. Cenários, bugs e evidências ficam na ferramenta.",
+   "concepts": [
+    "test-mgmt-tools",
+    "kanban",
+    "evidence-standard",
+    "test-closure"
+   ],
+   "blocks": [
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Principais ferramentas do mercado (slide)",
+     "items": [
+      {
+       "t": "Jira",
+       "d": "Ideal para Scrum e Kanban, histórias de usuário e sprints. Licenciada."
+      },
+      {
+       "t": "Trello",
+       "d": "Simples e visual, bom para times pequenos. Tem versão gratuita, com limite de membros por quadro."
+      },
+      {
+       "t": "ClickUp / Asana",
+       "d": "Combinam tarefas e comunicação. Têm versão gratuita."
+      },
+      {
+       "t": "Azure DevOps",
+       "d": "Plataforma completa da Microsoft: histórias, planos e casos de teste, bugs, dashboards e a esteira de CI/CD no mesmo lugar. Licenciada."
+      },
+      {
+       "t": "ALM Octane",
+       "d": "Gestão de ciclo de vida e de testes, comum em projetos corporativos. Licenciada."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Não se preocupe com a ferramenta",
+     "text": "A turma estava apreensiva com isso, mas usar a ferramenta não é complexo e o projeto ensina. Para treinar, crie um quadro **Kanban** no Trello (até para tarefas pessoais ou da faculdade) e mova os cartões de “a fazer” para “em andamento” e “concluído”. Em projetos grandes, porém, o normal é ferramenta **licenciada e controlada**, não Trello."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Pela experiência de quem deu a aula, o **Azure DevOps** é o mais completo porque junta tudo: histórias, cenários, bugs, dashboards e a própria esteira de integração e entrega. Com ele dá para aposentar as planilhas de acompanhamento. A preferência é pessoal; o que vale é dominar a ideia."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "**Onde fica a documentação do teste?** Na própria ferramenta. Os cenários são cadastrados lá; ao executar, você **anexa a evidência** no cenário e, se falhou, no bug. A evidência não precisa ir no texto da descrição: vai como arquivo (vídeo, PDF ou Word, conforme o projeto)."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Padrão de evidência",
+     "items": [
+      "Muitos projetos têm um **documento padrão** onde você cola a sequência de prints, feita com uma ferramenta de captura.",
+      "Em teste automatizado, a própria execução gera retorno: log, print ou vídeo ao final.",
+      "Para uso interno, as evidências sobem na ferramenta seguindo um padrão combinado entre o líder e os QAs.",
+      "Para o cliente, é preciso saber o que ele suporta (por exemplo, arquivos de vídeo pesados podem não servir).",
+      "Sem ferramenta mais robusta, existe ao menos um diretório compartilhado onde os usuários consultam as evidências."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "Projeto não termina com bug esquecido",
+     "text": "O entregável típico é: finalizar os testes, anexar todas as evidências nos cenários, fechar os cenários e **revisar os defeitos que continuam abertos**. Às vezes o QA retestou e esqueceu de fechar; às vezes o defeito vai ficar para outra fase, e isso precisa ser negociado com o cliente, que decide se aceita o risco. Organização e retestar no tempo certo fazem parte do papel do QA."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "O CTFL (6.1; p. 59 da v4.0.1) cita entre as ferramentas de apoio ao teste as **de gestão** (ciclo de vida, requisitos, testes, defeitos, configuração), as **de colaboração** e as **de DevOps** (pipeline, CI/CD). Na conclusão do teste (1.4.1; p. 18–19), defeitos não resolvidos viram solicitação de mudança ou item de backlog, e o testware é arquivado."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Transparência, rastreabilidade e colaboração",
+   "minutes": 8,
+   "summary": "A ferramenta dá visibilidade a todos, liga requisitos, cenários e bugs e vira status report e dashboard sem esforço extra.",
+   "concepts": [
+    "traceability",
+    "status-report",
+    "dashboard-kpi"
+   ],
+   "blocks": [
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Por que a gestão é fundamental no agile testing (slide)",
+     "items": [
+      {
+       "t": "Transparência",
+       "d": "Visibilidade completa do andamento das tarefas e do status dos testes. Ninguém precisa perguntar quantos cenários você fechou hoje: basta a ferramenta estar atualizada para qualquer um tirar relatório."
+      },
+      {
+       "t": "Rastreabilidade",
+       "d": "Ligação clara entre requisitos (histórias, funcionalidades), testes e defeitos."
+      },
+      {
+       "t": "Colaboração",
+       "d": "Desenvolvedores, testadores e stakeholders na mesma página."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Um bug, vários cenários",
+     "text": "A relação é de muitos para muitos: um bug pode impactar **N cenários** e um cenário pode ter **N bugs**. Se um defeito trava 10 cenários, provavelmente é ele que deve ser priorizado. Isso só aparece quando bug e cenários estão vinculados."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Quando falta acesso",
+     "text": "Exemplo da aula: dando suporte a outro time sem acesso à ferramenta dele, o QA não via o cenário afetado nem o passo a passo em Gherkin, e precisava pedir detalhes a cada bug. Visibilidade total poupa esse vai e volta."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Relatórios que saem da ferramenta",
+     "items": [
+      {
+       "t": "Status report",
+       "d": "Visão do próprio QA: histórias sob sua responsabilidade, testes, bugs abertos, corrigidos e liberados, com o dev responsável. Serve para levar à reunião com o líder de qualidade."
+      },
+      {
+       "t": "Dashboard",
+       "d": "Exemplo de regressão antes de uma subida para produção: cerca de 1.200 casos de teste separados por funcionalidade (login, cadastro, pagamento, menu, gestão de usuários), acompanhados em tempo real. Alguém da turma resumiu bem: “um Trello com um Power BI dentro”."
+      },
+      {
+       "t": "Status por e-mail e curva S",
+       "d": "Muitos projetos ainda mandam um status diário por e-mail, que também documenta o que foi feito. A **curva S** compara o **planejado com o realizado** ao longo do período."
+      },
+      {
+       "t": "KPI",
+       "d": "Indicador-chave de desempenho (*key performance indicator*): as métricas que o dashboard mostra."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Rastreabilidade entre base de teste, testware e defeitos é a seção 1.4.4 (p. 20 da v4.0.1). Relatórios de progresso estão em 5.3.2 (p. 54) e as formas de comunicar o status, incluindo **dashboards** e quadros de tarefas, em 5.3.3 (p. 55)."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "BDD: o que é e onde o QA entra",
+   "minutes": 9,
+   "summary": "BDD é uma metodologia colaborativa, centrada em conversas sobre exemplos de comportamento. Acompanha o projeto inteiro; automação é recomendada, mas não obrigatória.",
+   "concepts": [
+    "bdd",
+    "spec-defects"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "**BDD** (*Behavior-Driven Development*, desenvolvimento orientado a comportamento) é uma **metodologia**, muito usada com o ágil. É um processo colaborativo: várias pessoas do time trabalham com o **PO** para descobrir e refinar os requisitos por meio de **conversas estruturadas sobre exemplos de uso** e de comportamento do sistema, até chegar a um **entendimento compartilhado**."
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "A alma do BDD está na conversa",
+     "text": "O centro do BDD é o alinhamento constante entre quem participa da parte de negócio de uma história, geralmente devs, QA e PO. Tudo o que a Aula 02 disse sobre o time ágil (qualidade de todos, colaboração) está embutido aqui."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "BDD **não é só o começo** do projeto. Ele acompanha desde o backlog que o PO monta com os usuários até a entrega. O teste faz parte do processo; você não “sai do BDD” quando começa a testar."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Automação é opção, não obrigação",
+     "text": "O BDD recomenda automatizar, tanto no nível unitário quanto no funcional, porque quanto mais ágil a entrega, melhor. Mas não automatizar não significa que você deixou de fazer BDD."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "**O QA pode apontar erro na história?** Sim, e é comum. Mesmo quando entra só para testar uma história pronta, o QA encontra erros de especificação: critério de aceite confuso, um critério contradizendo outro, às vezes de histórias diferentes no mesmo pacote da sprint. O caminho é voltar ao PO, entender o comportamento correto e **atualizar a história** (a documentação precisa refletir a decisão). Se o código foi feito em cima do texto errado, o desenvolvimento também volta."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Até onde vai o QA",
+     "items": [
+      {
+       "t": "Funcional",
+       "d": "O QA aponta o que não faz sentido para o usuário ou para a regra de negócio."
+      },
+      {
+       "t": "Técnico",
+       "d": "Se o sistema consegue ou não atender ao pedido (capacidade, outras histórias necessárias) é com o arquiteto ou com o dev mais experiente."
+      },
+      {
+       "t": "Escopo",
+       "d": "Ajuste pontual o dev costuma absorver junto com o bug; mudança grande vira negociação: “isso é melhoria, precisa de outra história”."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "O CTFL coloca o BDD entre as abordagens em que o teste guia o desenvolvimento (2.1.3; p. 26 da v4.0.1): o comportamento desejado vira casos de teste em linguagem natural, no formato Given/When/Then, que depois podem ser automatizados. A colaboração na escrita de histórias (os três Cs: cartão, conversa e confirmação) está em 4.5.1 (p. 45). Revisar a história cedo é shift left (2.1.5; p. 27)."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "As quatro fases do BDD",
+   "minutes": 22,
+   "summary": "Descoberta, definição, formalização e entrega formam um ciclo que se repete a cada história ou sprint. O QA já levanta cenários macro e massa de teste na definição.",
+   "concepts": [
+    "bdd-discovery",
+    "bdd-definition",
+    "bdd-formalization",
+    "bdd-delivery",
+    "bdd-sprint",
+    "known-defect-release"
+   ],
+   "blocks": [
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Processo do BDD",
+     "items": [
+      {
+       "t": "Descoberta",
+       "d": "Feita no refinamento. O PO apresenta a história que entrará numa sprint: visão de negócio, funcionalidades, fluxos e regras que ele mapeou com os usuários. Depois, todos conversam usando técnicas de BDD para levantar exemplos de uso. As dúvidas viram respostas, e cada resposta pode virar regra de negócio, critério de aceite ou até uma nova história."
+      },
+      {
+       "t": "Definição",
+       "d": "O time decide o que vira regra de negócio, critério de aceite ou nova história. Histórias grandes são quebradas (às vezes uma por equipe: design, front-end, back-end). Aqui o QA já começa os cenários macro e a lista de massas de teste, e corre atrás do que depende de outros times (massa, ambiente)."
+      },
+      {
+       "t": "Formalização",
+       "d": "Tudo o que foi discutido é escrito numa linguagem amigável para todos. Para critérios de aceite, recomenda-se Gherkin, mas vale qualquer formato realmente entendível, como protótipos. É a hora de “bater o martelo”: histórias e critérios fechados, cenários de teste detalhados, protótipos e wireframes prontos."
+      },
+      {
+       "t": "Entrega",
+       "d": "Depois de desenvolver e testar, a história é apresentada ao PO na review para validação e, em seguida, vai para produção. O ideal é monitorar o uso em produção para gerar feedback. Esse monitoramento costuma ficar com o desenvolvimento e o cliente, não com o time de teste."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "origin": "complemento",
+     "title": "O que sai de cada fase (slide)",
+     "head": [
+      "Fase",
+      "Foco",
+      "Artefatos típicos"
+     ],
+     "rows": [
+      [
+       "1. Descoberta",
+       "Entender o problema de negócio",
+       "Visão de negócio, funcionalidades, fluxos de negócio"
+      ],
+      [
+       "2. Definição",
+       "Combinar o comportamento esperado",
+       "Regras de negócio, exemplos de funcionamento, entendimento compartilhado"
+      ],
+      [
+       "3. Formalização",
+       "Escrever de forma que todos entendam",
+       "Critérios de aceite em Gherkin, cenários de teste, protótipos e wireframes"
+      ],
+      [
+       "4. Entrega",
+       "Software com valor para o negócio",
+       "Review/UAT, implantação, monitoramento e feedback"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Cabe tudo numa sprint?",
+     "text": "Dúvida da turma. A sprint (nos projetos citados, quase sempre de **duas semanas**) cobre principalmente desenvolvimento, teste e a review. Descoberta e definição costumam acontecer **antes**, às vezes numa **esteira paralela**: o PO e um analista funcional vão refinando as próximas histórias enquanto o resto do time entrega a sprint atual, e o time inteiro só para no refinamento, com o material “mais mastigado”. Há clientes que param tudo para uma fase de descoberta. O ciclo se repete: planejamento (com estimativa, como o planning poker), sprint, review, retrospectiva."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "BDD e as fases do gerenciamento de testes",
+     "text": "Outra dúvida: as fases do BDD parecem as do gerenciamento de testes (Aula 02). São **assuntos diferentes que se relacionam**: o BDD é uma metodologia de entrega que acompanha o projeto todo; as fases de gestão de testes organizam o trabalho de teste em cada projeto."
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Qual fase dá mais trabalho?",
+     "left": {
+      "label": "Mais difícil de aplicar",
+      "items": [
+       "Descoberta e definição: muitas vezes o QA só entra na formalização, com história e critérios prontos, e precisa aprender o sistema tirando dúvidas com o PO"
+      ]
+     },
+     "right": {
+      "label": "Mais impacto se for mal feita",
+      "items": [
+       "Definição: é onde se define o que o usuário quer. Requisito mal escrito vira problema no teste e na entrega, desde os tempos do cascata"
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "**Na sustentação também tem BDD?** O produto já está em produção, mas o ciclo continua: um bug crítico de produção é resolvido direto pela sustentação; um não crítico entra no backlog, o PO prioriza junto com as outras histórias e ele percorre o ciclo. E o cliente sempre monitora produção, por exemplo a capacidade em picos de acesso."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "Subir com bug conhecido",
+     "text": "Perguntaram se é normal aprovar uma versão com um bug porque a versão anterior já tinha passado com ele. Não é o padrão: o objetivo é garantir que funciona **antes** de subir. O que existe é o **cliente assumir o risco** de um bug de baixa criticidade para não perder uma data (por exemplo, uma promoção). Isso é decisão dele, **com o bug registrado e conhecido**. Esconder um bug do cliente nunca é opção."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "O CTFL descreve critérios de aceite como condições que a entrega precisa cumprir e que nascem da conversa sobre a história; servem para definir escopo, gerar consenso, descrever cenários positivos e negativos e embasar o teste de aceite (4.5.2; p. 45–46 da v4.0.1). A review com o PO corresponde ao teste de aceite (2.2.1; p. 28–29)."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Benefícios do BDD",
+   "minutes": 4,
+   "summary": "Conhecimento compartilhado, documentação dinâmica e comunicação entre equipes.",
+   "concepts": [
+    "living-doc"
+   ],
+   "blocks": [
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Os três benefícios do slide",
+     "items": [
+      {
+       "t": "Compartilhamento de conhecimento",
+       "d": "Desenvolvedores e testers constroem o software juntos; um transmite conhecimento ao outro e o time fica mais coeso tecnicamente."
+      },
+      {
+       "t": "Documentação dinâmica",
+       "d": "A documentação é construída ao longo das fases, com todos participando, sem esforço extra. “Não ter tempo de documentar” deixa de ser desculpa."
+      },
+      {
+       "t": "Comunicação entre equipes",
+       "d": "Durante muito tempo era raro ver dev e tester trabalhando juntos; havia até receio de que o contato “contaminasse” o teste. As metodologias ágeis quebraram esse tabu: a comunicação é essencial para a qualidade."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Documentação dinâmica, na prática",
+     "text": "O cenário que você escreveu no começo **não está cravado**. Se, lendo a história com calma, você perceber que faltou validar algo da regra de negócio, volte, acrescente e revalide com o time. É por isso que a documentação é chamada de dinâmica (ou viva)."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "No ATDD, quando os testes de aceite são capturados num framework de automação, eles se tornam **requisitos executáveis** (4.5.3; p. 46 da v4.0.1). É a mesma ideia de documentação que acompanha o sistema."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "BDD, Gherkin e Cucumber",
+   "minutes": 6,
+   "summary": "BDD é a metodologia, Gherkin é a linguagem e Cucumber é uma ferramenta. Gherkin é recomendado, não obrigatório; automatizar com Cucumber não significa fazer BDD.",
+   "concepts": [
+    "gherkin",
+    "bdd-vs-cucumber"
+   ],
+   "blocks": [
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Cada um no seu lugar",
+     "items": [
+      {
+       "t": "BDD",
+       "d": "A abordagem, a metodologia de desenvolvimento focada no comportamento."
+      },
+      {
+       "t": "Gherkin",
+       "d": "A linguagem usada para descrever esses comportamentos de forma legível por pessoas técnicas e não técnicas."
+      },
+      {
+       "t": "Cucumber",
+       "d": "Uma ferramenta que executa os testes escritos em Gherkin para verificar se o sistema se comporta como esperado. Outras ferramentas de automação que vocês verão (como Playwright e Tosca) também trabalham com cenários."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Sou obrigado a escrever em Gherkin?",
+     "text": "Não. O BDD **aconselha** o Gherkin por ser a linguagem mais próxima da descrição do comportamento do usuário, mas qualquer formato que todos entendam serve. Do mesmo jeito, **automatizar não é obrigatório**."
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Duas confusões comuns",
+     "left": {
+      "label": "Achar que…",
+      "items": [
+       "Automatizou com Cucumber, então está fazendo BDD",
+       "Não automatizou, então não é BDD",
+       "“BDD” é o nome do arquivo de cenários"
+      ]
+     },
+     "right": {
+      "label": "Na verdade…",
+      "items": [
+       "Faz BDD quem segue as fases: descoberta, definição, formalização e entrega",
+       "Automação e metodologia são conceitos separados",
+       "No dia a dia é comum ouvir “me manda o BDD” querendo dizer os cenários em Gherkin; o termo certo é cenário"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "O CTFL fala do formato Given/When/Then do BDD (2.1.3, p. 26; 4.5.2, p. 45–46 da v4.0.1) e lembra que critérios podem ser escritos em formato de cenário ou de regras, ou num formato próprio, desde que bem definido e sem ambiguidade. Cucumber não é citado: ferramentas específicas ficam fora do syllabus."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Escrevendo em Gherkin",
+   "minutes": 20,
+   "summary": "Dado (pré-condição), Quando (ação), Então (resultado), E/Mas como conectores. As três palavras são obrigatórias e não se repetem; escreva em terceira pessoa e com detalhe suficiente para alguém de fora executar.",
+   "concepts": [
+    "gherkin-keywords",
+    "gherkin-structure",
+    "gherkin-negative",
+    "scenario-detail",
+    "scenario-approval",
+    "scenarios-per-feature"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Gherkin é uma linguagem criada para **descrever comportamentos**, sem a lógica interna do código. Serve como documentação do projeto e como base de automação. Sua função é padronizar a escrita de cenários a partir da **regra de negócio**, em passos (*steps*) que mostram cada interação do usuário com o sistema."
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "O mesmo login, com e sem Gherkin",
+     "left": {
+      "label": "Passo a passo comum",
+      "items": [
+       "Pré-condição: ter conta no sistema",
+       "1. Acessar a página de login",
+       "2. Preencher as credenciais",
+       "3. Clicar em entrar",
+       "4. A página inicial é exibida"
+      ]
+     },
+     "right": {
+      "label": "Em Gherkin",
+      "items": [
+       "Dado que o cliente possui conta no sistema",
+       "E está na página de login",
+       "Quando informa credenciais válidas e confirma",
+       "Então vê a página inicial de usuário logado"
+      ]
+     }
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Palavras-chave",
+     "items": [
+      {
+       "t": "Dado (Given)",
+       "d": "Pré-condição, o estado antes da ação. Costuma vir no passado ou no presente: “Dado que o cliente possui uma conta”."
+      },
+      {
+       "t": "Quando (When)",
+       "d": "A **ação** do usuário da qual se espera uma reação do sistema. Escrita no presente."
+      },
+      {
+       "t": "Então (Then)",
+       "d": "Valida se o esperado aconteceu. Sempre depois de um Quando; costuma vir no futuro próximo: “deve ser direcionado…”."
+      },
+      {
+       "t": "E (And)",
+       "d": "Conector para completar um Dado, um Quando ou um Então com mais um passo."
+      },
+      {
+       "t": "Mas (But)",
+       "d": "Conector com sentido negativo: “Mas não deve ver mensagem de erro”. Na prática, a maioria dos projetos usa E também nesses casos."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "Regras que mais derrubam iniciante",
+     "text": "**Dado, Quando e Então não se repetem** no mesmo cenário: nada de “Quando… Quando…”; use E. E as três **precisam existir**: um cenário só com Dado, uma fila de E e um Então no fim ficou sem a ação. “Dois Então” também não existe. Na prática, um clique costuma ser ação (Quando), mas pode ser a validação final (Então) quando é isso que você está verificando."
+    },
+    {
+     "type": "code",
+     "lang": "gherkin",
+     "origin": "complemento",
+     "title": "Estrutura de um arquivo de cenários",
+     "code": "# language: pt\nFuncionalidade: Login\n\n  Cenário: Login com credenciais válidas\n    Dado que a cliente possui uma conta no sistema\n    E acessa a página de login\n    E informa credenciais válidas\n    Quando aciona a opção de entrar\n    Então deve ser direcionada para a página inicial de usuário logado\n    Mas não deve ver mensagem de erro\n\n  Cenário: Login com senha inválida\n    Dado que a cliente possui uma conta no sistema\n    E acessa a página de login\n    Quando informa uma senha incorreta e aciona a opção de entrar\n    Então deve permanecer na página de login\n    E deve ver uma mensagem de usuário ou senha inválidos"
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Boas práticas discutidas",
+     "items": [
+      "**Terceira pessoa**: evite “Dado que eu estou na página”; você testa para alguém (usuário, cliente, uma persona).",
+      "**Detalhe suficiente**: um bom cenário permite que alguém que não conhece o sistema chegue ao fim. Não precisa listar cada dado de entrada; a massa costuma ficar numa planilha ou na automação.",
+      "**Positivos e negativos**: Gherkin não é só caminho feliz. “Login com senha inválida” é um cenário tão válido quanto o de sucesso.",
+      "**Organize por funcionalidade**: dentro de “Login” cabem N cenários (sucesso, usuário inválido, senha inválida). Negativos dependem do que faz sentido no produto; quando estiver em dúvida, pergunte ao time de desenvolvimento.",
+      "**Perfis diferentes**: se há usuário corporativo e cliente final, cada perfil merece seus cenários.",
+      "**Idioma**: português ou inglês, conforme o projeto. A linha `# language` define o padrão, e todas as palavras-chave e conectores precisam estar no mesmo idioma para a automação entender.",
+      "**Cuidado com o “e” dentro da frase**: “Quando preenche o assunto, a categoria e a descrição” pode ser lido como um novo passo. Reescreva para não confundir com o conector."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "O PO valida os cenários",
+     "text": "Quem decide se os cenários cobrem o que importa é o PO (ou o usuário-chave, quando não há PO). Antes de executar, os cenários passam por **aprovação formal**: numa planilha enviada por e-mail ou direto na ferramenta, onde ele aparece como aprovador. Depois, ele aprova de novo com as evidências (UAT). Cliente que não participa é **risco de projeto**: você pode testar cenários que ele nem queria ver."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "No ATDD (4.5.3; p. 46 da v4.0.1), os testes são escritos em linguagem natural, compreensível pelos stakeholders, com pré-condições, entradas e pós-condições; primeiro os positivos, depois os negativos e então os não funcionais; e dois testes não devem descrever a mesma característica."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Revisão ativa: quiz das Aulas 01 a 03",
+   "minutes": 15,
+   "summary": "Dois Kahoots retomaram o papel do QA, a parceria com PO e dev, os riscos e o gerenciamento de testes. As pegadinhas estavam em palavras como “único” e “todo”.",
+   "concepts": [
+    "quality-shared",
+    "risk-anytime",
+    "test-mgmt-review",
+    "efd-review"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Afirmações e respostas do quiz",
+     "head": [
+      "Afirmação ou pergunta",
+      "Resposta",
+      "Por quê"
+     ],
+     "rows": [
+      [
+       "O analista de QA é o único responsável pela qualidade",
+       "Falso",
+       "Qualidade é de todos; o QA dissemina a importância dela (“evangelista” da qualidade)."
+      ],
+      [
+       "O QA deve colaborar ativamente com devs e partes interessadas para esclarecer requisitos",
+       "Verdadeiro",
+       "Ele não só recebe o requisito: garante que o dev entendeu o que vai entregar e como será testado."
+      ],
+      [
+       "Princípios e habilidades do QA",
+       "Auto-organização, melhoria contínua e interação",
+       "Ser reativo ou desorganizado não combina com o papel."
+      ],
+      [
+       "O analista de QA é responsável por encontrar bugs",
+       "Falso (no gabarito)",
+       "Gerou debate: ele também encontra bugs, mas o papel é garantir a qualidade; limitar o QA a “achar bug” é o erro. Dev também encontra e abre bug."
+      ],
+      [
+       "QA e PO, juntos, são responsáveis por…",
+       "Levantamento de requisitos e priorização de cenários",
+       "PO não automatiza nem executa teste; o QA conhece bem as regras e ajuda a priorizar."
+      ],
+      [
+       "QA e dev são responsáveis por…",
+       "Todas as opções",
+       "Análise de defeitos, cultura ágil e uso de ferramentas de KPI são trabalho conjunto."
+      ],
+      [
+       "Em que momento o risco deve ser avaliado?",
+       "Em todas as etapas",
+       "Não há fase específica: planejamento, desenvolvimento, teste e entrega."
+      ],
+      [
+       "Qual atividade não faz parte do gerenciamento de testes?",
+       "Desenvolvimento",
+       "Planejamento, preparação e execução fazem parte; desenvolver, não."
+      ],
+      [
+       "Parte fundamental do gerenciamento de testes",
+       "Documentar e manter o plano de teste (escopo, abordagem, recursos)",
+       "Definir requisitos de hardware, desenvolver recursos e análise de mercado não são gestão de teste."
+      ],
+      [
+       "Na fase de planejamento são executados os casos de teste",
+       "Falso",
+       "A execução vem depois do planejamento, entre as fases 3 e 4 da gestão."
+      ],
+      [
+       "Atividades da etapa de especificação",
+       "Elaborar e revisar casos de teste e BDDs",
+       "Preparar ambiente é da execução; UAT é o fim do fluxo; estratégia vem antes."
+      ],
+      [
+       "Todo defeito será encontrado",
+       "Falso",
+       "Teste exaustivo é impossível; sempre pode escapar algo."
+      ],
+      [
+       "Erro é o impacto visível do defeito com o software em uso",
+       "Falso",
+       "Isso é a falha. Erro é a ação humana que introduz o defeito."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Sobre o QA “responsável por encontrar bugs”",
+     "text": "Não existe hierarquia entre QA e testador; o que existe é nível de carreira (júnior, pleno, sênior, especialista, líder). A pergunta foi contestada pela turma justamente porque “é responsável” não é o mesmo que “é o único responsável”. Na prova, leia cada palavra."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Qualidade como responsabilidade de todos é a abordagem de equipe completa (1.5.2; p. 22 da v4.0.1). “Todo defeito será encontrado” contraria o princípio de que **teste exaustivo é impossível** (1.3; p. 17–18). Erro, defeito e falha estão em 1.2.3 (p. 17)."
+    },
+    {
+     "type": "practice-link",
+     "origin": "complemento",
+     "text": "Refaça essas afirmações, justificando cada uma, na aba **Praticar** (modo Revisão da aula) ou no KaRoop, em **Minigames**."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "Prática guiada: cadastro e atendimento ao cliente",
+   "minutes": 25,
+   "summary": "A partir de uma história macro de loja online de roupas, a turma escreveu cenários para cadastro e para atendimento ao cliente. Os comentários mostram o que se espera de um cenário.",
+   "concepts": [
+    "story-vs-feature",
+    "coverage-mindset",
+    "ai-scenarios"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "O exercício partiu de uma história macro (“como usuário, quero comprar roupas online para ter mais tempo para outras atividades”) e de uma funcionalidade do momento: **criar uma conta** para poder comprar. Depois veio uma segunda: **registrar uma mensagem no atendimento ao cliente** para resolver dúvidas ou problemas. Cada pessoa tinha cinco minutos para escrever e apresentar."
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "História macro × funcionalidade do momento",
+     "text": "Parte da turma escreveu a jornada inteira de compra. A história grande dá o **contexto**; o cenário trabalha a **funcionalidade que está sendo quebrada agora** (aqui, o cadastro). Na vida real você recebe a história completa e escreve cenários para a parte que está em teste."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "O que os comentários ensinaram",
+     "items": [
+      "Faltou o **Quando**: sem a ação, o cenário não diz o que o usuário fez.",
+      "Valide a **mensagem de sucesso** quando o site mostra uma: ela é a garantia de que o cadastro foi aceito. Depois, o redirecionamento.",
+      "Redirecionar para outra página ou mostrar um pop-up são formas corretas; depende de **como aquele site se comporta**.",
+      "Pense em **caminhos alternativos**: e se o nome de usuário já existir? Que erro o sistema deve dar?",
+      "Não há regra de cenário enxuto ou longo. Pergunte-se **quanto precisa ser validado** naquela funcionalidade; na dúvida, prefira pecar pelo excesso a deixar passar algo para produção.",
+      "Campo opcional também merece teste quando carrega informação importante, como o **anexo** no atendimento (foto de um produto que chegou quebrado).",
+      "Validar se a mensagem ficou **armazenada** é um teste mais técnico: faz sentido se for requisito da história (às vezes de uma parte que o dev precisou separar) e exige ferramentas, como acesso a logs."
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "gherkin",
+     "origin": "complemento",
+     "title": "Cadastro: caminho feliz e alternativo (reescrito para estudo)",
+     "code": "# language: pt\nFuncionalidade: Criação de conta na loja online\n\n  Cenário: Criar conta com dados válidos\n    Dado que a visitante está na página de criação de conta\n    Quando preenche o formulário com nome de usuário, senha e e-mail válidos\n    E aciona a opção \"Criar conta\"\n    Então deve ver uma mensagem de conta criada com sucesso\n    E deve ser direcionada para a página de confirmação da conta\n\n  Cenário: Tentar criar conta com nome de usuário já existente\n    Dado que já existe uma conta com o nome de usuário informado\n    E a visitante está na página de criação de conta\n    Quando preenche o formulário com esse nome de usuário e os demais dados válidos\n    E aciona a opção \"Criar conta\"\n    Então deve permanecer na página de criação de conta\n    E deve ver uma mensagem informando que o nome de usuário já está em uso"
+    },
+    {
+     "type": "code",
+     "lang": "gherkin",
+     "origin": "complemento",
+     "title": "Atendimento ao cliente: feliz e campos obrigatórios (reescrito para estudo)",
+     "code": "# language: pt\nFuncionalidade: Atendimento ao cliente\n\n  Cenário: Enviar mensagem com sucesso\n    Dado que o cliente está na página de atendimento\n    Quando preenche os campos obrigatórios com a descrição da dúvida\n    E anexa uma foto do produto\n    E aciona a opção \"Enviar\"\n    Então deve ver a confirmação de envio com o número do protocolo\n\n  Cenário: Enviar mensagem sem preencher a descrição\n    Dado que o cliente está na página de atendimento\n    Quando aciona a opção \"Enviar\" com a descrição em branco\n    Então a mensagem não deve ser enviada\n    E deve ver um aviso de que a descrição é obrigatória"
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "A IA já escreve cenários",
+     "text": "Em muitos projetos, uma ferramenta de IA gera os cenários a partir da história, e o trabalho do QA passa a ser **revisar** se o que foi gerado está correto e cobre o que a demanda pede. Por isso o essencial agora é dominar a estrutura: palavras reservadas no lugar certo e clareza sobre o que cada passo garante."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "O formato de história “Como [papel], quero [objetivo], para [valor]” e os critérios INVEST (Testável entre eles) estão em 4.5.1 (p. 45 da v4.0.1). “Pecar pelo excesso” tem limite: teste exaustivo é impossível (1.3), então a cobertura é escolhida pelo risco e pelo que a história pede."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "title": "Desafio da semana e próximos passos",
+   "minutes": 5,
+   "summary": "Escrever cenários em Gherkin para um e-commerce de prática, com foco em carrinho e finalização da compra. Entrega em PDF até domingo, 13/12, às 23h59.",
+   "concepts": [
+    "exploratory-coverage"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "O desafio usa um site público feito para treinar automação, o **Automation Exercise** (automationexercise.com), que simula uma loja de roupas. A história macro é a mesma da prática: comprar roupas online. As funcionalidades do slide são cadastro, login, atendimento ao cliente, **carrinho de compras** e **efetivar compra**."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Regras combinadas",
+     "items": [
+      "São avaliados **carrinho de compras** e **efetivar compra** (os itens marcados com estrela). Incluir as outras funcionalidades é opcional.",
+      "O número de cenários fica a seu critério: a avaliação é justamente o quanto você consegue pensar fora da caixa.",
+      "Entrega em **PDF** até **domingo, 13/12, às 23h59**, pelo e-mail da Academia indicado no slide.",
+      "Se o site sair do ar, avise no grupo da turma para combinar outro."
+     ]
+    },
+    {
+     "type": "steps",
+     "origin": "complemento",
+     "title": "Um roteiro para fazer bem feito",
+     "items": [
+      {
+       "t": "Explore o site primeiro",
+       "d": "Navegue como cliente: adicione e remova produtos, mude quantidades, vá até o pagamento. É um exploratório para descobrir o que dá para cobrir, não para caçar bug."
+      },
+      {
+       "t": "Liste as regras que você observou",
+       "d": "Por exemplo: o carrinho mostra preço e total, permite remover item, exige login para finalizar."
+      },
+      {
+       "t": "Escreva por funcionalidade",
+       "d": "Uma Funcionalidade para o carrinho e outra para a compra, cada uma com cenários positivos e negativos."
+      },
+      {
+       "t": "Revise a estrutura",
+       "d": "Dado, Quando e Então presentes e sem repetição, terceira pessoa, um comportamento por cenário, mesmo idioma em tudo."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Próximas aulas",
+     "items": [
+      "Aula 04: testes de API, usando o **Bruno** (não o Postman); a lista do que instalar será enviada antes.",
+      "Depois: aula de IA aplicada a testes, com desafio.",
+      "Em seguida: automação com Playwright.",
+      "Um desafio de API deve ser passado na segunda-feira. Conselho dos instrutores: não deixe as entregas para a última hora."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Explorar para entender o objeto e decidir o que testar é uso legítimo do teste exploratório, que no CTFL é desenhado, executado e avaliado ao mesmo tempo enquanto o testador aprende sobre o sistema (4.4.2; p. 44 da v4.0.1)."
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "bug-report",
+   "pt": "Relatório de bug",
+   "en": "Defect report",
+   "guide_section": "bugs",
+   "ctfl_candidate": "5.5",
+   "editorial_explanation": "Registro do defeito com o que o dev precisa para reproduzir e corrigir: título descritivo, passos, ambiente, severidade, prioridade e evidências.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 56–57; o CTFL também lista resultado esperado e obtido, status e referências",
+    "practice": "Antes de salvar o bug, ler como se fosse o dev: dá para reproduzir sem perguntar nada?"
+   },
+   "taught": "Abertura da aula: os cinco campos básicos e uma tela de bug no Azure DevOps.",
+   "pitfall": "Título genérico (“erro na tela”) e passos que só quem testou entende.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "bug-us-link",
+   "pt": "Bug vinculado à história",
+   "en": "Defect linked to the user story",
+   "guide_section": "bugs",
+   "ctfl_candidate": "1.4.4",
+   "editorial_explanation": "Ligar o bug à história de usuário e aos cenários afetados, para saber o que ele trava e priorizar.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.4",
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-1.4.4",
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K2",
+     "K3"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 20 e 56–57; o relatório de defeito traz referências ao caso de teste",
+    "practice": "Ao abrir um bug, vincular a história e todos os cenários que ele bloqueia."
+   },
+   "taught": "Dica do slide: respeitar as vinculações do projeto e deixar o bug ligado à US.",
+   "pitfall": "Bug solto na ferramenta, que ninguém sabe a que entrega pertence.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "devtools-evidence",
+   "pt": "Evidência técnica (DevTools e logs)",
+   "en": "Technical evidence: browser dev tools and logs",
+   "guide_section": "bugs",
+   "ctfl_candidate": "5.5",
+   "editorial_explanation": "Testar com as ferramentas do desenvolvedor abertas para capturar a requisição que falhou e anexá-la ao bug, junto com logs.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 56–57; o CTFL cita logs, dumps, prints e gravações como apoio à reprodução",
+    "practice": "Deixar o F12 aberto na aba de rede durante o teste e copiar a requisição com erro."
+   },
+   "taught": "Resposta à turma: quanto mais informação (log, request), mais certeiro o dev.",
+   "pitfall": "Anexar só um print da tela de erro quando havia log disponível.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "defect-type-phase",
+   "pt": "Tipo de defeito",
+   "en": "Defect type / phase found",
+   "guide_section": "bugs",
+   "ctfl_candidate": "5.5",
+   "editorial_explanation": "Campo que classifica a origem ou a fase em que o defeito apareceu (integração, UAT…), escolhido numa lista.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "o CTFL pede o contexto do defeito (fase do ciclo de vida, caso de teste) sem fixar categorias; os tipos variam por projeto",
+    "practice": "Conferir na ferramenta do projeto quais tipos existem e quando usar cada um."
+   },
+   "taught": "Mostrado na tela de bug: defeito de integração, defeito encontrado pelo usuário no UAT.",
+   "pitfall": "Escrever o tipo à mão em vez de escolher a opção da lista.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "bug-vs-improvement",
+   "pt": "Bug ou melhoria",
+   "en": "Defect vs. change request",
+   "guide_section": "bugs",
+   "ctfl_candidate": "5.5",
+   "editorial_explanation": "O que não foi pedido nem especificado tende a virar melhoria (nova história ou solicitação), não defeito.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 56; uma anomalia relatada pode ser falso positivo ou solicitação de mudança",
+    "practice": "Antes de abrir, checar a história e os critérios: o comportamento esperado está escrito em algum lugar?"
+   },
+   "taught": "Pergunta da turma sobre o QE que busca melhorias.",
+   "pitfall": "Brigar para manter como bug algo que nunca foi especificado.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "test-mgmt-tools",
+   "pt": "Ferramentas de gestão de testes",
+   "en": "Test management tools",
+   "guide_section": "management",
+   "ctfl_candidate": "6.1",
+   "editorial_explanation": "Jira, Azure DevOps, ALM Octane (licenciadas) e Trello, ClickUp, Asana (com versão gratuita) organizam histórias, cenários, bugs e evidências.",
+   "istqb": {
+    "ctfl_sections": [
+     "6.1"
+    ],
+    "learning_objectives": [
+     "FL-6.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 59; o CTFL fala em categorias (gestão, colaboração, DevOps), sem citar produtos",
+    "practice": "Criar um quadro gratuito e cadastrar uma história, três cenários e um bug vinculado."
+   },
+   "taught": "Slide “Principais ferramentas do mercado” e relatos de uso nos projetos.",
+   "pitfall": "Achar que precisa dominar todas antes de entrar: o projeto ensina a que usa.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "kanban",
+   "pt": "Quadro Kanban",
+   "en": "Kanban board",
+   "guide_section": "agile",
+   "ctfl_candidate": "5.3.3",
+   "editorial_explanation": "Colunas como “a fazer”, “em andamento” e “concluído”, com cartões que andam conforme o trabalho avança.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.3.3"
+    ],
+    "learning_objectives": [
+     "FL-5.3.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 55; quadros de tarefas aparecem entre as formas de comunicar status",
+    "practice": "Usar um quadro para as próprias tarefas da Academia e mover os cartões a cada entrega."
+   },
+   "taught": "Recomendado para treinar no Trello; também usado por times de teste para cenários.",
+   "pitfall": "Confundir o quadro com o processo inteiro: o Kanban só mostra o fluxo.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "evidence-standard",
+   "pt": "Padrão de evidência",
+   "en": "Evidence standard",
+   "guide_section": "artifacts",
+   "ctfl_candidate": "1.4.3",
+   "editorial_explanation": "Formato combinado no projeto para registrar o teste (documento padrão de prints, vídeo, PDF), anexado ao cenário e ao bug.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.3",
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-1.4.3",
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K2",
+     "K3"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 19–20 e 56–57; evidência é parte do testware e do relatório de defeito",
+    "practice": "Perguntar no primeiro dia: que ferramenta de captura, que modelo de documento e onde anexar."
+   },
+   "taught": "Respostas sobre “como entregar a documentação do teste”.",
+   "pitfall": "Colar dezenas de prints no texto do bug em vez de anexar o arquivo.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "test-closure",
+   "pt": "Encerramento dos testes",
+   "en": "Test completion",
+   "guide_section": "management",
+   "ctfl_candidate": "1.4.1",
+   "editorial_explanation": "Fechar cenários com evidência e revisar os defeitos ainda abertos: cada um é fechado, retestado ou negociado com o cliente.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.1"
+    ],
+    "learning_objectives": [
+     "FL-1.4.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 18–19; na conclusão, defeitos não resolvidos viram solicitação de mudança ou backlog",
+    "practice": "No fim de cada ciclo, filtrar os bugs abertos que você abriu e decidir o destino de cada um."
+   },
+   "taught": "Aviso: o projeto não pode terminar com bug esquecido aberto.",
+   "pitfall": "Retestar, ver que passou e esquecer de mudar o status.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "traceability",
+   "pt": "Rastreabilidade",
+   "en": "Traceability",
+   "guide_section": "management",
+   "ctfl_candidate": "1.4.4",
+   "editorial_explanation": "Ligação entre requisitos, cenários e bugs; um bug pode afetar vários cenários e um cenário pode ter vários bugs.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.4"
+    ],
+    "learning_objectives": [
+     "FL-1.4.4"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 20",
+    "practice": "Para cada bug, contar quantos cenários ele bloqueia e usar isso na priorização."
+   },
+   "taught": "Um dos três motivos da gestão no agile testing (transparência, rastreabilidade, colaboração).",
+   "pitfall": "Achar que rastreabilidade é só uma planilha de requisitos feita no início.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "status-report",
+   "pt": "Status report",
+   "en": "Test progress report",
+   "guide_section": "management",
+   "ctfl_candidate": "5.3.2",
+   "editorial_explanation": "Visão periódica do andamento: histórias, testes executados, bugs abertos, corrigidos e liberados.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.3.2"
+    ],
+    "learning_objectives": [
+     "FL-5.3.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 54",
+    "practice": "Montar um status de uma linha por dia: planejado, executado, bloqueado, bugs abertos."
+   },
+   "taught": "Exemplo de status do QA tirado da ferramenta e status diário por e-mail.",
+   "pitfall": "Mandar só números, sem dizer o que bloqueia o avanço.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "dashboard-kpi",
+   "pt": "Dashboard e KPI",
+   "en": "Dashboard and key performance indicators",
+   "guide_section": "management",
+   "ctfl_candidate": "5.3.3",
+   "editorial_explanation": "Painel com indicadores-chave (casos passados, falhos, bloqueados, por funcionalidade) atualizados em tempo real; a curva S compara planejado e realizado.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.3.1",
+     "5.3.3"
+    ],
+    "learning_objectives": [
+     "FL-5.3.1",
+     "FL-5.3.3"
+    ],
+    "k_levels": [
+     "K1",
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 54–55",
+    "practice": "Escolher três indicadores para uma regressão e explicar a quem cada um interessa."
+   },
+   "taught": "Dashboard de regressão com cerca de 1.200 casos por funcionalidade; dúvida da turma sobre o que é KPI.",
+   "pitfall": "Encher o painel de gráficos que ninguém usa para decidir.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "bdd",
+   "pt": "BDD",
+   "en": "Behavior-Driven Development",
+   "guide_section": "agile",
+   "ctfl_candidate": "2.1.3",
+   "editorial_explanation": "Metodologia colaborativa: o time e o PO usam conversas sobre exemplos de comportamento para chegar a um entendimento compartilhado.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.1.3",
+     "4.5.1"
+    ],
+    "learning_objectives": [
+     "FL-2.1.3",
+     "FL-4.5.1"
+    ],
+    "k_levels": [
+     "K1",
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 26 e 45",
+    "practice": "Numa história, escrever três exemplos concretos de uso antes de pensar em casos de teste."
+   },
+   "taught": "Definição, a conversa como “alma” do BDD e o BDD acompanhando o projeto inteiro.",
+   "pitfall": "Tratar BDD como uma ferramenta ou uma etapa só do começo.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "spec-defects",
+   "pt": "Defeito na especificação",
+   "en": "Defects in user stories and acceptance criteria",
+   "guide_section": "agile",
+   "ctfl_candidate": "4.5.1",
+   "editorial_explanation": "Critério confuso ou contraditório na história; o QA aponta, o PO decide e a história é atualizada.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.1",
+     "2.1.5"
+    ],
+    "learning_objectives": [
+     "FL-4.5.1",
+     "FL-2.1.5"
+    ],
+    "k_levels": [
+     "K2",
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 45 e 27; histórias devem ser testáveis (INVEST) e revisadas cedo",
+    "practice": "Ler os critérios de todas as histórias da sprint juntos, procurando contradições."
+   },
+   "taught": "Pergunta sobre o QA que pega a história pronta e encontra falha de lógica.",
+   "pitfall": "Testar do jeito que achar certo sem voltar ao PO.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "bdd-discovery",
+   "pt": "Descoberta (BDD)",
+   "en": "Discovery",
+   "guide_section": "agile",
+   "ctfl_candidate": "4.5.1",
+   "editorial_explanation": "No refinamento, o PO apresenta visão de negócio, fluxos e regras; o time levanta exemplos e dúvidas.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.1"
+    ],
+    "learning_objectives": [
+     "FL-4.5.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 45; corresponde à conversa da história (três Cs)",
+    "practice": "Levar para o refinamento uma lista de perguntas “e se…?” sobre a história."
+   },
+   "taught": "Primeira das quatro fases.",
+   "pitfall": "Ficar calado no refinamento e só descobrir as dúvidas na execução.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "bdd-definition",
+   "pt": "Definição (BDD)",
+   "en": "Definition",
+   "guide_section": "agile",
+   "ctfl_candidate": "4.5.2",
+   "editorial_explanation": "O time decide o que vira regra, critério de aceite ou nova história; o QA já esboça cenários macro e massas.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.2"
+    ],
+    "learning_objectives": [
+     "FL-4.5.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 45–46",
+    "practice": "Ao fim do refinamento, ter os cenários macro e a lista de massas que dependem de outros times."
+   },
+   "taught": "Segunda fase; apontada como a que mais causa problema quando é mal feita.",
+   "pitfall": "Esperar a história “pronta” para começar a pensar em massa e ambiente.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "bdd-formalization",
+   "pt": "Formalização (BDD)",
+   "en": "Formulation",
+   "guide_section": "agile",
+   "ctfl_candidate": "4.5.2",
+   "editorial_explanation": "Escrever critérios e cenários numa linguagem que todos entendem (de preferência Gherkin) e fechar protótipos.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.2"
+    ],
+    "learning_objectives": [
+     "FL-4.5.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 45–46; formato de cenário (Given/When/Then) ou de regras",
+    "practice": "Transformar cada critério de aceite em pelo menos um cenário."
+   },
+   "taught": "Terceira fase: “bater o martelo”.",
+   "pitfall": "Achar que formalizar exige Gherkin.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "bdd-delivery",
+   "pt": "Entrega (BDD)",
+   "en": "Delivery",
+   "guide_section": "agile",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Apresentar a história ao PO na review, validar (UAT), subir para produção e monitorar o uso.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 28–29; a review com o PO equivale ao teste de aceite",
+    "practice": "Preparar a evidência dos cenários antes da review para o PO aprovar."
+   },
+   "taught": "Quarta fase; o monitoramento costuma ficar com dev e cliente.",
+   "pitfall": "Considerar a história entregue quando o QA termina de testar.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "bdd-sprint",
+   "pt": "BDD dentro da sprint",
+   "en": "BDD cycle and the sprint",
+   "guide_section": "agile",
+   "ctfl_candidate": "2.1.1",
+   "editorial_explanation": "A sprint (em geral duas semanas) cobre desenvolvimento, teste e review; descoberta e definição costumam vir antes ou em esteira paralela.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.1.1"
+    ],
+    "learning_objectives": [
+     "FL-2.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "o CTFL trata o ágil no contexto do ciclo de vida (2.1.1, p. 25) sem detalhar sprints nem BDD por fase",
+    "practice": "Descobrir no projeto quem refina as próximas histórias enquanto a sprint atual corre."
+   },
+   "taught": "Dúvidas da turma sobre o ciclo caber ou não numa sprint.",
+   "pitfall": "Achar que cada fase do BDD é uma sprint diferente.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "known-defect-release",
+   "pt": "Subir com defeito conhecido",
+   "en": "Release with known defects",
+   "guide_section": "management",
+   "ctfl_candidate": "5.2.1",
+   "editorial_explanation": "O cliente pode aceitar subir com bug de baixa criticidade para não perder uma data, desde que o risco seja conhecido e registrado.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.2.1",
+     "1.4.1"
+    ],
+    "learning_objectives": [
+     "FL-5.2.1",
+     "FL-1.4.1"
+    ],
+    "k_levels": [
+     "K1",
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 52 e 18–19",
+    "practice": "Ao recomendar uma subida, listar os bugs abertos com a criticidade de cada um."
+   },
+   "taught": "Pergunta sobre aprovar build com bug já aprovado antes.",
+   "pitfall": "Esconder o bug do cliente para não atrasar a entrega.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "living-doc",
+   "pt": "Documentação dinâmica",
+   "en": "Living documentation",
+   "guide_section": "agile",
+   "ctfl_candidate": "4.5.3",
+   "editorial_explanation": "A documentação é construída e atualizada ao longo das fases, com todos; cenários podem ser revistos quando se descobre algo novo.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.3"
+    ],
+    "learning_objectives": [
+     "FL-4.5.3"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 46; testes de aceite automatizados viram requisitos executáveis",
+    "practice": "Quando descobrir uma regra não coberta, atualizar o cenário e avisar o time."
+   },
+   "taught": "Um dos três benefícios do BDD.",
+   "pitfall": "Tratar o cenário escrito no início como imutável.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "gherkin",
+   "pt": "Gherkin",
+   "en": "Gherkin",
+   "guide_section": "agile",
+   "ctfl_candidate": "2.1.3",
+   "editorial_explanation": "Linguagem para descrever comportamento em passos legíveis por todos; serve de documentação e de base para automação.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.1.3",
+     "4.5.2"
+    ],
+    "learning_objectives": [
+     "FL-2.1.3",
+     "FL-4.5.2"
+    ],
+    "k_levels": [
+     "K1",
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 26 e 45–46 (formato Given/When/Then)",
+    "practice": "Reescrever um caso de teste passo a passo em Dado/Quando/Então."
+   },
+   "taught": "Recomendado, mas não obrigatório no BDD.",
+   "pitfall": "Dizer “mandei o BDD” quando o certo é “mandei os cenários”.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "bdd-vs-cucumber",
+   "pt": "BDD × Gherkin × Cucumber",
+   "en": "BDD vs. Gherkin vs. Cucumber",
+   "guide_section": "automation",
+   "ctfl_candidate": "2.1.3",
+   "editorial_explanation": "BDD é a metodologia, Gherkin a linguagem e Cucumber uma ferramenta que executa Gherkin. Automatizar não é fazer BDD.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.1.3",
+     "6.1"
+    ],
+    "learning_objectives": [
+     "FL-2.1.3",
+     "FL-6.1.1"
+    ],
+    "k_levels": [
+     "K1",
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 26 e 59; o CTFL não cita o Cucumber",
+    "practice": "Explicar em uma frase cada um dos três para alguém de fora da área."
+   },
+   "taught": "Slide “BDD, Gherkin e Cucumber” e “Sou obrigado a escrever em Gherkin?”.",
+   "pitfall": "Achar que quem automatiza com Cucumber já aplica BDD.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "gherkin-keywords",
+   "pt": "Palavras-chave do Gherkin",
+   "en": "Given, When, Then, And, But",
+   "guide_section": "agile",
+   "ctfl_candidate": "4.5.2",
+   "editorial_explanation": "Dado = pré-condição; Quando = ação; Então = resultado esperado; E e Mas = conectores. As três principais são obrigatórias e não se repetem.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.2"
+    ],
+    "learning_objectives": [
+     "FL-4.5.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 45–46; o CTFL só cita o formato Given/When/Then",
+    "practice": "Revisar um cenário marcando qual linha é pré-condição, ação e verificação."
+   },
+   "taught": "Explicação de cada palavra, com tempo verbal típico, e erros vistos nos exercícios.",
+   "pitfall": "Cenário sem Quando, ou com dois Então.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "gherkin-structure",
+   "pt": "Estrutura do arquivo Gherkin",
+   "en": "Feature file structure",
+   "guide_section": "agile",
+   "ctfl_candidate": "4.5.2",
+   "editorial_explanation": "`# language`, Funcionalidade e Cenários; o idioma das palavras-chave precisa ser o mesmo em todo o arquivo.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.2"
+    ],
+    "learning_objectives": [
+     "FL-4.5.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "Funcionalidade, Cenário e # language são da sintaxe Gherkin, não do CTFL",
+    "practice": "Montar um arquivo com uma Funcionalidade e dois Cenários, todo em português."
+   },
+   "taught": "Slide “Estrutura” com o exemplo de login.",
+   "pitfall": "Misturar “Given” com “Então” no mesmo arquivo automatizado.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "gherkin-negative",
+   "pt": "Cenários negativos",
+   "en": "Negative scenarios",
+   "guide_section": "techniques",
+   "ctfl_candidate": "4.5.3",
+   "editorial_explanation": "Gherkin também descreve o que deve dar erro: senha inválida, campo obrigatório vazio, usuário já existente.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.3"
+    ],
+    "learning_objectives": [
+     "FL-4.5.3"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 46; positivos primeiro, depois negativos, depois não funcionais",
+    "practice": "Para cada cenário feliz, escrever ao menos um negativo que faça sentido no produto."
+   },
+   "taught": "Dúvida da turma: “Gherkin é só o caminho feliz?”.",
+   "pitfall": "Escrever negativos que nunca podem acontecer no sistema.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "scenario-detail",
+   "pt": "Nível de detalhe do cenário",
+   "en": "Level of detail in scenarios",
+   "guide_section": "artifacts",
+   "ctfl_candidate": "4.5.3",
+   "editorial_explanation": "Detalhe suficiente para alguém que não conhece o sistema executar, sem listar cada dado (a massa fica à parte); terceira pessoa.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.3"
+    ],
+    "learning_objectives": [
+     "FL-4.5.3"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 46; testes compreensíveis pelos stakeholders, em linguagem natural",
+    "practice": "Pedir a um colega que execute seu cenário sem perguntar nada."
+   },
+   "taught": "Perguntas sobre citar o botão exato e sobre primeira pessoa.",
+   "pitfall": "Cenário vago (“preenche os dados”) ou um romance de 15 “E”.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "scenario-approval",
+   "pt": "Aprovação dos cenários pelo PO",
+   "en": "Stakeholder approval of scenarios",
+   "guide_section": "agile",
+   "ctfl_candidate": "4.5.2",
+   "editorial_explanation": "O PO (ou usuário-chave) aprova formalmente os cenários antes da execução e depois as evidências.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.2"
+    ],
+    "learning_objectives": [
+     "FL-4.5.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 45–46; critérios de aceite servem para gerar consenso entre stakeholders",
+    "practice": "Mandar os cenários para aprovação antes de executar e guardar o aceite."
+   },
+   "taught": "Pergunta sobre como validar uma quantidade grande de cenários.",
+   "pitfall": "Executar tudo e só no fim descobrir que o cliente queria outros cenários.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "scenarios-per-feature",
+   "pt": "Cenários por funcionalidade",
+   "en": "Scenarios grouped by feature",
+   "guide_section": "techniques",
+   "ctfl_candidate": "4.5.3",
+   "editorial_explanation": "Agrupar os cenários por funcionalidade; dentro dela, um cenário por comportamento (sucesso, usuário inválido, senha inválida, perfis).",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.3"
+    ],
+    "learning_objectives": [
+     "FL-4.5.3"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 46; dois testes não devem descrever a mesma característica",
+    "practice": "Listar as variações de uma funcionalidade antes de escrever."
+   },
+   "taught": "Pergunta sobre padronizar cenários de login.",
+   "pitfall": "Juntar vários comportamentos num cenário só.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "quality-shared",
+   "pt": "Qualidade é de todos",
+   "en": "Whole-team responsibility for quality",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.5.2",
+   "editorial_explanation": "O QA não é o único responsável pela qualidade nem se resume a achar bugs: ele dissemina a qualidade e colabora com PO e dev.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.5.2"
+    ],
+    "learning_objectives": [
+     "FL-1.5.2"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 22",
+    "practice": "Em cada refinamento, fazer ao menos uma pergunta que evite um bug."
+   },
+   "taught": "Quiz de revisão: “único responsável” e “responsável por encontrar bugs”.",
+   "pitfall": "Ler “responsável” como “único responsável”.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "risk-anytime",
+   "pt": "Risco em todas as etapas",
+   "en": "Risk assessed throughout the lifecycle",
+   "guide_section": "management",
+   "ctfl_candidate": "5.2.1",
+   "editorial_explanation": "O risco deve ser avaliado sempre que houver informação nova, do planejamento à entrega.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.2.1"
+    ],
+    "learning_objectives": [
+     "FL-5.2.1"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 52",
+    "practice": "Revisar a lista de riscos a cada sprint."
+   },
+   "taught": "Última pergunta do primeiro quiz.",
+   "pitfall": "Achar que risco é só assunto do planejamento.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "test-mgmt-review",
+   "pt": "Gerenciamento de testes (revisão)",
+   "en": "Test management activities",
+   "guide_section": "management",
+   "ctfl_candidate": "1.4.1",
+   "editorial_explanation": "Planejamento, preparação, especificação, execução e entrega; o plano de teste é documentado e mantido, e desenvolver não é atividade de gestão de teste.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.1",
+     "5.1.1"
+    ],
+    "learning_objectives": [
+     "FL-1.4.1",
+     "FL-5.1.1"
+    ],
+    "k_levels": [
+     "K2",
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 18–19 e 48; o CTFL organiza o processo em sete grupos de atividades",
+    "practice": "Dizer em que fase entra cada atividade: revisar cenários, preparar ambiente, executar, aprovar no UAT."
+   },
+   "taught": "Segundo quiz da aula, retomando as fases vistas na Aula 02.",
+   "pitfall": "Achar que casos de teste são executados no planejamento.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "efd-review",
+   "pt": "Erro, defeito e falha (revisão)",
+   "en": "Error, defect, failure",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.2.3",
+   "editorial_explanation": "Erro é a ação humana; defeito é o que fica no código ou documento; falha é o efeito visível com o software em uso.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.2.3"
+    ],
+    "learning_objectives": [
+     "FL-1.2.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 17",
+    "practice": "Para um bug real, escrever qual foi o erro, o defeito e a falha."
+   },
+   "taught": "Última pergunta do quiz: o impacto visível é a falha, não o erro.",
+   "pitfall": "Chamar a falha de erro.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "story-vs-feature",
+   "pt": "História macro × funcionalidade",
+   "en": "Epic/story context vs. feature under test",
+   "guide_section": "agile",
+   "ctfl_candidate": "4.5.1",
+   "editorial_explanation": "A história grande dá o contexto; os cenários são escritos para a funcionalidade que está sendo testada agora.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.1"
+    ],
+    "learning_objectives": [
+     "FL-4.5.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "direta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 45; formato “Como [papel], quero [objetivo], para [valor]”",
+    "practice": "Antes de escrever, sublinhar na história qual funcionalidade é o alvo do cenário."
+   },
+   "taught": "Confusão do primeiro exercício (cadastro × jornada de compra).",
+   "pitfall": "Escrever a jornada inteira quando o pedido era uma funcionalidade.",
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "coverage-mindset",
+   "pt": "Pensar na cobertura",
+   "en": "Coverage mindset",
+   "guide_section": "techniques",
+   "ctfl_candidate": "1.3",
+   "editorial_explanation": "Perguntar quanto precisa ser validado: mensagens, caminhos alternativos e campos opcionais importantes; na dúvida, validar a mais, com bom senso.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.3",
+     "5.2.3"
+    ],
+    "learning_objectives": [
+     "FL-1.3.1",
+     "FL-5.2.3"
+    ],
+    "k_levels": [
+     "K2",
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 17–18 e 52–53; teste exaustivo é impossível, a cobertura segue o risco",
+    "practice": "Listar todo campo que recebe informação e decidir se ele merece cenário."
+   },
+   "taught": "Comentários dos exercícios (anexo no atendimento, mensagem de sucesso).",
+   "pitfall": "Testar só o caminho feliz porque “o resto é opcional”.",
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "ai-scenarios",
+   "pt": "IA gerando cenários",
+   "en": "AI-generated test scenarios",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Ferramentas de IA já escrevem cenários a partir da história; o QA revisa se estão corretos e completos.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0; o ISTQB tem syllabus próprio de teste com IA",
+    "practice": "Comparar cenários gerados por IA com os critérios de aceite, item por item."
+   },
+   "taught": "Comentário durante a prática.",
+   "pitfall": "Aceitar o que a IA gerou sem conferir com a história.",
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "exploratory-coverage",
+   "pt": "Explorar antes de especificar",
+   "en": "Exploring to plan coverage",
+   "guide_section": "techniques",
+   "ctfl_candidate": "4.4.2",
+   "editorial_explanation": "Navegar pelo sistema para entender o que pode ser coberto, antes de escrever os cenários.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.4.2"
+    ],
+    "learning_objectives": [
+     "FL-4.4.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 44; no exploratório o testador aprende sobre o objeto enquanto testa",
+    "practice": "Reservar um tempo curto para explorar o site do desafio e anotar regras."
+   },
+   "taught": "Dica para o desafio da semana.",
+   "pitfall": "Escrever cenários de um site que nunca abriu.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 1
+  }
+ ],
+ "questions": [
+  {
+   "id": "a03-q01",
+   "concept_id": "bug-report",
+   "question": "Quais campos não podem faltar na abertura de um bug?",
+   "answer": "Título descritivo, descrição, passos para reproduzir (de preferência os do cenário em Gherkin), ambiente onde ocorreu, severidade e prioridade e evidências completas: prints, vídeo, logs, a requisição com erro.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q02",
+   "concept_id": "bug-report",
+   "question": "O que é um bom título de bug?",
+   "answer": "Um que diga o que falhou e onde, como “Erro 500 ao acessar o extrato”. Títulos como “erro na tela” obrigam o dev a abrir o bug para entender do que se trata.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q03",
+   "concept_id": "bug-us-link",
+   "question": "Por que vincular o bug à história de usuário?",
+   "answer": "Para saber que entrega ele trava e quantos cenários afeta. Sem o vínculo, o bug fica solto e a priorização vira palpite.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q04",
+   "concept_id": "devtools-evidence",
+   "question": "Tenho acesso a uma ferramenta de logs. Coloco o log no bug?",
+   "answer": "Sim. Quanto mais informação útil, mais rápido o dev chega à causa. Uma boa prática é testar com o DevTools (F12) aberto e já copiar a requisição que falhou.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q05",
+   "concept_id": "defect-type-phase",
+   "question": "Para que serve o campo “tipo de defeito”?",
+   "answer": "Para classificar a origem ou a fase do defeito, como integração ou UAT. É escolhido numa lista da ferramenta, assim como a severidade.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q06",
+   "concept_id": "bug-vs-improvement",
+   "question": "Encontrei algo que poderia ser melhor no sistema. Abro um bug?",
+   "answer": "Depende do que foi especificado. Se o comportamento não foi pedido nem está nos critérios de aceite, tende a ser melhoria: o time pode reclassificar o bug e abrir uma nova história. Cada cliente trata de um jeito.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q07",
+   "concept_id": "bug-vs-improvement",
+   "question": "O QE “buscar melhorias” significa abrir bugs de melhoria?",
+   "answer": "Não necessariamente. A ideia principal é melhorar o próprio trabalho e o processo. Melhorias no sistema podem ser sugeridas, mas viram história ou solicitação, não defeito.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q08",
+   "concept_id": "test-mgmt-tools",
+   "question": "Quais ferramentas de gestão foram citadas e qual a diferença entre elas?",
+   "answer": "Jira, Azure DevOps e ALM Octane são licenciadas e comuns em projetos grandes. Trello, ClickUp e Asana têm versão gratuita e servem para treinar a visão Kanban. O Azure DevOps foi elogiado por reunir histórias, testes, bugs, dashboards e CI/CD.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q09",
+   "concept_id": "test-mgmt-tools",
+   "question": "O Trello é usado em projetos grandes?",
+   "answer": "Pela experiência relatada, não: projetos grandes usam ferramentas licenciadas e controladas. O Trello vale para praticar o quadro Kanban e organizar tarefas pessoais.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q10",
+   "concept_id": "evidence-standard",
+   "question": "Como é entregue a documentação do teste?",
+   "answer": "Pela ferramenta do projeto: os cenários ficam cadastrados lá e a evidência (vídeo, PDF ou Word, conforme o padrão) é anexada ao cenário e, se houver falha, ao bug. Sem ferramenta, usa-se um diretório compartilhado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q11",
+   "concept_id": "evidence-standard",
+   "question": "E se o teste for automatizado, como fica a evidência?",
+   "answer": "A execução automatizada gera retorno ao final (log, print ou vídeo). O formato que vai para o cliente depende do que ele suporta, por exemplo se aceita arquivos de vídeo pesados.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q12",
+   "concept_id": "test-closure",
+   "question": "O que precisa estar feito para encerrar os testes de um projeto?",
+   "answer": "Testes finalizados, evidências anexadas, cenários fechados e todos os defeitos abertos revisados: fechados após o reteste ou negociados com o cliente para outra fase. Bug esquecido aberto é falha de organização.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q13",
+   "concept_id": "traceability",
+   "question": "Um bug impacta dez cenários e outro impacta um. Qual priorizar?",
+   "answer": "Em geral o que impacta dez, porque destrava mais testes. Essa informação só existe se bugs e cenários estiverem vinculados na ferramenta.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q14",
+   "concept_id": "dashboard-kpi",
+   "question": "O que é KPI?",
+   "answer": "Indicador-chave de desempenho (key performance indicator): uma métrica importante mostrada em dashboards, como casos passados, falhos e bloqueados.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q15",
+   "concept_id": "status-report",
+   "question": "Qual a diferença entre status report e dashboard?",
+   "answer": "O status report é uma fotografia do andamento, muitas vezes enviada por e-mail, que também documenta o dia. O dashboard mostra os indicadores em tempo real na ferramenta. A curva S compara planejado e realizado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q16",
+   "concept_id": "bdd",
+   "question": "O que é BDD?",
+   "answer": "Desenvolvimento orientado a comportamento: uma metodologia colaborativa em que o time e o PO descobrem e refinam requisitos conversando sobre exemplos de uso, até ter um entendimento compartilhado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q17",
+   "concept_id": "bdd",
+   "question": "BDD é só o começo do projeto?",
+   "answer": "Não. Ele acompanha desde o backlog até a entrega e se repete a cada história. O teste faz parte do processo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q18",
+   "concept_id": "spec-defects",
+   "question": "Peguei a história pronta e vi que dois critérios se contradizem. O que faço?",
+   "answer": "Volto ao PO para entender o comportamento correto e peço que a história seja atualizada. Se o código seguiu o critério errado, o desenvolvimento também precisa voltar; o dev pode pedir que seja tratado como melhoria se a mudança for grande.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q19",
+   "concept_id": "spec-defects",
+   "question": "O QA pode dizer ao cliente que algo não dá para fazer no sistema?",
+   "answer": "O QA aponta o que não faz sentido funcionalmente. A viabilidade técnica é com o arquiteto ou o desenvolvedor mais experiente.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q20",
+   "concept_id": "bdd-discovery",
+   "question": "O que acontece na fase de descoberta?",
+   "answer": "No refinamento, o PO apresenta a história, a visão de negócio, os fluxos e as regras. Depois o time conversa sobre exemplos de uso; cada resposta pode virar regra, critério de aceite ou nova história.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q21",
+   "concept_id": "bdd-definition",
+   "question": "O que o QA faz na fase de definição?",
+   "answer": "Começa os cenários macro, levanta as massas de teste e corre atrás do que depende de outros times, como massa e ambiente.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q22",
+   "concept_id": "bdd-formalization",
+   "question": "Na formalização, é obrigatório usar Gherkin?",
+   "answer": "Não. Gherkin é recomendado para critérios de aceite, mas qualquer formato entendível por todos serve, como protótipos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q23",
+   "concept_id": "bdd-delivery",
+   "question": "O que é a fase de entrega?",
+   "answer": "A história desenvolvida e testada é apresentada ao PO na review (ou validada no UAT) e segue para produção, onde o ideal é monitorar o uso para gerar feedback.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q24",
+   "concept_id": "bdd-sprint",
+   "question": "As quatro fases do BDD cabem numa sprint?",
+   "answer": "A sprint, em geral de duas semanas, cobre principalmente desenvolvimento, teste e review. Descoberta e definição costumam acontecer antes ou numa esteira paralela, com PO e analista funcional refinando as próximas histórias.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q25",
+   "concept_id": "bdd-definition",
+   "question": "Qual fase do BDD é a mais difícil e qual causa mais problema?",
+   "answer": "Pela experiência relatada, descoberta e definição são as mais difíceis de aplicar, porque o QA muitas vezes entra só na formalização. A definição é a que mais causa problema se for mal feita, porque é onde se define o que o usuário quer.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q26",
+   "concept_id": "known-defect-release",
+   "question": "É normal subir para produção com um bug conhecido?",
+   "answer": "Não é o padrão. O cliente pode assumir o risco de um bug de baixa criticidade para não perder uma data, mas o bug precisa estar registrado e ser conhecido. Esconder o bug nunca é opção.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q27",
+   "concept_id": "living-doc",
+   "question": "O que significa documentação dinâmica?",
+   "answer": "Que a documentação é construída ao longo das fases do BDD, com todos participando, e pode ser revista: se você percebe que faltou validar algo, atualiza o cenário e revalida com o time.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q28",
+   "concept_id": "bdd-vs-cucumber",
+   "question": "Qual a diferença entre BDD, Gherkin e Cucumber?",
+   "answer": "BDD é a metodologia, Gherkin é a linguagem para descrever o comportamento e Cucumber é uma ferramenta que executa cenários em Gherkin.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q29",
+   "concept_id": "bdd-vs-cucumber",
+   "question": "Automatizei os cenários com Cucumber. Estou fazendo BDD?",
+   "answer": "Não por isso. Faz BDD quem segue as fases (descoberta, definição, formalização e entrega). Do mesmo modo, não automatizar não significa deixar de fazer BDD.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q30",
+   "concept_id": "gherkin-keywords",
+   "question": "Para que serve cada palavra-chave do Gherkin?",
+   "answer": "Dado: pré-condição. Quando: ação do usuário. Então: resultado esperado. E: conector para completar qualquer um deles. Mas: conector de sentido negativo, que na prática costuma ser substituído por E.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q31",
+   "concept_id": "gherkin-keywords",
+   "question": "Posso repetir “Quando” no mesmo cenário?",
+   "answer": "Não. Dado, Quando e Então são palavras reservadas, não se repetem e precisam existir. Para completar um passo, use E.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q32",
+   "concept_id": "gherkin-negative",
+   "question": "Gherkin só descreve o caminho feliz?",
+   "answer": "Não. Cenários negativos, como login com senha inválida ou envio sem campo obrigatório, também são escritos em Gherkin.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q33",
+   "concept_id": "scenario-detail",
+   "question": "Preciso dizer exatamente qual botão o usuário clica?",
+   "answer": "Não é preciso detalhar cada elemento da tela. O cenário deve ser entendível a ponto de alguém de fora conseguir executar; os dados de entrada costumam ficar na massa de teste.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q34",
+   "concept_id": "scenario-detail",
+   "question": "Posso escrever “Dado que eu estou na página”?",
+   "answer": "Não é o recomendado. Prefira a terceira pessoa (o usuário, o cliente, uma persona): você testa para alguém.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q35",
+   "concept_id": "gherkin-structure",
+   "question": "Escrevo o Gherkin em português ou em inglês?",
+   "answer": "Depende do projeto. O importante é que todas as palavras-chave e conectores estejam no mesmo idioma, definido no `# language`, para a automação entender.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q36",
+   "concept_id": "scenario-approval",
+   "question": "Quem valida os cenários?",
+   "answer": "O PO, ou o usuário-chave quando não há PO, com aprovação formal antes da execução (por e-mail ou na ferramenta) e depois com as evidências. Cliente que não participa é risco de projeto.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q37",
+   "concept_id": "scenarios-per-feature",
+   "question": "Preciso de um cenário diferente para cada variação de login?",
+   "answer": "Sim, um por comportamento, agrupados na mesma funcionalidade: sucesso, usuário inválido, senha inválida, perfis diferentes. Negativos só onde fazem sentido para o produto.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q38",
+   "concept_id": "story-vs-feature",
+   "question": "A história fala em “comprar roupas online”, mas o exercício era o cadastro. Qual uso?",
+   "answer": "A história macro dá o contexto; os cenários são da funcionalidade que está sendo testada agora, no caso o cadastro.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q39",
+   "concept_id": "coverage-mindset",
+   "question": "Meu cenário deve ser enxuto ou detalhado?",
+   "answer": "Não há regra. Pergunte quanto precisa ser validado naquela funcionalidade. Na dúvida, é melhor validar a mais e ter um cenário cancelado do que deixar um problema passar para produção.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q40",
+   "concept_id": "coverage-mindset",
+   "question": "Um campo de anexo opcional merece cenário?",
+   "answer": "Se ele carrega informação importante, sim. No atendimento ao cliente, a foto de um produto quebrado depende do anexo funcionar.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q41",
+   "concept_id": "ai-scenarios",
+   "question": "Se a IA gera os cenários, para que aprender Gherkin?",
+   "answer": "Porque o trabalho do QA passa a ser revisar: conferir se as palavras-chave estão certas, se cada passo valida o que importa e se tudo o que a história pede foi coberto.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q42",
+   "concept_id": "quality-shared",
+   "question": "O analista de QA é o único responsável pela qualidade?",
+   "answer": "Não. Qualidade é de todos; o QA dissemina a importância dela e colabora ativamente com devs e partes interessadas.",
+   "origin": "aula"
+  },
+  {
+   "id": "a03-q43",
+   "concept_id": "risk-anytime",
+   "question": "Em que momento o risco deve ser avaliado?",
+   "answer": "Em todas as etapas: planejamento, desenvolvimento, teste e entrega.",
+   "origin": "aula"
+  }
+ ],
+ "examples": [
+  {
+   "concept_id": "bug-report",
+   "title": "Erro 500 ao acessar uma página",
+   "summary": "Título descritivo: diz o que falhou e onde, sem precisar abrir o bug.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "devtools-evidence",
+   "title": "Requisição copiada do DevTools",
+   "summary": "Com o F12 aberto, o QA copia a requisição que falhou e anexa ao bug, junto com o log.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "defect-type-phase",
+   "title": "Defeito encontrado no UAT",
+   "summary": "O tipo de defeito registra que foi o usuário quem encontrou, na fase de aceite.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "bug-vs-improvement",
+   "title": "Bug que virou história",
+   "summary": "O time analisa o bug, conclui que o comportamento nunca foi pedido e abre uma nova história para a melhoria.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "kanban",
+   "title": "Quadro pessoal no Trello",
+   "summary": "Trabalho da faculdade em “a fazer”, arrastado para “em andamento” e depois para “concluído”.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "evidence-standard",
+   "title": "Documento padrão de prints",
+   "summary": "O projeto define um modelo; o QA captura cada passo com uma ferramenta de print e anexa o arquivo ao cenário.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "traceability",
+   "title": "Um bug, dez cenários",
+   "summary": "Com o bug vinculado, o time vê que ele trava dez cenários e o prioriza.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "dashboard-kpi",
+   "title": "Regressão antes da subida",
+   "summary": "Painel com cerca de 1.200 casos de teste separados por funcionalidade, acompanhado em tempo real.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "status-report",
+   "title": "Curva S por e-mail",
+   "summary": "Status diário comparando planejado e realizado, que também serve como registro do que foi feito.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "spec-defects",
+   "title": "Critérios que se contradizem",
+   "summary": "Três histórias no pacote da sprint, e o critério de uma contradiz o de outra; o QA leva ao PO antes de testar.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "bdd-sprint",
+   "title": "Duas esteiras em paralelo",
+   "summary": "PO e analista funcional refinam as próximas histórias enquanto o time entrega a sprint atual.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "known-defect-release",
+   "title": "Promoção que não pode atrasar",
+   "summary": "O cliente aceita subir com um bug de baixa criticidade para não perder a data, sabendo que ele existe.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "gherkin-negative",
+   "title": "Login com senha inválida",
+   "summary": "Mesmo contexto do login de sucesso, mas o Então verifica a mensagem de erro e a permanência na página.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "coverage-mindset",
+   "title": "Nome de usuário já existente",
+   "summary": "Variação do cadastro: o sistema deve recusar e explicar o motivo.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "coverage-mindset",
+   "title": "Foto do produto quebrado",
+   "summary": "No atendimento ao cliente, o anexo não é obrigatório, mas sem ele o cliente não comprova o problema.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "scenario-approval",
+   "title": "Cenários aprovados por e-mail",
+   "summary": "Planilha com os cenários enviada ao PO, que responde formalmente antes da execução.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "ai-scenarios",
+   "title": "Cenários gerados por IA",
+   "summary": "A ferramenta propõe os cenários a partir da história; o QA revisa um por um contra os critérios.",
+   "origin": "aula"
+  }
+ ],
+ "tools": [
+  {
+   "name": "Azure DevOps",
+   "context": "Histórias, planos e casos de teste, bugs, dashboards e CI/CD no mesmo lugar (licenciada)"
+  },
+  {
+   "name": "Jira",
+   "context": "Scrum e Kanban, histórias e sprints; muito usada para bugs (licenciada)"
+  },
+  {
+   "name": "ALM Octane",
+   "context": "Gestão de ciclo de vida e de testes em projetos corporativos (licenciada)"
+  },
+  {
+   "name": "Trello",
+   "context": "Quadro Kanban simples, com versão gratuita; bom para treinar"
+  },
+  {
+   "name": "ClickUp / Asana",
+   "context": "Tarefas e comunicação, com versão gratuita"
+  },
+  {
+   "name": "Ferramentas do desenvolvedor do navegador (F12)",
+   "context": "Copiar a requisição que falhou como evidência"
+  },
+  {
+   "name": "Ferramenta de captura de tela",
+   "context": "Montar a evidência passo a passo no documento padrão do projeto"
+  },
+  {
+   "name": "Power BI",
+   "context": "Citado na comparação com os dashboards do Azure DevOps"
+  },
+  {
+   "name": "Cucumber",
+   "context": "Executa cenários escritos em Gherkin"
+  },
+  {
+   "name": "Playwright e Tosca",
+   "context": "Ferramentas de automação citadas; Playwright terá aula própria"
+  },
+  {
+   "name": "Kahoot",
+   "context": "Quiz de revisão ao vivo"
+  },
+  {
+   "name": "Automation Exercise",
+   "context": "Loja de prática usada no desafio de BDD"
+  },
+  {
+   "name": "Bruno",
+   "context": "Cliente de API que será usado na Aula 04, no lugar do Postman"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ex1",
+   "level": 1,
+   "title": "Verdadeiro ou falso: BDD e Gherkin",
+   "concepts": [
+    "bdd",
+    "gherkin",
+    "bdd-vs-cucumber",
+    "gherkin-keywords"
+   ],
+   "prompt": "Classifique e justifique:\n1. “Sem Gherkin não existe BDD.”\n2. “Quem automatiza com Cucumber está aplicando BDD.”\n3. “O BDD acompanha o projeto da descoberta à entrega.”\n4. “Um cenário pode ter dois Quando.”\n5. “Gherkin também descreve cenários negativos.”",
+   "answer": "1. Falso: Gherkin é recomendado, não obrigatório.\n2. Falso: automação e metodologia são coisas diferentes; BDD é seguir as fases.\n3. Verdadeiro.\n4. Falso: use “E” para completar a ação.\n5. Verdadeiro."
+  },
+  {
+   "id": "ex2",
+   "level": 1,
+   "title": "Corrija o relatório de bug",
+   "concepts": [
+    "bug-report",
+    "bug-us-link",
+    "devtools-evidence"
+   ],
+   "prompt": "Um colega abriu: “Título: erro na tela. Descrição: não funciona. Severidade: alta.” Liste o que falta e reescreva o título para uma falha no botão de finalizar compra que devolve erro 500.",
+   "answer": "Faltam passos para reproduzir (o cenário), ambiente, prioridade, evidências (print, requisição com erro, log), resultado esperado e obtido e o vínculo com a história. Título possível: “Erro 500 ao finalizar compra com cartão no checkout”."
+  },
+  {
+   "id": "ex3",
+   "level": 2,
+   "title": "Ponha as fases em ordem",
+   "concepts": [
+    "bdd-discovery",
+    "bdd-definition",
+    "bdd-formalization",
+    "bdd-delivery"
+   ],
+   "prompt": "Associe cada atividade à fase do BDD:\na) Review com o PO e monitoramento em produção.\nb) PO apresenta a visão de negócio no refinamento.\nc) Critérios escritos em Gherkin e protótipos fechados.\nd) Time decide o que vira regra, critério ou nova história; QA esboça cenários macro.",
+   "answer": "b) Descoberta → d) Definição → c) Formalização → a) Entrega."
+  },
+  {
+   "id": "ex4",
+   "level": 2,
+   "title": "Ache os erros do cenário",
+   "concepts": [
+    "gherkin-keywords",
+    "scenario-detail",
+    "gherkin-structure"
+   ],
+   "prompt": "Corrija:\nCenário: compra\n  Dado que eu entro no site\n  E coloco um produto no carrinho\n  E vou para o pagamento\n  Então a compra funciona\n  Então aparece uma mensagem",
+   "answer": "Falta o Quando (a ação principal, por exemplo “Quando confirma o pagamento”); há dois Então (o segundo vira “E”); está em primeira pessoa (“o cliente entra”); o título deve dizer o comportamento (“Finalizar compra com cartão válido”) e o resultado precisa ser verificável (“deve ver a confirmação com o número do pedido”)."
+  },
+  {
+   "id": "ex5",
+   "level": 2,
+   "title": "Positivo e negativo para o atendimento",
+   "concepts": [
+    "gherkin-negative",
+    "scenarios-per-feature",
+    "coverage-mindset"
+   ],
+   "prompt": "Escreva em Gherkin dois cenários para “Como cliente, quero registrar uma mensagem no atendimento para que minha dúvida seja resolvida”: um de sucesso e um negativo.",
+   "answer": "Exemplo: (1) Dado que o cliente está na página de atendimento / Quando preenche os campos obrigatórios e aciona “Enviar” / Então deve ver a confirmação com o protocolo. (2) Dado que o cliente está na página de atendimento / Quando aciona “Enviar” com o e-mail em branco / Então a mensagem não deve ser enviada / E deve ver o aviso de campo obrigatório."
+  },
+  {
+   "id": "ex6",
+   "level": 3,
+   "title": "Cenários para o carrinho (aquecimento do desafio)",
+   "concepts": [
+    "story-vs-feature",
+    "scenarios-per-feature",
+    "exploratory-coverage",
+    "gherkin-negative"
+   ],
+   "prompt": "Sem olhar o site, liste cinco comportamentos do carrinho de compras que você testaria e escreva um deles completo em Gherkin. Depois explore o site do desafio e veja o que mudaria.",
+   "answer": "Comportamentos possíveis: adicionar produto, alterar quantidade, remover item, total recalculado, carrinho vazio, exigir login para finalizar. Exemplo: Dado que a cliente tem um produto no carrinho / Quando remove esse produto / Então o carrinho deve aparecer vazio / E o total deve ser zero. Ao explorar, ajuste os nomes dos botões e as mensagens ao comportamento real."
+  }
+ ],
+ "competencies": [
+  {
+   "id": "c1",
+   "text": "Abro bugs com título descritivo, passos, ambiente, criticidade, evidências e vínculo com a história."
+  },
+  {
+   "id": "c2",
+   "text": "Distingo bug de melhoria a partir do que foi especificado."
+  },
+  {
+   "id": "c3",
+   "text": "Reconheço as principais ferramentas de gestão e sei para que serve cada uma."
+  },
+  {
+   "id": "c4",
+   "text": "Explico transparência, rastreabilidade e colaboração com um exemplo de cada."
+  },
+  {
+   "id": "c5",
+   "text": "Leio um dashboard de teste e preparo um status report curto."
+  },
+  {
+   "id": "c6",
+   "text": "Explico o BDD e suas quatro fases, dizendo onde o QA atua em cada uma."
+  },
+  {
+   "id": "c7",
+   "text": "Diferencio BDD, Gherkin e Cucumber sem confundir metodologia com automação."
+  },
+  {
+   "id": "c8",
+   "text": "Escrevo cenários em Gherkin com Dado, Quando e Então corretos, em terceira pessoa."
+  },
+  {
+   "id": "c9",
+   "text": "Escrevo cenários negativos e alternativos para uma funcionalidade."
+  },
+  {
+   "id": "c10",
+   "text": "Exploro o sistema antes de especificar e reviso cenários com o PO."
+  }
+ ],
+ "next_topics": [
+  "Testes de API com o Bruno (Aula 04)",
+  "IA aplicada a testes, com desafio",
+  "Automação com Playwright",
+  "Entrega do desafio de BDD: carrinho e efetivar compra"
+ ],
+ "ctfl_status": "official_sections_checked",
+ "source_status": "Caderno de estudos organizado a partir da gravação da aula de 10/12/2026, transcrita e revisada fora do repositório, com complementos identificados.",
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL v4.0.1 (inglês), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. Os exemplos em Gherkin foram reescritos para estudo."
+}

@@ -14,15 +14,22 @@
       "date": "2026-12-09",
       "path": "data/aula-02.json",
       "visibility": "approved"
+    },
+    {
+      "id": "qe-aula-03",
+      "title": "Ferramentas de gestão, BDD e Gherkin",
+      "date": "2026-12-10",
+      "path": "data/aula-03.json",
+      "visibility": "approved"
     }
   ],
   "contributions": [],
   "links": [],
   "upcoming": [
     {
-      "n": 3,
-      "date": "2026-12-10",
-      "title": "Ferramentas de gestão, BDD e Gherkin"
+      "n": 4,
+      "date": "2026-12-11",
+      "title": "Testes de API"
     }
   ]
 }

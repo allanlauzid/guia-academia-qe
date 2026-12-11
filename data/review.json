@@ -7277,6 +7277,2326 @@
    "lesson": "qe-aula-02",
    "kind": "vf",
    "difficulty": 1
+  },
+  {
+   "id": "aq121",
+   "concept_id": "quality-shared",
+   "question": "Verdadeiro ou falso: o analista de QA é o único responsável pela qualidade.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Qualidade é de todos; o QA dissemina a importância dela. A pegadinha está no “único”.",
+   "source": "adaptado do quiz da aula",
+   "module": "fund",
+   "lesson": "qe-aula-03",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq122",
+   "concept_id": "quality-shared",
+   "question": "Que trio de características combina com o QA, segundo o quiz da aula?",
+   "options": [
+    "Prestativo, corajoso e reativo",
+    "Entrega de valor, flexibilidade e desorganização",
+    "Auto-organização, melhoria contínua e interação",
+    "Auto-organização, melhoria contínua e reatividade"
+   ],
+   "correct_index": 2,
+   "explanation": "Auto-organização, melhoria contínua e interação. Reatividade e desorganização não combinam com o papel.",
+   "source": "adaptado do quiz da aula",
+   "module": "fund",
+   "lesson": "qe-aula-03",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq123",
+   "concept_id": "quality-shared",
+   "question": "QA e PO, juntos, são responsáveis por:",
+   "options": [
+    "Levantamento de requisitos e priorização de cenários",
+    "Definição de escopo e automação",
+    "Automação e priorização de cenários",
+    "Levantamento de requisitos e execução de todos os casos de teste"
+   ],
+   "correct_index": 0,
+   "explanation": "O PO não automatiza nem executa teste. Requisitos e prioridade dos cenários são trabalho conjunto, e o QA conhece bem as regras.",
+   "source": "adaptado do quiz da aula",
+   "module": "fund",
+   "lesson": "qe-aula-03",
+   "kind": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "aq124",
+   "concept_id": "risk-anytime",
+   "question": "Em que momento o risco deve ser avaliado?",
+   "options": [
+    "Só no planejamento",
+    "Entre desenvolvimento e teste",
+    "Só antes da entrega",
+    "Em todas as etapas"
+   ],
+   "correct_index": 3,
+   "explanation": "Não há fase específica: o risco é reavaliado sempre que surge informação nova.",
+   "source": "adaptado do quiz da aula",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq125",
+   "concept_id": "test-mgmt-review",
+   "question": "Qual atividade não faz parte do gerenciamento de testes?",
+   "options": [
+    "Planejamento dos testes e do cronograma",
+    "Desenvolvimento",
+    "Preparação",
+    "Execução"
+   ],
+   "correct_index": 1,
+   "explanation": "Desenvolver o software não é atividade de gestão de testes.",
+   "source": "adaptado do quiz da aula",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq126",
+   "concept_id": "test-mgmt-review",
+   "question": "Na fase de especificação do gerenciamento de testes, o time:",
+   "options": [
+    "Prepara o ambiente e as massas para a execução dos testes",
+    "Executa o UAT com o cliente",
+    "Elabora e revisa casos de teste e cenários BDD",
+    "Define a estratégia de teste"
+   ],
+   "correct_index": 2,
+   "explanation": "Especificar é escrever e revisar os casos. Ambiente é da execução, UAT é o fim do fluxo e estratégia vem antes.",
+   "source": "adaptado do quiz da aula",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "aq127",
+   "concept_id": "efd-review",
+   "question": "Verdadeiro ou falso: erro é o impacto visível do defeito quando o software está em uso.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O impacto visível é a falha; erro é a ação humana que introduz o defeito.",
+   "source": "adaptado do quiz da aula",
+   "module": "fund",
+   "lesson": "qe-aula-03",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq128",
+   "concept_id": "bug-report",
+   "question": "Qual destes títulos de bug está mais adequado?",
+   "options": [
+    "Erro 500 ao finalizar compra no checkout",
+    "Erro na tela",
+    "Não funciona",
+    "Bug urgente na tela de compra, por favor olhar logo"
+   ],
+   "correct_index": 0,
+   "explanation": "Um bom título diz o que falhou e onde. Os outros obrigam o dev a abrir o bug para entender.",
+   "source": "síntese da aula",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq129",
+   "concept_id": "bug-report",
+   "question": "Qual item NÃO costuma fazer parte de um relatório de defeito?",
+   "options": [
+    "Passos para reproduzir",
+    "Ambiente onde ocorreu",
+    "Resultado esperado e resultado obtido no teste executado",
+    "Nome de quem escreveu o código com defeito"
+   ],
+   "correct_index": 3,
+   "explanation": "O relatório registra o problema, não um culpado. Autor do relatório sim; autor do código, não.",
+   "source": "CTFL v4.0.1, 5.5, p. 56–57",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq130",
+   "concept_id": "bug-us-link",
+   "question": "Um bug está travando 10 cenários; outro, de mesma severidade, trava 1. Que informação permitiu ao time decidir qual corrigir primeiro?",
+   "options": [
+    "A data de abertura dos bugs",
+    "O vínculo dos bugs com os cenários e a história",
+    "O nome do QA que abriu cada um e o horário da abertura",
+    "O número de comentários em cada bug"
+   ],
+   "correct_index": 1,
+   "explanation": "Rastreabilidade: com o vínculo, o time vê o impacto de cada bug nos cenários.",
+   "source": "situação genérica criada para estudo",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq131",
+   "concept_id": "devtools-evidence",
+   "question": "O QA tem acesso a uma ferramenta de logs e ao DevTools. O que fazer ao abrir o bug?",
+   "options": [
+    "Anexar só um print da tela de erro",
+    "Descrever de memória o que aconteceu, sem anexar nada para não poluir",
+    "Anexar print, a requisição que falhou e o trecho de log",
+    "Esperar o dev pedir mais informação"
+   ],
+   "correct_index": 2,
+   "explanation": "Quanto mais informação útil, mais rápido o dev chega à causa.",
+   "source": "adaptado de dúvida da turma",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "situacional",
+   "difficulty": 1
+  },
+  {
+   "id": "aq132",
+   "concept_id": "bug-vs-improvement",
+   "question": "O QA percebe que um relatório seria mais útil com um filtro por data, que não está em nenhum critério de aceite. O que é mais provável?",
+   "options": [
+    "O time tratar como melhoria e abrir uma nova história",
+    "Ser um bug de severidade alta, porque afeta a usabilidade do relatório",
+    "O QA corrigir o código",
+    "O cenário ser cancelado"
+   ],
+   "correct_index": 0,
+   "explanation": "O que não foi pedido nem especificado tende a virar melhoria, não defeito.",
+   "source": "adaptado de dúvida da turma",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq133",
+   "concept_id": "test-mgmt-tools",
+   "question": "Qual ferramenta foi apresentada como a mais completa por reunir histórias, testes, bugs, dashboards e CI/CD?",
+   "options": [
+    "Trello",
+    "Planilha Excel compartilhada",
+    "Asana",
+    "Azure DevOps"
+   ],
+   "correct_index": 3,
+   "explanation": "O Azure DevOps junta tudo, inclusive a esteira de integração e entrega.",
+   "source": "síntese da aula",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq134",
+   "concept_id": "test-mgmt-tools",
+   "question": "Sobre o Trello, é correto dizer que:",
+   "options": [
+    "É o padrão em projetos corporativos grandes, por ser gratuito e simples",
+    "Serve para treinar a visão Kanban e organizar tarefas",
+    "Substitui o Azure DevOps na gestão de bugs",
+    "Só funciona com licença paga"
+   ],
+   "correct_index": 1,
+   "explanation": "Projetos grandes usam ferramentas licenciadas; o Trello é ótimo para praticar o quadro Kanban.",
+   "source": "síntese da aula",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq135",
+   "concept_id": "test-closure",
+   "question": "Fim do projeto: todos os cenários passaram, mas há três bugs ainda abertos que já foram retestados com sucesso. O que fazer?",
+   "options": [
+    "Deixar abertos, já que o projeto acabou",
+    "Cancelar os bugs, porque não se repetem mais no ambiente de QA",
+    "Fechar os bugs com o registro do reteste",
+    "Abrir novos bugs iguais"
+   ],
+   "correct_index": 2,
+   "explanation": "O projeto não termina com bug esquecido aberto. Retestado e corrigido, o status final é fechado.",
+   "source": "situação genérica criada para estudo",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq136",
+   "concept_id": "dashboard-kpi",
+   "question": "O que significa KPI?",
+   "options": [
+    "Key Performance Indicator, indicador-chave de desempenho",
+    "Kanban Process Integration",
+    "Key Product Item, item principal do backlog",
+    "Known Problem Index, índice de problemas conhecidos em produção"
+   ],
+   "correct_index": 0,
+   "explanation": "KPIs são as métricas mais importantes, como casos passados, falhos e bloqueados.",
+   "source": "síntese da aula",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq137",
+   "concept_id": "status-report",
+   "question": "O que a curva S mostra num status de teste?",
+   "options": [
+    "A severidade média dos bugs",
+    "O número de histórias entregues em cada sprint e o que sobrou para a próxima",
+    "A cobertura de código",
+    "A comparação entre o planejado e o realizado ao longo do tempo"
+   ],
+   "correct_index": 3,
+   "explanation": "Planejado × realizado: se a curva real fica abaixo, o teste está atrasado.",
+   "source": "síntese da aula",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq138",
+   "concept_id": "bdd",
+   "question": "O que melhor define BDD?",
+   "options": [
+    "Uma ferramenta para executar automaticamente testes escritos em linguagem natural",
+    "Uma metodologia colaborativa baseada em exemplos de comportamento",
+    "Uma linguagem de escrita de cenários",
+    "Um tipo de teste não funcional"
+   ],
+   "correct_index": 1,
+   "explanation": "BDD é metodologia. Ferramenta seria o Cucumber; linguagem, o Gherkin.",
+   "source": "síntese da aula",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq139",
+   "concept_id": "bdd-vs-cucumber",
+   "question": "Um time automatiza cenários com Cucumber, mas nunca faz refinamento com o PO. Ele aplica BDD?",
+   "options": [
+    "Sim, porque os cenários são escritos em Gherkin e executados pela ferramenta",
+    "Sim, porque automatiza",
+    "Não, porque BDD é seguir as fases com o time e o PO",
+    "Não, porque BDD exige Playwright"
+   ],
+   "correct_index": 2,
+   "explanation": "Automação e metodologia são separadas. Sem descoberta e definição com o PO, não é BDD.",
+   "source": "síntese da aula",
+   "module": "automation",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq140",
+   "concept_id": "bdd-formalization",
+   "question": "Sobre o Gherkin no BDD, é correto afirmar que:",
+   "options": [
+    "É recomendado, mas outro formato claro para todos também serve",
+    "É obrigatório para os critérios de aceite, senão o BDD não pode ser aplicado",
+    "Só pode ser escrito em inglês",
+    "Só descreve caminhos felizes"
+   ],
+   "correct_index": 0,
+   "explanation": "Gherkin é aconselhado; protótipos ou outro formato entendível também valem.",
+   "source": "síntese da aula",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq141",
+   "concept_id": "bdd-discovery",
+   "question": "Qual é a ordem das fases do BDD?",
+   "options": [
+    "Definição, descoberta, entrega, formalização",
+    "Formalização, descoberta, definição, entrega",
+    "Descoberta, formalização, definição, entrega",
+    "Descoberta, definição, formalização, entrega"
+   ],
+   "correct_index": 3,
+   "explanation": "Descoberta → definição → formalização → entrega, e o ciclo recomeça.",
+   "source": "síntese da aula",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq142",
+   "concept_id": "bdd-definition",
+   "question": "Em qual fase do BDD o QA já deveria começar os cenários macro e levantar as massas de teste?",
+   "options": [
+    "Entrega",
+    "Definição",
+    "Monitoramento",
+    "Só depois da review"
+   ],
+   "correct_index": 1,
+   "explanation": "Na definição as regras ficam claras o bastante para esboçar cenários e pedir massa e ambiente.",
+   "source": "síntese da aula",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq143",
+   "concept_id": "bdd-delivery",
+   "question": "O que caracteriza a fase de entrega do BDD?",
+   "options": [
+    "A escrita dos critérios em Gherkin",
+    "A apresentação da visão de negócio, dos fluxos e das regras no refinamento",
+    "A review com o PO, a ida para produção e o monitoramento do uso",
+    "A quebra de histórias grandes"
+   ],
+   "correct_index": 2,
+   "explanation": "Entrega é validar com o PO, subir e acompanhar o uso para gerar feedback.",
+   "source": "síntese da aula",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq144",
+   "concept_id": "known-defect-release",
+   "question": "Há um bug de baixa criticidade e uma promoção que não pode atrasar. Qual conduta é aceitável?",
+   "options": [
+    "O cliente decidir subir sabendo do bug, que fica registrado",
+    "Subir sem avisar o cliente",
+    "Cancelar o bug para liberar a versão",
+    "Mudar a severidade para baixa sem análise, para a versão passar na regra de qualidade"
+   ],
+   "correct_index": 0,
+   "explanation": "O cliente pode assumir o risco, mas o bug precisa ser conhecido e registrado. Esconder nunca é opção.",
+   "source": "adaptado de dúvida da turma",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq145",
+   "concept_id": "gherkin-keywords",
+   "question": "Em Gherkin, qual palavra descreve a ação do usuário?",
+   "options": [
+    "Dado",
+    "Então",
+    "Funcionalidade",
+    "Quando"
+   ],
+   "correct_index": 3,
+   "explanation": "Dado é a pré-condição; Quando é a ação; Então é o resultado esperado.",
+   "source": "síntese da aula",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq146",
+   "concept_id": "gherkin-keywords",
+   "question": "Um cenário tem: Dado…, E…, E…, E…, Então… O que está errado?",
+   "options": [
+    "Nada, está correto",
+    "Falta o Quando, a ação do usuário",
+    "Sobram conectores E",
+    "O Então deveria vir primeiro, antes das pré-condições do cenário"
+   ],
+   "correct_index": 1,
+   "explanation": "As três palavras reservadas precisam existir. Sem o Quando, não se sabe o que o usuário fez.",
+   "source": "síntese da aula",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq147",
+   "concept_id": "gherkin-keywords",
+   "question": "Como completar um Quando com mais uma ação?",
+   "options": [
+    "Repetindo “Quando”",
+    "Abrindo um novo cenário",
+    "Usando o conector “E”",
+    "Usando “Então”"
+   ],
+   "correct_index": 2,
+   "explanation": "Dado, Quando e Então não se repetem; o conector E completa o passo.",
+   "source": "síntese da aula",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq148",
+   "concept_id": "scenario-detail",
+   "question": "Qual destes passos segue as boas práticas discutidas?",
+   "options": [
+    "Dado que o cliente está logado",
+    "Dado que eu estou logado",
+    "Dado que eu entro com o usuário teste123 e a senha 123456",
+    "Dado que tudo está pronto"
+   ],
+   "correct_index": 0,
+   "explanation": "Terceira pessoa e sem dados de entrada no texto: a massa fica à parte.",
+   "source": "síntese da aula",
+   "module": "artifacts",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq149",
+   "concept_id": "gherkin-structure",
+   "question": "Para que serve a linha “# language: pt” no início do arquivo?",
+   "options": [
+    "Traduzir automaticamente o sistema",
+    "Indicar o idioma do cliente final para a equipe de tradução do sistema",
+    "Nada, é só um comentário",
+    "Definir o idioma das palavras-chave para a automação"
+   ],
+   "correct_index": 3,
+   "explanation": "Ela define o idioma das palavras-chave; todas precisam estar no mesmo idioma.",
+   "source": "síntese da aula",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq150",
+   "concept_id": "story-vs-feature",
+   "question": "A história macro é “comprar roupas online” e o exercício pede o cadastro. Qual cenário atende ao pedido?",
+   "options": [
+    "Jornada completa: login, carrinho e pagamento",
+    "Criar conta com dados válidos",
+    "Finalizar compra com cartão",
+    "Consultar pedidos anteriores"
+   ],
+   "correct_index": 1,
+   "explanation": "A história macro dá contexto; o cenário é da funcionalidade em teste, o cadastro.",
+   "source": "adaptado do exercício da aula",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "xq14",
+   "concept_id": "gherkin-negative",
+   "question": "Segundo o ATDD no CTFL v4.0.1 (4.5.3), em que ordem costumam ser desenhados os testes de uma história?",
+   "options": [
+    "Negativos, depois positivos, depois não funcionais",
+    "Não funcionais, depois positivos, depois negativos",
+    "Positivos, depois negativos, depois não funcionais",
+    "A ordem não importa"
+   ],
+   "correct_index": 2,
+   "explanation": "Primeiro os positivos (caminho feliz), depois os negativos e por fim características não funcionais.",
+   "source": "questão difícil criada para estudo; CTFL v4.0.1",
+   "module": "techniques",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "xq15",
+   "concept_id": "bug-vs-improvement",
+   "question": "Pelo CTFL v4.0.1 (5.5), uma anomalia relatada pode acabar sendo:",
+   "options": [
+    "Um defeito real, um falso positivo ou uma solicitação de mudança",
+    "Sempre um defeito real",
+    "Só um falso positivo ou um defeito, que o time de desenvolvimento classifica depois",
+    "Um risco de projeto"
+   ],
+   "correct_index": 0,
+   "explanation": "Nem toda anomalia é defeito: pode ser falso positivo ou solicitação de mudança, como a melhoria.",
+   "source": "questão difícil criada para estudo; CTFL v4.0.1",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "xq16",
+   "concept_id": "bdd",
+   "question": "No CTFL v4.0.1, o BDD aparece entre as abordagens em que:",
+   "options": [
+    "A automação substitui a especificação e os testes são gerados direto do código-fonte",
+    "Só desenvolvedores escrevem os testes",
+    "O teste começa depois da implantação",
+    "O teste guia o desenvolvimento, com comportamento descrito em Given/When/Then"
+   ],
+   "correct_index": 3,
+   "explanation": "Seção 2.1.3: TDD, ATDD e BDD; no BDD o comportamento vira casos em linguagem natural, depois automatizáveis.",
+   "source": "questão difícil criada para estudo; CTFL v4.0.1",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "xq17",
+   "concept_id": "status-report",
+   "question": "Qual NÃO está entre as formas de comunicar o status do teste citadas no CTFL v4.0.1 (5.3.3)?",
+   "options": [
+    "Dashboards, quadros de tarefas e gráficos de burn-down",
+    "Alterar o status dos bugs sem avisar ninguém",
+    "E-mail e chat",
+    "Relatórios formais de teste"
+   ],
+   "correct_index": 1,
+   "explanation": "O CTFL cita conversa, dashboards, canais eletrônicos, documentação online e relatórios formais.",
+   "source": "questão difícil criada para estudo; CTFL v4.0.1",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "vf350",
+   "concept_id": "bug-report",
+   "question": "Um bom título de bug diz o que falhou e onde.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ex.: “Erro 500 ao acessar o extrato”.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf351",
+   "concept_id": "bug-report",
+   "question": "“Erro na tela” é um título de bug adequado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Não diz o que falhou nem onde.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf352",
+   "concept_id": "bug-report",
+   "question": "Os passos para reproduzir podem ser os do cenário em Gherkin.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Hoje a maioria dos cenários já está em Gherkin.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf353",
+   "concept_id": "bug-report",
+   "question": "O ambiente onde o bug ocorreu é um campo dispensável.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Pode haver mais de um ambiente de QA.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf354",
+   "concept_id": "bug-report",
+   "question": "Severidade e prioridade costumam ser escolhidas numa lista da ferramenta.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Não se escrevem à mão.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf355",
+   "concept_id": "bug-report",
+   "question": "Todo projeto usa exatamente os mesmos campos de bug.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O básico se repete, mas cada projeto tem variações.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf356",
+   "concept_id": "bug-report",
+   "question": "Prints, logs e a requisição com erro são exemplos de evidência.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Até o curl da API entra.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf357",
+   "concept_id": "bug-us-link",
+   "question": "O bug deve ficar vinculado à história de usuário.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Dica do slide de abertura de bugs.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf358",
+   "concept_id": "bug-us-link",
+   "question": "Vincular o bug ao cenário é burocracia sem utilidade.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. É o que mostra quantos cenários ele trava.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf359",
+   "concept_id": "devtools-evidence",
+   "question": "Testar com o DevTools aberto ajuda a capturar a requisição que falhou.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Boa prática citada na aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf360",
+   "concept_id": "devtools-evidence",
+   "question": "Log de servidor não deve ir para o bug, mesmo que o QA tenha acesso.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Quanto mais informação útil, melhor.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf361",
+   "concept_id": "defect-type-phase",
+   "question": "O tipo de defeito pode indicar se ele foi achado na integração ou no UAT.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf362",
+   "concept_id": "bug-vs-improvement",
+   "question": "Comportamento não pedido nem especificado tende a virar melhoria.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Vira nova história ou solicitação.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf363",
+   "concept_id": "bug-vs-improvement",
+   "question": "Toda sugestão do QA para o sistema deve ser aberta como bug.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Sem especificação, tende a ser melhoria.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf364",
+   "concept_id": "bug-vs-improvement",
+   "question": "Um bug pode ser reclassificado como melhoria pelo time.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Cada cliente trata de um jeito.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf365",
+   "concept_id": "bug-vs-improvement",
+   "question": "Um problema que já existia em produção pode ir para a esteira de sustentação.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Vira bug de produção.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf366",
+   "concept_id": "test-mgmt-tools",
+   "question": "Jira, Azure DevOps e ALM Octane são ferramentas licenciadas.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf367",
+   "concept_id": "test-mgmt-tools",
+   "question": "Trello, ClickUp e Asana têm versão gratuita.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf368",
+   "concept_id": "test-mgmt-tools",
+   "question": "Projetos corporativos grandes costumam usar o Trello para gerir testes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Usam ferramentas licenciadas e controladas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf369",
+   "concept_id": "test-mgmt-tools",
+   "question": "O Azure DevOps inclui a esteira de CI/CD.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por isso foi chamado de mais completo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf370",
+   "concept_id": "test-mgmt-tools",
+   "question": "É preciso dominar todas as ferramentas antes de entrar num projeto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O projeto ensina a que usa.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf371",
+   "concept_id": "test-mgmt-tools",
+   "question": "ALM Octane é uma ferramenta de gestão de ciclo de vida e de testes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf372",
+   "concept_id": "kanban",
+   "question": "O Kanban organiza tarefas em colunas como “a fazer”, “em andamento” e “concluído”.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf373",
+   "concept_id": "kanban",
+   "question": "Um quadro Kanban só serve para desenvolvedores.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Time de teste também usa, até um cartão por cenário.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf374",
+   "concept_id": "evidence-standard",
+   "question": "A evidência pode ser anexada ao cenário em vez de colada na descrição.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf375",
+   "concept_id": "evidence-standard",
+   "question": "Todo projeto exige evidência em vídeo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Pode ser vídeo, PDF ou Word, conforme o projeto.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf376",
+   "concept_id": "evidence-standard",
+   "question": "Em teste automatizado, a execução pode gerar log, print ou vídeo como evidência.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf377",
+   "concept_id": "evidence-standard",
+   "question": "O formato da evidência para o cliente depende do que ele suporta.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Arquivos pesados podem não servir.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf378",
+   "concept_id": "evidence-standard",
+   "question": "Muitos projetos têm um documento padrão para montar a evidência.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf379",
+   "concept_id": "test-closure",
+   "question": "Um projeto pode terminar com bugs esquecidos em aberto sem problema.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Os abertos devem ser revisados e negociados.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf380",
+   "concept_id": "test-closure",
+   "question": "Um defeito pode ficar para outra fase se isso for negociado com o cliente.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O cliente decide se aceita o risco.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf381",
+   "concept_id": "traceability",
+   "question": "Um bug pode impactar vários cenários.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. E um cenário pode ter vários bugs.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf382",
+   "concept_id": "traceability",
+   "question": "Rastreabilidade liga requisitos, testes e defeitos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf383",
+   "concept_id": "traceability",
+   "question": "Rastreabilidade não ajuda a priorizar bugs.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Mostra quantos cenários cada bug trava.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf384",
+   "concept_id": "status-report",
+   "question": "Transparência significa que todos veem o andamento na ferramenta.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf385",
+   "concept_id": "status-report",
+   "question": "Com a ferramenta atualizada, o líder ainda precisa perguntar quantos cenários foram fechados.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ele tira o relatório da ferramenta.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf386",
+   "concept_id": "status-report",
+   "question": "A curva S compara planejado e realizado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf387",
+   "concept_id": "status-report",
+   "question": "O status diário por e-mail também documenta o que foi feito.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf388",
+   "concept_id": "dashboard-kpi",
+   "question": "KPI significa indicador-chave de desempenho.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf389",
+   "concept_id": "dashboard-kpi",
+   "question": "Um dashboard de regressão pode separar casos por funcionalidade.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ex.: login, cadastro, pagamento.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf390",
+   "concept_id": "dashboard-kpi",
+   "question": "Dashboard é o mesmo que plano de teste.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Dashboard mostra indicadores do andamento.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf391",
+   "concept_id": "bdd",
+   "question": "BDD significa desenvolvimento orientado a comportamento.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf392",
+   "concept_id": "bdd",
+   "question": "BDD é uma ferramenta de automação.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. É uma metodologia.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf393",
+   "concept_id": "bdd",
+   "question": "A alma do BDD está na conversa e no entendimento compartilhado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf394",
+   "concept_id": "bdd",
+   "question": "O BDD só se aplica no início do projeto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Acompanha até a entrega.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf395",
+   "concept_id": "bdd",
+   "question": "O PO participa do BDD.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O processo é feito com ele.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf396",
+   "concept_id": "bdd",
+   "question": "No BDD, automatizar é obrigatório.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. É recomendado, não obrigatório.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf397",
+   "concept_id": "bdd",
+   "question": "O BDD recomenda automação em nível unitário e funcional.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf398",
+   "concept_id": "spec-defects",
+   "question": "O QA pode encontrar critérios de aceite contraditórios.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. É comum.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf399",
+   "concept_id": "spec-defects",
+   "question": "Ao achar um critério confuso, o QA deve testar do jeito que achar certo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Deve voltar ao PO.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf400",
+   "concept_id": "spec-defects",
+   "question": "Depois de esclarecido, o critério deve ser atualizado na história.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A documentação precisa refletir a decisão.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf401",
+   "concept_id": "spec-defects",
+   "question": "A viabilidade técnica de um pedido é decidida pelo QA.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. É com o arquiteto ou o dev experiente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf402",
+   "concept_id": "bdd-discovery",
+   "question": "A descoberta acontece no refinamento.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf403",
+   "concept_id": "bdd-discovery",
+   "question": "Na descoberta, o PO apresenta a visão de negócio da história.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf404",
+   "concept_id": "bdd-discovery",
+   "question": "Uma resposta na descoberta pode virar nova história.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ou regra, ou critério de aceite.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf405",
+   "concept_id": "bdd-definition",
+   "question": "Na definição o time decide o que vira regra, critério ou nova história.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf406",
+   "concept_id": "bdd-definition",
+   "question": "O QA só começa a pensar em massa de teste na entrega.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Já na definição.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf407",
+   "concept_id": "bdd-definition",
+   "question": "Histórias grandes podem ser quebradas na definição.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf408",
+   "concept_id": "bdd-formalization",
+   "question": "Na formalização, critérios são escritos de forma que todos entendam.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf409",
+   "concept_id": "bdd-formalization",
+   "question": "Protótipos podem fazer parte da formalização.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf410",
+   "concept_id": "bdd-delivery",
+   "question": "Na entrega, a história é apresentada ao PO na review.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf411",
+   "concept_id": "bdd-delivery",
+   "question": "O monitoramento em produção costuma ser feito pelo time de teste.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Costuma ficar com dev e cliente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf412",
+   "concept_id": "bdd-sprint",
+   "question": "Cada fase do BDD exige uma sprint separada.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A sprint entrega; descoberta e definição costumam vir antes.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf413",
+   "concept_id": "bdd-sprint",
+   "question": "Descoberta e definição podem correr em esteira paralela à sprint.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf414",
+   "concept_id": "bdd-sprint",
+   "question": "Nos projetos citados, a sprint costuma durar duas semanas.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf415",
+   "concept_id": "bdd-sprint",
+   "question": "O BDD e as fases do gerenciamento de testes são exatamente a mesma coisa.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Relacionam-se, mas são assuntos diferentes.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf416",
+   "concept_id": "known-defect-release",
+   "question": "O cliente pode assumir o risco de subir com um bug de baixa criticidade.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro, desde que o bug seja conhecido.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf417",
+   "concept_id": "known-defect-release",
+   "question": "Esconder um bug do cliente é aceitável para não atrasar a entrega.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Nunca.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf418",
+   "concept_id": "living-doc",
+   "question": "Documentação dinâmica é construída ao longo do BDD.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf419",
+   "concept_id": "living-doc",
+   "question": "O cenário escrito no começo não pode ser alterado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Pode ser revisto e revalidado com o time.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf420",
+   "concept_id": "living-doc",
+   "question": "Compartilhamento de conhecimento é um benefício do BDD.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf421",
+   "concept_id": "living-doc",
+   "question": "O BDD desencoraja a comunicação entre dev e QA.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Incentiva.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf422",
+   "concept_id": "gherkin",
+   "question": "Gherkin é uma linguagem para descrever comportamento.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf423",
+   "concept_id": "gherkin",
+   "question": "Escrever em Gherkin é obrigatório no BDD.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. É aconselhado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf424",
+   "concept_id": "gherkin",
+   "question": "Gherkin serve como documentação e como base para automação.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf425",
+   "concept_id": "bdd-vs-cucumber",
+   "question": "Cucumber é uma ferramenta que executa cenários em Gherkin.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf426",
+   "concept_id": "bdd-vs-cucumber",
+   "question": "Quem automatiza com Cucumber está automaticamente aplicando BDD.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Automação não é a metodologia.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf427",
+   "concept_id": "bdd-vs-cucumber",
+   "question": "Não automatizar não significa deixar de fazer BDD.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf428",
+   "concept_id": "bdd-vs-cucumber",
+   "question": "“Manda o BDD” costuma significar, na prática, os cenários.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O termo certo é cenário.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf429",
+   "concept_id": "gherkin-keywords",
+   "question": "“Dado” descreve uma pré-condição.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf430",
+   "concept_id": "gherkin-keywords",
+   "question": "“Quando” descreve o resultado esperado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Quando é a ação; Então é o resultado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf431",
+   "concept_id": "gherkin-keywords",
+   "question": "“Então” valida se o esperado aconteceu.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf432",
+   "concept_id": "gherkin-keywords",
+   "question": "“E” é um conector para completar um passo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf433",
+   "concept_id": "gherkin-keywords",
+   "question": "Um cenário pode ter dois “Então”.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Use E para o segundo resultado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf434",
+   "concept_id": "gherkin-keywords",
+   "question": "Um cenário pode existir sem “Quando”.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Sem ação, falta o essencial.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf435",
+   "concept_id": "gherkin-keywords",
+   "question": "“Mas” é um conector com sentido negativo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Na prática, muitos usam E.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf436",
+   "concept_id": "gherkin-keywords",
+   "question": "O “Então” costuma vir depois de um “Quando”.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf437",
+   "concept_id": "gherkin-structure",
+   "question": "Todas as palavras-chave de um arquivo devem estar no mesmo idioma.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf438",
+   "concept_id": "gherkin-structure",
+   "question": "Gherkin só pode ser escrito em inglês.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Português também, conforme o projeto.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf439",
+   "concept_id": "gherkin-structure",
+   "question": "Uma Funcionalidade pode ter vários Cenários.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf440",
+   "concept_id": "gherkin-negative",
+   "question": "Gherkin também descreve cenários negativos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "techniques",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf441",
+   "concept_id": "gherkin-negative",
+   "question": "“Login com senha inválida” é um cenário válido em Gherkin.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "techniques",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf442",
+   "concept_id": "scenario-detail",
+   "question": "Recomenda-se escrever cenários em primeira pessoa.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Prefira a terceira pessoa.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf443",
+   "concept_id": "scenario-detail",
+   "question": "Um bom cenário permite que alguém de fora o execute.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf444",
+   "concept_id": "scenario-detail",
+   "question": "O cenário deve listar todos os dados de entrada no texto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A massa costuma ficar à parte.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf445",
+   "concept_id": "scenario-approval",
+   "question": "O PO deve aprovar os cenários antes da execução.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A aprovação pode ser por e-mail ou na ferramenta.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf446",
+   "concept_id": "scenario-approval",
+   "question": "Cliente que não participa é um risco para o projeto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf447",
+   "concept_id": "scenarios-per-feature",
+   "question": "Cenários costumam ser agrupados por funcionalidade.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "techniques",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf448",
+   "concept_id": "scenarios-per-feature",
+   "question": "Perfis diferentes de usuário podem exigir cenários diferentes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ex.: corporativo e cliente final.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "techniques",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf449",
+   "concept_id": "coverage-mindset",
+   "question": "Campo opcional nunca precisa ser testado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Se carrega informação importante, merece cenário.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "techniques",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf450",
+   "concept_id": "coverage-mindset",
+   "question": "Existe uma regra fixa de tamanho para cenários.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Depende de quanto precisa ser validado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "techniques",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf451",
+   "concept_id": "ai-scenarios",
+   "question": "Com cenários gerados por IA, o QA ainda precisa revisá-los.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf452",
+   "concept_id": "exploratory-coverage",
+   "question": "Explorar o site antes de escrever cenários ajuda a entender o que cobrir.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "techniques",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf453",
+   "concept_id": "story-vs-feature",
+   "question": "A história macro dá o contexto; o cenário trata a funcionalidade em teste.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf454",
+   "concept_id": "quality-shared",
+   "question": "O QA é o único responsável pela qualidade.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Qualidade é de todos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf455",
+   "concept_id": "quality-shared",
+   "question": "Existe hierarquia entre QA e testador.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O que há são níveis de carreira.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf456",
+   "concept_id": "risk-anytime",
+   "question": "O risco deve ser avaliado só no planejamento.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Em todas as etapas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 2
   }
  ],
  "cards": [
@@ -8163,6 +10483,306 @@
    "term": "Encerramento do defeito · Defect closure",
    "module": "bugs",
    "lesson": "qe-aula-02"
+  },
+  {
+   "id": "a03-f-bug-report",
+   "concept_id": "bug-report",
+   "front": "Cinco campos básicos de um bug",
+   "back": "Título descritivo, passos para reproduzir, ambiente, severidade e prioridade, evidências.",
+   "example": "“Erro 500 ao acessar o extrato” + passos do cenário + print e log.",
+   "term": "Relatório de defeito · Defect report",
+   "module": "bugs",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-bug-us-link",
+   "concept_id": "bug-us-link",
+   "front": "Por que vincular o bug à história?",
+   "back": "Para saber o que ele trava e quantos cenários afeta.",
+   "example": "Bug ligado a 10 cenários vai para o topo da fila.",
+   "term": "Rastreabilidade do defeito · Traceability",
+   "module": "bugs",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-devtools-evidence",
+   "concept_id": "devtools-evidence",
+   "front": "DevTools no teste",
+   "back": "Testar com o F12 aberto para copiar a requisição que falhou.",
+   "example": "Anexar a request com erro e a resposta ao bug.",
+   "term": "Evidência técnica · Dev tools",
+   "module": "bugs",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-bug-vs-improvement",
+   "concept_id": "bug-vs-improvement",
+   "front": "Bug × melhoria",
+   "back": "O que não foi pedido nem especificado tende a ser melhoria e virar nova história.",
+   "example": "Filtro que ninguém pediu → nova história.",
+   "term": "Solicitação de mudança · Change request",
+   "module": "bugs",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-test-mgmt-tools",
+   "concept_id": "test-mgmt-tools",
+   "front": "Ferramentas licenciadas × gratuitas",
+   "back": "Licenciadas: Jira, Azure DevOps, ALM Octane. Com versão gratuita: Trello, ClickUp, Asana.",
+   "example": "Treine Kanban no Trello; o projeto ensina a ferramenta dele.",
+   "term": "Ferramentas de gestão · Test management tools",
+   "module": "management",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-kanban",
+   "concept_id": "kanban",
+   "front": "Quadro Kanban",
+   "back": "Colunas de fluxo (a fazer, em andamento, concluído) com cartões que avançam.",
+   "example": "Um cartão por cenário em teste.",
+   "term": "Kanban board",
+   "module": "agile",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-evidence-standard",
+   "concept_id": "evidence-standard",
+   "front": "Onde vai a evidência?",
+   "back": "Anexada ao cenário e ao bug, no padrão do projeto (documento, vídeo, PDF).",
+   "example": "Documento padrão com a sequência de prints.",
+   "term": "Padrão de evidência · Evidence",
+   "module": "artifacts",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-test-closure",
+   "concept_id": "test-closure",
+   "front": "Encerrar os testes",
+   "back": "Cenários fechados com evidência e nenhum bug esquecido aberto.",
+   "example": "Bug retestado e ok → fechado.",
+   "term": "Conclusão do teste · Test completion",
+   "module": "management",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-traceability",
+   "concept_id": "traceability",
+   "front": "Três motivos da gestão",
+   "back": "Transparência, rastreabilidade e colaboração.",
+   "example": "Todos veem o andamento sem precisar perguntar.",
+   "term": "Gestão no agile testing",
+   "module": "management",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-status-report",
+   "concept_id": "status-report",
+   "front": "Curva S",
+   "back": "Compara planejado e realizado ao longo do período.",
+   "example": "Realizado abaixo do planejado = teste atrasado.",
+   "term": "Relatório de progresso · Progress report",
+   "module": "management",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-dashboard-kpi",
+   "concept_id": "dashboard-kpi",
+   "front": "KPI",
+   "back": "Indicador-chave de desempenho, a métrica que o dashboard destaca.",
+   "example": "Casos passados, falhos e bloqueados por funcionalidade.",
+   "term": "Key Performance Indicator",
+   "module": "management",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-bdd",
+   "concept_id": "bdd",
+   "front": "O que é BDD?",
+   "back": "Metodologia colaborativa: time e PO conversam sobre exemplos de comportamento até um entendimento compartilhado.",
+   "example": "Refinamento em que cada dúvida vira regra ou critério.",
+   "term": "Behavior-Driven Development",
+   "module": "agile",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-bdd-discovery",
+   "concept_id": "bdd-discovery",
+   "front": "Quatro fases do BDD",
+   "back": "Descoberta, definição, formalização e entrega.",
+   "example": "Refinamento → regras → Gherkin → review.",
+   "term": "Processo do BDD",
+   "module": "agile",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-bdd-definition",
+   "concept_id": "bdd-definition",
+   "front": "QA na definição",
+   "back": "Começa cenários macro e levanta massas e ambiente.",
+   "example": "Pedir a massa a outro time antes da sprint.",
+   "term": "Definição · Definition",
+   "module": "agile",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-bdd-formalization",
+   "concept_id": "bdd-formalization",
+   "front": "Formalização",
+   "back": "Critérios e cenários escritos para todos entenderem; Gherkin recomendado; protótipos valem.",
+   "example": "Bater o martelo nas histórias e nos critérios.",
+   "term": "Formalização · Formulation",
+   "module": "agile",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-bdd-delivery",
+   "concept_id": "bdd-delivery",
+   "front": "Entrega",
+   "back": "Review com o PO, produção e monitoramento do uso.",
+   "example": "O PO aprova com as evidências.",
+   "term": "Entrega · Delivery",
+   "module": "agile",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-bdd-sprint",
+   "concept_id": "bdd-sprint",
+   "front": "BDD e sprint",
+   "back": "A sprint cobre desenvolvimento, teste e review; descoberta e definição costumam vir antes ou em paralelo.",
+   "example": "PO e funcional refinam enquanto o time entrega.",
+   "term": "Ciclo ágil",
+   "module": "agile",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-known-defect-release",
+   "concept_id": "known-defect-release",
+   "front": "Subir com bug conhecido",
+   "back": "Só se o cliente assumir o risco, com o bug registrado. Esconder, nunca.",
+   "example": "Bug baixo + promoção com data marcada.",
+   "term": "Risco aceito · Accepted risk",
+   "module": "management",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-living-doc",
+   "concept_id": "living-doc",
+   "front": "Documentação dinâmica",
+   "back": "Construída ao longo do BDD e revista quando surge algo novo.",
+   "example": "Faltou validar uma regra → atualizar o cenário e avisar.",
+   "term": "Living documentation",
+   "module": "agile",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-bdd-vs-cucumber",
+   "concept_id": "bdd-vs-cucumber",
+   "front": "BDD × Gherkin × Cucumber",
+   "back": "Metodologia × linguagem × ferramenta.",
+   "example": "Automatizar com Cucumber não é, por si, fazer BDD.",
+   "term": "BDD, Gherkin, Cucumber",
+   "module": "automation",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-gherkin",
+   "concept_id": "gherkin",
+   "front": "Sou obrigado a usar Gherkin?",
+   "back": "Não. É recomendado; qualquer formato claro para todos serve.",
+   "example": "Protótipos na formalização.",
+   "term": "Gherkin",
+   "module": "agile",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-gherkin-keywords",
+   "concept_id": "gherkin-keywords",
+   "front": "Dado / Quando / Então",
+   "back": "Pré-condição / ação / resultado esperado. E e Mas são conectores.",
+   "example": "Dado que tem conta / Quando entra / Então vê a home.",
+   "term": "Given / When / Then",
+   "module": "agile",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-gherkin-keywords-2",
+   "concept_id": "gherkin-keywords",
+   "front": "Regra das palavras reservadas",
+   "back": "Dado, Quando e Então não se repetem e não podem faltar.",
+   "example": "Dois Então → troque o segundo por E.",
+   "term": "Palavras-chave do Gherkin · Keywords",
+   "module": "agile",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-gherkin-structure",
+   "concept_id": "gherkin-structure",
+   "front": "# language: pt",
+   "back": "Define o idioma das palavras-chave; tudo no mesmo idioma.",
+   "example": "Não misture Given com Então.",
+   "term": "Estrutura do arquivo · Feature file",
+   "module": "agile",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-gherkin-negative",
+   "concept_id": "gherkin-negative",
+   "front": "Gherkin só no caminho feliz?",
+   "back": "Não. Negativos também: senha inválida, campo obrigatório vazio.",
+   "example": "Login com senha inválida.",
+   "term": "Cenário negativo · Negative scenario",
+   "module": "techniques",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-scenario-detail",
+   "concept_id": "scenario-detail",
+   "front": "Nível de detalhe",
+   "back": "Alguém de fora deve conseguir executar; terceira pessoa; massa à parte.",
+   "example": "“Dado que o cliente está logado”, não “Dado que eu…”.",
+   "term": "Cenário de teste · Test scenario",
+   "module": "artifacts",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-scenario-approval",
+   "concept_id": "scenario-approval",
+   "front": "Quem aprova os cenários?",
+   "back": "O PO ou o usuário-chave, antes da execução e depois com evidências.",
+   "example": "Planilha aprovada por e-mail ou aprovador na ferramenta.",
+   "term": "Aprovação · Sign-off",
+   "module": "agile",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-story-vs-feature",
+   "concept_id": "story-vs-feature",
+   "front": "História macro × funcionalidade",
+   "back": "A história dá contexto; o cenário trata a funcionalidade em teste.",
+   "example": "“Comprar roupas online” → cenários de cadastro.",
+   "term": "User story · Feature",
+   "module": "agile",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-coverage-mindset",
+   "concept_id": "coverage-mindset",
+   "front": "Enxuto ou detalhado?",
+   "back": "Sem regra fixa: pergunte quanto precisa ser validado. Na dúvida, valide a mais.",
+   "example": "Anexo opcional, mas essencial para o atendimento.",
+   "term": "Cobertura · Coverage",
+   "module": "techniques",
+   "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a03-f-exploratory-coverage",
+   "concept_id": "exploratory-coverage",
+   "front": "Antes do desafio",
+   "back": "Explore o site para entender o que cobrir, não para caçar bug.",
+   "example": "Montar e esvaziar o carrinho antes de escrever.",
+   "term": "Exploratório · Exploratory testing",
+   "module": "techniques",
+   "lesson": "qe-aula-03"
   }
  ]
 }
