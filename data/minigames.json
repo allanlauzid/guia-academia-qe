@@ -817,6 +817,171 @@
     "O time detalha as histórias com o PO.",
     "Processo de deixar algo mais puro."
    ]
+  },
+  {
+   "id": "f75",
+   "lesson": "qe-aula-04",
+   "palavra": "ENDPOINT",
+   "tema": "API",
+   "dicas": [
+    "Endereço que dá acesso a um recurso da API.",
+    "Junta protocolo, domínio e path.",
+    "Em inglês, “ponto final”."
+   ]
+  },
+  {
+   "id": "f76",
+   "lesson": "qe-aula-04",
+   "palavra": "PAYLOAD",
+   "tema": "API",
+   "dicas": [
+    "Outro nome para o corpo da requisição.",
+    "Quase sempre em JSON.",
+    "Em inglês, a carga útil de um foguete."
+   ]
+  },
+  {
+   "id": "f77",
+   "lesson": "qe-aula-04",
+   "palavra": "CABEÇALHO",
+   "tema": "API",
+   "dicas": [
+    "Parte do request com Content-Type, Accept e Authorization.",
+    "Header, em inglês.",
+    "Fica no topo de uma carta ou documento."
+   ]
+  },
+  {
+   "id": "f78",
+   "lesson": "qe-aula-04",
+   "palavra": "TOKEN",
+   "tema": "API",
+   "dicas": [
+    "Credencial emitida depois de autenticar.",
+    "Tem validade e vai no header Authorization.",
+    "Também é ficha de fliperama."
+   ]
+  },
+  {
+   "id": "f79",
+   "lesson": "qe-aula-04",
+   "palavra": "SWAGGER",
+   "tema": "API",
+   "dicas": [
+    "Documentação de uma API.",
+    "Descreve endpoints, body e códigos de resposta.",
+    "Tema da Aula 05."
+   ]
+  },
+  {
+   "id": "f80",
+   "lesson": "qe-aula-04",
+   "palavra": "SÍNCRONA",
+   "tema": "API",
+   "dicas": [
+    "API que bloqueia quem chama até a resposta.",
+    "Exemplo: ver saldo no banco.",
+    "Natação ___, com movimentos ao mesmo tempo."
+   ]
+  },
+  {
+   "id": "f81",
+   "lesson": "qe-aula-04",
+   "palavra": "ASSÍNCRONA",
+   "tema": "API",
+   "dicas": [
+    "API que não bloqueia e avisa depois.",
+    "Exemplo: relatório em processamento.",
+    "O contrário da anterior."
+   ]
+  },
+  {
+   "id": "f82",
+   "lesson": "qe-aula-04",
+   "palavra": "PARCEIROS",
+   "tema": "API",
+   "dicas": [
+    "Tipo de API liberada por acordo entre empresas.",
+    "Exige acordo de uso e de segurança.",
+    "Quem faz negócio junto."
+   ]
+  },
+  {
+   "id": "f83",
+   "lesson": "qe-aula-04",
+   "palavra": "COMPOSTA",
+   "tema": "API",
+   "dicas": [
+    "Tipo de API que combina várias outras.",
+    "Entrega uma funcionalidade agregada.",
+    "Palavra ___: guarda-chuva, por exemplo."
+   ]
+  },
+  {
+   "id": "f84",
+   "lesson": "qe-aula-04",
+   "palavra": "REQUISIÇÃO",
+   "tema": "API",
+   "dicas": [
+    "Caixa com método, URI, cabeçalho e corpo.",
+    "Request, em português.",
+    "Pedido formal de algo."
+   ]
+  },
+  {
+   "id": "f85",
+   "lesson": "qe-aula-04",
+   "palavra": "RESPOSTA",
+   "tema": "API",
+   "dicas": [
+    "O que a API devolve, com status, cabeçalho e corpo.",
+    "Response, em português.",
+    "O que vem depois da pergunta."
+   ]
+  },
+  {
+   "id": "f86",
+   "lesson": "qe-aula-04",
+   "palavra": "IDENTIFICADOR",
+   "tema": "API",
+   "dicas": [
+    "Última parte do path, como o 123.",
+    "Aponta um registro do recurso.",
+    "ID, abreviado."
+   ]
+  },
+  {
+   "id": "f87",
+   "lesson": "qe-aula-04",
+   "palavra": "AUTENTICAÇÃO",
+   "tema": "API",
+   "dicas": [
+    "Basic, token ou API key.",
+    "Prova para a API quem está chamando.",
+    "Reconhecer firma é um tipo dela."
+   ]
+  },
+  {
+   "id": "f88",
+   "lesson": "qe-aula-04",
+   "palavra": "PROTOCOLO",
+   "tema": "API",
+   "dicas": [
+    "SOAP é um; REST não é.",
+    "HTTP é o mais usado na web.",
+    "Número que você recebe ao abrir um chamado."
+   ]
+  },
+  {
+   "id": "f89",
+   "lesson": "qe-aula-04",
+   "palavra": "STATUS CODE",
+   "tema": "API",
+   "dicas": [
+    "Número que resume o resultado do request.",
+    "200, 201, 400, 404, 500…",
+    "Código de situação, em inglês."
+   ]
   }
  ]
 }

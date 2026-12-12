@@ -21,15 +21,22 @@
       "date": "2026-12-10",
       "path": "data/aula-03.json",
       "visibility": "approved"
+    },
+    {
+      "id": "qe-aula-04",
+      "title": "APIs: conceitos, REST × SOAP e componentes",
+      "date": "2026-12-11",
+      "path": "data/aula-04.json",
+      "visibility": "approved"
     }
   ],
   "contributions": [],
   "links": [],
   "upcoming": [
     {
-      "n": 4,
-      "date": "2026-12-11",
-      "title": "Testes de API"
+      "n": 5,
+      "date": "2026-12-14",
+      "title": "Testes de API: documentação, prática e desafio"
     }
   ]
 }

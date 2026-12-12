@@ -1,0 +1,2758 @@
+{
+ "schema_version": "2.0",
+ "lesson_id": "qe-aula-04",
+ "number": 4,
+ "title": "APIs: conceitos, REST × SOAP e componentes",
+ "date": "2026-12-11",
+ "visibility": "approved",
+ "duration_label": "≈ 2 h 50 min de aula",
+ "overview": "Quarta aula da Academia e primeira do módulo de testes de API: o que é uma API, síncronas e assíncronas, por que importam, tipos (públicas, privadas, de parceiros e compostas), REST × SOAP, as partes do endpoint, métodos HTTP, request e response, códigos de status e tipos de autenticação, com dois quizzes de revisão e a preparação para a prática com o Bruno.",
+ "objectives": [
+  "Explicar com um exemplo o que é uma API e o que é preciso saber para consumi-la.",
+  "Diferenciar API síncrona de assíncrona e indicar o que testar a mais na assíncrona.",
+  "Classificar uma API descrita como pública, privada, de parceiros ou composta.",
+  "Comparar REST e SOAP quanto à natureza (arquitetura × protocolo), formatos e uso atual.",
+  "Separar um endpoint em protocolo, domínio, organização, recurso e identificador.",
+  "Escolher o método HTTP e o status de sucesso esperados para uma ação descrita.",
+  "Montar um request com método, URI, headers e body em JSON.",
+  "Indicar o código de status esperado para cenários de sucesso, erro de quem chama e erro do servidor.",
+  "Ordenar Basic, token e API key por segurança, justificando.",
+  "Listar o que validar num teste de API além do status code."
+ ],
+ "prerequisites": [
+  "Aula 03: relatório de bug com evidências e vínculo à história; BDD e Gherkin.",
+  "Noção de cliente e servidor e de formato de dados (texto estruturado)."
+ ],
+ "sections": [
+  {
+   "id": "s01",
+   "title": "Abertura e mapa do módulo de API",
+   "minutes": 3,
+   "summary": "Primeiro de dois encontros sobre APIs. Hoje: conceitos, tipos, REST × SOAP e os componentes (endpoint, métodos, request, response, status e autenticação). Na próxima aula: documentação, testes na prática e o desafio.",
+   "concepts": [],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A quarta aula abriu o módulo de **testes de API**, dividido em dois encontros: esta sexta e a segunda-feira seguinte. O roteiro do slide tinha cinco partes: conceitos básicos, componentes de uma API, documentação, API testing e atividade prática. Nesta aula foram as duas primeiras, com dois quizzes; documentação, testes e prática ficaram para a Aula 05, junto com um desafio."
+    },
+    {
+     "type": "list",
+     "origin": "complemento",
+     "title": "Mapa da aula",
+     "items": [
+      "O que é uma API, com a analogia do garçom.",
+      "APIs síncronas e assíncronas.",
+      "Por que as APIs são importantes e onde ficam na arquitetura.",
+      "Exemplos de uso e tipos: públicas, privadas, de parceiros e compostas.",
+      "REST × SOAP: estilo de arquitetura × protocolo, JSON × XML, legados.",
+      "Quiz 1 (Kahoot).",
+      "Endpoint e suas partes; métodos HTTP.",
+      "Request (método, URI, header, body) e response.",
+      "Códigos de status HTTP e tipos de autenticação.",
+      "Quiz 2 (Kahoot) e o que o QA valida num teste de API.",
+      "Preparação para a Aula 05: Bruno instalado e cadastro no GoRest."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Como ler esta aula",
+     "text": "Foi uma aula conceitual, sem prática no computador, com muitas perguntas da turma. As respostas estão nas seções e na aba **Perguntas**, com nossas palavras e sem nomes. Onde a fala ou o slide simplificou demais, o caderno acrescenta um bloco **Complemento**. Os instrutores também lembraram: o desafio de BDD da Aula 03 vence no domingo e eles não costumam estender prazos."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "O que é uma API",
+   "minutes": 12,
+   "summary": "Forma de comunicação entre sistemas e serviços. Quem consome não precisa saber como a API foi feita: basta conhecer o que enviar, o que recebe e como se autentica.",
+   "concepts": [
+    "api",
+    "api-contract",
+    "api-as-function"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Antes do slide, três pessoas da turma explicaram com as próprias palavras. A imagem mais lembrada foi a do **garçom**: o cliente faz o pedido, a cozinha (os dados) prepara, e o garçom (a API) leva e traz, para que o cliente nunca entre na cozinha. Outra definição da turma: um conjunto de regras, métodos e definições para dois softwares trocarem dados, muitas vezes front-end e back-end."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Os conceitos do slide",
+     "items": [
+      {
+       "t": "API",
+       "d": "Interface de Programação de Aplicações (Application Programming Interface): forma de comunicação entre sistemas, um conjunto de rotinas e padrões para integrar sistemas e serviços."
+      },
+      {
+       "t": "Integração sem conhecer a implementação",
+       "d": "Um sistema fornece informações e serviços; o outro os usa sem saber como foram programados."
+      },
+      {
+       "t": "O que é preciso saber para consumir",
+       "d": "O que mandar no request, o que vem no response, se há autenticação e se há certificado de segurança a anexar."
+      },
+      {
+       "t": "API chama API",
+       "d": "Num sistema complexo (mapas, pagamentos), várias APIs se comunicam; uma API pode consumir outra."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "API como função",
+     "text": "Uma comparação que o instrutor aceitou: a API é como uma **função**. Recebe parâmetros (no corpo, no cabeçalho, no próprio endpoint e, às vezes, valores de segurança como certificado), processa e devolve um resultado. Diferente de algumas funções, ela **sempre tem response**, mesmo que vazio. Um response vazio com sucesso quando deveria vir dado é motivo de conversa com o dev."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Contrato",
+     "text": "Toda API tem um contrato por trás: o que entra, o que sai e qual código de status volta em cada situação. Esse contrato fica na documentação (o **Swagger**, assunto da Aula 05). Muitas dúvidas desta aula se resolvem olhando o contrato."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "O CTFL não usa a palavra API, mas fala das interfaces que ela representa: o teste de integração de componentes foca nas interfaces e interações entre componentes, e o teste de integração de sistemas, nas interfaces com outros sistemas e serviços externos (2.2.1; p. 28–29 da v4.0.1). Ler a documentação antes de existir código é teste estático: especificações estão entre os produtos de trabalho que podem ser revisados (3.1.1; p. 33)."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "APIs síncronas e assíncronas",
+   "minutes": 10,
+   "summary": "A síncrona bloqueia quem chama até a resposta; a assíncrona aceita o pedido, processa em segundo plano e avisa depois.",
+   "concepts": [
+    "sync-api",
+    "async-api"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Diferenças (slide)",
+     "head": [
+      "Aspecto",
+      "APIs síncronas",
+      "APIs assíncronas"
+     ],
+     "rows": [
+      [
+       "Espera de resposta",
+       "Bloqueia o processo (não dá para fazer outras tarefas)",
+       "Não bloqueia o processo (dá para fazer outras tarefas)"
+      ],
+      [
+       "Uso típico",
+       "Operações rápidas e simples",
+       "Processos demorados ou de segundo plano"
+      ],
+      [
+       "Exemplos de tecnologia",
+       "REST, SOAP, gRPC",
+       "Webhooks, streaming, mensageria (RabbitMQ, Kafka)"
+      ],
+      [
+       "Complexidade",
+       "Mais simples",
+       "Mais complexa"
+      ],
+      [
+       "Mais usada em",
+       "Sistemas em geral",
+       "Operações longas ou em segundo plano"
+      ],
+      [
+       "Exemplo",
+       "Ver saldo no banco: a tela espera o saldo voltar",
+       "Relatório: o sistema aceita o pedido, mostra “em processamento” e notifica quando fica pronto"
+      ]
+     ]
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Os dois exemplos da aula",
+     "left": {
+      "label": "Síncrona: ver saldo",
+      "items": [
+       "Você clica em ver saldo",
+       "O sistema envia a requisição e espera",
+       "Enquanto o saldo não volta, a operação fica travada",
+       "Resposta rápida e direta"
+      ]
+     },
+     "right": {
+      "label": "Assíncrona: gerar relatório",
+      "items": [
+       "Você pede o relatório",
+       "O sistema responde que está em processamento",
+       "Você segue usando o sistema",
+       "Minutos depois chega a notificação e o relatório aparece"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Um ajuste no slide",
+     "text": "Um dos slides descreve as assíncronas como APIs que “trabalham em cadeia, chamando outras APIs para uma mesma execução”. Encadear chamadas pode acontecer nos dois tipos; o que define a assíncrona é **não esperar a resposta** para seguir, como está na tabela. Para quem testa, a consequência prática é testar também o “depois”: a notificação chegou? em quanto tempo? e se não chegar?"
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Velocidade",
+     "text": "Na dúvida sobre uma API de mensagens de um aplicativo de conversa, a resposta foi: em velocidade de resposta, a **síncrona** é a mais rápida; a assíncrona tem esperas que dependem de outras partes. Como cada API é implementada de um jeito, a classificação de uma API específica depende da documentação dela."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Por que as APIs são importantes",
+   "minutes": 15,
+   "summary": "Integram sistemas, reaproveitam funcionalidades, reduzem a complexidade de desenvolver e formam ecossistemas. E não são, sozinhas, garantia de performance.",
+   "concepts": [
+    "api-integration",
+    "api-reuse",
+    "api-ecosystem",
+    "api-not-performance"
+   ],
+   "blocks": [
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "As quatro razões do slide",
+     "items": [
+      {
+       "t": "Facilitam a integração entre sistemas",
+       "d": "Dificilmente um sistema navegável (de compra, de estoque) não consome uma API externa ou não tem APIs internas. Só uma página web muito simples fica de fora."
+      },
+      {
+       "t": "Permitem reutilizar funcionalidades",
+       "d": "A mesma API de uma loja pode servir ao ponto de venda, ao estoque e à expedição, por exemplo para dar baixa em notas fiscais."
+      },
+      {
+       "t": "Reduzem a complexidade do desenvolvimento",
+       "d": "Quem cria um app de corridas não desenvolve a própria geolocalização: contrata uma API de parceiro e paga pelo consumo. Economiza meses e uma equipe inteira."
+      },
+      {
+       "t": "Habilitam ecossistemas de aplicações",
+       "d": "Um banco tem dezenas ou centenas de sistemas (web, mobile, mainframe) conversando entre si. Reescrever tudo num só custaria demais, e por isso ainda há vagas para manter sistemas antigos."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Ecossistema, em termos simples",
+     "text": "Pedido da turma: explicar de novo. Um grupo de tecnologia com várias redes sociais permite publicar um story numa e compartilhar nas outras: as aplicações do grupo conversam por APIs, formando um ecossistema. Ele também pode envolver serviços externos: muitas aplicações consultam a API de CEP dos Correios para preencher rua, bairro e cidade."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Por que não uma API só?",
+     "text": "Pergunta da turma: dividir em várias APIs é questão de segurança? A resposta destacou **custo**: uma API gigante que faz tudo é cara de construir; em módulos menores, entrega-se mais rápido, escala-se melhor e a manutenção não para o sistema inteiro. Se a API que faz tudo cai, cai tudo."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "API não é sinônimo de performance",
+     "text": "Outra dúvida da turma, levantada por um comentário no chat: usar API não garante ganho de desempenho. A API organiza e modulariza; o desempenho vem de boas práticas de implementação, paralelismo, escolha da linguagem e infraestrutura (largura de banda, processamento em nuvem)."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Integrar com serviços externos é o objeto do teste de integração de sistemas (2.2.1; p. 28–29 da v4.0.1). Desempenho é uma característica não funcional e precisa de teste próprio: o CTFL lista eficiência de desempenho entre as características avaliadas por testes não funcionais (2.2.2; p. 29–30)."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Exemplos e tipos de APIs",
+   "minutes": 12,
+   "summary": "APIs aparecem em redes sociais, pagamentos, mapas e clima. Quanto ao acesso, podem ser públicas, privadas, de parceiros ou compostas.",
+   "concepts": [
+    "public-api",
+    "private-api",
+    "partner-api",
+    "composite-api"
+   ],
+   "blocks": [
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Exemplos de uso citados no slide",
+     "items": [
+      "Redes sociais (login e compartilhamento).",
+      "Serviços de pagamento, usados por lojas que não processam o pagamento sozinhas.",
+      "Mapas e geolocalização.",
+      "Serviços de dados, como previsão do tempo."
+     ]
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Tipos de APIs (slide)",
+     "head": [
+      "Tipo",
+      "Quem acessa",
+      "Características"
+     ],
+     "rows": [
+      [
+       "Pública",
+       "Qualquer desenvolvedor",
+       "Incentiva a inovação; muitas vezes gratuita e limitada. Ex.: mapas, consulta de CEP"
+      ],
+      [
+       "Privada",
+       "Só a própria organização",
+       "Integra sistemas internos e aumenta a eficiência; não é exposta ao público"
+      ],
+      [
+       "De parceiros",
+       "Parceiros estratégicos",
+       "Exige acordos de uso e de segurança; acesso controlado"
+      ],
+      [
+       "Composta",
+       "Quem consome a funcionalidade agregada",
+       "Combina várias APIs numa funcionalidade mais simples; útil em aplicações complexas"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Exemplo de API de parceiros",
+     "text": "O instrutor contou de um projeto da área financeira que consumia a API de uma empresa especializada em cartões (emissão, entrega, uso). O cliente não precisa entender de cartões: integra com a API, paga pelo serviço, e problemas no lote de cartões são responsabilidade do parceiro. Se o pagamento atrasar, o parceiro pode cortar o acesso."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "Privada × de parceiros",
+     "text": "No quiz, cinco pessoas marcaram “privada” para uma API que funciona por **acordo entre empresas**, com acesso controlado. Essa é a **de parceiros**. A privada é sua e fica só dentro da sua organização; se você a libera para outra empresa por contrato, ela passa a se comportar como API de parceiros."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Composta na prática",
+     "text": "Dificilmente uma API grande faz tudo sozinha: ela consome outra, que consome outra. Ao investigar um erro numa API composta, vale descobrir qual peça falhou antes de abrir o bug."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Onde a API fica na arquitetura",
+   "minutes": 3,
+   "summary": "Entre os sistemas de back-end e quem consome (apps, IoT, celulares) há a camada de gestão de APIs. Os dados vão e voltam.",
+   "concepts": [
+    "api-management"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "O slide “Acessando as APIs” mostra, da esquerda para a direita: os sistemas de back-end com as APIs implementadas, um sistema de **gestão de APIs** (API management) e, do outro lado, quem consome: aplicações, dispositivos IoT e celulares. Uma aplicação desktop também poderia estar ali."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "O que faltava no desenho",
+     "text": "O próprio instrutor apontou: deveria haver setas de volta (a API processa e devolve a informação) e a ligação com o banco de dados, que a API consulta para responder."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "REST × SOAP",
+   "minutes": 25,
+   "summary": "REST é estilo de arquitetura, simples e dominante, com JSON e métodos HTTP. SOAP é protocolo, rígido, só XML, e resiste em legados porque migrar custa caro.",
+   "concepts": [
+    "rest",
+    "soap",
+    "json-xml",
+    "legacy-migration",
+    "tool-constraint"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A turma falou primeiro. Quem já desenvolveu citou o **RESTful** sobre HTTP com GET, POST, PUT, PATCH e DELETE (por exemplo, um GET de saldo com o identificador do usuário), o CRUD da faculdade e uma API pública de Pokémon. O SOAP era desconhecido para quase todos, mas apareceu nas falas sobre ERPs e arquivos XML de nota fiscal."
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "REST × SOAP (slide)",
+     "left": {
+      "label": "SOAP",
+      "items": [
+       "Protocolo de comunicação",
+       "Mais complexo, com especificação bem definida",
+       "HTTP como meio de transporte",
+       "Poucas URIs",
+       "Muitos métodos customizados",
+       "Só XML",
+       "Invoca serviços pelo método RPC (chamada de procedimento remoto)",
+       "Desempenho menor que o REST"
+      ]
+     },
+     "right": {
+      "label": "REST",
+      "items": [
+       "Estilo de arquitetura de software",
+       "Abordagem mais simples e menos burocrática",
+       "Fortemente relacionado ao HTTP",
+       "Muitos recursos (URIs) como identificadores",
+       "Métodos uniformes",
+       "Suporta JSON, XML, YAML etc.",
+       "Pode ter cache",
+       "Integra fácil com JavaScript e outras linguagens",
+       "Amplamente usado"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "JSON × XML",
+     "text": "Bata o olho nos dois: o JSON é organizado em chaves e colchetes com pares chave-valor e se lê de imediato; no XML você procura a tag de abertura e a de fechamento. Também por isso o REST é mais amigável no dia a dia."
+    },
+    {
+     "type": "code",
+     "lang": "json",
+     "origin": "complemento",
+     "title": "Um produto em JSON",
+     "code": "{\n  \"produto\": {\n    \"id\": 123,\n    \"nome\": \"Caneca\",\n    \"preco\": 39.9\n  }\n}"
+    },
+    {
+     "type": "code",
+     "lang": "xml",
+     "origin": "complemento",
+     "title": "O mesmo produto em XML",
+     "code": "<produto>\n  <id>123</id>\n  <nome>Caneca</nome>\n  <preco>39.9</preco>\n</produto>"
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Onde o SOAP ainda aparece",
+     "items": [
+      {
+       "t": "Declarações ao fisco",
+       "d": "Envio de arquivos XML grandes e detalhados."
+      },
+      {
+       "t": "ERPs e sistemas financeiros",
+       "d": "Sistemas de gestão de empresas, hospitais e varejo, muitos antigos e estáveis."
+      },
+      {
+       "t": "Bancos, mainframe e órgãos públicos",
+       "d": "Sistemas desenvolvidos há décadas, em COBOL, quando REST nem existia."
+      },
+      {
+       "t": "Reforma tributária",
+       "d": "Comentário da turma: vai exigir mudanças em muitos desses sistemas, e quem souber mexer com eles será procurado."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Por que não migrar logo?",
+     "text": "Se o sistema funciona e é estável, trocar SOAP por REST só porque é mais moderno custa muito: mão de obra especializada é rara e cara, e o risco é alto. Atualiza-se quando o sistema começa a limitar o negócio (volume de dados crescendo, gargalos). O mesmo vale para ferramentas de automação: trocar a cada novidade é caro."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "No projeto, a ferramenta manda",
+     "text": "O instrutor contou que no projeto atual há serviços SOAP, mas o time **não os testa**: nenhuma ferramenta homologada pelo cliente dá suporte. Antes, com uma ferramenta específica de SOAP, dava para fazer requisições, mas não uma automação bem estruturada. Também por política de segurança a Academia usa o **Bruno**: Postman e Insomnia sincronizam collections com uma conta de e-mail, o que pode vazar dados do cliente."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Outras dúvidas da turma",
+     "items": [
+      "SOAP também é stateless? Sim, os dois são; as diferenças estão nos métodos e na rigidez.",
+      "SOAP é um sistema legado? Não é sistema: é um protocolo, como o FTP. O REST é estilo de arquitetura e vem em bibliotecas da linguagem.",
+      "Dá para ter REST sem HTTP? O instrutor não teve resposta conclusiva; na prática o REST continua sobre HTTP, e alternativas como GraphQL não tiraram seu lugar.",
+      "Como um legado SOAP conversa com um sistema REST novo? Com módulos ou bibliotecas de tradução criados para isso, o que costuma sair mais barato que reescrever tudo.",
+      "Automação de telas de mainframe? Era feita por posição na tela (linha e coluna), sem botões nem mouse."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Migrar de tecnologia é uma mudança como outra qualquer: pede teste de confirmação e de regressão (2.2.3; p. 30 da v4.0.1). Ferramentas de apoio ao teste são tratadas no capítulo 6 por categoria, sem citar produtos (6.1; p. 59)."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Revisão ativa: quiz 1",
+   "minutes": 12,
+   "summary": "O primeiro Kahoot cobriu definição de API, REST × SOAP, tipos de API e síncronas × assíncronas. A pegadinha mais comum foi privada × de parceiros.",
+   "concepts": [
+    "api",
+    "rest",
+    "partner-api",
+    "sync-api"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Perguntas e respostas do quiz",
+     "head": [
+      "Pergunta ou afirmação",
+      "Resposta",
+      "Por quê"
+     ],
+     "rows": [
+      [
+       "Qual a função de uma API?",
+       "Ser a ponte de comunicação entre sistemas, serviços ou base de dados",
+       "Não descreve o front-end, não é interface para escrever regras funcionais e não gera ordens"
+      ],
+      [
+       "Assinale a correta sobre REST e SOAP",
+       "SOAP só aceita XML; REST aceita vários formatos",
+       "Não são os dois protocolos (REST é arquitetura) e o desempenho não é igual"
+      ],
+      [
+       "API que funciona por acordo entre empresas, com acesso controlado",
+       "De parceiros",
+       "A privada não é disponibilizada a ninguém de fora"
+      ],
+      [
+       "API é uma rotina de ações realizadas pelos softwares integrados",
+       "Verdadeiro (no gabarito)",
+       "As ações são processar, limpar e entregar dados a quem consome. A turma sugeriu “serviços” no lugar de “ações”"
+      ],
+      [
+       "Assinale a correta sobre APIs síncronas",
+       "Mais simples, bloqueiam o processo e são de operação rápida",
+       "Não bloquear e operar em segundo plano é da assíncrona"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Leia cada palavra",
+     "text": "O instrutor avisou que algumas perguntas pedem a alternativa **incorreta** ou vêm na negativa. A pressa leva a marcar o padrão a que estamos acostumados. É a mesma atenção que o QA precisa ao testar: nem todo teste é caminho feliz."
+    },
+    {
+     "type": "practice-link",
+     "origin": "complemento",
+     "text": "Refaça essas perguntas, justificando cada resposta, na aba **Praticar** (modo Revisão da aula) ou no KaRoop, em **Minigames**."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Endpoint e métodos HTTP",
+   "minutes": 20,
+   "summary": "O endpoint junta protocolo, domínio e path (versão, recurso e identificador). Os métodos dizem o que fazer com o recurso: consultar, criar, atualizar ou apagar.",
+   "concepts": [
+    "endpoint",
+    "resource-id",
+    "uuid",
+    "api-versioning",
+    "environments",
+    "http-methods",
+    "put-vs-patch"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Endpoint é o endereço que dá acesso a um recurso da API. O exemplo do slide foi **https://api.exemplo.com/api/v2/produtos/123**, explicado duas vezes a pedido da turma."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "As partes do endpoint (slide)",
+     "head": [
+      "Parte",
+      "No exemplo",
+      "O que indica"
+     ],
+     "rows": [
+      [
+       "Protocolo",
+       "https",
+       "O protocolo de comunicação (HTTP, hoje quase sempre HTTPS)"
+      ],
+      [
+       "Domínio ou host",
+       "api.exemplo.com",
+       "Onde a API está hospedada"
+      ],
+      [
+       "Path: organização",
+       "api/v2",
+       "A versão da API e como está organizada no servidor"
+      ],
+      [
+       "Path: recurso",
+       "produtos",
+       "O recurso acessado ou manipulado"
+      ],
+      [
+       "Path: identificador",
+       "123",
+       "Um registro específico dentro do recurso"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "complemento",
+     "title": "URI e URL",
+     "text": "Anotação de colega usada na aula: a **URI** identifica um recurso; a **URL** é a URI que também diz onde encontrá-lo. Toda URL é uma URI, mas nem toda URI é uma URL. O path lembra o caminho de pastas no explorador de arquivos, e o recurso pode ter subdivisões."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Dúvidas sobre o endpoint",
+     "items": [
+      "O identificador é sempre número? Normalmente sim, porque aponta o registro no banco. Letras são raras.",
+      "Como não expor a estrutura interna? Às vezes o identificador vai no body, e não no path. Projetos grandes usam **UUID**, um identificador longo e alfanumérico gerado por biblioteca.",
+      "O que cuidar quando a versão muda (v1 para v2)? O que mudou no payload e no response deve estar no card da ferramenta de gestão. Sem isso, o request antigo tende a falhar com erro, e uma API bem feita diz o que faltou.",
+      "Versão no path aparece mais em desenvolvimento e teste; em homologação e produção é menos comum."
+     ]
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Ambientes, de passagem",
+     "items": [
+      {
+       "t": "Desenvolvimento",
+       "d": "Onde se programa; instável, muita gente mexendo."
+      },
+      {
+       "t": "Teste",
+       "d": "Também instável; onde o QA testa primeiro."
+      },
+      {
+       "t": "Homologação",
+       "d": "Deve ser o mais próximo possível da produção."
+      },
+      {
+       "t": "Produção",
+       "d": "Onde o usuário usa de verdade, em tempo real."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Métodos HTTP (slide)",
+     "head": [
+      "Método",
+      "Uso",
+      "Exemplo"
+     ],
+     "rows": [
+      [
+       "GET",
+       "Consultar dados; o mais comum",
+       "Buscar o produto 123"
+      ],
+      [
+       "POST",
+       "Criar um dado novo",
+       "Cadastrar um usuário"
+      ],
+      [
+       "PUT",
+       "Atualizar dados existentes; conforme a API, cria se não encontrar",
+       "Atualizar o cadastro completo"
+      ],
+      [
+       "PATCH",
+       "Atualizar parte do registro",
+       "Corrigir só a data de nascimento"
+      ],
+      [
+       "DELETE",
+       "Apagar registros",
+       "Excluir o produto 123"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Boa prática e vida real",
+     "text": "Existem outros métodos, mas esses são os mais usados e formam o CRUD. O ideal é a API ter PUT e PATCH, porque o comportamento é diferente. Na prática, o instrutor disse que já viu POST fazendo consulta, mas nunca GET criando registro. Por isso o QA confere na documentação em vez de supor."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Request e response",
+   "minutes": 15,
+   "summary": "O request leva método, URI, header e body. O response traz header e body com o resultado, e em erro informa código interno, mensagem e detalhe.",
+   "concepts": [
+    "request",
+    "payload",
+    "headers",
+    "response",
+    "error-response"
+   ],
+   "blocks": [
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "A caixa da requisição",
+     "text": "Para a aplicação falar com o servidor, a API trabalha com requisições. O slide pede para guardar a imagem: o request é uma caixa com **método**, **URI**, **cabeçalho (header)** e **corpo (body ou payload)**. O servidor recebe esse pacote e devolve uma resposta."
+    },
+    {
+     "type": "code",
+     "lang": "json",
+     "origin": "complemento",
+     "title": "Exemplo de corpo de requisição (chave-valor)",
+     "code": "{\n  \"nome\": \"Cliente de teste\",\n  \"endereco\": {\n    \"rua\": \"Rua Exemplo\",\n    \"cidade\": \"Recife\"\n  }\n}"
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "No exemplo, **endereco** é uma chave cujo valor é outro objeto, com as chaves **rua** e **cidade**. Corpo, body e payload são a mesma coisa; cabeçalho e header também."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Headers mais comuns (slide)",
+     "items": [
+      {
+       "t": "Content-Type",
+       "d": "Tipo de mídia do que vai no corpo. Corpo em JSON: application/json."
+      },
+      {
+       "t": "Accept",
+       "d": "Tipo de conteúdo que se quer receber de volta. Para receber JSON: application/json."
+      },
+      {
+       "t": "Authorization",
+       "d": "Credencial de acesso à API, como um token com validade definida (15 minutos, 1 hora, 3 horas). Dependendo da API, há outros headers."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "complemento",
+     "title": "Credencial não vai para evidência",
+     "text": "O slide mostrava uma credencial de exemplo codificada em base64. Base64 é **codificação**, não criptografia: qualquer pessoa decodifica. Nunca coloque credenciais reais em print, relatório ou caderno."
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Request × response",
+     "left": {
+      "label": "Request (caixa da ida)",
+      "items": [
+       "Método",
+       "URI",
+       "Cabeçalho",
+       "Corpo"
+      ]
+     },
+     "right": {
+      "label": "Response (caixa da volta)",
+      "items": [
+       "Cabeçalho",
+       "Corpo",
+       "Sem método e sem URI",
+       "Traz o código de status HTTP"
+      ]
+     }
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "O que o slide espera no response",
+     "items": [
+      {
+       "t": "apiVersion",
+       "d": "Versão da API que respondeu."
+      },
+      {
+       "t": "transactionId",
+       "d": "Identificador da transação, útil para rastrear o pedido nos logs."
+      },
+      {
+       "t": "HTTP code",
+       "d": "O código de status (próxima seção)."
+      },
+      {
+       "t": "Body",
+       "d": "Detalhado de acordo com o Swagger, a documentação da API."
+      }
+     ]
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Em caso de erro",
+     "items": [
+      {
+       "t": "errorCode",
+       "d": "Código interno do erro, definido pelo projeto; não é o status HTTP."
+      },
+      {
+       "t": "message",
+       "d": "Mensagem curta."
+      },
+      {
+       "t": "detailedMessage",
+       "d": "Detalhe do que deu errado: campo faltando, tipo errado (número no lugar de texto) etc."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Normalmente",
+     "text": "O instrutor repetiu “normalmente” de propósito: APIs bem projetadas seguem esse padrão, outras não. O QA aprende a organizar a casa e a sugerir melhorias ao dev, mesmo quando ouve “aqui sempre foi assim”."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "O response de erro e o request enviado são evidências do defeito; o CTFL lista evidências (logs, prints) e resultado esperado e obtido entre o que o relatório de defeito costuma conter (5.5; p. 56–57 da v4.0.1). Testar cada campo do payload com valores válidos e inválidos é partição de equivalência (4.2.1; p. 39)."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Códigos de status e autenticação",
+   "minutes": 18,
+   "summary": "200 e 201 são sucesso; 400, 401, 403, 404 e 429, problemas de quem pediu; 500, erro do servidor. Na autenticação, token é a opção mais segura.",
+   "concepts": [
+    "status-codes",
+    "bad-request",
+    "auth-401-403",
+    "rate-limit",
+    "server-error",
+    "basic-auth",
+    "token-auth",
+    "api-key"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "HTTP status code (slide)",
+     "head": [
+      "Código",
+      "Nome",
+      "Quando aparece"
+     ],
+     "rows": [
+      [
+       "200",
+       "OK",
+       "Sucesso; comum em consultas (GET)"
+      ],
+      [
+       "201",
+       "Created",
+       "Sucesso na criação; comum em POST"
+      ],
+      [
+       "400",
+       "Bad Request",
+       "Estrutura da requisição inválida: campo inesperado, chave faltando"
+      ],
+      [
+       "401",
+       "Unauthorized",
+       "Credencial inválida, ausente ou expirada (token vencido)"
+      ],
+      [
+       "403",
+       "Forbidden",
+       "Credencial válida, mas sem permissão para aquele recurso"
+      ],
+      [
+       "404",
+       "Not Found",
+       "O servidor não encontrou o recurso pedido (o produto 123 não existe)"
+      ],
+      [
+       "429",
+       "Too Many Requests",
+       "O cliente passou do limite de requisições"
+      ],
+      [
+       "500",
+       "Internal Server Error",
+       "O pedido estava certo, mas o servidor falhou ao processar"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "O 400 explicado de novo",
+     "text": "Pedido da turma. Se a API espera no endereço uma **rua** e uma **cidade** e você manda **estado** no lugar de cidade, a estrutura não é a esperada: volta **400**. Uma chave a menos também dá 400. Não confunda com o 404, que é recurso inexistente; projetos desorganizados trocam um pelo outro."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "401 × 403 na prática",
+     "text": "No projeto do instrutor, o 403 aparecia com token válido quando a VPN estava desconectada ou o certificado não ia junto. A regra geral: **401** é “não sei quem você é” (credencial ruim ou vencida); **403** é “sei quem você é, mas você não pode acessar isto”."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Se o código é automático, como pode vir errado?",
+     "text": "Dúvida da turma. Quem define qual código volta em cada caso é a implementação, seguindo a documentação (o Swagger descreve os cenários de sucesso e de falha). Quando o dev não segue, o código vem trocado, e pegar isso cedo evita um retrabalho caro depois, que costuma sobrar para o QA explicar."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "429 e teste de carga",
+     "text": "Muitas APIs se protegem de ataques limitando requisições seguidas. Antes de um teste de carga ou estresse, combine com o time: senão você recebe 429 ou derruba o ambiente."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Tipos de autenticação (slide)",
+     "head": [
+      "Tipo",
+      "Como funciona",
+      "Ponto forte ou fraco"
+     ],
+     "rows": [
+      [
+       "Basic Authentication",
+       "Usuário e senha enviados em cada requisição, codificados em base64",
+       "Pouco seguro: as credenciais trafegam em texto claro, embora codificadas"
+      ],
+      [
+       "Token",
+       "O servidor emite um token após autenticar; o cliente o envia nas requisições seguintes",
+       "Mais seguro: a senha não vai em cada chamada; o token tem validade"
+      ],
+      [
+       "API key",
+       "Chave única que identifica o cliente ou a aplicação",
+       "Simples de implementar; ideal para aplicações internas sem autenticação de usuário"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Ordem de segurança",
+     "text": "Pela aula: **token** é a mais segura; **API key** vem em segundo e é mais usada internamente (mesma rede, certificado válido); **Basic** aparece sobretudo como etapa anterior, para gerar o token. A autenticação costuma ir no header."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "API key na URL",
+     "text": "O instrutor contou que a API key costuma ir no fim do endpoint. Funciona, mas a URL fica gravada em logs, históricos e prints; mandar a chave num header é mais seguro."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Pensar no que pode dar errado do lado de quem chama (campo trocado, chave faltando, token vencido) é **suposição de erro** (4.4.1; p. 43 da v4.0.1). Segurança e eficiência de desempenho, ligadas à autenticação e ao limite de requisições, estão entre as características não funcionais (2.2.2; p. 29–30)."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "Revisão ativa: quiz 2 e o que o QA valida",
+   "minutes": 15,
+   "summary": "O segundo Kahoot cobriu endpoint, status, métodos e response. A lição principal: num teste de API, nunca validar só o status code.",
+   "concepts": [
+    "api-test-checks",
+    "status-codes",
+    "endpoint",
+    "put-vs-patch"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Perguntas e respostas do quiz",
+     "head": [
+      "Pergunta ou afirmação",
+      "Resposta",
+      "Por quê"
+     ],
+     "rows": [
+      [
+       "O que considerar ao validar o resultado esperado num teste de API?",
+       "Tempo de resposta, response body e status code",
+       "Era a alternativa mais completa; payload e status sozinhos são parte dela"
+      ],
+      [
+       "Os códigos 200 e 201 representam…",
+       "200 sucesso; 201 sucesso na criação de um registro",
+       "Uma alternativa invertia os dois; outra chamava 201 de erro"
+      ],
+      [
+       "Que parte do endpoint indica o dado manipulado?",
+       "O recurso com o identificador",
+       "Protocolo, domínio e versão não apontam o dado"
+      ],
+      [
+       "Código para estrutura de requisição inválida",
+       "400",
+       "O exemplo do endereço com estado no lugar de cidade"
+      ],
+      [
+       "A estrutura do response é sempre igual à do request?",
+       "Falso",
+       "O response não tem método nem URI"
+      ],
+      [
+       "POST, PUT e PATCH",
+       "POST cria; PUT atualiza e pode criar se não existir; PATCH atualiza parte",
+       "POST não é o método padrão de atualização"
+      ],
+      [
+       "Retorno 401",
+       "A requisição falhou por falta de autenticação válida",
+       "Recurso não encontrado é 404; erro interno é 500"
+      ],
+      [
+       "É correto validar apenas o código HTTP?",
+       "Falso",
+       "O status pode ser 200 com o conteúdo errado"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "A pergunta polêmica",
+     "text": "A primeira pergunta aceitava mais de uma marcação, e as alternativas menores (só o payload; payload e status) eram partes da maior. Muita gente marcou mais de uma e perdeu ponto. Os instrutores ficaram de analisar as respostas. Para estudo, guarde a ideia: o teste completo olha status, corpo e tempo."
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Pense como QA",
+     "text": "Um teste de API que só confere o status code está incompleto. O status pode dizer sucesso enquanto o corpo traz dado errado, campo faltando ou demora além do aceitável. Valide os três."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Conferir o conteúdo da resposta é teste funcional; o tempo de resposta é eficiência de desempenho, característica não funcional (2.2.2; p. 29–30 da v4.0.1). Testar a interface entre sistemas é o foco do teste de integração (2.2.1; p. 28–29)."
+    },
+    {
+     "type": "practice-link",
+     "origin": "complemento",
+     "text": "Treine status, métodos e partes do endpoint na aba **Praticar** ou nos minigames (KaRoop e Forca)."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "title": "Preparação para a Aula 05",
+   "minutes": 5,
+   "summary": "Instalar o Bruno, estudar verbos HTTP e Swagger, testar uma API pública e criar conta no GoRest, a API da prática de segunda.",
+   "concepts": [
+    "bruno",
+    "swagger"
+   ],
+   "blocks": [
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Para chegar pronto na próxima aula",
+     "items": [
+      "Instalar e configurar o **Bruno** (o tutorial foi enviado no grupo da turma).",
+      "Estudar testes de API: os verbos (métodos HTTP) e o **Swagger**.",
+      "Fazer alguns requests numa API pública, para se acostumar com a ferramenta.",
+      "Criar conta no **GoRest** (gorest.co.in), a API que será usada na prática. Ela pede configuração de token.",
+      "Opcional: a loja de prática **Automation Exercise**, do desafio de BDD, também tem uma parte de API. Como o site tem bugs de propósito, alguns status podem vir errados, o que também ensina."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Pasta Environments no Bruno",
+     "text": "Dúvida do encerramento: depois de instalar, só apareciam as pastas de collections e workspace. É normal: a pasta de environments é criada quando você cria o primeiro environment, e ele pode ser exportado depois."
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "O que vem na Aula 05",
+     "text": "Segunda-feira, 14/12: documentação de API (Swagger), API testing, atividade prática no Bruno com o GoRest, mais um Kahoot e o **desafio de API**, com prazo. A dica dos instrutores foi a de sempre: não deixe para a última hora."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Ler a documentação antes de testar é revisar uma especificação, uma forma de teste estático (3.1.1; p. 33 da v4.0.1). O CTFL trata as ferramentas de apoio por categoria (6.1; p. 59) e lembra que a automação traz benefícios e riscos (6.2; p. 58–59)."
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "api",
+   "pt": "API",
+   "en": "Application Programming Interface",
+   "guide_section": "api",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Forma de comunicação entre sistemas: um conjunto de rotinas e padrões que deixa um sistema usar dados e serviços de outro sem conhecer como ele foi implementado.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 28–29; o CTFL não usa a palavra API: fala em interfaces entre componentes (integração de componentes) e entre o sistema e outros sistemas ou serviços externos (integração de sistemas)",
+    "practice": "Ao receber uma API para testar, perguntar primeiro: quem consome, o que se envia e o que se espera de volta."
+   },
+   "taught": "Abertura da parte teórica: três alunos explicaram com a analogia do garçom e o instrutor formalizou o conceito.",
+   "pitfall": "Achar que API é só integração entre sistemas: ela também integra serviços, e uma API pode chamar outra.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "api-contract",
+   "pt": "Consumir sem conhecer a implementação",
+   "en": "API contract",
+   "guide_section": "api",
+   "ctfl_candidate": "3.1.1",
+   "editorial_explanation": "Para usar uma API basta conhecer o contrato: o que enviar no request, o que volta no response, a forma de autenticação e, se houver, o certificado exigido.",
+   "istqb": {
+    "ctfl_sections": [
+     "3.1.1"
+    ],
+    "learning_objectives": [
+     "FL-3.1.1"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 33; especificações e documentação podem ser revisadas por teste estático antes de existir código",
+    "practice": "Ler o contrato (a documentação) e anotar os campos obrigatórios, os tipos e os códigos de resposta previstos."
+   },
+   "taught": "Slide de conceitos básicos e resposta às dúvidas sobre o que é preciso saber para consumir uma API.",
+   "pitfall": "Tentar testar sem documentação, adivinhando campos e respostas.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "api-as-function",
+   "pt": "API como uma função",
+   "en": "API as a function call",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Como uma função: recebe parâmetros (no corpo, no cabeçalho e no endpoint), processa e devolve um resultado. Sempre há response, mesmo que vazio.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "analogia didática; fora do CTFL v4.0.1",
+    "practice": "Para cada chamada, listar entradas, processamento esperado e saída, como faria com uma função."
+   },
+   "taught": "Resposta a uma dúvida da turma; o instrutor confirmou a comparação.",
+   "pitfall": "Aceitar response vazio com status de sucesso quando a regra previa dados de volta.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "sync-api",
+   "pt": "API síncrona",
+   "en": "Synchronous API",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Quem chama espera a resposta antes de seguir: bloqueia o processo. É mais simples, rápida e a mais usada (REST, SOAP, gRPC).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Medir o tempo de resposta e validar o retorno logo na mesma chamada."
+   },
+   "taught": "Tabela de diferenças e exemplo de consultar o saldo no banco.",
+   "pitfall": "Confundir “síncrona” com “lenta”: ela é a de resposta imediata; quem espera é o cliente.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "async-api",
+   "pt": "API assíncrona",
+   "en": "Asynchronous API",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Quem chama não fica bloqueado: o pedido é aceito, o processamento segue em segundo plano e o resultado chega depois (notificação, webhook, fila).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Testar também o depois: a notificação chega? em quanto tempo? o que acontece se nunca chegar?"
+   },
+   "taught": "Tabela de diferenças e exemplo do relatório que fica “em processamento” e avisa quando está pronto.",
+   "pitfall": "Validar só a primeira resposta (“pedido aceito”) e não conferir o resultado final.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "api-integration",
+   "pt": "Integração entre sistemas",
+   "en": "System integration",
+   "guide_section": "api",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "A razão principal das APIs: quase todo sistema navegável consome alguma API externa ou tem APIs internas ligando seus serviços.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 28–29; o teste de integração de sistemas foca nas interfaces com outros sistemas e serviços externos",
+    "practice": "Mapear de quais APIs externas a funcionalidade depende e o que acontece quando uma delas falha."
+   },
+   "taught": "Slide “Por que as APIs são importantes?”.",
+   "pitfall": "Testar só a tela e esquecer que o dado veio de uma integração.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "api-reuse",
+   "pt": "Reutilização e modularização",
+   "en": "Reuse and modularity",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "A mesma API pode servir vários setores (venda, estoque, expedição). Dividir o sistema em APIs menores barateia, acelera a entrega e evita que uma falha pare tudo.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Quando uma API é compartilhada, lembrar que mudar o contrato afeta todos os consumidores."
+   },
+   "taught": "Exemplo da loja e resposta à pergunta “por que não uma API só?”.",
+   "pitfall": "Achar que a divisão é só por segurança: o motivo principal citado foi custo, manutenção e escala.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "api-ecosystem",
+   "pt": "Ecossistema de aplicações",
+   "en": "Application ecosystem",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Conjunto de aplicações que conversam entre si por APIs, dentro de uma empresa (as redes de um mesmo grupo compartilhando conteúdo) ou com serviços externos (consulta de CEP).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Num ecossistema, perguntar quais outras aplicações leem ou escrevem o dado que você está testando."
+   },
+   "taught": "Dúvida da turma explicada com o exemplo de compartilhar um story em várias redes do mesmo grupo.",
+   "pitfall": "Pensar que ecossistema é sempre interno: pode envolver APIs de terceiros.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "api-not-performance",
+   "pt": "API não é sinônimo de performance",
+   "en": "APIs and performance",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Usar API organiza e modulariza o sistema; desempenho vem de boas práticas de implementação, paralelismo, linguagem e infraestrutura, e precisa ser testado à parte.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30; eficiência de desempenho é característica não funcional, avaliada por testes não funcionais",
+    "practice": "Ter critérios de tempo de resposta escritos e testados, em vez de supor que “é API, então é rápido”."
+   },
+   "taught": "Dúvida da turma sobre um comentário do chat; resposta dos instrutores.",
+   "pitfall": "Concluir que trocar uma chamada por uma API melhora a performance automaticamente.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "public-api",
+   "pt": "API pública",
+   "en": "Public API",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Disponível para qualquer desenvolvedor, muitas vezes gratuita e limitada; incentiva a inovação. Ex.: mapas, consulta de CEP.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Usar APIs públicas para treinar requests antes de pegar a API do projeto."
+   },
+   "taught": "Slide “Tipos de APIs”.",
+   "pitfall": "Achar que pública significa sem limite: há cotas e planos pagos.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "private-api",
+   "pt": "API privada",
+   "en": "Private API",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Usada só dentro da organização, para integrar sistemas internos; não é exposta ao público.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Conferir se uma API interna está mesmo inacessível de fora da rede."
+   },
+   "taught": "Slide “Tipos de APIs” e correção no quiz (cinco pessoas a confundiram com a de parceiros).",
+   "pitfall": "Chamar de privada uma API liberada a outra empresa por contrato: aí ela é de parceiros.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "partner-api",
+   "pt": "API de parceiros",
+   "en": "Partner API",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Compartilhada com parceiros estratégicos por acordo de uso e de segurança, com acesso controlado. Ex.: contratar a API de uma empresa especializada em emissão de cartões.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Ler o acordo: limites de uso, ambiente de testes do parceiro e o que fazer quando a API dele cai."
+   },
+   "taught": "Slide “Tipos de APIs”, exemplo do instrutor e pergunta do quiz.",
+   "pitfall": "Esquecer que o problema na API do parceiro é dele, mas o impacto no seu sistema precisa ser testado.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "composite-api",
+   "pt": "API composta",
+   "en": "Composite API",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Combina várias APIs e entrega uma funcionalidade agregada e mais simples; útil em aplicações complexas.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Num erro de API composta, descobrir qual das APIs internas falhou antes de abrir o bug."
+   },
+   "taught": "Slide “Tipos de APIs”.",
+   "pitfall": "Tratar a API composta como uma caixa só e não testar as integrações internas.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "api-management",
+   "pt": "Gestão de APIs",
+   "en": "API management",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Camada que fica entre as APIs do back-end e quem as consome (apps, dispositivos IoT, celulares) e controla esse uso.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Saber que limites de uso e bloqueios podem vir dessa camada, não da API em si."
+   },
+   "taught": "Slide “Acessando as APIs”.",
+   "pitfall": "Esquecer que a resposta volta pelo mesmo caminho (o slide mostrava só a ida).",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "rest",
+   "pt": "REST",
+   "en": "Representational State Transfer",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Estilo de arquitetura, não protocolo: simples, fortemente ligado ao HTTP, com recursos identificados por URIs, métodos uniformes (GET, POST, PUT, PATCH, DELETE) e vários formatos, sobretudo JSON.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Identificar recurso e método de cada chamada antes de montar o teste."
+   },
+   "taught": "Participação da turma e slide REST × SOAP.",
+   "pitfall": "Dizer que REST é um protocolo; o protocolo que ele usa é o HTTP.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "soap",
+   "pt": "SOAP",
+   "en": "Simple Object Access Protocol",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Protocolo de comunicação, mais rígido e antigo: só XML, especificação bem definida, HTTP como transporte e serviços chamados por RPC. Ainda comum em legados, finanças e governo.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Antes de planejar testes SOAP, confirmar se há ferramenta homologada no projeto."
+   },
+   "taught": "Slide REST × SOAP, exemplos de declaração de imposto, ERPs e mainframe.",
+   "pitfall": "Achar que SOAP morreu: ele segue em sistemas estáveis e na reforma tributária.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "json-xml",
+   "pt": "JSON e XML",
+   "en": "JSON and XML",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Formatos de dados. JSON é chave-valor com chaves e colchetes, mais legível; XML usa tags de abertura e fechamento. REST aceita vários; SOAP, só XML.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Validar o formato pedido no header Accept contra o que veio de fato no response."
+   },
+   "taught": "Comparação feita durante REST × SOAP.",
+   "pitfall": "Inverter: dizer que o REST só aceita XML.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "legacy-migration",
+   "pt": "Legado e custo de migrar",
+   "en": "Legacy systems",
+   "guide_section": "api",
+   "ctfl_candidate": "2.2.3",
+   "editorial_explanation": "Sistema que funciona e é estável costuma continuar no protocolo antigo: migrar custa caro e exige mão de obra rara. Atualiza-se quando ele limita o negócio.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.3"
+    ],
+    "learning_objectives": [
+     "FL-2.2.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 30; qualquer mudança, inclusive migração, pede teste de confirmação e de regressão",
+    "practice": "Numa migração SOAP → REST, comparar os resultados do sistema novo com os do antigo para as mesmas entradas."
+   },
+   "taught": "Discussão sobre por que bancos e órgãos públicos mantêm SOAP e mainframe.",
+   "pitfall": "Defender a troca de tecnologia só porque a nova é “melhor”.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "tool-constraint",
+   "pt": "A ferramenta homologada define o que se testa",
+   "en": "Tool constraints",
+   "guide_section": "automation",
+   "ctfl_candidate": "6.1",
+   "editorial_explanation": "No projeto, só se usa ferramenta aprovada pelo cliente. Se nenhuma suporta um tipo de API, ele pode ficar sem teste automatizado: é um risco a registrar.",
+   "istqb": {
+    "ctfl_sections": [
+     "6.1"
+    ],
+    "learning_objectives": [
+     "FL-6.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 59; o CTFL classifica as ferramentas de apoio por finalidade, sem citar produtos",
+    "practice": "Listar no plano quais APIs ficaram fora da automação por falta de ferramenta e o que se fez no lugar."
+   },
+   "taught": "Relato do instrutor: no projeto atual há serviços SOAP, mas nenhuma ferramenta homologada os testa; também foi por isso que a Academia trocou o Postman pelo Bruno.",
+   "pitfall": "Instalar por conta própria uma ferramenta não aprovada no ambiente do cliente.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "endpoint",
+   "pt": "Endpoint",
+   "en": "Endpoint",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Endereço que dá acesso a um recurso da API, formado por protocolo, domínio (host) e path; no path ficam organização (versão), recurso e identificador.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Separar o endpoint em partes antes de montar o request: o erro costuma estar numa delas."
+   },
+   "taught": "Slide de componentes, explicado duas vezes a pedido da turma.",
+   "pitfall": "Achar que o domínio ou a versão manipulam o dado: quem diz qual dado é o recurso com o identificador.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "resource-id",
+   "pt": "Recurso e identificador",
+   "en": "Resource and identifier",
+   "guide_section": "api",
+   "ctfl_candidate": "4.2.1",
+   "editorial_explanation": "O recurso diz o tipo de coisa acessada (produtos, clientes); o identificador aponta um registro (o produto 123). Em geral é numérico; projetos grandes usam UUID.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.2.1"
+    ],
+    "learning_objectives": [
+     "FL-4.2.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 39; identificador existente, inexistente e em formato inválido são partições diferentes",
+    "practice": "Testar o mesmo endpoint com identificador que existe (200), que não existe (404) e em formato inválido."
+   },
+   "taught": "Slide de endpoint e dúvidas sobre letras no identificador e UUID.",
+   "pitfall": "Testar só com o identificador do exemplo da documentação.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "uuid",
+   "pt": "UUID",
+   "en": "Universally Unique Identifier",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Identificador longo e alfanumérico, gerado por biblioteca, que não revela a sequência dos registros. Mandar o identificador no body também esconde a estrutura.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Guardar o UUID devolvido na criação para usar nas chamadas seguintes do teste."
+   },
+   "taught": "Resposta à pergunta sobre como não expor a estrutura interna.",
+   "pitfall": "Tentar adivinhar UUIDs como se fossem números em sequência.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "api-versioning",
+   "pt": "Versão da API",
+   "en": "API versioning",
+   "guide_section": "api",
+   "ctfl_candidate": "2.2.3",
+   "editorial_explanation": "A organização do path (v1, v2) indica a versão. Ao mudar de versão, o que mudou no payload e no response deve estar descrito no card; senão, o request antigo pode quebrar.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.3"
+    ],
+    "learning_objectives": [
+     "FL-2.2.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 30; mudança de versão pede regressão para garantir que quem usa a versão anterior não quebrou",
+    "practice": "Quando surgir uma versão nova, rodar a regressão na anterior e conferir no card o que mudou."
+   },
+   "taught": "Dúvida da turma sobre mudança de V1 para V2.",
+   "pitfall": "Testar só a versão nova e esquecer os sistemas que ainda chamam a antiga.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "environments",
+   "pt": "Ambientes de dev, teste, homologação e produção",
+   "en": "Test environments",
+   "guide_section": "api",
+   "ctfl_candidate": "1.4.1",
+   "editorial_explanation": "Dev e teste são instáveis porque muita gente mexe; homologação deve ser o mais próxima possível da produção, que é onde o usuário usa de verdade.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.1"
+    ],
+    "learning_objectives": [
+     "FL-1.4.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 18–19; preparar o ambiente de teste faz parte da implementação do teste",
+    "practice": "Anotar em que ambiente cada request foi feito: o mesmo endpoint pode se comportar diferente em cada um."
+   },
+   "taught": "Explicação durante a dúvida sobre versões.",
+   "pitfall": "Comparar resultados de ambientes diferentes como se fossem o mesmo.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "http-methods",
+   "pt": "Métodos HTTP",
+   "en": "HTTP methods",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "GET consulta, POST cria, PUT atualiza (e pode criar se não existir), PATCH atualiza parte, DELETE apaga. Juntos cobrem o CRUD.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Para cada recurso, planejar ao menos um teste por método que a API oferece."
+   },
+   "taught": "Slide “Métodos HTTP”; “já vi POST que consulta, nunca vi GET que cria”.",
+   "pitfall": "Supor que o projeto segue a boa prática sem conferir na documentação.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "put-vs-patch",
+   "pt": "PUT × PATCH",
+   "en": "PUT vs PATCH",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "PATCH altera só os campos enviados (corrigir a data de nascimento); PUT atualiza o registro de forma mais ampla e, conforme a API, cria se ele não existir.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Depois de um PATCH, conferir que só o campo enviado mudou e o resto ficou igual."
+   },
+   "taught": "Slide “Métodos HTTP” e pergunta do segundo quiz.",
+   "pitfall": "Achar que é indiferente usar um ou outro.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "request",
+   "pt": "Request",
+   "en": "HTTP request",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "A “caixa” que a aplicação envia ao servidor: método, URI, cabeçalho (header) e corpo (body ou payload).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Montar cada request conferindo as quatro partes da caixa."
+   },
+   "taught": "Slide “Essa é uma caixa de requisição! Lembre-se dela!”.",
+   "pitfall": "Esquecer o header de autorização e culpar a API pelo erro.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "payload",
+   "pt": "Body ou payload",
+   "en": "Request body",
+   "guide_section": "api",
+   "ctfl_candidate": "4.2.1",
+   "editorial_explanation": "Corpo da requisição, quase sempre em JSON, com pares chave-valor que podem conter outros pares (um endereço com rua e cidade dentro).",
+   "istqb": {
+    "ctfl_sections": [
+     "4.2.1"
+    ],
+    "learning_objectives": [
+     "FL-4.2.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 39; cada campo do payload tem partições válidas e inválidas",
+    "practice": "Para cada campo, testar um valor válido, um inválido, o campo ausente e um campo a mais."
+   },
+   "taught": "Slides do request; corpo, body e payload foram tratados como sinônimos.",
+   "pitfall": "Testar só com o payload completo e correto do exemplo.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "headers",
+   "pt": "Headers",
+   "en": "HTTP headers",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Informações extras do request ou do response: Content-Type (o formato do que vai no corpo), Accept (o formato que se quer receber) e Authorization (a credencial, como o token).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Testar sem o header de autorização e com Content-Type errado, além do caminho feliz."
+   },
+   "taught": "Slide “Request - Headers”.",
+   "pitfall": "Confundir Content-Type (o que envio) com Accept (o que quero receber).",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "response",
+   "pt": "Response",
+   "en": "HTTP response",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O que a API devolve: cabeçalho e corpo. O slide cita como itens esperados apiVersion, transactionId, o código HTTP e o body descrito no Swagger. Não tem método nem URI.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Comparar o response campo a campo com o que a documentação promete."
+   },
+   "taught": "Slide “Response” e pergunta do quiz sobre ser igual ao request.",
+   "pitfall": "Achar que o response tem a mesma estrutura do request.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "error-response",
+   "pt": "Response de erro",
+   "en": "Error response",
+   "guide_section": "bugs",
+   "ctfl_candidate": "5.5",
+   "editorial_explanation": "Em erro, o padrão costuma trazer errorCode (código interno, diferente do status HTTP), message curta e detailedMessage com o detalhe. API bem feita diz o que estava errado.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 56–57; a mensagem de erro e o response completo entram como evidência no relatório de defeito",
+    "practice": "Anexar ao bug o request enviado e o response de erro completo."
+   },
+   "taught": "Slide “Response”.",
+   "pitfall": "Aceitar mensagem de erro genérica quando a documentação previa uma específica.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "status-codes",
+   "pt": "Código de status HTTP",
+   "en": "HTTP status code",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Número que resume o resultado: 2xx sucesso (200 consulta, 201 criação), 4xx falha do lado de quem pediu (400, 401, 403, 404, 429), 5xx erro do servidor (500).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Escrever o código esperado em cada caso de teste e comparar com o recebido."
+   },
+   "taught": "Slide “HTTP Status Code”, com os oito códigos mais comuns.",
+   "pitfall": "Achar que o código vem “automático” e não pode estar errado: quem define é a implementação, e projeto desorganizado troca 400 por 404.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "bad-request",
+   "pt": "400 Bad Request",
+   "en": "Bad Request",
+   "guide_section": "techniques",
+   "ctfl_candidate": "4.4.1",
+   "editorial_explanation": "Estrutura de requisição inválida: campo que a API não espera (estado no lugar de cidade), chave faltando ou formato errado.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.4.1"
+    ],
+    "learning_objectives": [
+     "FL-4.4.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 43; supor erros de quem chama (campo trocado, chave a menos) é suposição de erro",
+    "practice": "Ter testes negativos que mexem na estrutura do payload e esperam 400 com mensagem clara."
+   },
+   "taught": "Slide de status e dúvida da turma, respondida com o exemplo do endereço.",
+   "pitfall": "Confundir 400 (pedido malformado) com 404 (recurso inexistente).",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "auth-401-403",
+   "pt": "401 × 403",
+   "en": "Unauthorized vs Forbidden",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "401: credencial inválida, ausente ou expirada (o token venceu). 403: a credencial é válida, mas não dá permissão àquele recurso.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Testar com token vencido (401) e com usuário válido sem permissão (403)."
+   },
+   "taught": "Slide de status; o instrutor citou VPN desconectada e certificado ausente como causas de 403 no projeto dele.",
+   "pitfall": "Trocar os dois: 401 é “não sei quem é você”, 403 é “sei, mas você não pode”.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "rate-limit",
+   "pt": "429 Too Many Requests",
+   "en": "Rate limiting",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "A API recusa quem passou do limite de requisições; é proteção contra ataques e excesso de automação.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30; segurança e eficiência de desempenho estão entre as características não funcionais",
+    "practice": "Combinar com o time antes de rodar teste de carga, para não esbarrar no limite ou derrubar o ambiente."
+   },
+   "taught": "Slide de status.",
+   "pitfall": "Rodar carga sem avisar e reportar 429 como bug.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "server-error",
+   "pt": "500 Internal Server Error",
+   "en": "Internal Server Error",
+   "guide_section": "bugs",
+   "ctfl_candidate": "5.5",
+   "editorial_explanation": "Erro genérico do servidor: o pedido estava certo, mas o back-end falhou ao processar. É sinal de defeito do lado da API.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 56–57; um 500 com request válido vira relatório de defeito com request e response como evidência",
+    "practice": "Diante de um 500, repetir o request para confirmar e abrir o bug com tudo o que foi enviado."
+   },
+   "taught": "Slide de status.",
+   "pitfall": "Achar que 500 é culpa de quem testou.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "basic-auth",
+   "pt": "Basic Authentication",
+   "en": "Basic authentication",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Usuário e senha enviados em cada requisição, só codificados em base64 (codificar não é criptografar). Pouco seguro; aparece mais como etapa para gerar token.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30; a segurança é uma das características não funcionais",
+    "practice": "Nunca colar credenciais reais em evidência, print ou relatório."
+   },
+   "taught": "Slide “Autenticação”.",
+   "pitfall": "Dizer que base64 protege a senha: qualquer um decodifica.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "token-auth",
+   "pt": "Autenticação por token",
+   "en": "Token-based authentication",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Depois de autenticar, o servidor emite um token com validade (15 min, 1 h…). O cliente o envia nas chamadas seguintes, sem mandar a senha. É a mais segura das três.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Incluir no plano um teste com token vencido e saber gerar um novo antes de seguir."
+   },
+   "taught": "Slide “Autenticação” e exemplos do 401.",
+   "pitfall": "Estranhar um 401 no meio da bateria sem lembrar que o token expirou.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "api-key",
+   "pt": "API key",
+   "en": "API key",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Chave única que identifica o cliente ou a aplicação. Simples; indicada para uso interno, sem autenticação de usuário.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de arquitetura e integração de sistemas",
+    "practice": "Preferir mandar a chave no header: na URL ela fica gravada em logs e históricos."
+   },
+   "taught": "Slide “Autenticação”; o instrutor disse que costuma ir no fim do endpoint.",
+   "pitfall": "Usar API key para expor um serviço a terceiros como se fosse tão seguro quanto token.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "api-test-checks",
+   "pt": "O que validar num teste de API",
+   "en": "API test checks",
+   "guide_section": "api",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Nunca só o status code: conferir também o response body (campos, tipos, valores) e o tempo de resposta. O status pode dizer sucesso com o conteúdo errado.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1",
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1",
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2",
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 28–30; conteúdo da resposta é teste funcional; tempo de resposta, não funcional (eficiência de desempenho)",
+    "practice": "Em cada caso de teste de API, escrever o status esperado, os campos do body esperados e um limite de tempo."
+   },
+   "taught": "Pergunta de múltipla escolha do segundo quiz e última pergunta (“validar apenas o status?”).",
+   "pitfall": "Dar o teste como passou porque veio 200.",
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "bruno",
+   "pt": "Bruno",
+   "en": "Bruno API client",
+   "guide_section": "automation",
+   "ctfl_candidate": "6.1",
+   "editorial_explanation": "Cliente de API usado na Academia para montar e enviar requests, organizar collections e environments. Substitui Postman e Insomnia, barrados pela política de segurança.",
+   "istqb": {
+    "ctfl_sections": [
+     "6.1"
+    ],
+    "learning_objectives": [
+     "FL-6.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 59; o CTFL fala de ferramentas de apoio ao teste por categoria, sem citar produtos",
+    "practice": "Instalar o Bruno, criar uma collection e um environment e fazer um GET numa API pública antes da próxima aula."
+   },
+   "taught": "Aviso no meio da aula e no encerramento; o tutorial de instalação foi enviado no grupo.",
+   "pitfall": "Deixar para instalar na hora da prática.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "swagger",
+   "pt": "Swagger",
+   "en": "Swagger / OpenAPI",
+   "guide_section": "api",
+   "ctfl_candidate": "3.1.1",
+   "editorial_explanation": "Documentação da API: endpoints, métodos, parâmetros, estrutura do body, códigos de resposta de sucesso e de falha e requisitos de autenticação. Tema da próxima aula.",
+   "istqb": {
+    "ctfl_sections": [
+     "3.1.1"
+    ],
+    "learning_objectives": [
+     "FL-3.1.1"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 33; especificações como essa podem ser revisadas por teste estático",
+    "practice": "Antes de testar, ler no Swagger os códigos previstos para sucesso e falha de cada endpoint."
+   },
+   "taught": "Citado no response e nas dúvidas sobre status code; detalhado na Aula 05.",
+   "pitfall": "Testar sem olhar a documentação e discutir com o dev sem ter o contrato em mãos.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 1
+  }
+ ],
+ "questions": [
+  {
+   "id": "a04-q01",
+   "concept_id": "api",
+   "question": "O que é uma API, em uma frase?",
+   "answer": "Uma forma de comunicação entre sistemas: um conjunto de rotinas e padrões que deixa um sistema usar dados e serviços de outro.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q02",
+   "concept_id": "api",
+   "question": "Como funciona a analogia do garçom?",
+   "answer": "O cliente faz o pedido, a cozinha (os dados) prepara e o garçom (a API) leva e traz, sem que o cliente entre na cozinha.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q03",
+   "concept_id": "api-contract",
+   "question": "O que preciso saber para consumir uma API?",
+   "answer": "O que enviar no request, o que volta no response, a forma de autenticação e, se houver, o certificado. Não preciso saber como ela foi implementada.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q04",
+   "concept_id": "api-as-function",
+   "question": "Dá para comparar API com uma função?",
+   "answer": "Sim: recebe parâmetros, processa e devolve resultado. A diferença é que a API sempre tem response, mesmo vazio.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q05",
+   "concept_id": "api-as-function",
+   "question": "Response vazio com sucesso é aceitável?",
+   "answer": "Depende do contrato. Se a regra previa dados de volta, é motivo para conversar com o dev e, se for o caso, abrir bug.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q06",
+   "concept_id": "sync-api",
+   "question": "O que caracteriza uma API síncrona?",
+   "answer": "Quem chama espera a resposta: o processo fica bloqueado até ela chegar. É simples, rápida e a mais usada.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q07",
+   "concept_id": "async-api",
+   "question": "O que caracteriza uma API assíncrona?",
+   "answer": "Não bloqueia: aceita o pedido, processa em segundo plano e avisa depois, como no relatório que fica “em processamento”.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q08",
+   "concept_id": "async-api",
+   "question": "O que testar a mais numa API assíncrona?",
+   "answer": "O resultado final: se a notificação ou o dado chegou, em quanto tempo e o que acontece se não chegar.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q09",
+   "concept_id": "sync-api",
+   "question": "Qual das duas costuma responder mais rápido?",
+   "answer": "A síncrona; a assíncrona tem esperas que dependem de outros processos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q10",
+   "concept_id": "api-integration",
+   "question": "Por que é raro um sistema sem API?",
+   "answer": "Porque quase todo sistema navegável consome APIs externas ou tem APIs internas ligando seus serviços; só páginas muito simples escapam.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q11",
+   "concept_id": "api-reuse",
+   "question": "Dê um exemplo de reutilização de API.",
+   "answer": "Numa loja, a mesma API pode servir ao ponto de venda, ao estoque e à expedição.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q12",
+   "concept_id": "api-reuse",
+   "question": "Por que não fazer uma API só para tudo?",
+   "answer": "É caro, demora, escala mal e, se ela cair, para tudo. Em módulos, a manutenção não derruba o sistema inteiro.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q13",
+   "concept_id": "api-ecosystem",
+   "question": "O que é um ecossistema de aplicações?",
+   "answer": "Aplicações que conversam entre si por APIs, como redes de um mesmo grupo que compartilham um story, ou sistemas que consultam a API de CEP.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q14",
+   "concept_id": "api-not-performance",
+   "question": "Usar API melhora a performance?",
+   "answer": "Não automaticamente. A API organiza e modulariza; desempenho depende de implementação, paralelismo, linguagem e infraestrutura.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q15",
+   "concept_id": "public-api",
+   "question": "O que é uma API pública?",
+   "answer": "Disponível para qualquer desenvolvedor, muitas vezes gratuita e limitada, como APIs de mapas ou de CEP.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q16",
+   "concept_id": "private-api",
+   "question": "Uma API privada pode ser liberada para outra empresa?",
+   "answer": "Se for liberada por acordo, com acesso controlado, passa a funcionar como API de parceiros. A privada fica só dentro da organização.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q17",
+   "concept_id": "partner-api",
+   "question": "O que define uma API de parceiros?",
+   "answer": "Acordo de uso e de segurança entre empresas, com acesso controlado a funcionalidades específicas.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q18",
+   "concept_id": "composite-api",
+   "question": "O que é uma API composta?",
+   "answer": "Uma API que combina várias outras e entrega uma funcionalidade agregada e mais simples.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q19",
+   "concept_id": "api-management",
+   "question": "O que fica entre as APIs e quem as consome?",
+   "answer": "Um sistema de gestão de APIs, que controla o uso por apps, dispositivos IoT e celulares.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q20",
+   "concept_id": "rest",
+   "question": "REST é protocolo?",
+   "answer": "Não. É um estilo de arquitetura que usa o protocolo HTTP.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q21",
+   "concept_id": "soap",
+   "question": "SOAP é um sistema legado?",
+   "answer": "Não é sistema: é um protocolo de comunicação, mais antigo e rígido, que só trabalha com XML.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q22",
+   "concept_id": "json-xml",
+   "question": "Qual formato o SOAP aceita? E o REST?",
+   "answer": "O SOAP só XML; o REST aceita vários, sobretudo JSON.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q23",
+   "concept_id": "legacy-migration",
+   "question": "Por que bancos e órgãos públicos ainda usam SOAP?",
+   "answer": "Os sistemas funcionam e são estáveis; migrar custa caro e exige mão de obra rara. Atualiza-se quando eles passam a limitar o negócio.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q24",
+   "concept_id": "tool-constraint",
+   "question": "Por que um time pode deixar de testar APIs SOAP?",
+   "answer": "Porque só pode usar ferramentas homologadas pelo cliente, e nenhuma delas suporta SOAP. É um risco a registrar.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q25",
+   "concept_id": "endpoint",
+   "question": "Quais são as partes de um endpoint?",
+   "answer": "Protocolo, domínio (host) e path; no path ficam a organização (versão), o recurso e o identificador.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q26",
+   "concept_id": "resource-id",
+   "question": "No endpoint …/api/v2/produtos/123, o que é 123?",
+   "answer": "O identificador do recurso: o produto de número 123.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q27",
+   "concept_id": "resource-id",
+   "question": "O identificador é sempre número?",
+   "answer": "Normalmente sim, porque aponta o registro no banco. Letras são raras; projetos grandes usam UUID.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q28",
+   "concept_id": "uuid",
+   "question": "Como evitar expor a estrutura interna no endpoint?",
+   "answer": "Usar UUID no lugar de números em sequência ou mandar o identificador no body.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q29",
+   "concept_id": "api-versioning",
+   "question": "O que cuidar quando a API muda de versão?",
+   "answer": "Conferir no card o que mudou no payload e no response e rodar a regressão para quem ainda usa a versão anterior.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q30",
+   "concept_id": "environments",
+   "question": "Qual ambiente deve ser o mais parecido com produção?",
+   "answer": "Homologação. Desenvolvimento e teste são instáveis porque muita gente mexe.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q31",
+   "concept_id": "http-methods",
+   "question": "Para que serve cada método HTTP?",
+   "answer": "GET consulta, POST cria, PUT atualiza (e pode criar), PATCH atualiza parte e DELETE apaga.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q32",
+   "concept_id": "put-vs-patch",
+   "question": "Quando usar PATCH em vez de PUT?",
+   "answer": "Quando quer mudar só um campo, como corrigir a data de nascimento, sem enviar o registro inteiro.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q33",
+   "concept_id": "request",
+   "question": "O que compõe um request?",
+   "answer": "Método, URI, cabeçalho (header) e corpo (body ou payload).",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q34",
+   "concept_id": "payload",
+   "question": "Body, payload e corpo são coisas diferentes?",
+   "answer": "Não. São nomes para o mesmo conteúdo enviado na requisição, quase sempre em JSON.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q35",
+   "concept_id": "headers",
+   "question": "Qual a diferença entre Content-Type e Accept?",
+   "answer": "Content-Type diz o formato do que estou enviando; Accept, o formato que quero receber.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q36",
+   "concept_id": "response",
+   "question": "O response tem a mesma estrutura do request?",
+   "answer": "Não. Tem cabeçalho e corpo, mas não tem método nem URI, e traz o código de status.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q37",
+   "concept_id": "error-response",
+   "question": "O que costuma vir num response de erro?",
+   "answer": "Um código interno de erro, uma mensagem curta e uma mensagem detalhada sobre o que faltou ou veio errado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q38",
+   "concept_id": "status-codes",
+   "question": "Qual a diferença entre 200 e 201?",
+   "answer": "200 é sucesso, comum em consultas; 201 é sucesso na criação de um registro.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q39",
+   "concept_id": "bad-request",
+   "question": "O que é uma estrutura de requisição inválida?",
+   "answer": "Um payload diferente do esperado: campo que a API não conhece, chave faltando ou formato errado. Volta 400.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q40",
+   "concept_id": "auth-401-403",
+   "question": "Qual a diferença entre 401 e 403?",
+   "answer": "401: credencial inválida, ausente ou expirada. 403: credencial válida, mas sem permissão para o recurso.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q41",
+   "concept_id": "rate-limit",
+   "question": "O que indica o 429?",
+   "answer": "Que o cliente passou do limite de requisições; é uma proteção da API.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q42",
+   "concept_id": "server-error",
+   "question": "De quem é a culpa num 500?",
+   "answer": "Do servidor: o pedido estava certo e o back-end falhou ao processar. É indício de defeito.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q43",
+   "concept_id": "token-auth",
+   "question": "Qual autenticação é a mais segura das três vistas?",
+   "answer": "A por token: a senha não vai em cada chamada e o token tem validade.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q44",
+   "concept_id": "basic-auth",
+   "question": "Base64 protege a senha?",
+   "answer": "Não. Base64 é codificação, não criptografia; qualquer um decodifica.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q45",
+   "concept_id": "api-key",
+   "question": "Quando a API key é indicada?",
+   "answer": "Em aplicações internas que não exigem autenticação de usuário. É simples, mas menos segura que token.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q46",
+   "concept_id": "api-test-checks",
+   "question": "O que validar num teste de API além do status?",
+   "answer": "O response body (campos, tipos e valores) e o tempo de resposta.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q47",
+   "concept_id": "bruno",
+   "question": "Por que a Academia usa o Bruno e não o Postman?",
+   "answer": "Por política de segurança: Postman e Insomnia sincronizam collections com uma conta, o que pode vazar dados; o Bruno não vincula conta.",
+   "origin": "aula"
+  },
+  {
+   "id": "a04-q48",
+   "concept_id": "swagger",
+   "question": "O que é o Swagger?",
+   "answer": "A documentação da API: endpoints, métodos, parâmetros, body e códigos de sucesso e de falha. É tema da Aula 05.",
+   "origin": "aula"
+  }
+ ],
+ "examples": [
+  {
+   "concept_id": "api",
+   "title": "O garçom e a cozinha",
+   "summary": "O cliente pede, a cozinha prepara e o garçom leva e traz: o cliente nunca entra na cozinha.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "sync-api",
+   "title": "Ver saldo no banco",
+   "summary": "A tela espera o saldo voltar antes de deixar fazer outra operação.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "async-api",
+   "title": "Relatório em processamento",
+   "summary": "O sistema aceita o pedido, avisa que está processando e notifica minutos depois.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "api-reuse",
+   "title": "Uma API, três setores",
+   "summary": "Ponto de venda, estoque e expedição consomem a mesma API da loja.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "api-integration",
+   "title": "App de corridas sem mapa próprio",
+   "summary": "Em vez de desenvolver geolocalização, contrata a API de um parceiro e paga pelo consumo.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "api-ecosystem",
+   "title": "Story compartilhado",
+   "summary": "Publicado numa rede social e compartilhado nas outras do mesmo grupo, via APIs.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "api-ecosystem",
+   "title": "Consulta de CEP",
+   "summary": "Muitas aplicações chamam a API de CEP e recebem rua, bairro e cidade.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "partner-api",
+   "title": "Cartões terceirizados",
+   "summary": "Um banco integra a API de uma empresa especializada em emitir e entregar cartões.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "legacy-migration",
+   "title": "Sistemas de décadas",
+   "summary": "Telas de mainframe em COBOL, sem mouse, ainda conversam por SOAP com sistemas novos.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "tool-constraint",
+   "title": "SOAP sem teste",
+   "summary": "No projeto do instrutor há serviços SOAP, mas nenhuma ferramenta homologada os testa.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "endpoint",
+   "title": "Produto 123",
+   "summary": "https://api.exemplo.com/api/v2/produtos/123: protocolo, host, versão, recurso e identificador.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "put-vs-patch",
+   "title": "Data de nascimento errada",
+   "summary": "Com PATCH, só o campo da data é enviado e atualizado.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "payload",
+   "title": "Endereço dentro do cliente",
+   "summary": "A chave endereço tem como valor outro objeto, com rua e cidade.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "bad-request",
+   "title": "Estado no lugar de cidade",
+   "summary": "A API esperava cidade no endereço; recebeu estado e devolveu 400.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "auth-401-403",
+   "title": "Token vencido",
+   "summary": "Depois de uma pausa, o próximo request volta 401 porque o token expirou.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "auth-401-403",
+   "title": "VPN desconectada",
+   "summary": "Token válido, mas sem VPN ou certificado: o projeto devolvia 403.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "resource-id",
+   "title": "Produto que não existe",
+   "summary": "GET no produto 999 inexistente: o servidor não acha o recurso e devolve 404.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "api-test-checks",
+   "title": "200 com dado errado",
+   "summary": "O status diz sucesso, mas o corpo traz outro produto: o teste deve falhar.",
+   "origin": "aula"
+  }
+ ],
+ "tools": [
+  {
+   "name": "Bruno",
+   "context": "Cliente de API da Academia: requests, collections e environments, sem vincular conta"
+  },
+  {
+   "name": "Postman e Insomnia",
+   "context": "Clientes de API conhecidos, barrados pela política de segurança por sincronizarem collections com uma conta"
+  },
+  {
+   "name": "SoapUI",
+   "context": "Ferramenta para requisições SOAP; citada como limitada para automação"
+  },
+  {
+   "name": "Swagger",
+   "context": "Documentação da API; tema da Aula 05"
+  },
+  {
+   "name": "GoRest",
+   "context": "API pública de prática (gorest.co.in), que será usada na Aula 05; pede cadastro e token"
+  },
+  {
+   "name": "Automation Exercise",
+   "context": "Loja de prática do desafio de BDD; também tem uma parte de API"
+  },
+  {
+   "name": "Gerador de UUID",
+   "context": "Biblioteca ou site para gerar identificadores únicos"
+  },
+  {
+   "name": "UFT",
+   "context": "Ferramenta de automação citada no relato sobre telas de mainframe"
+  },
+  {
+   "name": "RabbitMQ e Kafka",
+   "context": "Mensageria, exemplo de tecnologia assíncrona no slide"
+  },
+  {
+   "name": "Kahoot",
+   "context": "Dois quizzes de revisão ao vivo"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ex1",
+   "level": 1,
+   "title": "Verdadeiro ou falso: conceitos de API",
+   "concepts": [
+    "rest",
+    "soap",
+    "sync-api",
+    "private-api"
+   ],
+   "prompt": "Classifique e justifique:\n1. “REST e SOAP são protocolos.”\n2. “A API síncrona bloqueia quem chama até a resposta chegar.”\n3. “O SOAP aceita JSON e XML.”\n4. “Uma API liberada a outra empresa por contrato continua sendo privada.”\n5. “Usar API garante melhor performance.”",
+   "answer": "1. Falso: REST é estilo de arquitetura; SOAP é protocolo.\n2. Verdadeiro.\n3. Falso: SOAP só aceita XML.\n4. Falso: com acordo e acesso controlado, ela funciona como API de parceiros.\n5. Falso: desempenho depende de implementação e infraestrutura e precisa ser testado."
+  },
+  {
+   "id": "ex2",
+   "level": 1,
+   "title": "Desmonte o endpoint",
+   "concepts": [
+    "endpoint",
+    "resource-id",
+    "api-versioning"
+   ],
+   "prompt": "Separe em partes: https://loja.exemplo.com/api/v1/clientes/58. Depois diga o que mudaria para buscar o pedido 7 do mesmo sistema.",
+   "answer": "Protocolo: https. Domínio: loja.exemplo.com. Organização: api/v1 (versão 1). Recurso: clientes. Identificador: 58. Para o pedido 7, mudam o recurso e o identificador: …/api/v1/pedidos/7."
+  },
+  {
+   "id": "ex3",
+   "level": 2,
+   "title": "Método e status esperados",
+   "concepts": [
+    "http-methods",
+    "put-vs-patch",
+    "status-codes"
+   ],
+   "prompt": "Para cada ação, indique o método e o status de sucesso esperado:\n1. Consultar o produto 10.\n2. Cadastrar um usuário novo.\n3. Corrigir só o telefone de um cliente.\n4. Excluir o pedido 33.",
+   "answer": "1. GET, 200.\n2. POST, 201.\n3. PATCH, 200 (ou o que a documentação definir).\n4. DELETE, sucesso conforme a documentação (comumente 200 ou 204).\nSempre confirme no Swagger: o projeto pode ter suas regras."
+  },
+  {
+   "id": "ex4",
+   "level": 2,
+   "title": "Qual código deveria voltar?",
+   "concepts": [
+    "bad-request",
+    "auth-401-403",
+    "rate-limit",
+    "server-error",
+    "resource-id"
+   ],
+   "prompt": "1. O payload veio sem a chave obrigatória cidade.\n2. O token expirou durante a bateria.\n3. Usuário autenticado tenta apagar algo para o qual não tem permissão.\n4. GET no produto 999, que não existe.\n5. Automação mandou mil requests em segundos.\n6. Request correto, mas o servidor falhou ao processar.",
+   "answer": "1. 400. 2. 401. 3. 403. 4. 404. 5. 429. 6. 500."
+  },
+  {
+   "id": "ex5",
+   "level": 3,
+   "title": "Caso de teste de API completo",
+   "concepts": [
+    "api-test-checks",
+    "payload",
+    "headers",
+    "response"
+   ],
+   "prompt": "Escreva um caso de teste para POST /usuarios (criar usuário) com o que vai no request e o que validar no response. Depois escreva dois testes negativos.",
+   "answer": "Positivo: header Content-Type application/json e Authorization com token válido; body com nome, e-mail e demais campos obrigatórios. Validar status 201, body com o usuário criado (identificador gerado, campos iguais aos enviados) e tempo de resposta dentro do limite combinado. Negativos: sem o campo e-mail (esperar 400 com mensagem dizendo o campo faltante); sem token ou com token vencido (esperar 401)."
+  },
+  {
+   "id": "ex6",
+   "level": 3,
+   "title": "Aquecimento para a Aula 05",
+   "concepts": [
+    "bruno",
+    "swagger",
+    "token-auth"
+   ],
+   "prompt": "No Bruno, crie uma collection e um environment. Faça um GET numa API pública e anote: endpoint, método, headers enviados, status recebido, um campo do body e o tempo de resposta. Depois crie sua conta no GoRest e leia como ele pede o token.",
+   "answer": "Resposta pessoal. Confira: o environment guarda a URL base e o token como variáveis (sem colar o token em prints); o GET devolveu 200; você comparou o body com a documentação. No GoRest, o token vai no header Authorization."
+  }
+ ],
+ "competencies": [
+  {
+   "id": "c1",
+   "text": "Explico o que é uma API e por que os sistemas dependem delas, com um exemplo."
+  },
+  {
+   "id": "c2",
+   "text": "Diferencio API síncrona de assíncrona e sei o que testar a mais na assíncrona."
+  },
+  {
+   "id": "c3",
+   "text": "Classifico uma API como pública, privada, de parceiros ou composta."
+  },
+  {
+   "id": "c4",
+   "text": "Comparo REST e SOAP: arquitetura × protocolo, formatos e onde cada um aparece."
+  },
+  {
+   "id": "c5",
+   "text": "Separo um endpoint em protocolo, domínio, versão, recurso e identificador."
+  },
+  {
+   "id": "c6",
+   "text": "Escolho o método HTTP certo para consultar, criar, atualizar total ou parcialmente e apagar."
+  },
+  {
+   "id": "c7",
+   "text": "Monto um request com método, URI, headers e body em JSON."
+  },
+  {
+   "id": "c8",
+   "text": "Interpreto os códigos 200, 201, 400, 401, 403, 404, 429 e 500."
+  },
+  {
+   "id": "c9",
+   "text": "Comparo Basic, token e API key quanto à segurança."
+  },
+  {
+   "id": "c10",
+   "text": "Valido status, corpo e tempo de resposta num teste de API, nunca só o status."
+  }
+ ],
+ "next_topics": [
+  "Documentação de APIs com Swagger (Aula 05)",
+  "API testing na prática com o Bruno e o GoRest",
+  "Atividade prática, Kahoot e desafio de API",
+  "Entrega do desafio de BDD até domingo, 13/12"
+ ],
+ "ctfl_status": "official_sections_checked",
+ "source_status": "Caderno de estudos organizado a partir da gravação da aula de 11/12/2026, transcrita e revisada fora do repositório, com complementos identificados.",
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL v4.0.1 (inglês), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. O CTFL não usa a palavra API; as conexões são feitas pelas interfaces, níveis e tipos de teste. Credenciais de exemplo dos slides foram omitidas."
+}

@@ -932,6 +932,69 @@
    "pt": "Planejado × realizado",
    "definition": "Gráfico que compara o avanço planejado com o realizado ao longo do período de teste.",
    "example": "Realizado abaixo da linha planejada indica atraso."
+  },
+  {
+   "id": 133,
+   "term": "SOAP — Simple Object Access Protocol",
+   "pt": "Protocolo simples de acesso a objetos",
+   "definition": "Protocolo de comunicação entre sistemas, rígido e baseado em XML, com chamadas por RPC; comum em sistemas legados.",
+   "example": "Envio de um XML de declaração a um órgão público."
+  },
+  {
+   "id": 134,
+   "term": "JSON — JavaScript Object Notation",
+   "pt": "Notação de objetos JavaScript",
+   "definition": "Formato de dados em pares chave-valor, com chaves e colchetes; o mais usado em APIs REST.",
+   "example": "{\"id\": 123, \"nome\": \"Caneca\"}"
+  },
+  {
+   "id": 135,
+   "term": "XML — Extensible Markup Language",
+   "pt": "Linguagem de marcação extensível",
+   "definition": "Formato de dados com tags de abertura e fechamento; o único aceito pelo SOAP.",
+   "example": "<produto><id>123</id></produto>"
+  },
+  {
+   "id": 136,
+   "term": "HTTP status code",
+   "pt": "Código de status HTTP",
+   "definition": "Número de três dígitos que resume o resultado de uma requisição: 2xx sucesso, 4xx erro de quem pediu, 5xx erro do servidor.",
+   "example": "201 depois de criar um usuário."
+  },
+  {
+   "id": 137,
+   "term": "Header",
+   "pt": "Cabeçalho",
+   "definition": "Informações adicionais do request ou do response, como Content-Type, Accept e Authorization.",
+   "example": "Content-Type: application/json."
+  },
+  {
+   "id": 138,
+   "term": "Token de acesso",
+   "pt": "Access token",
+   "definition": "Credencial emitida após a autenticação, com validade, enviada nas requisições seguintes no lugar da senha.",
+   "example": "Token que expira em 1 hora."
+  },
+  {
+   "id": 139,
+   "term": "API key",
+   "pt": "Chave de API",
+   "definition": "Chave única que identifica o cliente ou a aplicação que chama a API; simples, indicada para uso interno.",
+   "example": "Chave enviada num header da requisição."
+  },
+  {
+   "id": 140,
+   "term": "Swagger / OpenAPI",
+   "pt": "Documentação de API",
+   "definition": "Padrão e ferramentas para documentar uma API: endpoints, métodos, parâmetros, body, códigos de resposta e autenticação.",
+   "example": "Página que lista os endpoints e permite testá-los."
+  },
+  {
+   "id": 141,
+   "term": "UUID — Universally Unique Identifier",
+   "pt": "Identificador único universal",
+   "definition": "Identificador longo e alfanumérico que não revela a sequência dos registros.",
+   "example": "Usado no lugar de 1, 2, 3 no endpoint."
   }
  ]
 }

@@ -1,6 +1,29 @@
 {
  "releases": [
   {
+   "version": "0.8.1",
+   "date": "2026-12-12",
+   "sections": {
+    "Added": [
+     "Aula 04 da Academia QE (11/12/2026), primeira do módulo de testes de API: o que é uma API, síncronas e assíncronas, por que as APIs importam, onde ficam na arquitetura, tipos (públicas, privadas, de parceiros e compostas), REST × SOAP, partes do endpoint, métodos HTTP, request e response, códigos de status, tipos de autenticação, os dois quizzes de revisão e a preparação para a prática com o Bruno. São 13 seções, 42 conceitos com conexão ao CTFL v4.0.1 (seção e página), 48 perguntas, 18 exemplos, 10 ferramentas, 6 exercícios e 10 competências.",
+     "34 questões objetivas (`aq151` a `aq180` e as difíceis `xq18` a `xq21`), 120 afirmações de verdadeiro ou falso (`vf457` a `vf576`) e 30 flashcards da Aula 04 em `data/review.json`, com a posição da resposta certa variada e a certa nunca como a alternativa mais longa.",
+     "15 palavras da Aula 04 na Forca (`f75` a `f89`): endpoint, payload, cabeçalho, token, Swagger, síncrona, assíncrona, status code e outras.",
+     "Glossário: SOAP, JSON, XML, HTTP status code, Header, Token de acesso, API key, Swagger / OpenAPI e UUID.",
+     "Aula 05 (14/12/2026, testes de API: documentação, prática e desafio) registrada como próxima aula."
+    ]
+   }
+  },
+  {
+   "version": "0.8.0",
+   "date": "2026-12-11",
+   "sections": {
+    "Added": [
+     "Leitura em voz alta, com a voz do próprio aparelho (sem servidor, funciona offline). O alto-falante na barra do alto (e em \"Mais\", no celular) liga um botão flutuante:",
+     "Ajuda: como ouvir o texto em voz alta."
+    ]
+   }
+  },
+  {
    "version": "0.7.8",
    "date": "2026-12-11",
    "sections": {

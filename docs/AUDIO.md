@@ -35,3 +35,12 @@ Processamento: corte de silêncio abaixo de −50 dBFS, fade no fim, mono 44,1 k
 
 | Arquivo | Site | Licença | Título e autor | Original | Final |
 | --- | --- | --- | --- | --- | --- |
+
+# Leitura em voz alta
+
+- Código: `src/tts.mjs`, carregado só quando a pessoa liga o alto-falante da barra (`mountTTS` em `src/app.mjs`; preferência em `localStorage` → `guia-qa-tts`, velocidade em `guia-qa-tts-rate`). Estilos no fim de `assets/components.css`.
+- Voz: Web Speech API (`speechSynthesis`), voz em português do aparelho (prioriza pt-BR e vozes "Natural"/"Online"/Google). O botão some onde não há voz em português.
+- O que é lido: o primeiro destes que existir em `main`: `.reader` (caderno da aula), `#guide-body` (módulo do Guia), `.tab-panel`, `.page`. Ficam de fora botões, menus, abas, selos, `p.meta`, `[aria-hidden]` e o conteúdo de `<details>` fechado. `<pre>` vira "Bloco de código."; tabelas são lidas por linha com o nome da coluna.
+- Fala em frases curtas (até ~180 caracteres): evita o corte de falas longas do Chrome. Pausar cancela a fala e continuar recomeça a frase (o `pause()` nativo falha no Android).
+- Marca-texto: CSS Custom Highlight API (`::highlight(tts-mark)` e `::highlight(tts-now)`); sem ela, retângulos em `.tts-layer`.
+- Arraste: a "agulha" fica 14 px à esquerda do botão, na altura do centro; a busca da palavra varre a coluna de texto nessa altura (`caretPositionFromPoint`/`caretRangeFromPoint`). Início do trecho: pausa de 450 ms sobre uma palavra, ou imediato quando o botão já estava fora do canto.

@@ -3,6 +3,28 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões do app seguem [SemVer](https://semver.org/lang/pt-BR/).
 A versão do conteúdo didático é separada (aparece em "Sobre o aplicativo" e nos PDFs) e muda sem exigir nova versão do app.
 
+## [0.8.1] - 2026-12-12
+
+### Added
+- Aula 04 da Academia QE (11/12/2026), primeira do módulo de testes de API: o que é uma API, síncronas e assíncronas, por que as APIs importam, onde ficam na arquitetura, tipos (públicas, privadas, de parceiros e compostas), REST × SOAP, partes do endpoint, métodos HTTP, request e response, códigos de status, tipos de autenticação, os dois quizzes de revisão e a preparação para a prática com o Bruno. São 13 seções, 42 conceitos com conexão ao CTFL v4.0.1 (seção e página), 48 perguntas, 18 exemplos, 10 ferramentas, 6 exercícios e 10 competências.
+- 34 questões objetivas (`aq151` a `aq180` e as difíceis `xq18` a `xq21`), 120 afirmações de verdadeiro ou falso (`vf457` a `vf576`) e 30 flashcards da Aula 04 em `data/review.json`, com a posição da resposta certa variada e a certa nunca como a alternativa mais longa.
+- 15 palavras da Aula 04 na Forca (`f75` a `f89`): endpoint, payload, cabeçalho, token, Swagger, síncrona, assíncrona, status code e outras.
+- Glossário: SOAP, JSON, XML, HTTP status code, Header, Token de acesso, API key, Swagger / OpenAPI e UUID.
+- Aula 05 (14/12/2026, testes de API: documentação, prática e desafio) registrada como próxima aula.
+
+## [0.8.0] - 2026-12-11
+
+### Added
+- Leitura em voz alta, com a voz do próprio aparelho (sem servidor, funciona offline). O alto-falante na barra do alto (e em "Mais", no celular) liga um botão flutuante:
+  - Um toque lê a página a partir do texto que está na tela, só com a frase da vez em destaque.
+  - Arrastar o botão marca um trecho com marca-texto: uma régua tracejada sai da ponta do botão; parar meio segundo sobre uma palavra fixa o início e arrastar para cima ou para baixo define o fim. Perto das bordas a página rola sozinha. Um toque lê o trecho marcado.
+  - Também lê um texto selecionado do jeito normal (alternativa ao arraste, para teclado e mouse).
+  - Durante a leitura: pausar e continuar no próprio botão, velocidade (0,75× a 1,5×, lembrada no aparelho) e parar (botão × ou Esc). A tela acompanha a frase lida.
+  - A marcação some com um toque fora, uma tecla, troca de página ou 10 s sem mexer; rolar a página não apaga.
+  - Blocos de código são anunciados como "bloco de código"; tabelas são lidas linha por linha, com o nome de cada coluna; selos, botões, menus e respostas escondidas ficam de fora.
+  - O recurso só aparece onde o navegador tem voz em português. Nos navegadores sem a API de destaque de texto, o marca-texto é desenhado por cima do texto.
+- Ajuda: como ouvir o texto em voz alta.
+
 ## [0.7.8] - 2026-12-11
 
 ### Added

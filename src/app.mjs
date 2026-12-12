@@ -38,7 +38,8 @@ function openMore() {
   const d = h('dialog', {class: 'dlg more-sheet', 'aria-label': 'Mais opções'},
     h('nav', {'aria-label': 'Mais opções'}, items.map(([id, label, ic]) => h('a', {class: 'nav-item', href: '#' + id, onclick: () => d.close()}, icon(ic), h('span', {}, label))),
       h('button', {class: 'nav-item', type: 'button', onclick: () => { d.close(); document.getElementById('about')?.click(); }}, icon('info'), h('span', {}, 'Sobre o aplicativo')),
-      h('button', {class: 'nav-item', type: 'button', onclick: () => { d.close(); forceUpdate(); }}, icon('replay'), h('span', {}, 'Atualizar o app'))),
+      h('button', {class: 'nav-item', type: 'button', onclick: () => { d.close(); forceUpdate(); }}, icon('replay'), h('span', {}, 'Atualizar o app')),
+      document.getElementById('tts')?.hidden === false ? h('button', {class: 'nav-item', type: 'button', 'data-tts-toggle': '', 'aria-pressed': String(ttsPref()), onclick: () => { d.close(); setTTS(!ttsPref(), true); }}, icon('sound'), h('span', {}, ttsPref() ? 'Desligar a leitura em voz alta' : 'Ligar a leitura em voz alta')) : null),
     h('p', {class: 'muted small'}, `Versão ${S.build?.app_version || ''} · conteúdo ${S.build?.content_version || ''}`),
     h('form', {method: 'dialog'}, h('button', {class: 'btn ghost', style: {width: '100%'}}, 'Fechar')));
   d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d) d.close(); });
@@ -59,6 +60,33 @@ function applyTheme(v) {
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? '#14141C' : '#F7F7FA');
 }
 function themePref() { try { return localStorage.getItem('guia-qa-theme') || 'light'; } catch { return 'light'; } }
+
+/* Leitura em voz alta: o botão da barra liga o botão flutuante (src/tts.mjs, carregado só quando ligado).
+   Some onde o navegador não tem síntese de voz ou não tem voz em português. */
+const TTS_KEY = 'guia-qa-tts';
+const ttsPref = () => { try { return localStorage.getItem(TTS_KEY) === '1'; } catch { return false; } };
+let ttsMod = null;
+function ttsAvailable() {
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance !== 'function') return false;
+  const vs = speechSynthesis.getVoices();
+  return !vs.length || vs.some(v => /^pt/i.test(v.lang)); // lista vazia: as vozes ainda estão carregando
+}
+async function setTTS(on, first = false) {
+  try { localStorage.setItem(TTS_KEY, on ? '1' : '0'); } catch {}
+  for (const b of document.querySelectorAll('[data-tts-toggle]')) { b.setAttribute('aria-pressed', String(on)); b.title = on ? 'Desligar a leitura em voz alta' : 'Ligar a leitura em voz alta'; }
+  try {
+    if (on) { ttsMod ||= await import('./tts.mjs'); ttsMod.enable({first}); }
+    else ttsMod?.disable();
+  } catch (e) { console.error(e); toast('Não foi possível ligar a leitura em voz alta.', 'err'); }
+}
+function mountTTS() {
+  const b = h('button', {id: 'tts', class: 'icon-btn', type: 'button', 'data-tts-toggle': '', 'aria-pressed': 'false', 'aria-label': 'Leitura em voz alta', onclick: () => setTTS(!ttsPref(), true)}, icon('sound'));
+  b.hidden = !ttsAvailable();
+  $('theme').before(b);
+  const check = () => { const ok = ttsAvailable(); b.hidden = !ok; if (!ok && ttsPref()) ttsMod?.disable(); };
+  if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', check);
+  if (!b.hidden && ttsPref()) setTTS(true); else setTTS(false);
+}
 
 /* ---------- Roteamento com transição ---------- */
 let current = '', renderDone = Promise.resolve();
@@ -490,6 +518,7 @@ function help() {
     ['Preciso instalar?', 'Não. A instalação como aplicativo é opcional e deixa o acesso mais rápido. Depois da primeira visita, o conteúdo das aulas fica disponível offline.'],
     ['O que significam os selos “Aula”, “Complemento” e “ISTQB”?', '**Aula** marca o que foi apresentado no encontro. **Complemento** é uma explicação adicional do caderno. **ISTQB** aponta a referência no syllabus; confira sempre no documento oficial.'],
     ['Lido, estudado, praticado, dominado: qual a diferença?', '**Lido** é marcado sozinho quando você passa um tempo na seção. **Estudado** você marca ao terminar a seção. **Praticado** vem dos quizzes e exercícios. **Dominado** e as competências você confirma quando consegue explicar ou fazer sem consultar.'],
+    ['Como ouvir o texto em voz alta?', 'Ligue o alto-falante na barra do alto (no celular, também em **Mais**). Aparece um botão redondo no canto. **Um toque** lê a página a partir do que está na tela. Para ouvir só um trecho, **arraste o botão** até a primeira palavra, espere meio segundo até ela ficar amarela e continue arrastando para cima ou para baixo até o fim do trecho; solte e toque no botão. Também dá para selecionar o texto do jeito normal e tocar no botão. Durante a leitura, o botão pausa e continua, **1×** muda a velocidade e **×** (ou Esc) para. A marcação some se você tocar em outro lugar, apertar uma tecla ou ficar 10 segundos sem mexer. A voz é a do seu aparelho.'],
     ['Atalhos de teclado', '**Ctrl + K** ou **/** abre a busca. Nos flashcards, **Espaço** vira o cartão e **1 a 4** avaliam.'],
     ['Isto é oficial?', 'Não. É um caderno de estudos independente, feito por um participante da Academia. Não substitui materiais oficiais nem o syllabus ISTQB.']];
   for (const [q, a] of items) root.append(h('div', {class: 'faq', 'data-reveal': ''}, h('h2', {}, q), h('p', {html: md(a)})));
@@ -548,6 +577,7 @@ function openSearch(how) {
 /* ---------- Inicialização ---------- */
 buildNav();
 applyTheme(themePref());
+mountTTS();
 $('theme').onclick = () => { const v = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('guia-qa-theme', v); } catch {} applyTheme(v); };
 $('search-btn').onclick = () => openSearch('tap');
 $('theme').before(aboutButton());

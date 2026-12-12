@@ -9597,6 +9597,2538 @@
    "lesson": "qe-aula-03",
    "kind": "vf",
    "difficulty": 2
+  },
+  {
+   "id": "aq151",
+   "concept_id": "api",
+   "question": "Qual a função de uma API?",
+   "options": [
+    "Descrever o front-end da aplicação, com seus objetos e layout",
+    "Servir de interface para escrever as regras funcionais do sistema",
+    "Fazer a ponte entre sistemas, serviços ou bases de dados",
+    "Gerar as ordens de serviço dentro dos sistemas da empresa"
+   ],
+   "correct_index": 2,
+   "explanation": "A API é a ponte entre sistemas e serviços. Não descreve telas nem escreve regras funcionais.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq152",
+   "concept_id": "rest",
+   "question": "Assinale a alternativa correta sobre REST e SOAP.",
+   "options": [
+    "SOAP só aceita XML; REST aceita vários formatos",
+    "Os dois são protocolos que definem a comunicação entre sistemas",
+    "O desempenho da comunicação REST e SOAP é idêntico em qualquer caso",
+    "REST só aceita XML para retornos, enquanto SOAP aceita qualquer formato"
+   ],
+   "correct_index": 0,
+   "explanation": "REST é estilo de arquitetura e aceita JSON, XML e outros; SOAP é protocolo e só trabalha com XML.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq153",
+   "concept_id": "partner-api",
+   "question": "Que tipo de API funciona por acordo entre empresas, com acesso controlado a funcionalidades específicas?",
+   "options": [
+    "API privada, porque o acesso é restrito",
+    "API pública com cota de uso por cliente",
+    "API de parceiros",
+    "API composta, pois junta duas empresas"
+   ],
+   "correct_index": 2,
+   "explanation": "De parceiros: há acordo de uso e de segurança. A privada não sai da organização.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq154",
+   "concept_id": "sync-api",
+   "question": "Assinale a correta sobre APIs síncronas.",
+   "options": [
+    "Não bloqueiam o processo e são mais complexas de implementar",
+    "Mais simples, bloqueiam o processo e operam rápido",
+    "Executam várias chamadas por request em serviços de mensageria",
+    "São ágeis, complexas e usadas em operações longas de segundo plano"
+   ],
+   "correct_index": 1,
+   "explanation": "A síncrona bloqueia até a resposta, é simples e rápida. As outras descrevem a assíncrona.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq155",
+   "concept_id": "async-api",
+   "question": "Num sistema, o usuário pede um relatório, recebe “em processamento” e continua navegando até chegar uma notificação. Que tipo de API é esse comportamento?",
+   "options": [
+    "Síncrona, porque a resposta chegou de uma vez só",
+    "Privada, porque o relatório é interno da empresa",
+    "Assíncrona",
+    "Composta, porque a notificação é outra API"
+   ],
+   "correct_index": 2,
+   "explanation": "O pedido não bloqueia o usuário e o resultado chega depois: comportamento assíncrono.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq156",
+   "concept_id": "api-contract",
+   "question": "Para consumir uma API de terceiros, o que você precisa conhecer?",
+   "options": [
+    "O código-fonte da API e a linguagem em que ela foi escrita",
+    "A estrutura do banco de dados e as tabelas que ela consulta",
+    "O nome dos desenvolvedores e o repositório de onde ela foi publicada",
+    "O contrato: request, response, autenticação e certificado"
+   ],
+   "correct_index": 3,
+   "explanation": "Quem consome não precisa conhecer a implementação, só o contrato.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq157",
+   "concept_id": "api-not-performance",
+   "question": "Um colega diz: “Vamos criar uma API para esse módulo, assim ele fica mais rápido”. Qual a melhor resposta?",
+   "options": [
+    "API organiza; rapidez vem da implementação e deve ser testada",
+    "Correto, toda API reduz o tempo de processamento do módulo",
+    "Correto, desde que a API seja assíncrona e use mensageria",
+    "Errado, porque APIs sempre deixam o sistema mais lento do que antes"
+   ],
+   "correct_index": 0,
+   "explanation": "API não é sinônimo de performance: desempenho vem de boas práticas e infraestrutura e é testado à parte.",
+   "source": "adaptado de dúvida da turma",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq158",
+   "concept_id": "api-reuse",
+   "question": "Qual foi o motivo principal citado para dividir um sistema em várias APIs em vez de uma só?",
+   "options": [
+    "Exigência do protocolo HTTP, que limita o tamanho máximo de cada API",
+    "Apenas segurança, para esconder os dados de cada setor",
+    "Obrigação legal para sistemas bancários e de governo",
+    "Custo, rapidez de entrega, escala e manutenção sem parar tudo"
+   ],
+   "correct_index": 3,
+   "explanation": "Uma API que faz tudo é cara, escala mal e, se cair, para o sistema inteiro.",
+   "source": "adaptado de dúvida da turma",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq159",
+   "concept_id": "private-api",
+   "question": "Uma empresa criou uma API que só os sistemas internos usam e que não é exposta para fora. Ela é:",
+   "options": [
+    "Pública, porque qualquer setor da empresa pode usar",
+    "De parceiros, porque os setores são parceiros internos",
+    "Composta, porque atende mais de um sistema",
+    "Privada"
+   ],
+   "correct_index": 3,
+   "explanation": "Uso restrito à organização, sem exposição externa: API privada.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq160",
+   "concept_id": "composite-api",
+   "question": "Que tipo de API combina várias outras e entrega uma funcionalidade agregada e mais simples?",
+   "options": [
+    "Composta",
+    "Pública, porque reúne dados de muitas fontes",
+    "Privada, porque esconde as APIs internas",
+    "Síncrona, porque responde tudo numa chamada"
+   ],
+   "correct_index": 0,
+   "explanation": "É a definição de API composta, útil em aplicações complexas.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq161",
+   "concept_id": "soap",
+   "question": "SOAP é melhor descrito como:",
+   "options": [
+    "Um estilo de arquitetura baseado em JSON",
+    "Um protocolo de comunicação que só usa XML",
+    "Um sistema legado que não recebe mais manutenção",
+    "Uma ferramenta para testar APIs REST"
+   ],
+   "correct_index": 1,
+   "explanation": "SOAP é protocolo, não sistema nem arquitetura, e trabalha só com XML.",
+   "source": "adaptado de dúvida da turma",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq162",
+   "concept_id": "legacy-migration",
+   "question": "Um sistema bancário estável usa SOAP há 20 anos e atende bem. Pela lógica da aula, quando faz sentido migrar para REST?",
+   "options": [
+    "Imediatamente, porque REST é mais moderno",
+    "Nunca, porque SOAP é mais seguro que REST",
+    "Quando o sistema começar a limitar o negócio",
+    "Só quando sair uma versão nova do protocolo HTTP"
+   ],
+   "correct_index": 2,
+   "explanation": "Migrar custa caro e exige mão de obra rara; faz sentido quando o sistema vira gargalo.",
+   "source": "situação genérica criada para estudo",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq163",
+   "concept_id": "endpoint",
+   "question": "No endpoint https://api.exemplo.com/api/v2/produtos/123, o que é “api.exemplo.com”?",
+   "options": [
+    "O recurso acessado",
+    "O domínio (host)",
+    "A versão da API",
+    "O protocolo de comunicação"
+   ],
+   "correct_index": 1,
+   "explanation": "É o endereço do servidor onde a API está hospedada.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq164",
+   "concept_id": "resource-id",
+   "question": "Qual parte do endpoint indica o dado que está sendo manipulado?",
+   "options": [
+    "Protocolo e domínio",
+    "Organização e versão",
+    "Recurso e identificador",
+    "Domínio e organização (versão)"
+   ],
+   "correct_index": 2,
+   "explanation": "“produtos/123” diz qual dado; protocolo, host e versão não.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq165",
+   "concept_id": "api-versioning",
+   "question": "No path …/api/v2/produtos, o “v2” indica:",
+   "options": [
+    "A versão da API",
+    "O segundo produto do recurso",
+    "O ambiente de homologação",
+    "A segunda tentativa de requisição"
+   ],
+   "correct_index": 0,
+   "explanation": "A organização do path indica a versão e como a API está organizada no servidor.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq166",
+   "concept_id": "http-methods",
+   "question": "Qual método HTTP é usado para criar um registro novo?",
+   "options": [
+    "GET",
+    "POST",
+    "PATCH",
+    "DELETE"
+   ],
+   "correct_index": 1,
+   "explanation": "POST cria; GET consulta; PATCH atualiza parte; DELETE apaga.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq167",
+   "concept_id": "put-vs-patch",
+   "question": "Só a data de nascimento de um cliente está errada. Qual método é o mais indicado para corrigir?",
+   "options": [
+    "POST",
+    "PATCH",
+    "GET",
+    "DELETE"
+   ],
+   "correct_index": 1,
+   "explanation": "PATCH atualiza parcialmente, enviando só o campo que muda.",
+   "source": "situação genérica criada para estudo",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq168",
+   "concept_id": "put-vs-patch",
+   "question": "Sobre PUT, segundo a aula:",
+   "options": [
+    "Atualiza um registro e, conforme a API, cria se ele não existir",
+    "É o método padrão de criação e substitui o POST em todas as APIs",
+    "Só funciona se o registro já existir",
+    "Serve para consultar dados sem alterá-los"
+   ],
+   "correct_index": 0,
+   "explanation": "PUT atualiza; se o recurso não existir, pode criá-lo. O padrão de criação é o POST.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "aq169",
+   "concept_id": "request",
+   "question": "O que compõe a “caixa” do request?",
+   "options": [
+    "Status code, cabeçalho, corpo e mensagem",
+    "Método, URI, cabeçalho e corpo",
+    "Protocolo, domínio, banco e servidor",
+    "Token, certificado, log e transação"
+   ],
+   "correct_index": 1,
+   "explanation": "São as quatro partes do request. O status code vem no response.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq170",
+   "concept_id": "headers",
+   "question": "Qual header informa o formato do conteúdo que está sendo enviado no corpo?",
+   "options": [
+    "Accept",
+    "Content-Type",
+    "Authorization",
+    "transactionId"
+   ],
+   "correct_index": 1,
+   "explanation": "Content-Type diz o que vai no corpo; Accept diz o que se quer receber.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq171",
+   "concept_id": "response",
+   "question": "A estrutura do response é sempre igual à do request?",
+   "options": [
+    "Não: o response não tem método nem URI",
+    "Sim, pois a API devolve o mesmo pacote",
+    "Sim, mas com o status no lugar do corpo",
+    "Não, porque o response nunca tem corpo"
+   ],
+   "correct_index": 0,
+   "explanation": "O response tem cabeçalho e corpo e traz o status; método e URI são do request.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq172",
+   "concept_id": "status-codes",
+   "question": "Os códigos HTTP 200 e 201 representam:",
+   "options": [
+    "200 sucesso na criação; 201 sucesso genérico",
+    "200 sucesso; 201 erro na criação do registro",
+    "200 sucesso; 201 sucesso ao criar um registro",
+    "200 sucesso genérico; 201 sucesso apenas para o método PUT"
+   ],
+   "correct_index": 2,
+   "explanation": "200 é sucesso, comum no GET; 201 é a criação bem-sucedida, comum no POST.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq173",
+   "concept_id": "bad-request",
+   "question": "Qual código corresponde a uma estrutura de requisição inválida?",
+   "options": [
+    "404",
+    "401",
+    "400",
+    "500"
+   ],
+   "correct_index": 2,
+   "explanation": "400 Bad Request: o payload não é o que a API espera.",
+   "source": "adaptado do quiz da aula",
+   "module": "techniques",
+   "lesson": "qe-aula-04",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq174",
+   "concept_id": "auth-401-403",
+   "question": "O retorno 401 corresponde a:",
+   "options": [
+    "Falha por falta de autenticação válida",
+    "Requisição bem-sucedida com recurso criado",
+    "Recurso solicitado não encontrado no servidor",
+    "Erro interno inesperado encontrado pelo servidor"
+   ],
+   "correct_index": 0,
+   "explanation": "401: credencial ausente, inválida ou vencida. 404 é não encontrado; 500, erro do servidor.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq175",
+   "concept_id": "auth-401-403",
+   "question": "O token é válido, mas o usuário tenta acessar um recurso para o qual não tem permissão. Qual código é o esperado?",
+   "options": [
+    "401",
+    "400",
+    "429",
+    "403"
+   ],
+   "correct_index": 3,
+   "explanation": "403: a API sabe quem você é, mas você não pode acessar aquele recurso.",
+   "source": "situação genérica criada para estudo",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq176",
+   "concept_id": "rate-limit",
+   "question": "Uma automação dispara centenas de requests em poucos segundos e a API passa a recusá-los. Qual código indica isso?",
+   "options": [
+    "429",
+    "500",
+    "403",
+    "404"
+   ],
+   "correct_index": 0,
+   "explanation": "429 Too Many Requests: limite de requisições excedido.",
+   "source": "situação genérica criada para estudo",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-04",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq177",
+   "concept_id": "server-error",
+   "question": "O request estava correto, mas o servidor falhou ao processar e devolveu erro genérico. Qual o código?",
+   "options": [
+    "400",
+    "401",
+    "404",
+    "500"
+   ],
+   "correct_index": 3,
+   "explanation": "500 Internal Server Error: o problema está no servidor.",
+   "source": "situação genérica criada para estudo",
+   "module": "bugs",
+   "lesson": "qe-aula-04",
+   "kind": "situacional",
+   "difficulty": 1
+  },
+  {
+   "id": "aq178",
+   "concept_id": "token-auth",
+   "question": "Das três formas vistas, qual é a mais segura?",
+   "options": [
+    "Basic Authentication",
+    "API key no fim do endpoint",
+    "As três têm o mesmo nível de segurança",
+    "Token"
+   ],
+   "correct_index": 3,
+   "explanation": "Com token, a senha não vai em cada chamada e o token expira.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq179",
+   "concept_id": "api-test-checks",
+   "question": "É correto validar apenas o código HTTP num teste de API?",
+   "options": [
+    "Sim, o status já resume o resultado",
+    "Não: status, corpo e tempo de resposta",
+    "Sim, desde que o código seja 200 ou 201",
+    "Não, basta validar o tempo de resposta"
+   ],
+   "correct_index": 1,
+   "explanation": "O status pode ser 200 com o conteúdo errado. Valide também corpo e tempo.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq180",
+   "concept_id": "bruno",
+   "question": "Por que a Academia adotou o Bruno em vez do Postman?",
+   "options": [
+    "Porque o Postman não faz requisições do tipo GET",
+    "Porque o Bruno é o único cliente com suporte a SOAP",
+    "Porque o Postman foi descontinuado pelo fabricante",
+    "Porque não vincula as collections a uma conta"
+   ],
+   "correct_index": 3,
+   "explanation": "A política de segurança barrou Postman e Insomnia, que vinculam collections a uma conta.",
+   "source": "síntese da aula",
+   "module": "automation",
+   "lesson": "qe-aula-04",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "xq18",
+   "concept_id": "api-integration",
+   "question": "Segundo o CTFL v4.0.1 (2.2.1), testar a comunicação do sistema com serviços externos, como uma API de pagamento, é foco de qual teste?",
+   "options": [
+    "Teste de componente",
+    "Teste de aceite do usuário",
+    "Teste de integração de sistemas",
+    "Teste de integração de componentes"
+   ],
+   "correct_index": 2,
+   "explanation": "O teste de integração de sistemas foca nas interfaces com outros sistemas e serviços externos; o de componentes, nas interfaces entre componentes.",
+   "source": "questão difícil criada para estudo; CTFL v4.0.1",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "xq19",
+   "concept_id": "api-test-checks",
+   "question": "Pelo CTFL v4.0.1 (2.2.2), validar que a API responde dentro de 2 segundos é um teste de que tipo?",
+   "options": [
+    "Não funcional, de eficiência de desempenho",
+    "Funcional, porque o tempo é um requisito",
+    "Estrutural, porque mede a parte do código executada",
+    "De confirmação, porque repete o request"
+   ],
+   "correct_index": 0,
+   "explanation": "Tempo de resposta é eficiência de desempenho, característica não funcional.",
+   "source": "questão difícil criada para estudo; CTFL v4.0.1",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "xq20",
+   "concept_id": "payload",
+   "question": "O campo “idade” do payload aceita de 18 a 120. Pela análise de valor limite de 2 valores (CTFL 4.2.2), quais valores testar?",
+   "options": [
+    "18 e 120 apenas, os próprios limites",
+    "0, 18, 60 e 120",
+    "17, 60 e 121",
+    "17, 18, 120 e 121"
+   ],
+   "correct_index": 3,
+   "explanation": "Em 2 valores, testam-se o limite e o vizinho mais próximo fora da partição em cada borda.",
+   "source": "questão difícil criada para estudo; CTFL v4.0.1",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "xq21",
+   "concept_id": "api-versioning",
+   "question": "Saiu a v3 de uma API que muitos sistemas ainda chamam na v2. Pelo CTFL (2.2.3), que teste garante que quem usa a v2 não quebrou?",
+   "options": [
+    "Teste de confirmação",
+    "Teste de regressão",
+    "Teste de aceite",
+    "Teste exploratório"
+   ],
+   "correct_index": 1,
+   "explanation": "Regressão verifica que a mudança não afetou o que já funcionava; confirmação verifica a correção de um defeito.",
+   "source": "questão difícil criada para estudo; CTFL v4.0.1",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "vf457",
+   "concept_id": "api",
+   "question": "API é uma forma de comunicação entre sistemas.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Um conjunto de rotinas e padrões para integrar sistemas e serviços.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf458",
+   "concept_id": "api",
+   "question": "Uma API só integra sistemas; serviços ficam de fora.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ela integra sistemas e serviços, e uma API pode chamar outra.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf459",
+   "concept_id": "api",
+   "question": "API significa Interface de Programação de Aplicações.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Application Programming Interface.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf460",
+   "concept_id": "api",
+   "question": "Na analogia da turma, a API é o garçom entre o cliente e a cozinha.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O cliente pede, a cozinha prepara e o garçom leva e traz.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf461",
+   "concept_id": "api",
+   "question": "Uma API não pode consumir outra API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Em sistemas complexos, várias APIs se comunicam entre si.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf462",
+   "concept_id": "api-contract",
+   "question": "Para consumir uma API é preciso conhecer o código-fonte dela.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Basta o contrato: request, response, autenticação e certificado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf463",
+   "concept_id": "api-contract",
+   "question": "Saber se a API exige certificado faz parte do básico para consumi-la.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Sem o certificado exigido, a requisição não é liberada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf464",
+   "concept_id": "api-as-function",
+   "question": "Uma API sempre devolve um response, mesmo que vazio.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Como uma função que sempre retorna algo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf465",
+   "concept_id": "api-as-function",
+   "question": "Response vazio com sucesso é sempre correto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Se o contrato previa dados de volta, é motivo para falar com o dev.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf466",
+   "concept_id": "api-as-function",
+   "question": "Parâmetros podem ir no corpo, no cabeçalho e no endpoint.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Foi a comparação com os parâmetros de uma função.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf467",
+   "concept_id": "sync-api",
+   "question": "A API síncrona bloqueia o processo até a resposta chegar.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Enquanto o saldo não volta, a operação fica travada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf468",
+   "concept_id": "sync-api",
+   "question": "APIs síncronas são as mais usadas em sistemas em geral.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Quase todo sistema tem APIs síncronas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf469",
+   "concept_id": "sync-api",
+   "question": "APIs síncronas são mais complexas que as assíncronas.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. As síncronas são as mais simples.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf470",
+   "concept_id": "sync-api",
+   "question": "REST, SOAP e gRPC aparecem no slide como exemplos de tecnologia síncrona.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Mensageria e webhooks ficaram do lado assíncrono.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf471",
+   "concept_id": "async-api",
+   "question": "A API assíncrona não bloqueia quem fez o pedido.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Dá para seguir usando o sistema enquanto ela processa.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf472",
+   "concept_id": "async-api",
+   "question": "Consultar o saldo é o exemplo de API assíncrona da aula.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Saldo foi o exemplo síncrono; o assíncrono foi o relatório.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf473",
+   "concept_id": "async-api",
+   "question": "RabbitMQ e Kafka são exemplos de mensageria ligada a APIs assíncronas.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Estão no slide de diferenças.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf474",
+   "concept_id": "async-api",
+   "question": "Numa API assíncrona, basta validar a primeira resposta “pedido aceito”.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. É preciso conferir também o resultado final e quando ele chega.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf475",
+   "concept_id": "async-api",
+   "question": "APIs assíncronas são indicadas para processos demorados ou de segundo plano.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Uso típico da tabela do slide.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf476",
+   "concept_id": "api-integration",
+   "question": "Um sistema de compras dificilmente funciona sem nenhuma API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Só páginas muito simples escapam.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf477",
+   "concept_id": "api-integration",
+   "question": "O CTFL v4.0.1 usa a palavra API para descrever o teste de integração.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O CTFL fala em interfaces; a palavra API não aparece.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf478",
+   "concept_id": "api-reuse",
+   "question": "A mesma API pode servir ao ponto de venda, ao estoque e à expedição.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. É o exemplo de reutilização da loja.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf479",
+   "concept_id": "api-reuse",
+   "question": "Dividir em várias APIs faz uma falha parar o sistema inteiro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. É o contrário: módulos menores evitam que tudo pare.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf480",
+   "concept_id": "api-reuse",
+   "question": "Uma API que faz tudo é mais barata de construir e manter.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. É cara, demorada e para tudo quando cai.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf481",
+   "concept_id": "api-ecosystem",
+   "question": "Ecossistema de aplicações pode incluir APIs externas, como a de CEP.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Não é só interno.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf482",
+   "concept_id": "api-ecosystem",
+   "question": "Compartilhar um story entre redes do mesmo grupo é exemplo de ecossistema.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. As aplicações do grupo conversam por APIs.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf483",
+   "concept_id": "api-ecosystem",
+   "question": "Bancos costumam ter um único sistema que faz tudo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Têm dezenas ou centenas de sistemas integrados.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf484",
+   "concept_id": "api-not-performance",
+   "question": "Usar API garante, por si só, melhor desempenho.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Desempenho vem de implementação, paralelismo e infraestrutura.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf485",
+   "concept_id": "api-not-performance",
+   "question": "Desempenho de uma API precisa ser testado à parte, como requisito não funcional.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Eficiência de desempenho é característica não funcional (CTFL 2.2.2).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf486",
+   "concept_id": "public-api",
+   "question": "APIs públicas estão disponíveis para qualquer desenvolvedor.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Muitas vezes gratuitas e limitadas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf487",
+   "concept_id": "public-api",
+   "question": "API pública nunca tem limite de uso.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. As gratuitas costumam ter cotas e dados limitados.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf488",
+   "concept_id": "private-api",
+   "question": "API privada é usada só dentro da organização.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Não é exposta ao público externo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf489",
+   "concept_id": "private-api",
+   "question": "API liberada a outra empresa por contrato continua sendo privada.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Com acordo e acesso controlado, funciona como API de parceiros.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf490",
+   "concept_id": "partner-api",
+   "question": "APIs de parceiros exigem acordos de uso e de segurança.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Estão no slide de tipos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf491",
+   "concept_id": "partner-api",
+   "question": "Contratar a API de uma empresa de cartões é exemplo de API de parceiros.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Foi o exemplo do instrutor.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf492",
+   "concept_id": "partner-api",
+   "question": "Se a API do parceiro cai, o impacto no seu sistema não precisa ser testado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A correção é dele, mas o impacto no seu sistema é seu.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf493",
+   "concept_id": "composite-api",
+   "question": "API composta combina várias APIs numa funcionalidade agregada.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Útil em aplicações complexas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf494",
+   "concept_id": "composite-api",
+   "question": "Em erro numa API composta, vale descobrir qual API interna falhou.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ajuda a abrir o bug no lugar certo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf495",
+   "concept_id": "api-management",
+   "question": "No slide, a gestão de APIs fica entre o back-end e quem consome.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Apps, IoT e celulares de um lado; APIs do outro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf496",
+   "concept_id": "api-management",
+   "question": "Na arquitetura, os dados só vão do app para a API, sem volta.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A API processa e devolve: os dados vão e voltam.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf497",
+   "concept_id": "rest",
+   "question": "REST é um estilo de arquitetura, não um protocolo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O protocolo que ele usa é o HTTP.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf498",
+   "concept_id": "rest",
+   "question": "REST é fortemente relacionado ao HTTP.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Está no slide REST × SOAP.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf499",
+   "concept_id": "rest",
+   "question": "REST só trabalha com XML.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Aceita JSON, XML, YAML e outros.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf500",
+   "concept_id": "rest",
+   "question": "REST tem métodos uniformes como GET, POST, PUT, PATCH e DELETE.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Os mesmos verbos para todos os recursos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf501",
+   "concept_id": "rest",
+   "question": "REST permite cache.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Está entre as características do slide.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf502",
+   "concept_id": "soap",
+   "question": "SOAP é um protocolo de comunicação.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Como o FTP é um protocolo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf503",
+   "concept_id": "soap",
+   "question": "SOAP aceita JSON nos retornos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Só XML.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf504",
+   "concept_id": "soap",
+   "question": "SOAP invoca serviços chamando métodos por RPC.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Chamada de procedimento remoto.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf505",
+   "concept_id": "soap",
+   "question": "SOAP tem desempenho maior que o REST.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O slide diz que o desempenho não é tão grande comparado ao REST.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf506",
+   "concept_id": "soap",
+   "question": "SOAP ainda aparece em ERPs, sistemas financeiros e órgãos públicos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Sistemas estáveis que não foram migrados.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf507",
+   "concept_id": "soap",
+   "question": "SOAP e REST são ambos protocolos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Só o SOAP é protocolo; REST é arquitetura.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf508",
+   "concept_id": "json-xml",
+   "question": "JSON organiza dados em pares chave-valor.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Com chaves e colchetes.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf509",
+   "concept_id": "json-xml",
+   "question": "XML usa tags de abertura e de fechamento.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por isso é mais difícil de ler de relance.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf510",
+   "concept_id": "json-xml",
+   "question": "Um valor de uma chave JSON pode ser outro objeto com chaves próprias.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Como endereço com rua e cidade dentro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf511",
+   "concept_id": "legacy-migration",
+   "question": "Trocar SOAP por REST num sistema estável é sempre a melhor decisão.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Custa caro e exige mão de obra rara; migra-se quando o sistema limita o negócio.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf512",
+   "concept_id": "legacy-migration",
+   "question": "Sistemas de mainframe antigos foram feitos quando REST ainda não existia.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Muitos em COBOL, há décadas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf513",
+   "concept_id": "tool-constraint",
+   "question": "No projeto, o QA pode instalar qualquer ferramenta que preferir.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Só as homologadas pelo cliente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf514",
+   "concept_id": "tool-constraint",
+   "question": "Sem ferramenta homologada que suporte SOAP, um time pode deixar essas APIs sem teste automatizado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Foi o relato do instrutor; é um risco a registrar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf515",
+   "concept_id": "endpoint",
+   "question": "Endpoint é o endereço que dá acesso a um recurso da API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Definição do slide.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf516",
+   "concept_id": "endpoint",
+   "question": "O protocolo é a primeira parte do endpoint.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ex.: https.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf517",
+   "concept_id": "endpoint",
+   "question": "O domínio do endpoint indica qual registro será manipulado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Quem indica é o recurso com o identificador.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf518",
+   "concept_id": "endpoint",
+   "question": "Organização, recurso e identificador ficam dentro do path.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ex.: api/v2/produtos/123.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf519",
+   "concept_id": "endpoint",
+   "question": "Toda URL é uma URI.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A URL é a URI que também diz onde achar o recurso.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf520",
+   "concept_id": "resource-id",
+   "question": "Em …/produtos/123, “produtos” é o recurso.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. E 123 é o identificador.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf521",
+   "concept_id": "resource-id",
+   "question": "O identificador do recurso costuma ser numérico.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Porque aponta o registro no banco.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf522",
+   "concept_id": "resource-id",
+   "question": "GET num identificador inexistente deve devolver 201.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Recurso não encontrado: 404.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf523",
+   "concept_id": "uuid",
+   "question": "UUID é um identificador longo e alfanumérico.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Gerado por bibliotecas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf524",
+   "concept_id": "uuid",
+   "question": "Mandar o identificador no body pode esconder a estrutura do endpoint.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Foi uma das boas práticas citadas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf525",
+   "concept_id": "api-versioning",
+   "question": "“v2” no path indica a versão da API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Faz parte da organização.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf526",
+   "concept_id": "api-versioning",
+   "question": "Ao mudar de versão, o que mudou no payload deve estar descrito no card.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Senão, o request antigo pode falhar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf527",
+   "concept_id": "api-versioning",
+   "question": "Versão no path é mais comum em produção do que em desenvolvimento.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Segundo a aula, aparece mais em desenvolvimento e teste.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf528",
+   "concept_id": "environments",
+   "question": "Homologação deve ser o mais próxima possível de produção.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Produção é onde o usuário usa de verdade.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf529",
+   "concept_id": "environments",
+   "question": "Desenvolvimento é o ambiente mais estável.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. É instável: muita gente mexe.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf530",
+   "concept_id": "http-methods",
+   "question": "GET é o método de consulta e o mais comum.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Busca dados.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf531",
+   "concept_id": "http-methods",
+   "question": "DELETE é usado para atualizar registros.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. DELETE apaga; atualizar é PUT ou PATCH.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf532",
+   "concept_id": "http-methods",
+   "question": "GET, POST, PUT, PATCH e DELETE cobrem o CRUD.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Criar, ler, atualizar e apagar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf533",
+   "concept_id": "http-methods",
+   "question": "O QA deve supor que a API segue a boa prática dos métodos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Deve conferir na documentação; há POST que consulta.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf534",
+   "concept_id": "put-vs-patch",
+   "question": "PATCH atualiza parcialmente um registro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Só os campos enviados.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf535",
+   "concept_id": "put-vs-patch",
+   "question": "PUT pode criar o registro se ele não existir, conforme a API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Foi o que disse o slide.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf536",
+   "concept_id": "put-vs-patch",
+   "question": "POST é o método padrão para atualizações.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. POST cria; atualizar é PUT ou PATCH.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf537",
+   "concept_id": "request",
+   "question": "O request é composto por método, URI, cabeçalho e corpo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A caixa da requisição.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf538",
+   "concept_id": "request",
+   "question": "O status code faz parte do request.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Vem no response.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf539",
+   "concept_id": "payload",
+   "question": "Body, corpo e payload são nomes para a mesma coisa.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O conteúdo enviado no request.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf540",
+   "concept_id": "payload",
+   "question": "O corpo da requisição é quase sempre JSON.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Outros formatos existem, mas são raros.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf541",
+   "concept_id": "headers",
+   "question": "Accept indica o formato que se quer receber.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ex.: application/json.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf542",
+   "concept_id": "headers",
+   "question": "Content-Type indica o formato que se quer receber.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Content-Type é o formato do que se envia.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf543",
+   "concept_id": "headers",
+   "question": "O token costuma ir no header Authorization.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Com validade definida.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf544",
+   "concept_id": "response",
+   "question": "O response tem método e URI, como o request.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Tem cabeçalho e corpo e traz o status.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf545",
+   "concept_id": "response",
+   "question": "transactionId ajuda a rastrear o pedido.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Está entre os itens esperados no response.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf546",
+   "concept_id": "response",
+   "question": "O body do response deve seguir o que está no Swagger.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A documentação descreve a resposta.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf547",
+   "concept_id": "error-response",
+   "question": "errorCode é o mesmo número do status HTTP.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. É um código interno do projeto.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf548",
+   "concept_id": "error-response",
+   "question": "Uma API bem feita diz no erro qual campo faltou ou veio errado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Pela detailedMessage.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf549",
+   "concept_id": "status-codes",
+   "question": "200 indica sucesso.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Comum em consultas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf550",
+   "concept_id": "status-codes",
+   "question": "201 indica erro na criação do registro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. 201 é sucesso na criação.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf551",
+   "concept_id": "status-codes",
+   "question": "Códigos 4xx indicam problema do lado de quem fez o pedido.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. 400, 401, 403, 404, 429.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf552",
+   "concept_id": "status-codes",
+   "question": "O código de status nunca pode vir errado, porque é automático.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Quem define é a implementação; projetos trocam 400 por 404.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf553",
+   "concept_id": "bad-request",
+   "question": "Mandar “estado” onde a API espera “cidade” gera 400.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A estrutura não é a esperada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "techniques",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf554",
+   "concept_id": "bad-request",
+   "question": "Uma chave obrigatória a menos no payload também gera 400.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Estrutura inválida.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "techniques",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf555",
+   "concept_id": "bad-request",
+   "question": "400 e 404 significam a mesma coisa.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. 400 é pedido malformado; 404, recurso inexistente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "techniques",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf556",
+   "concept_id": "auth-401-403",
+   "question": "Token expirado gera 401.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Credencial vencida.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf557",
+   "concept_id": "auth-401-403",
+   "question": "403 indica credencial válida sem permissão para o recurso.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A API sabe quem é, mas não libera.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf558",
+   "concept_id": "auth-401-403",
+   "question": "401 e 403 são intercambiáveis.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. 401: não autenticado; 403: sem permissão.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf559",
+   "concept_id": "rate-limit",
+   "question": "429 indica que o limite de requisições foi excedido.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Proteção contra ataques e excesso.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf560",
+   "concept_id": "rate-limit",
+   "question": "Antes de um teste de carga, vale combinar com o time.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Para não esbarrar no limite nem derrubar o ambiente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf561",
+   "concept_id": "server-error",
+   "question": "500 é erro do servidor ao processar um pedido correto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Indício de defeito no back-end.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf562",
+   "concept_id": "server-error",
+   "question": "500 é sempre culpa de quem montou o request.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O pedido estava certo; o servidor falhou.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf563",
+   "concept_id": "basic-auth",
+   "question": "No Basic Authentication, usuário e senha vão em cada requisição.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por isso é pouco seguro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf564",
+   "concept_id": "basic-auth",
+   "question": "Base64 criptografa a senha.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Só codifica; qualquer um decodifica.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf565",
+   "concept_id": "token-auth",
+   "question": "O token tem validade definida.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. 15 minutos, 1 hora, 3 horas…",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf566",
+   "concept_id": "token-auth",
+   "question": "Com token, a senha vai em todas as requisições.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Só o token vai; por isso é mais seguro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf567",
+   "concept_id": "api-key",
+   "question": "API key é indicada para aplicações internas sem autenticação de usuário.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Simples de implementar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf568",
+   "concept_id": "api-key",
+   "question": "API key é mais segura que token.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Pela aula, token é a mais segura.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf569",
+   "concept_id": "api-test-checks",
+   "question": "Validar só o status code basta num teste de API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Também o corpo e o tempo de resposta.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf570",
+   "concept_id": "api-test-checks",
+   "question": "Um 200 pode vir com o conteúdo errado no corpo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por isso não se valida só o status.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf571",
+   "concept_id": "api-test-checks",
+   "question": "Tempo de resposta faz parte do que se valida num teste de API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Estava na alternativa correta do quiz.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf572",
+   "concept_id": "bruno",
+   "question": "Na Academia, os testes de API serão feitos com o Bruno.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Postman e Insomnia foram barrados.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf573",
+   "concept_id": "bruno",
+   "question": "O Bruno vincula as collections a uma conta de e-mail.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Não vincula; por isso foi homologado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf574",
+   "concept_id": "bruno",
+   "question": "A pasta de environments do Bruno é criada ao criar o primeiro environment.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Dúvida do encerramento.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf575",
+   "concept_id": "swagger",
+   "question": "Swagger é a documentação da API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Descreve endpoints, body e códigos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf576",
+   "concept_id": "swagger",
+   "question": "O Swagger define os códigos de status de sucesso e de falha.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Foi a resposta à dúvida sobre status trocados.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 2
   }
  ],
  "cards": [
@@ -10783,6 +13315,306 @@
    "term": "Exploratório · Exploratory testing",
    "module": "techniques",
    "lesson": "qe-aula-03"
+  },
+  {
+   "id": "a04-f-api",
+   "concept_id": "api",
+   "front": "O que é uma API?",
+   "back": "Forma de comunicação entre sistemas: rotinas e padrões para integrar sistemas e serviços.",
+   "example": "Garçom entre o cliente e a cozinha.",
+   "term": "API · Application Programming Interface",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-api-contract",
+   "concept_id": "api-contract",
+   "front": "O que saber para consumir uma API?",
+   "back": "Request, response, autenticação e certificado, se houver.",
+   "example": "Ler o contrato antes de testar.",
+   "term": "Consumir sem conhecer a implementação · API contract",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-api-as-function",
+   "concept_id": "api-as-function",
+   "front": "API como função",
+   "back": "Recebe parâmetros, processa e sempre devolve um response, mesmo vazio.",
+   "example": "Parâmetros no corpo, no header e no endpoint.",
+   "term": "API como uma função · API as a function call",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-sync-api",
+   "concept_id": "sync-api",
+   "front": "API síncrona",
+   "back": "Bloqueia quem chama até a resposta; simples e rápida.",
+   "example": "Ver saldo no banco.",
+   "term": "API síncrona · Synchronous API",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-async-api",
+   "concept_id": "async-api",
+   "front": "API assíncrona",
+   "back": "Não bloqueia; processa em segundo plano e avisa depois.",
+   "example": "Relatório “em processamento” com notificação.",
+   "term": "API assíncrona · Asynchronous API",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-api-reuse",
+   "concept_id": "api-reuse",
+   "front": "Por que várias APIs e não uma só?",
+   "back": "Custo, entrega mais rápida, escala e manutenção sem parar tudo.",
+   "example": "Venda, estoque e expedição usando a mesma API.",
+   "term": "Reutilização e modularização · Reuse and modularity",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-api-ecosystem",
+   "concept_id": "api-ecosystem",
+   "front": "Ecossistema de aplicações",
+   "back": "Aplicações que conversam por APIs, internas ou externas.",
+   "example": "Story compartilhado entre redes do mesmo grupo.",
+   "term": "Ecossistema de aplicações · Application ecosystem",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-api-not-performance",
+   "concept_id": "api-not-performance",
+   "front": "API garante performance?",
+   "back": "Não. Desempenho vem de implementação e infraestrutura e é testado à parte.",
+   "example": "Requisito de tempo escrito e medido.",
+   "term": "API não é sinônimo de performance · APIs and performance",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-public-api",
+   "concept_id": "public-api",
+   "front": "API pública",
+   "back": "Aberta a qualquer desenvolvedor, muitas vezes gratuita e limitada.",
+   "example": "Mapas, consulta de CEP.",
+   "term": "API pública · Public API",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-private-api",
+   "concept_id": "private-api",
+   "front": "API privada",
+   "back": "Só dentro da organização; não exposta ao público.",
+   "example": "Integração entre sistemas internos.",
+   "term": "API privada · Private API",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-partner-api",
+   "concept_id": "partner-api",
+   "front": "API de parceiros",
+   "back": "Compartilhada por acordo de uso e segurança, com acesso controlado.",
+   "example": "Banco usando a API de uma empresa de cartões.",
+   "term": "API de parceiros · Partner API",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-composite-api",
+   "concept_id": "composite-api",
+   "front": "API composta",
+   "back": "Combina várias APIs numa funcionalidade agregada.",
+   "example": "Uma chamada que junta dados de vários serviços.",
+   "term": "API composta · Composite API",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-rest",
+   "concept_id": "rest",
+   "front": "REST",
+   "back": "Estilo de arquitetura sobre HTTP, métodos uniformes, vários formatos (sobretudo JSON).",
+   "example": "GET /produtos/123.",
+   "term": "REST · Representational State Transfer",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-soap",
+   "concept_id": "soap",
+   "front": "SOAP",
+   "back": "Protocolo rígido, só XML, chamadas por RPC; comum em legados.",
+   "example": "Envio de XML ao fisco.",
+   "term": "SOAP · Simple Object Access Protocol",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-json-xml",
+   "concept_id": "json-xml",
+   "front": "JSON × XML",
+   "back": "JSON: chave-valor com chaves; XML: tags de abertura e fechamento.",
+   "example": "{\"id\": 123} × <id>123</id>",
+   "term": "JSON e XML · JSON and XML",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-endpoint",
+   "concept_id": "endpoint",
+   "front": "Partes do endpoint",
+   "back": "Protocolo, domínio e path (versão, recurso, identificador).",
+   "example": "https · api.exemplo.com · api/v2 · produtos · 123",
+   "term": "Endpoint · Endpoint",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-resource-id",
+   "concept_id": "resource-id",
+   "front": "Recurso e identificador",
+   "back": "Dizem qual dado é manipulado.",
+   "example": "produtos/123 = produto 123.",
+   "term": "Recurso e identificador · Resource and identifier",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-uuid",
+   "concept_id": "uuid",
+   "front": "UUID",
+   "back": "Identificador longo e alfanumérico que não revela sequência.",
+   "example": "Usado no lugar de 1, 2, 3.",
+   "term": "UUID · Universally Unique Identifier",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-api-versioning",
+   "concept_id": "api-versioning",
+   "front": "Mudou a versão da API",
+   "back": "Conferir no card o que mudou e rodar regressão na versão anterior.",
+   "example": "v2 → v3.",
+   "term": "Versão da API · API versioning",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-http-methods",
+   "concept_id": "http-methods",
+   "front": "Métodos HTTP",
+   "back": "GET consulta, POST cria, PUT atualiza, PATCH atualiza parte, DELETE apaga.",
+   "example": "CRUD.",
+   "term": "Métodos HTTP · HTTP methods",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-put-vs-patch",
+   "concept_id": "put-vs-patch",
+   "front": "PUT × PATCH",
+   "back": "PATCH só os campos enviados; PUT atualiza amplo e pode criar.",
+   "example": "Corrigir só a data de nascimento: PATCH.",
+   "term": "PUT × PATCH · PUT vs PATCH",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-request",
+   "concept_id": "request",
+   "front": "Caixa do request",
+   "back": "Método, URI, cabeçalho e corpo.",
+   "example": "POST /usuarios + headers + JSON.",
+   "term": "Request · HTTP request",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-headers",
+   "concept_id": "headers",
+   "front": "Content-Type × Accept",
+   "back": "Content-Type: formato enviado. Accept: formato desejado.",
+   "example": "application/json nos dois.",
+   "term": "Headers · HTTP headers",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-response",
+   "concept_id": "response",
+   "front": "Response",
+   "back": "Cabeçalho e corpo, com o status; sem método nem URI.",
+   "example": "apiVersion, transactionId, HTTP code, body.",
+   "term": "Response · HTTP response",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-status-codes",
+   "concept_id": "status-codes",
+   "front": "200 × 201",
+   "back": "200 sucesso; 201 sucesso na criação.",
+   "example": "GET → 200; POST → 201.",
+   "term": "Código de status HTTP · HTTP status code",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-bad-request",
+   "concept_id": "bad-request",
+   "front": "400 Bad Request",
+   "back": "Estrutura da requisição inválida.",
+   "example": "Estado no lugar de cidade.",
+   "term": "400 Bad Request · Bad Request",
+   "module": "techniques",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-auth-401-403",
+   "concept_id": "auth-401-403",
+   "front": "401 × 403",
+   "back": "401: credencial inválida ou vencida. 403: válida, sem permissão.",
+   "example": "Token vencido → 401.",
+   "term": "401 × 403 · Unauthorized vs Forbidden",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-rate-limit",
+   "concept_id": "rate-limit",
+   "front": "429",
+   "back": "Limite de requisições excedido.",
+   "example": "Automação disparando sem parar.",
+   "term": "429 Too Many Requests · Rate limiting",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-token-auth",
+   "concept_id": "token-auth",
+   "front": "Autenticação mais segura",
+   "back": "Token: emitido após autenticar, enviado nas chamadas seguintes, com validade.",
+   "example": "Basic < API key < token.",
+   "term": "Autenticação por token · Token-based authentication",
+   "module": "api",
+   "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a04-f-api-test-checks",
+   "concept_id": "api-test-checks",
+   "front": "O que validar num teste de API",
+   "back": "Status, corpo e tempo de resposta. Nunca só o status.",
+   "example": "200 com produto errado = teste falhou.",
+   "term": "O que validar num teste de API · API test checks",
+   "module": "api",
+   "lesson": "qe-aula-04"
   }
  ]
 }
