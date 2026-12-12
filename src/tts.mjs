@@ -30,7 +30,8 @@ export function enable({first = false} = {}) {
   addEventListener('hashchange', onRoute);
   addEventListener('resize', onResize);
   addEventListener('scroll', bump, {passive: true});
-  place();
+  place(); settle();
+  if (!reduced()) { const u = ui; u.classList.add('entering'); setTimeout(() => u.classList.remove('entering'), 760); }
   if (first) toast('Arraste o botão sobre o texto para marcar; toque nele para ouvir.');
 }
 export function disable() {
@@ -43,7 +44,12 @@ export function disable() {
   removeEventListener('hashchange', onRoute);
   removeEventListener('resize', onResize);
   removeEventListener('scroll', bump);
-  ui?.remove(); ruler?.remove(); layer?.remove(); ui = ruler = layer = null;
+  ruler?.remove(); layer?.remove();
+  const u = ui; ui = ruler = layer = null;
+  if (u) {
+    if (reduced()) u.remove();
+    else { u.classList.remove('entering'); u.classList.add('leaving'); u.setAttribute('aria-hidden', 'true'); setTimeout(() => u.remove(), 560); }
+  }
 }
 
 /* ---------- Interface ---------- */
@@ -76,11 +82,19 @@ function sync() {
 function showTip(t) { if (!tip) return; tip.textContent = t; tip.hidden = !t; }
 function say(t) { if (live) { live.textContent = ''; setTimeout(() => { if (live) live.textContent = t; }, 30); } }
 
-/* Posição: no canto (acima do menu de baixo no celular) ou onde a pessoa deixou. */
+/* Posição: no celular, no canto (acima do menu de baixo); no desktop, à direita do bloco central de texto,
+   com a setinha apontando para ele (só vai para o canto quando não há espaço); ou onde a pessoa deixou. */
 function home() {
   const narrow = matchMedia('(max-width:900px)').matches;
-  return {x: innerWidth - 56 - (narrow ? 14 : 24), y: innerHeight - 56 - (narrow ? 88 : 24)};
+  const y = innerHeight - 56 - (narrow ? 88 : 24), corner = innerWidth - 56 - (narrow ? 14 : 24);
+  if (narrow) return {x: corner, y};
+  const r = readRoot(), b = r?.getBoundingClientRect();
+  if (!b || !b.width) return {x: corner, y};
+  const pad = r.matches('.page, main') ? parseFloat(getComputedStyle(r).paddingRight) || 0 : 0;
+  return {x: Math.min(corner, Math.round(b.right - pad + 28)), y};
 }
+// A página nova é desenhada depois da troca de rota: reposiciona algumas vezes até o layout assentar.
+function settle() { for (const ms of [120, 450, 900]) setTimeout(() => { if (ui && !placed) place(); }, ms); }
 function place(p = placed) {
   if (!ui) return;
   const q = p || home();
@@ -220,7 +234,7 @@ function onKey(e) {
   if (['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(e.key)) return;
   if (state === 'marked' && e.target !== fab) { clearMark(); goHome(); }
 }
-function onRoute() { stop(true); clearMark(); goHome(); }
+function onRoute() { stop(true); clearMark(); goHome(); settle(); }
 function rememberSelection() {
   const s = getSelection();
   if (s && !s.isCollapsed && s.rangeCount && document.getElementById('main')?.contains(s.anchorNode)) lastSel = {range: s.getRangeAt(0).cloneRange(), gone: 0};

@@ -11,6 +11,11 @@ A versão do conteúdo didático é separada (aparece em "Sobre o aplicativo" e 
 - 15 palavras da Aula 04 na Forca (`f75` a `f89`): endpoint, payload, cabeçalho, token, Swagger, síncrona, assíncrona, status code e outras.
 - Glossário: SOAP, JSON, XML, HTTP status code, Header, Token de acesso, API key, Swagger / OpenAPI e UUID.
 - Aula 05 (14/12/2026, testes de API: documentação, prática e desafio) registrada como próxima aula.
+- Tamanho do texto: nova lupa na barra do alto, ao lado do alto-falante (e em "Mais", no celular). Ela abre A menor, a porcentagem e A maior, de 80% a 200%, de 10 em 10; um toque na porcentagem volta a 100%. Aumenta só o texto do conteúdo (parágrafos, listas, tabelas e código); os títulos crescem pouco (um quarto do aumento) e menus, abas e botões da barra ficam do mesmo tamanho. A escolha fica salva no aparelho e não afeta os PDFs.
+
+### Changed
+- Leitura em voz alta: no computador, o botão flutuante fica à direita do bloco de texto, com a setinha apontando para ele, e não mais no canto da tela (vai para o canto só quando falta espaço). No celular, continua no canto.
+- O botão flutuante entra com uma animação de mola quando a leitura é ligada na barra e sai com outra quando é desligada (sem animação para quem pede movimento reduzido).
 
 ## [0.8.0] - 2026-12-11
 

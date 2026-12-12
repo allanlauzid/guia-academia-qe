@@ -39,6 +39,7 @@ function openMore() {
     h('nav', {'aria-label': 'Mais opções'}, items.map(([id, label, ic]) => h('a', {class: 'nav-item', href: '#' + id, onclick: () => d.close()}, icon(ic), h('span', {}, label))),
       h('button', {class: 'nav-item', type: 'button', onclick: () => { d.close(); document.getElementById('about')?.click(); }}, icon('info'), h('span', {}, 'Sobre o aplicativo')),
       h('button', {class: 'nav-item', type: 'button', onclick: () => { d.close(); forceUpdate(); }}, icon('replay'), h('span', {}, 'Atualizar o app')),
+      h('div', {class: 'nav-item tz-row', role: 'group', 'aria-label': 'Tamanho do texto'}, icon('zoom'), h('span', {}, 'Tamanho do texto'), h('span', {class: 'tz-inline'}, tzControls())),
       document.getElementById('tts')?.hidden === false ? h('button', {class: 'nav-item', type: 'button', 'data-tts-toggle': '', 'aria-pressed': String(ttsPref()), onclick: () => { d.close(); setTTS(!ttsPref(), true); }}, icon('sound'), h('span', {}, ttsPref() ? 'Desligar a leitura em voz alta' : 'Ligar a leitura em voz alta')) : null),
     h('p', {class: 'muted small'}, `Versão ${S.build?.app_version || ''} · conteúdo ${S.build?.content_version || ''}`),
     h('form', {method: 'dialog'}, h('button', {class: 'btn ghost', style: {width: '100%'}}, 'Fechar')));
@@ -86,6 +87,36 @@ function mountTTS() {
   const check = () => { const ok = ttsAvailable(); b.hidden = !ok; if (!ok && ttsPref()) ttsMod?.disable(); };
   if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', check);
   if (!b.hidden && ttsPref()) setTTS(true); else setTTS(false);
+}
+
+/* Tamanho do texto: a lupa da barra abre A− · porcentagem · A+. Aumenta só o texto do conteúdo (parágrafos, listas,
+   tabelas, código); títulos crescem um quarto do aumento; menus, abas e barras ficam iguais (CSS em components.css). */
+const TZ_KEY = 'guia-qa-text-zoom', TZ_MIN = 80, TZ_MAX = 200, TZ_STEP = 10;
+const tzPref = () => { try { const v = +localStorage.getItem(TZ_KEY); return v >= TZ_MIN && v <= TZ_MAX ? v : 100; } catch { return 100; } };
+function applyTZ(v) {
+  const r = document.documentElement;
+  r.style.setProperty('--tz', String(v / 100));
+  if (v === 100) delete r.dataset.tz; else r.dataset.tz = String(v);
+  for (const o of document.querySelectorAll('[data-tz-out]')) o.textContent = v + '%';
+  for (const b of document.querySelectorAll('[data-tz-step]')) b.disabled = +b.dataset.tzStep < 0 ? v <= TZ_MIN : v >= TZ_MAX;
+  dispatchEvent(new Event('resize')); // botão de leitura e marcações se reposicionam
+}
+function setTZ(v) { v = Math.max(TZ_MIN, Math.min(TZ_MAX, v)); try { localStorage.setItem(TZ_KEY, String(v)); } catch {} applyTZ(v); }
+function tzControls() {
+  const step = d => h('button', {class: 'tz-a' + (d > 0 ? ' big' : ''), type: 'button', 'data-tz-step': String(d), 'aria-label': d > 0 ? 'Aumentar o texto' : 'Diminuir o texto', title: d > 0 ? 'Aumentar o texto' : 'Diminuir o texto', onclick: () => setTZ(tzPref() + d * TZ_STEP)}, 'A');
+  return [step(-1), h('button', {class: 'tz-val', type: 'button', 'data-tz-out': '', 'aria-live': 'polite', title: 'Voltar a 100%', 'aria-label': 'Tamanho do texto. Tocar para voltar a 100%', onclick: () => setTZ(100)}, tzPref() + '%'), step(1)];
+}
+function mountTextZoom() {
+  const pop = h('div', {class: 'tz-pop', id: 'tz-pop', role: 'group', 'aria-label': 'Tamanho do texto', hidden: true}, tzControls());
+  const b = h('button', {id: 'tz', class: 'icon-btn', type: 'button', 'aria-label': 'Tamanho do texto', title: 'Tamanho do texto', 'aria-expanded': 'false', 'aria-controls': 'tz-pop'}, icon('zoom'));
+  const wrap = h('div', {class: 'tz-wrap'}, b, pop);
+  const close = (focus = false) => { if (pop.hidden) return; pop.classList.add('out'); b.setAttribute('aria-expanded', 'false'); setTimeout(() => { pop.hidden = true; pop.classList.remove('out'); }, reduced() ? 0 : 160); if (focus) b.focus(); };
+  b.onclick = () => { if (!pop.hidden) return close(); pop.hidden = false; b.setAttribute('aria-expanded', 'true'); applyTZ(tzPref()); };
+  document.addEventListener('click', e => { if (!wrap.contains(e.target)) close(); }, true);
+  wrap.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(true); } });
+  addEventListener('hashchange', () => close());
+  $('tts').after(wrap);
+  applyTZ(tzPref());
 }
 
 /* ---------- Roteamento com transição ---------- */
@@ -578,6 +609,7 @@ function openSearch(how) {
 buildNav();
 applyTheme(themePref());
 mountTTS();
+mountTextZoom();
 $('theme').onclick = () => { const v = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('guia-qa-theme', v); } catch {} applyTheme(v); };
 $('search-btn').onclick = () => openSearch('tap');
 $('theme').before(aboutButton());
