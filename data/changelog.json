@@ -13,8 +13,12 @@
      "Tamanho do texto: nova lupa na barra do alto, ao lado do alto-falante (e em \"Mais\", no celular). Ela abre A menor, a porcentagem e A maior, de 80% a 200%, de 10 em 10; um toque na porcentagem volta a 100%. Aumenta só o texto do conteúdo (parágrafos, listas, tabelas e código); os títulos crescem pouco (um quarto do aumento) e menus, abas e botões da barra ficam do mesmo tamanho. A escolha fica salva no aparelho e não afeta os PDFs."
     ],
     "Changed": [
-     "Leitura em voz alta: no computador, o botão flutuante fica à direita do bloco de texto, com a setinha apontando para ele, e não mais no canto da tela (vai para o canto só quando falta espaço). No celular, continua no canto.",
-     "O botão flutuante entra com uma animação de mola quando a leitura é ligada na barra e sai com outra quando é desligada (sem animação para quem pede movimento reduzido)."
+     "Tepow Ran: a porta só se decide quando o corredor encosta nela (antes ela abria um pouco antes, e dava para ver e trocar de faixa). Na certa, ele bate e a porta gira na dobradiça, com um passo de mola; na errada, ele bate de cara, a porta treme e ele cai para trás.",
+     "Tepow Ran: mais moedas douradas, agora com perguntas de alternativas de todas as aulas (antes eram só as difíceis), em média uma a cada 3 portas. A moeda fica mais baixa: para evitá-la, pule por cima ou troque de faixa.",
+     "Tepow Ran: acertar a moeda deixa escolher entre correr +100 m (com os pontos) ou ganhar uma mola (até 3). A mola fica no canto de baixo, à esquerda (tecla E ou ↓ no PC): a plataforma amarela surge 2 m à frente, o corredor pula nela, a mola amassa e o lança para o céu; uns 2 s depois ele cai e segue correndo. Perto da porta, ele passa por cima sem responder (não pontua nem quebra a sequência); longe, só pula e a mola é gasta à toa. Na primeira mola aparece um tutorial com uma cena animada."
+    ],
+    "Fixed": [
+     "Tepow Ran: a porta voltava a demorar demais. O tempo até a porta era calculado a partir da afirmação mais curta do banco, e as afirmações curtas novas (3 palavras) deixaram todas as portas quase 70% mais lentas (12 palavras levavam 24 s). Agora o tempo é fixo, de 1,2 s por palavra, com mínimo de 6 s (5 palavras = 6 s; 12 = 14,4 s; 18 = 21,6 s), como na 0.7.7, e não muda quando entram questões novas."
     ]
    }
   },
