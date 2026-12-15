@@ -982,6 +982,171 @@
     "200, 201, 400, 404, 500…",
     "Código de situação, em inglês."
    ]
+  },
+  {
+   "id": "f90",
+   "lesson": "qe-aula-05",
+   "palavra": "SWAGGER",
+   "tema": "API",
+   "dicas": [
+    "Documenta e descreve APIs REST.",
+    "Tem um Editor e uma loja de pets de exemplo.",
+    "Nome antigo do formato OpenAPI."
+   ]
+  },
+  {
+   "id": "f91",
+   "lesson": "qe-aula-05",
+   "palavra": "CONTRATO",
+   "tema": "API",
+   "dicas": [
+    "O que a API promete e exige.",
+    "Tipo de teste que pega quebra após nova versão.",
+    "A turma comparou a documentação a um…"
+   ]
+  },
+  {
+   "id": "f92",
+   "lesson": "qe-aula-05",
+   "palavra": "MASSA DE DADOS",
+   "tema": "API",
+   "dicas": [
+    "Tudo o que o teste precisa para executar.",
+    "Pode ser um registro só.",
+    "Os ingredientes do bolo."
+   ]
+  },
+  {
+   "id": "f93",
+   "lesson": "qe-aula-05",
+   "palavra": "MARRETAR",
+   "tema": "API",
+   "dicas": [
+    "Gíria para inserir dado direto no banco.",
+    "Jeito de criar massa de erro fora do fluxo.",
+    "Verbo que lembra uma ferramenta pesada."
+   ]
+  },
+  {
+   "id": "f94",
+   "lesson": "qe-aula-05",
+   "palavra": "COLLECTION",
+   "tema": "API",
+   "dicas": [
+    "Conjunto de requisições no Bruno.",
+    "Organizada em pastas por recurso.",
+    "Suas variáveis vão junto na exportação."
+   ]
+  },
+  {
+   "id": "f95",
+   "lesson": "qe-aula-05",
+   "palavra": "ENVIRONMENT",
+   "tema": "API",
+   "dicas": [
+    "Guarda variáveis que mudam por ambiente.",
+    "Vence a variável de collection.",
+    "Precisa ser exportado à parte."
+   ]
+  },
+  {
+   "id": "f96",
+   "lesson": "qe-aula-05",
+   "palavra": "RUNNER",
+   "tema": "API",
+   "dicas": [
+    "Executa a collection inteira.",
+    "A ordem das requisições importa nele.",
+    "Bom para gravar o vídeo do desafio."
+   ]
+  },
+  {
+   "id": "f97",
+   "lesson": "qe-aula-05",
+   "palavra": "CURL",
+   "tema": "API",
+   "dicas": [
+    "Formato de linha de comando de uma requisição.",
+    "Gerado pelo Generate Code.",
+    "-X, -H e -d."
+   ]
+  },
+  {
+   "id": "f98",
+   "lesson": "qe-aula-05",
+   "palavra": "BEARER",
+   "tema": "API",
+   "dicas": [
+    "Palavra antes do token no header.",
+    "Tipo de token na aba Auth.",
+    "Quem porta o token tem acesso."
+   ]
+  },
+  {
+   "id": "f99",
+   "lesson": "qe-aula-05",
+   "palavra": "RUNTIME",
+   "tema": "API",
+   "dicas": [
+    "Escopo de variável que só existe na execução.",
+    "Criada por script.",
+    "bru.setVar cria uma assim."
+   ]
+  },
+  {
+   "id": "f100",
+   "lesson": "qe-aula-05",
+   "palavra": "GOREST",
+   "tema": "API",
+   "dicas": [
+    "API pública usada na prática.",
+    "Passou da v2 para a v3.",
+    "Pede token para criar usuários."
+   ]
+  },
+  {
+   "id": "f101",
+   "lesson": "qe-aula-05",
+   "palavra": "UUID",
+   "tema": "API",
+   "dicas": [
+    "Formato do id dos usuários na v3.",
+    "8-4-4-4-12 caracteres.",
+    "Difícil de repetir."
+   ]
+  },
+  {
+   "id": "f102",
+   "lesson": "qe-aula-05",
+   "palavra": "NETWORK",
+   "tema": "API",
+   "dicas": [
+    "Painel do Bruno que mostra o que foi enviado.",
+    "Parecido com o DevTools do navegador.",
+    "Onde investigar um 401."
+   ]
+  },
+  {
+   "id": "f103",
+   "lesson": "qe-aula-05",
+   "palavra": "TIPAGEM",
+   "tema": "API",
+   "dicas": [
+    "Uma das cinco verificações.",
+    "CPF vai como texto por causa dela.",
+    "Tipo de cada campo conforme o Swagger."
+   ]
+  },
+  {
+   "id": "f104",
+   "lesson": "qe-aula-05",
+   "palavra": "PRE CONDICAO",
+   "tema": "API",
+   "dicas": [
+    "O que precisa existir antes do teste.",
+    "Gerar o token pode virar uma.",
+    "Massa válida atende a ela."
+   ]
   }
  ]
 }

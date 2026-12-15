@@ -1,0 +1,2676 @@
+{
+ "schema_version": "2.0",
+ "lesson_id": "qe-aula-05",
+ "number": 5,
+ "title": "Testes de API: Swagger, massa de dados e Bruno na prática",
+ "date": "2026-12-14",
+ "visibility": "approved",
+ "duration_label": "≈ 2 h 45 min de aula",
+ "overview": "Quinta aula da Academia e segunda do módulo de API: documentação com Swagger, o que testar numa API (contrato, funcionalidade, integração, segurança e performance), massa de dados, o Bruno por dentro (collection, variáveis, environment, cURL, Runner, Git) e a prática com a API GoRest, de criar um usuário ao 404 depois de apagá-lo, com quiz e as orientações do desafio final de API.",
+ "objectives": [
+  "Explicar para que serve a documentação de uma API e o que o Swagger contém.",
+  "Escolher, para uma situação, se o teste é de contrato, funcional, de integração, de segurança ou de performance.",
+  "Definir a massa de dados válida (e a de erro) para um caso de teste.",
+  "Aplicar as cinco verificações do teste manual a uma resposta.",
+  "Montar uma collection no Bruno com pastas, variáveis e environment.",
+  "Exportar e importar uma requisição como cURL.",
+  "Encadear requisições com script pós-resposta e executar a collection no Runner.",
+  "Executar e explicar o ciclo criar → atualizar → consultar → apagar → 404 no GoRest.",
+  "Diagnosticar um 401 a partir do que foi realmente enviado.",
+  "Preparar a entrega do desafio de API sem expor segredos."
+ ],
+ "prerequisites": [
+  "Aula 04: endpoint, métodos HTTP, request e response, status codes e tipos de autenticação.",
+  "Bruno instalado e conta criada no GoRest."
+ ],
+ "sections": [
+  {
+   "id": "s01",
+   "title": "Abertura e mapa da aula",
+   "minutes": 3,
+   "summary": "Segundo e último encontro do módulo de API: documentação com Swagger, o que testar numa API, massa de dados, o Bruno na prática com o GoRest, um quiz e o desafio final de API.",
+   "concepts": [],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A quinta aula fechou o módulo de **testes de API**. A primeira metade foi teórica: documentação de API (Swagger), o que testar numa API, pré-requisitos do teste manual e massa de dados. A segunda metade foi prática no **Bruno**, com a API pública **GoRest**: tour pela ferramenta, criação de usuário, erros de autenticação, atualização, consulta e exclusão. No fim vieram um quiz e a apresentação do desafio final de API."
+    },
+    {
+     "type": "list",
+     "origin": "complemento",
+     "title": "Mapa da aula",
+     "items": [
+      "Documentação de API e o Swagger Editor.",
+      "O que testar numa API: contrato, funcionalidade, integração, segurança e performance.",
+      "Contrato × teste integrado (front + back).",
+      "Pré-requisitos do teste manual e casos de teste a partir do Swagger.",
+      "Massa de dados: o que é, massa válida, massa para erro, quem cria.",
+      "Token que expira durante a execução.",
+      "O Bruno e as cinco verificações do teste manual.",
+      "Tour pelo Bruno: collection, requisição, variáveis e environment.",
+      "Network, Git, Generate Code (cURL), Runner e exportação.",
+      "Prática no GoRest: token, v2 × v3, criar usuário e diagnosticar 401.",
+      "Quiz (Kahoot).",
+      "Prática ao vivo: PATCH, GET, DELETE e o 404 que confirma a exclusão.",
+      "Desafio final de API: o que entregar e como gravar o vídeo."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Como ler esta aula",
+     "text": "Parte da prática no Bruno foi reconstruída a partir das telas compartilhadas. Os exemplos usam dados fictícios e **nenhum token real**. O desafio final aparece só como orientação de entrega: a resolução fica com você. Onde a fala simplificou demais, o caderno acrescenta um bloco **Complemento**."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Documentação de API e o Swagger",
+   "minutes": 15,
+   "summary": "A documentação é o contrato da API: endpoints, parâmetros, payload, headers, respostas de sucesso e de erro. O Swagger é o conjunto de ferramentas mais usado para escrevê-la e consultá-la.",
+   "concepts": [
+    "api-documentation",
+    "swagger-editor",
+    "swagger-contents",
+    "swagger-no-business-rules"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A aula começou com a turma explicando por que documentar uma API. As respostas convergiram: a documentação diz **quais endpoints existem**, **o que mandar** (parâmetros, payload, header, se precisa de token) e **o que esperar de volta**, inclusive nos erros. Sem ela, cada um faz do seu jeito e quem chega ao projeto não sabe por onde começar. A turma chamou isso de **contrato**: o que a API promete e o que exige."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "O que o slide disse sobre o Swagger",
+     "items": [
+      {
+       "t": "Swagger",
+       "d": "Conjunto de ferramentas para quem desenvolve APIs, que acompanha todo o ciclo de vida da API."
+      },
+      {
+       "t": "Objetivo",
+       "d": "Deixar a documentação evoluir no mesmo ritmo da implementação: mudou a API, muda o documento."
+      },
+      {
+       "t": "Swagger Editor",
+       "d": "Onde a documentação é escrita e consultada pelos times."
+      },
+      {
+       "t": "Exemplo usado",
+       "d": "A API pública de exemplo **PetStore** (uma loja de animais): cada verbo aparece com o caminho, o payload, os headers, um botão para executar a chamada ali mesmo e a lista de todos os status possíveis."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "O que o Swagger tem e o que não tem",
+     "left": {
+      "label": "Não contém",
+      "items": [
+       "Regras de negócio (ex.: “não cadastrar dois pets com o mesmo nome e a mesma data de nascimento”)",
+       "Critérios de aceite da história",
+       "Garantia de que a implementação segue o documento"
+      ]
+     },
+     "right": {
+      "label": "Contém",
+      "items": [
+       "Lista de todas as URLs e recursos",
+       "Métodos (GET, POST, PUT, PATCH, DELETE)",
+       "Corpo das requisições e das respostas",
+       "Respostas de sucesso e de erro, com os códigos"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Por que o QA lê o Swagger primeiro",
+     "text": "A documentação descreve os casos de sucesso **e muitos casos de falha** (geralmente mais falhas do que sucessos). O QA testa se o erro que a API devolve é o mesmo que o documento promete. Num projeto novo, o Swagger costuma ser um dos primeiros artefatos; lendo-o, o QA já percebe se faltam tratativas de erro ou chamadas. Por isso o slide diz que **é no Swagger que se vê se a API tem uma boa arquitetura**."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Complemento: Swagger e OpenAPI",
+     "text": "Hoje o formato da especificação se chama **OpenAPI**; **Swagger** é o nome das ferramentas (Editor, UI) e o nome antigo do formato. No dia a dia as duas palavras são usadas como sinônimos. O Swagger também gera um **cURL** de cada chamada, que pode ser importado no Bruno (seção 10)."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Ler e questionar a especificação antes de testar é **teste estático**: especificações estão entre os produtos de trabalho que podem ser revisados sem executar código (3.1.1; p. 33 da v4.0.1). A documentação é a **base de teste** de onde saem as condições e os resultados esperados."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "O que testar em uma API",
+   "minutes": 12,
+   "summary": "Cinco frentes do slide: contrato, funcionalidade, integração, segurança e performance. Em todas, o QA compara o que a API faz com o que a documentação diz.",
+   "concepts": [
+    "contract-testing",
+    "functional-api-testing",
+    "integration-checks",
+    "api-security-testing",
+    "api-performance-testing"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "O que testar em uma API (slide)",
+     "head": [
+      "Frente",
+      "O que verifica",
+      "Exemplo da aula"
+     ],
+     "rows": [
+      [
+       "Contrato",
+       "Se alguma mudança quebrou a integração ou o funcionamento para quem consome a API; o contrato é a especificação de como a API deve ser usada",
+       "Depois de uma atualização, todos os verbos e respostas, inclusive os de erro, continuam como o documento diz"
+      ],
+      [
+       "Funcionalidade",
+       "Se a API implementa corretamente os requisitos da documentação",
+       "Inserir um produto no estoque e fazer um GET depois para confirmar que ele existe (o “CRUD” completo)"
+      ],
+      [
+       "Integração",
+       "Aspectos do consumo: o verbo HTTP está correto? A ordem dos parâmetros está correta? Os dados passados estão corretos?",
+       "A documentação pede estado e o teste mandou cidade, e mesmo assim deu 200: está errado"
+      ],
+      [
+       "Segurança",
+       "Vulnerabilidades que coloquem em risco o sistema ou a empresa",
+       "Sem token, sem certificado, sem API key, ou fora da VPN, e a API responde com os dados"
+      ],
+      [
+       "Performance",
+       "Se a API atende aos requisitos de desempenho definidos",
+       "A API que respondia rápido começa a estourar o tempo limite (timeout) e a automação passa a falhar de vez em quando"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "Sucesso com dado errado também é defeito",
+     "text": "Um 200 ou 201 não basta. Se a documentação pede um campo e a API aceita outro no lugar, ou se a resposta traz mais chaves do que o documento promete, o teste falhou, mesmo com status de sucesso."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Token e validade",
+     "text": "Na parte de segurança, a aula lembrou que o token tem duração definida pela arquitetura do projeto (há projetos com 90 minutos, outros com um dia). Alguns sistemas exigem ainda certificado (chave pública com o cliente, privada no servidor) ou API key. Testar **sem** cada uma dessas peças é um caso de segurança."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Complemento: a ordem das chaves no JSON",
+     "text": "A aula citou a ordem dos parâmetros como algo a verificar. Vale separar: na **URL** e em parâmetros posicionais a ordem pode importar; dentro de um **objeto JSON**, pela especificação, a ordem das chaves não deveria importar. Se a API só funciona com uma ordem específica, isso é um defeito a reportar, não uma regra a seguir."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Conferir o comportamento contra a documentação é **teste funcional**; segurança e eficiência de desempenho são **características não funcionais** (2.2.2; p. 29–30 da v4.0.1). O foco nas interfaces com outros sistemas é o do **teste de integração de sistemas** (2.2.1; p. 28–29). Retestar o contrato depois de uma mudança é **teste de regressão** (2.2.3; p. 30)."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Contrato × teste integrado",
+   "minutes": 4,
+   "summary": "Dúvida da turma: qual a diferença entre o teste de contrato e o de integração? O contrato é amplo e garante a API inteira; o teste integrado é curto e confere front e back conversando.",
+   "concepts": [
+    "contract-vs-integration"
+   ],
+   "blocks": [
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Os dois na explicação do instrutor",
+     "left": {
+      "label": "Teste de contrato",
+      "items": [
+       "Verifica a integridade da API depois de uma atualização",
+       "Todos os verbos continuam atendendo ao requisito?",
+       "Sucesso e falhas como o documento diz",
+       "Teste mais longo, com mais critérios"
+      ]
+     },
+     "right": {
+      "label": "Teste integrado (front + back)",
+      "items": [
+       "O front manda o request, o back processa e devolve",
+       "Ex.: formulário de cadastro; a tela seguinte já mostra os dados que voltaram do back",
+       "Confere parâmetros, verbo e resposta",
+       "Teste mais curto e rápido"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Na prática",
+     "text": "O instrutor contou que, quando era desenvolvedor, o colega de front chamava para um “teste integrado rápido” assim que a tela ficava pronta: mandavam um request real e viam se o back recebia os parâmetros e devolvia o que a tela precisava. Muitas vezes isso já pegava erro do lado do back."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "O CTFL separa **integração de componentes** (interfaces entre partes do mesmo sistema, como front e back) e **integração de sistemas** (interfaces com outros sistemas e serviços) (2.2.1; p. 28–29 da v4.0.1). O teste integrado da aula está mais perto do primeiro."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Pré-requisitos e casos de teste para API",
+   "minutes": 3,
+   "summary": "Antes de abrir o Bruno: a ferramenta instalada, a URL, as credenciais, a estrutura da requisição, o comportamento esperado, os casos de teste e a massa de dados.",
+   "concepts": [
+    "api-test-prerequisites",
+    "api-test-cases"
+   ],
+   "blocks": [
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Pré-requisitos do teste manual com o Bruno (slide)",
+     "items": [
+      "Bruno instalado.",
+      "URL da API: domínio + basepath (o começo comum de todos os endpoints).",
+      "Credenciais e autenticação: Basic, API key ou token.",
+      "A estrutura base para montar a requisição, tirada do Swagger.",
+      "Entender o comportamento da API: como chamar e o que esperar de resposta.",
+      "Casos de teste elaborados.",
+      "Massa de dados válida."
+     ]
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Dos casos de teste, a aula deu exemplos com um cadastro: um caso de sucesso com dados corretos e vários casos de erro, como **e-mail sem arroba** e **CPF inválido** (o CPF tem dígito verificador calculado pelos outros números). Aceitar CPF inválido num cadastro é uma brecha grande para fraude."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Preparar o que a execução precisa (ambiente, dados, ferramentas) é parte da **implementação do teste** (1.4.1; p. 18–19 da v4.0.1). Separar entradas válidas e inválidas, como e-mail com e sem arroba, é **partição de equivalência** (4.2.1; p. 39)."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Massa de dados",
+   "minutes": 24,
+   "summary": "Massa de dados é tudo o que o teste precisa para ser executado. Massa válida é a que atende às pré-condições daquele teste específico; pode ser um registro só.",
+   "concepts": [
+    "test-data",
+    "valid-test-data",
+    "negative-test-data",
+    "test-data-ownership"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A turma deu várias definições (muitos dados para cobrir o sistema, dados prontos para reaproveitar, dados fictícios, conjunto de nomes, CPFs e usuários). O instrutor juntou tudo numa ideia só: **massa válida é o dado que atende às pré-condições do teste que você vai executar**. Uma massa serve para um teste e pode não servir para outro."
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Exemplos da aula",
+     "items": [
+      {
+       "t": "Devolução de compra",
+       "d": "Para testar a nova funcionalidade de devolução, a massa é um cliente que fez uma compra dentro do prazo, pagou e recebeu o produto (ou o recebeu danificado)."
+      },
+      {
+       "t": "Estorno no cartão",
+       "d": "Um cliente com cartão de crédito vinculado e compras suspeitas a contestar."
+      },
+      {
+       "t": "Bloqueio de linha",
+       "d": "Para bloquear uma linha telefônica por falta de pagamento, a massa é um cliente com faturas em aberto. Um cliente em dia não serve para esse teste."
+      },
+      {
+       "t": "Receita de bolo",
+       "d": "Os ingredientes são a massa de dados, o modo de preparo são os passos do teste e o bolo pronto é o resultado esperado."
+      }
+     ]
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Termos que apareceram",
+     "items": [
+      {
+       "t": "Massa",
+       "d": "Qualquer dado necessário para executar o teste. Pode ser um único registro, não precisa ser uma grande quantidade."
+      },
+      {
+       "t": "Massa válida",
+       "d": "Dado com as características que aquele teste exige."
+      },
+      {
+       "t": "Massa para erro",
+       "d": "Dado feito de propósito para não atender a uma regra, e assim provocar o erro esperado."
+      },
+      {
+       "t": "Marretar",
+       "d": "Gíria para inserir um dado direto no banco, fora do fluxo normal (ex.: um CPF inválido), quando não há outro jeito de criar a massa de erro."
+      },
+      {
+       "t": "Balde de massas",
+       "d": "Grande conjunto de dados para testes massivos, normalmente automatizados ou de performance."
+      },
+      {
+       "t": "Massa “coringa”",
+       "d": "Massa com tudo positivo (saldo alto, limite alto) para passar na maioria dos testes. Sempre vai existir algum teste em que ela não serve."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Quem cria a massa?",
+     "text": "Normalmente o próprio QA. Num projeto novo, as massas são criadas do zero e enriquecidas ao longo do ciclo de vida. Num projeto que já roda há anos, já existe uma base de massas, e o QA procura no banco um registro com as características de que precisa. Massa serve tanto para teste manual quanto para automação."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "complemento",
+     "title": "Cuidado com “marretar”",
+     "text": "Inserir dado direto no banco pula as validações do sistema. Serve para criar a massa de um teste de erro, mas o registro fica fora do padrão e pode atrapalhar outros testes. Combine com o time e anote o que foi inserido."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Criar ou obter os **dados de teste** faz parte da implementação do teste (1.4.1; p. 18–19 da v4.0.1). Massa de erro é a forma de exercitar as **partições inválidas** (4.2.1; p. 39)."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Token que expira durante a execução",
+   "minutes": 3,
+   "summary": "Se o token vence no meio de uma bateria de testes, gerar o token vira pré-condição: um teste que roda antes dos outros e guarda o token numa variável.",
+   "concepts": [
+    "token-precondition"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Um aluno testou no fim de semana uma API cujo token expirava em menos de 10 minutos e criou um script para atualizá-lo no environment. A resposta: depende do projeto, mas o comum é tratar a **geração do token como um teste à parte, executado antes** dos que precisam dele. Numa execução encadeada de 40 cenários, se o token dura só até o quinto, ele precisa ser gerado de novo como pré-condição; senão a regressão para no meio."
+    },
+    {
+     "type": "code",
+     "lang": "javascript",
+     "origin": "complemento",
+     "title": "Ideia de script pós-resposta na requisição de login (Bruno)",
+     "code": "// Na aba Script > Post Response da requisição que gera o token\n// (o nome do campo depende da API: confira na documentação)\nif (res.status === 200 && res.body.token) {\n  bru.setVar(\"token\", res.body.token);\n}"
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Complemento",
+     "text": "`bru.setVar` cria uma variável de **runtime**, que dura a execução. As requisições seguintes usam `{{token}}` na aba **Auth**. Assim nenhum token fica escrito no arquivo da collection."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "O Bruno e as verificações do teste manual",
+   "minutes": 4,
+   "summary": "O Bruno simula requisições, guarda-as para reuso e mostra as respostas de forma visual. Em cada resposta, cinco perguntas.",
+   "concepts": [
+    "bruno-client",
+    "api-checks-five",
+    "data-typing"
+   ],
+   "blocks": [
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "O Bruno (slide)",
+     "items": [
+      {
+       "t": "O que é",
+       "d": "Aplicativo para testar e desenvolver APIs com uma interface simples."
+      },
+      {
+       "t": "O que faz",
+       "d": "Simula requisições HTTP, guarda-as para usar depois e mostra as respostas de forma visual, o que encurta o tempo de desenvolvimento e de teste."
+      },
+      {
+       "t": "Concorrentes",
+       "d": "Postman, Insomnia e outros."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "As cinco verificações no corpo da resposta (slide)",
+     "items": [
+      {
+       "t": "As regras de negócio foram atendidas?",
+       "d": "O dado gravado faz sentido para o negócio, não só para o formato."
+      },
+      {
+       "t": "A tipagem segue o Swagger?",
+       "d": "Cada campo tem o tipo documentado (texto, número, booleano, data)."
+      },
+      {
+       "t": "Cada método faz o que deveria?",
+       "d": "Um GET só consulta; se ele altera algo, é defeito."
+      },
+      {
+       "t": "A estrutura da resposta segue o Swagger?",
+       "d": "Se o documento promete três chaves e voltaram oito, já fugiu da documentação."
+      },
+      {
+       "t": "Os códigos de status estão corretos?",
+       "d": "Conhecer o significado de cada código ajuda a perceber quando até a documentação está errada."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Por que CPF vai como texto",
+     "text": "CPF e CNPJ costumam ser enviados como **string**, não como número. Um número começado por zero perde os zeros à esquerda (00123 vira 123), e o documento deixa de bater."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "“Por que o QA não pegou isso?”",
+     "text": "Detalhes pequenos passam batido e voltam depois como defeito em produção. Seguir as cinco perguntas em toda resposta é o jeito de não deixar passar."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "O CTFL trata as ferramentas de apoio ao teste por categoria, sem citar produtos (6.1; p. 59 da v4.0.1). Conferir o tipo de cada campo é escolher **partições** válidas e inválidas para ele (4.2.1; p. 39)."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Tour pelo Bruno: collection, requisição e variáveis",
+   "minutes": 16,
+   "summary": "Collection agrupa as requisições em pastas; cada requisição tem método, URL, parâmetros, body, headers, auth, variáveis e scripts. Variáveis evitam repetir URL e token em todas as requisições.",
+   "concepts": [
+    "bruno-collection",
+    "request-anatomy",
+    "variable-scopes",
+    "collection-vs-environment"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "O instrutor abriu uma collection da API GoRest organizada em **pastas por recurso**: usuários, postagens, comentários e tarefas. Dentro de cada pasta, uma requisição por operação: criar, atualizar (PUT e PATCH), listar, buscar por id e apagar."
+    },
+    {
+     "type": "code",
+     "lang": "text",
+     "origin": "aula",
+     "title": "Organização da collection mostrada",
+     "code": "GoRest (collection)\n├── usuarios\n│   ├── POST   Criar usuário\n│   ├── PUT    Atualizar usuário\n│   ├── PATCH  Atualizar usuário (parcial)\n│   ├── GET    Listar usuários\n│   ├── GET    Buscar usuário por id\n│   └── DELETE Apagar usuário por id\n├── postagens\n├── comentarios\n└── tarefas"
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "As abas de uma requisição",
+     "items": [
+      {
+       "t": "Método e URL",
+       "d": "O verbo e o endereço, que pode usar variáveis: `{{base_url}}/public/v2/users`."
+      },
+      {
+       "t": "Params",
+       "d": "Parâmetros de query (depois do `?`) e de path (parte do caminho)."
+      },
+      {
+       "t": "Body",
+       "d": "O corpo; na aula, sempre JSON."
+      },
+      {
+       "t": "Headers",
+       "d": "Cabeçalhos, como `Content-Type: application/json`."
+      },
+      {
+       "t": "Auth",
+       "d": "A autenticação; na aula, **Bearer Token**."
+      },
+      {
+       "t": "Vars",
+       "d": "Variáveis da requisição, em duas tabelas: Pre Request (valor) e Post Response (expressão)."
+      },
+      {
+       "t": "Script",
+       "d": "JavaScript que roda antes do envio (Pre Request) ou depois da resposta (Post Response)."
+      },
+      {
+       "t": "Assert e Tests",
+       "d": "Verificações automáticas da resposta."
+      },
+      {
+       "t": "Docs",
+       "d": "Anotações sobre a requisição."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Escopos de variável citados",
+     "head": [
+      "Escopo",
+      "Vale para",
+      "Observação da aula"
+     ],
+     "rows": [
+      [
+       "Runtime",
+       "Só durante a execução",
+       "Criada por script (ex.: depois da resposta); não fica salva, a não ser com um parâmetro extra"
+      ],
+      [
+       "Request",
+       "Só aquela requisição",
+       "É o padrão quando você transforma um valor em variável"
+      ],
+      [
+       "Collection",
+       "Todas as requisições da collection",
+       "Recomendada pelo instrutor: vai junto quando a collection é exportada"
+      ],
+      [
+       "Environment",
+       "A collection, conforme o ambiente escolhido",
+       "Tem prioridade sobre a de collection; precisa ser exportada à parte"
+      ],
+      [
+       "Global",
+       "Todas as collections",
+       "Existe, mas não foi usada na aula"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Para que servem as variáveis",
+     "text": "Para não repetir o mesmo valor em dezenas de requisições. Se o token vence, você troca num lugar só e todas as requisições passam a usar o novo. Um aluno resumiu bem: as variáveis são a **massa de dados fixa** da collection (URL base, token, ids). No Bruno, a variável se usa entre chaves duplas, `{{nome}}`, e passar o mouse em cima mostra de onde ela vem."
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Collection × environment",
+     "left": {
+      "label": "Variável de collection",
+      "items": [
+       "Vai junto quando a collection é exportada",
+       "Não tem como esquecer de mandar",
+       "Um valor só para todos os ambientes"
+      ]
+     },
+     "right": {
+      "label": "Variável de environment",
+      "items": [
+       "Troca de valor conforme o ambiente escolhido (ex.: desenvolvimento, QA, produção)",
+       "Sobrescreve a de collection com o mesmo nome",
+       "Precisa ser exportada separadamente"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Demonstração",
+     "text": "O instrutor criou no environment uma variável `base_url2` com o mesmo endereço e trocou a URL da requisição para `{{base_url2}}`: a requisição passou a usar o valor do environment, e não mais o da collection."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "complemento",
+     "title": "Complemento: e o segredo?",
+     "text": "Variável não esconde o token: ele continua aparecendo no histórico de rede do Bruno e no código gerado. O Bruno tem uma aba **Secrets** e marca valores sensíveis com um ícone de alerta. Antes de exportar ou gravar a tela, confira o que fica visível."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Escolher e preparar o ambiente e os dados que o teste usa faz parte da implementação do teste (1.4.1; p. 18–19 da v4.0.1)."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Ferramentas do Bruno: rede, Git, cURL, Runner e exportação",
+   "minutes": 10,
+   "summary": "O painel de baixo funciona como o DevTools do navegador; o Generate Code exporta a requisição como cURL; o Runner executa a collection inteira; a collection pode ir para um repositório Git e ser exportada.",
+   "concepts": [
+    "bruno-devtools",
+    "curl-export-import",
+    "bruno-runner",
+    "bruno-git-export"
+   ],
+   "blocks": [
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "O painel de baixo",
+     "items": [
+      {
+       "t": "Console",
+       "d": "Mostra o que os scripts imprimem (ex.: “usuário não retornado”)."
+      },
+      {
+       "t": "Network",
+       "d": "Histórico das chamadas com método, status, caminho, hora, duração e tamanho; ao clicar, mostra headers e body enviados e recebidos, como o DevTools do navegador."
+      },
+      {
+       "t": "Performance e Terminal",
+       "d": "Visão de desempenho das chamadas e um terminal integrado."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Exportar e importar cURL",
+     "items": [
+      {
+       "t": "Exportar",
+       "d": "Botão direito na requisição → Generate Code. Escolha a linguagem (o padrão mais usado é Shell) e o formato: curl, httpie ou wget. Dá para gerar em outras linguagens, como Python."
+      },
+      {
+       "t": "Mandar para alguém",
+       "d": "Quando um dev pede “me manda o cURL”, é isso que você copia."
+      },
+      {
+       "t": "Importar",
+       "d": "No Bruno, + (nova requisição) → colar o cURL. Aparece “cURL command imported successfully” e método, URL, headers, body e auth vêm preenchidos."
+      },
+      {
+       "t": "Ler o cURL",
+       "d": "-X é o método, -H é um header e -d é o body (data)."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "bash",
+     "origin": "complemento",
+     "title": "Um cURL de criação de usuário (token fictício)",
+     "code": "curl -X POST \"https://gorest.co.in/public/v3/users\" \\\n  -H \"Authorization: Bearer SEU_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\":\"Ana Teste\",\"email\":\"ana.teste.123@example.com\",\"status\":\"active\"}'"
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Runner",
+     "items": [
+      {
+       "t": "O que é",
+       "d": "Executa as requisições da collection em sequência, como uma automação simples."
+      },
+      {
+       "t": "Opções",
+       "d": "Escolher quais requisições rodam, atraso entre elas (delay), filtro por tags, iterações e execução paralela."
+      },
+      {
+       "t": "Dados de CSV ou JSON",
+       "d": "Rodar com parâmetros vindos de arquivo existe, mas só na versão paga."
+      },
+      {
+       "t": "Ordem",
+       "d": "Importa: um DELETE no começo falha, porque o usuário ainda não foi criado."
+      }
+     ]
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Git e compartilhamento",
+     "items": [
+      {
+       "t": "Initialize Git",
+       "d": "A collection pode ser ligada a qualquer repositório Git (GitHub, GitLab, Azure, AWS…). Só não funciona com SVN."
+      },
+      {
+       "t": "Exportar",
+       "d": "Pelo compartilhamento da collection dá para exportar para importar no Postman e gerar uma página HTML para quem não usa o Bruno."
+      },
+      {
+       "t": "Documentação",
+       "d": "A visão geral da collection tem um espaço de documentação em Markdown e a opção de gerar docs."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Vai cair no quiz",
+     "text": "O instrutor avisou: conexão com Git, exportação em cURL, environment e Runner viraram perguntas do Kahoot (seção 12)."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Mandar o cURL junto com o relatório deixa o defeito **reproduzível**: o CTFL lista passos para reproduzir, resultado esperado e obtido e evidências entre o que o relatório de defeito costuma ter (5.5; p. 56–57 da v4.0.1)."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Prática no GoRest: token, versão, criação e erro 401",
+   "minutes": 30,
+   "summary": "Criar o token no GoRest, perceber que a API mudou de versão (id virou UUID), criar usuário importando o cURL, transformar valores em variáveis e diagnosticar um 401.",
+   "concepts": [
+    "gorest-token",
+    "bearer-token",
+    "api-version-uuid",
+    "set-as-variable",
+    "post-response-script",
+    "unauthorized-401"
+   ],
+   "blocks": [
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Criar o token no GoRest",
+     "items": [
+      {
+       "t": "Entrar",
+       "d": "Faça login no GoRest (dá para usar a conta Google) e abra Account → My tokens → New token."
+      },
+      {
+       "t": "Dar um nome",
+       "d": "Label é só um apelido para lembrar para que serve o token."
+      },
+      {
+       "t": "Limite e validade",
+       "d": "Rate limit vai de 1 a 600 chamadas por minuto (300 é o padrão). A validade pode ir até um ano."
+      },
+      {
+       "t": "Permissões",
+       "d": "Marque leitura e escrita nos recursos que vai usar; só com leitura você consegue apenas consultar. A própria tela recomenda deixar desligados os recursos que mexem na conta (gerenciar tokens e resetar dados) se não forem necessários."
+      },
+      {
+       "t": "Copiar",
+       "d": "O token aparece uma vez só: trate como senha e guarde numa variável do Bruno."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Por que “Bearer” antes do token?",
+     "text": "É o padrão do esquema de autenticação: `Authorization: Bearer <token>` diz que quem **porta** o token tem acesso. A aba **Auth** do Bruno tem vários tipos; para o GoRest, escolha **Bearer Token** e ponha `{{token}}`."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Ao rodar a collection antiga (montada numa academia passada), as buscas por id começaram a falhar: o GoRest tinha passado da **v2** para a **v3**. Na v3 o id do usuário deixou de ser um número sequencial e virou **UUID**, e o formato de alguns caminhos mudou. Lição: quando a API muda de versão, a documentação manda, e a collection precisa ser revisada."
+    },
+    {
+     "type": "code",
+     "lang": "json",
+     "origin": "aula",
+     "title": "Resposta da criação de usuário na v3 (dados fictícios)",
+     "code": "{\n  \"created_at\": \"2026-12-14T23:59:37Z\",\n  \"email\": \"ana.teste.123@example.com\",\n  \"id\": \"01a276ff-5fa5-7da4-a087-d2f4ab588335\",\n  \"name\": \"Ana Teste\",\n  \"read_only\": false,\n  \"status\": \"active\",\n  \"updated_at\": \"2026-12-14T23:59:37Z\"\n}"
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Transformar um valor em variável",
+     "items": [
+      {
+       "t": "Selecionar",
+       "d": "Selecione o texto (a URL, o token) no campo da requisição e use o botão direito para defini-lo como variável."
+      },
+      {
+       "t": "Escolher o escopo",
+       "d": "No painel, dê um nome e escolha em Add to: Request (padrão), Collection ou Environment."
+      },
+      {
+       "t": "Conferir",
+       "d": "A variável aparece na aba Vars da collection (ou no environment) e a requisição passa a mostrar {{nome}}."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "javascript",
+     "origin": "complemento",
+     "title": "Script pós-resposta que guarda o id do usuário criado",
+     "code": "// Aba Script > Post Response da requisição de criação\nif (res.body.id) {\n  bru.setEnvVar(\"id_usuario\", res.body.id, { persist: true });\n} else {\n  console.log(\"Usuário não retornado:\", res.body);\n}"
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "complemento",
+     "title": "Complemento: confira o nome do campo",
+     "text": "Na tela da aula o script testava um campo que a resposta do GoRest não tem, e por isso caía sempre no `else` e só imprimia no Console. O id vem em `res.body.id`. Sempre confira o nome do campo na resposta real antes de guardá-lo. `persist: true` mantém a variável de environment salva depois da execução."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Respostas que apareceram na prática",
+     "head": [
+      "Situação",
+      "Status",
+      "Leitura"
+     ],
+     "rows": [
+      [
+       "Criar usuário com dados novos",
+       "201 Created",
+       "Usuário criado; o id volta no corpo"
+      ],
+      [
+       "Criar de novo com o mesmo e-mail",
+       "409 Conflict",
+       "Dado duplicado; por isso cada aluno devia trocar o e-mail"
+      ],
+      [
+       "Token alterado de propósito (faltando um caractere)",
+       "401 Unauthorized",
+       "“The token is unknown or revoked”; header de resposta www-authenticate: Bearer error=\"invalid_token\""
+      ],
+      [
+       "Buscar na v2 um id que só existe na v3",
+       "404 Not Found",
+       "O recurso não existe naquela versão"
+      ],
+      [
+       "Buscar na v3 com id em formato errado",
+       "400 Bad Request",
+       "O id precisa ser UUID"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "O 401 que não ia embora",
+     "text": "Com o token certo, uma requisição continuou dando 401, enquanto outra, idêntica, funcionava. Foi o momento “bem-vindo ao mundo de teste”: limpar cache, testar em aba anônima, recriar a requisição. Funcionou ao criar uma requisição nova e passar o token pela aba **Auth** em vez do header. A dica do instrutor: prefira a aba Auth."
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "complemento",
+     "title": "Complemento: como investigar um 401",
+     "text": "1) Abra o **Network** e compare o header `Authorization` que realmente saiu. 2) Procure espaço, quebra de linha ou caractere a mais no valor. 3) Veja se há dois headers de autorização ativos (o da aba Headers e o da aba Auth). 4) Confirme se o token não venceu ou foi revogado. Token no header ou na aba Auth chega ao servidor do mesmo jeito; o que muda é a chance de erro ao digitar."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Antecipar o que pode dar errado do lado de quem chama (token alterado, e-mail repetido, id no formato antigo) é **suposição de erro** (4.4.1; p. 43 da v4.0.1). E-mail novo × e-mail já cadastrado são **partições** diferentes da mesma entrada (4.2.1; p. 39)."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "Revisão ativa: quiz",
+   "minutes": 14,
+   "summary": "Seis perguntas sobre Bruno e Swagger. Atenção à pegadinha da negação: “é impossível…”.",
+   "concepts": [
+    "bruno-git-export",
+    "swagger-editor",
+    "contract-testing",
+    "curl-export-import",
+    "collection-vs-environment",
+    "bruno-runner"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Perguntas e respostas do quiz",
+     "head": [
+      "Pergunta ou afirmação",
+      "Resposta",
+      "Por quê"
+     ],
+     "rows": [
+      [
+       "É possível conectar a collection a um repositório Git no Bruno?",
+       "Sim: basta o Git instalado e um repositório válido",
+       "Vale qualquer repositório Git (GitHub, GitLab, Azure…); não é só local nem só GitHub e GitLab"
+      ],
+      [
+       "Qual a principal funcionalidade do Swagger?",
+       "Documentar e descrever APIs REST",
+       "Ele até executa chamadas, mas não cria bancos de dados nem gera logs de erro"
+      ],
+      [
+       "O que é um contrato de API no contexto do Swagger?",
+       "Uma especificação que define como a API deve ser usada",
+       "Não é um termo legal, nem uma lista de servidores, nem um protocolo de segurança"
+      ],
+      [
+       "É possível exportar uma requisição em vários formatos de cURL pelo Bruno",
+       "Verdadeiro",
+       "Generate Code: curl, httpie, wget e várias linguagens"
+      ],
+      [
+       "Para que serve um environment no Bruno?",
+       "Para guardar variáveis que mudam conforme o ambiente (URL, token)",
+       "Não guarda versões do código, não limita requisições e não é modo offline"
+      ],
+      [
+       "É impossível executar uma collection com várias requisições no Bruno",
+       "Falso",
+       "O Runner executa a collection inteira; a negação “impossível” derrubou parte da turma"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "Leia a negação",
+     "text": "Na última pergunta, quem leu “é possível” marcou Verdadeiro. Em prova, sublinhe palavras como **impossível**, **nunca**, **sempre** e **apenas** antes de responder."
+    },
+    {
+     "type": "practice-link",
+     "origin": "complemento",
+     "text": "Refaça essas perguntas, justificando cada resposta, na aba **Praticar** (modo Revisão da aula) ou no KaRoop, em **Minigames**."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "title": "Prática ao vivo: PATCH, GET, DELETE e o 404 de confirmação",
+   "minutes": 13,
+   "summary": "Um ciclo completo com o mesmo usuário: atualizar parcialmente, consultar para confirmar, apagar e consultar de novo esperando 404.",
+   "concepts": [
+    "crud-chain",
+    "test-order"
+   ],
+   "blocks": [
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "O ciclo feito na aula",
+     "items": [
+      {
+       "t": "PATCH (montado à mão)",
+       "d": "URL com o UUID do usuário criado, headers Content-Type e Authorization, body só com o campo que muda: {\"name\": \"Novo Nome\"}. Resposta 200 com o nome novo e o updated_at atualizado."
+      },
+      {
+       "t": "GET por id",
+       "d": "A mesma URL com GET. Confere que o nome mudou e que o e-mail continua o mesmo. Com o token no header deu 401; pela aba Auth deu 200."
+      },
+      {
+       "t": "DELETE (cURL importado)",
+       "d": "Cola o cURL de “apagar usuário” da documentação, troca o id de exemplo pelo do usuário criado e envia. A documentação do GoRest prevê 204 (sem corpo)."
+      },
+      {
+       "t": "GET de novo",
+       "d": "O mesmo GET agora devolve 404 Not Found: o recurso não existe mais. É a confirmação de que o DELETE funcionou."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "json",
+     "origin": "aula",
+     "title": "Body do PATCH",
+     "code": "{\"name\": \"Ana Teste Atualizada\"}"
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "A ordem importa",
+     "text": "Para apagar, atualizar ou buscar por id é preciso que o usuário exista. Por isso a sequência é **criar → atualizar → consultar → apagar → consultar (404)**, e o id criado no primeiro passo alimenta os seguintes, de preferência por variável preenchida em script pós-resposta."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Complemento: PUT × PATCH no GoRest",
+     "text": "O PATCH mandou só o nome e o resto ficou igual. Um PUT, em APIs que seguem o padrão, substitui o recurso inteiro e exige todos os campos. Confira na documentação qual dos dois a API aceita para cada recurso."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Um teste que depende do resultado de outro precisa de ordem de execução definida; o CTFL fala em organizar os casos em procedimentos e suítes, considerando dependências (1.4.1; p. 18–19 da v4.0.1)."
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "title": "Desafio final de API: o que entregar",
+   "minutes": 19,
+   "summary": "Um desafio com outra API, feito no Bruno, entregue com a collection, o environment (se usar) e o link de um vídeo narrado da execução. O caderno traz só as orientações de entrega.",
+   "concepts": [
+    "challenge-delivery"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "O desafio usa **outra API**, criada para a turma (uma livraria com contas de usuário, geração de token e livros). As operações e o material de apoio foram enviados num PDF. Prazo: **17/12, às 23h59**, pelo e-mail da Academia indicado no slide. Entregas fora do prazo não são consideradas, e há também uma correção feita com ajuda de IA."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "O que mandar",
+     "items": [
+      "A **collection** exportada.",
+      "O **environment** exportado, se você usou um.",
+      "O **link de um vídeo** com a execução completa, com acesso liberado (muita gente manda o link privado e a correção trava)."
+     ]
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Dicas da aula para o vídeo e a collection",
+     "items": [
+      {
+       "t": "Gere o token primeiro",
+       "d": "Faça a requisição de token antes das outras e reaproveite o valor nas seguintes."
+      },
+      {
+       "t": "Organize em pastas",
+       "d": "Uma pasta por funcionalidade. A estrutura da collection também é avaliada."
+      },
+      {
+       "t": "Grave pelo Runner",
+       "d": "Rodar tudo de uma vez deixa o vídeo curto; você vai comentando enquanto as requisições executam."
+      },
+      {
+       "t": "Narre",
+       "d": "Explique o que cada passo faz. Quem não explica parece que não foi quem fez. Não precisa aparecer o rosto."
+      },
+      {
+       "t": "Seja objetivo",
+       "d": "Não existe tempo máximo, mas são dezenas de vídeos para corrigir: nada de meia hora."
+      },
+      {
+       "t": "Diferencial com explicação",
+       "d": "Pode ir além do pedido, desde que você saiba dizer o que usou, para que serve e por que usou."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "Não deixe acumular",
+     "text": "O desafio não é difícil, mas é longo. Logo depois vêm as aulas de IA (com nova atividade) e de Playwright. Para a aula de IA, basta ter uma conta Google."
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "complemento",
+     "title": "Antes de gravar e exportar",
+     "text": "Confira se o token não aparece no vídeo (resposta do login, aba Network, código gerado) e se o arquivo exportado não leva segredos. Gere um token novo depois de gravar, se precisar."
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "api-documentation",
+   "pt": "Documentação de API",
+   "en": "API documentation",
+   "guide_section": "api",
+   "ctfl_candidate": "3.1.1",
+   "editorial_explanation": "Descrição de tudo o que a API oferece e exige: endpoints, parâmetros, payload, headers, autenticação e as respostas de sucesso e de erro. Funciona como contrato entre quem faz e quem consome.",
+   "istqb": {
+    "ctfl_sections": [
+     "3.1.1"
+    ],
+    "learning_objectives": [
+     "FL-3.1.1"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 33; especificações estão entre os produtos de trabalho revisáveis por teste estático",
+    "practice": "Antes de testar, ler a documentação e anotar campos obrigatórios, tipos e códigos de resposta previstos."
+   },
+   "taught": "Abertura: a turma explicou para que serve documentar e o instrutor resumiu como contrato.",
+   "pitfall": "Testar adivinhando o payload e os erros, sem ler o documento.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "swagger-editor",
+   "pt": "Swagger e Swagger Editor",
+   "en": "Swagger / OpenAPI",
+   "guide_section": "api",
+   "ctfl_candidate": "3.1.1",
+   "editorial_explanation": "Conjunto de ferramentas para todo o ciclo de vida da API. O Editor é onde a documentação é escrita e consultada; a documentação deve evoluir junto com a implementação.",
+   "istqb": {
+    "ctfl_sections": [
+     "3.1.1"
+    ],
+    "learning_objectives": [
+     "FL-3.1.1"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 33; o CTFL não cita a ferramenta, mas trata da revisão de especificações",
+    "practice": "Abrir o Swagger da API, expandir cada chamada e anotar payload, headers e respostas previstas."
+   },
+   "taught": "Slide do Swagger Editor com a API de exemplo PetStore.",
+   "pitfall": "Achar que o Swagger serve para criar bancos de dados ou gerar logs.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "swagger-contents",
+   "pt": "O que o Swagger contém",
+   "en": "Swagger contents",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Lista de URLs e recursos, métodos, corpo das requisições e das respostas e todas as respostas de sucesso e de erro com seus códigos.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Usar o Swagger como checklist: para cada chamada, ao menos um caso de sucesso e um de cada erro documentado."
+   },
+   "taught": "Segundo slide do Swagger.",
+   "pitfall": "Testar só o caminho feliz, quando o documento tem mais casos de erro do que de sucesso.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "swagger-no-business-rules",
+   "pt": "Swagger não tem regra de negócio",
+   "en": "Business rules are not in the spec",
+   "guide_section": "api",
+   "ctfl_candidate": "3.1.1",
+   "editorial_explanation": "O documento descreve o que a API precisa para funcionar e como responde; regras de negócio (ex.: não permitir dois cadastros iguais) ficam nos requisitos e histórias.",
+   "istqb": {
+    "ctfl_sections": [
+     "3.1.1"
+    ],
+    "learning_objectives": [
+     "FL-3.1.1"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 33; a base de teste reúne vários produtos de trabalho, não só a especificação técnica",
+    "practice": "Cruzar o Swagger com a história e os critérios de aceite para não perder as regras de negócio."
+   },
+   "taught": "Exemplo de não cadastrar dois pets com o mesmo nome e a mesma data de nascimento.",
+   "pitfall": "Considerar a API correta só porque segue o Swagger, sem checar a regra de negócio.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "contract-testing",
+   "pt": "Teste de contrato",
+   "en": "Contract testing",
+   "guide_section": "api",
+   "ctfl_candidate": "2.2.3",
+   "editorial_explanation": "Verifica se uma mudança quebrou a integração ou o funcionamento para quem consome a API: todos os verbos, sucessos e erros continuam como a especificação define.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.3"
+    ],
+    "learning_objectives": [
+     "FL-2.2.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 30; depois de uma mudança, o teste de regressão confirma que nada que funcionava quebrou",
+    "practice": "A cada nova versão da API, reexecutar os casos que comparam respostas com o contrato."
+   },
+   "taught": "Slide “O que testar em uma API?” e a dúvida contrato × integração.",
+   "pitfall": "Achar que contrato é um documento jurídico.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "functional-api-testing",
+   "pt": "Teste funcional de API",
+   "en": "Functional API testing",
+   "guide_section": "api",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Confere se a API implementa os requisitos da documentação: inserir, consultar, atualizar e remover produzem o resultado esperado.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30; teste funcional avalia o que o sistema faz",
+    "practice": "Depois de um POST, fazer um GET para confirmar que o dado foi gravado como enviado."
+   },
+   "taught": "Exemplo do produto inserido no estoque e conferido com um GET.",
+   "pitfall": "Parar no 201 do POST sem conferir se o dado foi mesmo gravado.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "integration-checks",
+   "pt": "Verificações de integração",
+   "en": "Integration checks",
+   "guide_section": "api",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Aspectos do consumo da API: o verbo HTTP está correto? A ordem dos parâmetros está correta? Os dados passados nos parâmetros são os esperados?",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 28–29; o teste de integração foca nas interfaces",
+    "practice": "Mandar o dado errado de propósito (cidade no lugar de estado) e esperar recusa."
+   },
+   "taught": "Slide e exemplo de estado × cidade.",
+   "pitfall": "Aceitar 200 quando a API recebeu o campo errado.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "api-security-testing",
+   "pt": "Teste de segurança de API",
+   "en": "API security testing",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Procura vulnerabilidades: a API não pode responder sem token, certificado, API key ou fora da rede exigida (VPN).",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30; segurança é uma das características não funcionais",
+    "practice": "Repetir cada chamada sem token e com token alterado e esperar 401."
+   },
+   "taught": "Exemplos de token, certificado, API key e VPN.",
+   "pitfall": "Testar só com o token válido.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "api-performance-testing",
+   "pt": "Performance de API",
+   "en": "API performance",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Verifica se a API atende aos requisitos de desempenho; sinais simples (tempo alto, timeout, automação que falha às vezes) já indicam problema.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30; eficiência de desempenho é característica não funcional",
+    "practice": "Anotar o tempo de resposta de cada chamada e comparar entre execuções."
+   },
+   "taught": "Exemplo da automação que falha por timeout.",
+   "pitfall": "Achar que performance só se testa com ferramenta específica e muitos usuários.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "contract-vs-integration",
+   "pt": "Contrato × teste integrado",
+   "en": "Contract vs integration testing",
+   "guide_section": "api",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "O contrato garante a API inteira depois de mudanças (teste longo); o teste integrado confere front e back conversando num fluxo (teste curto).",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 28–29; integração de componentes × integração de sistemas",
+    "practice": "Ao planejar, separar a bateria de contrato (todas as chamadas) do teste integrado (um fluxo de tela)."
+   },
+   "taught": "Dúvida da turma respondida com o exemplo do formulário de cadastro.",
+   "pitfall": "Usar os dois nomes como sinônimos.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "api-test-prerequisites",
+   "pt": "Pré-requisitos do teste de API",
+   "en": "API test prerequisites",
+   "guide_section": "api",
+   "ctfl_candidate": "1.4.1",
+   "editorial_explanation": "Ferramenta instalada, URL (domínio + basepath), credenciais, estrutura da requisição (Swagger), comportamento esperado, casos de teste e massa de dados.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.1"
+    ],
+    "learning_objectives": [
+     "FL-1.4.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 18–19; a implementação do teste prepara o necessário para a execução",
+    "practice": "Fazer um checklist dos sete itens antes da primeira requisição."
+   },
+   "taught": "Slide de pré-requisitos.",
+   "pitfall": "Começar sem credencial válida e perder tempo com 401.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "api-test-cases",
+   "pt": "Casos de teste a partir do Swagger",
+   "en": "API test cases",
+   "guide_section": "techniques",
+   "ctfl_candidate": "4.2.1",
+   "editorial_explanation": "Para cada campo, um caso válido e casos inválidos: e-mail sem arroba, CPF com dígito verificador errado, campo obrigatório vazio.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.2.1"
+    ],
+    "learning_objectives": [
+     "FL-4.2.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 39; valores válidos e inválidos são partições diferentes",
+    "practice": "Montar uma tabela campo × valor válido × valores inválidos antes de abrir o Bruno."
+   },
+   "taught": "Exemplos de e-mail e CPF no cadastro.",
+   "pitfall": "Testar só o cadastro com dados corretos.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "test-data",
+   "pt": "Massa de dados",
+   "en": "Test data",
+   "guide_section": "techniques",
+   "ctfl_candidate": "1.4.1",
+   "editorial_explanation": "Tudo o que o teste precisa para ser executado: clientes, contas, produtos, faturas. Pode ser um único registro.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.1"
+    ],
+    "learning_objectives": [
+     "FL-1.4.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 18–19; criar ou obter dados de teste faz parte da implementação",
+    "practice": "Para cada caso de teste, escrever a pré-condição de dados (“cliente com fatura em aberto”)."
+   },
+   "taught": "Rodada de definições da turma e síntese do instrutor.",
+   "pitfall": "Achar que massa precisa ser grande.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "valid-test-data",
+   "pt": "Massa válida",
+   "en": "Valid test data for a test",
+   "guide_section": "techniques",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Dado que atende às pré-condições daquele teste específico. Uma massa válida para um teste pode não servir para outro.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Antes de usar um registro, conferir se ele tem as características que o caso exige."
+   },
+   "taught": "Exemplos de devolução, estorno e bloqueio de linha.",
+   "pitfall": "Usar um cliente em dia para testar bloqueio por falta de pagamento.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "negative-test-data",
+   "pt": "Massa para erro",
+   "en": "Negative test data",
+   "guide_section": "techniques",
+   "ctfl_candidate": "4.2.1",
+   "editorial_explanation": "Dado preparado de propósito para não atender a uma regra e provocar o erro esperado; às vezes inserido direto no banco (“marretar”).",
+   "istqb": {
+    "ctfl_sections": [
+     "4.2.1"
+    ],
+    "learning_objectives": [
+     "FL-4.2.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 39; massa de erro exercita partições inválidas",
+    "practice": "Registrar onde a massa de erro foi criada para não contaminar outros testes."
+   },
+   "taught": "Dúvida sobre se a massa precisa ter tudo correto.",
+   "pitfall": "Achar que existe uma massa que serve para 100% dos testes.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "test-data-ownership",
+   "pt": "Quem cria a massa",
+   "en": "Test data ownership",
+   "guide_section": "techniques",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Normalmente o QA. Em projeto novo, as massas nascem do zero e crescem com o projeto; em projeto antigo, já existe uma base para consultar.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Ao entrar num projeto, perguntar onde estão as massas existentes antes de criar novas."
+   },
+   "taught": "Dúvida “a gente cria ou recebe?”.",
+   "pitfall": "Esperar que alguém entregue a massa pronta.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "token-precondition",
+   "pt": "Token como pré-condição",
+   "en": "Token generation as precondition",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Se o token expira no meio da execução, gerar o token vira um teste que roda antes dos demais e guarda o valor numa variável.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Colocar a requisição de token no começo da collection e reutilizar o valor via variável."
+   },
+   "taught": "Dúvida sobre token que vence em 10 minutos.",
+   "pitfall": "Copiar o token à mão em cada requisição e ver a regressão parar no meio.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "bruno-client",
+   "pt": "Bruno",
+   "en": "Bruno API client",
+   "guide_section": "automation",
+   "ctfl_candidate": "6.1",
+   "editorial_explanation": "Cliente de API usado na Academia: simula requisições HTTP, guarda-as em collections e mostra as respostas de forma visual. Concorrentes: Postman e Insomnia.",
+   "istqb": {
+    "ctfl_sections": [
+     "6.1"
+    ],
+    "learning_objectives": [
+     "FL-6.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 59; o CTFL trata ferramentas por categoria, sem citar produtos",
+    "practice": "Guardar cada requisição testada numa collection para reaproveitar."
+   },
+   "taught": "Slide do Bruno.",
+   "pitfall": "Achar que o Bruno só envia requisições, sem verificar nada.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "api-checks-five",
+   "pt": "As cinco verificações",
+   "en": "Five response checks",
+   "guide_section": "api",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Regra de negócio atendida, tipagem conforme o Swagger, cada método fazendo o que deve, estrutura da resposta conforme o Swagger e status corretos.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "parcial",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30; conteúdo e comportamento são teste funcional",
+    "practice": "Usar as cinco perguntas como checklist em toda resposta."
+   },
+   "taught": "Slide de verificações do modelo manual.",
+   "pitfall": "Olhar só o status code.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "data-typing",
+   "pt": "Tipagem dos dados",
+   "en": "Data types",
+   "guide_section": "api",
+   "ctfl_candidate": "4.2.1",
+   "editorial_explanation": "Cada campo deve ter o tipo documentado. CPF e CNPJ vão como texto para não perder zeros à esquerda.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.2.1"
+    ],
+    "learning_objectives": [
+     "FL-4.2.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 39; tipo errado é uma partição inválida da entrada",
+    "practice": "Mandar número onde se espera texto (e o contrário) e conferir a recusa."
+   },
+   "taught": "Exemplo do CPF começando com zero.",
+   "pitfall": "Mandar CPF como número e perder os zeros.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "bruno-collection",
+   "pt": "Collection",
+   "en": "Collection",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Conjunto das requisições de uma API, organizado em pastas (ex.: uma por recurso). Tem variáveis, auth e documentação próprias.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Criar uma pasta por funcionalidade e uma requisição por operação."
+   },
+   "taught": "Tour pela collection do GoRest.",
+   "pitfall": "Deixar tudo solto, sem pastas, e perder a ordem de execução.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "request-anatomy",
+   "pt": "Abas da requisição no Bruno",
+   "en": "Request tabs",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Método e URL, Params, Body, Headers, Auth, Vars, Script, Assert, Tests e Docs.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Ao montar uma requisição, percorrer as abas na ordem: URL, params, body, headers, auth."
+   },
+   "taught": "Explicação aba por aba.",
+   "pitfall": "Esquecer o header Content-Type num POST com JSON.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "variable-scopes",
+   "pt": "Escopos de variável",
+   "en": "Variable scopes",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Runtime (só na execução), request, collection, environment e global. Usa-se com `{{nome}}`.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Guardar URL base e token como variáveis, nunca repetidos em cada requisição."
+   },
+   "taught": "Explicação dos tipos de variável e demonstração.",
+   "pitfall": "Criar como variável de request algo que todas as requisições usam.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "collection-vs-environment",
+   "pt": "Collection × environment",
+   "en": "Collection vs environment variables",
+   "guide_section": "automation",
+   "ctfl_candidate": "1.4.1",
+   "editorial_explanation": "Variável de collection vai junto na exportação; a de environment troca de valor por ambiente, sobrescreve a de collection e precisa ser exportada à parte.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.1"
+    ],
+    "learning_objectives": [
+     "FL-1.4.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 18–19; preparar o ambiente de teste faz parte da implementação",
+    "practice": "Na entrega, conferir se o environment usado foi exportado junto."
+   },
+   "taught": "Recomendação de preferir variável de collection e demonstração com base_url2.",
+   "pitfall": "Mandar só a collection e esquecer o environment de que ela depende.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "bruno-devtools",
+   "pt": "Console e Network do Bruno",
+   "en": "Console and Network panels",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O Console mostra o que os scripts imprimem; o Network mostra cada chamada com headers e body enviados e recebidos, como o DevTools do navegador.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Quando algo falha, comparar no Network o que saiu com o que deveria ter saído."
+   },
+   "taught": "Tour pelo painel de baixo.",
+   "pitfall": "Achar que a variável esconde o token: ele aparece no Network.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "curl-export-import",
+   "pt": "Exportar e importar cURL",
+   "en": "Generate Code / import cURL",
+   "guide_section": "bugs",
+   "ctfl_candidate": "5.5",
+   "editorial_explanation": "Generate Code exporta a requisição como cURL (ou httpie, wget, Python…); colar um cURL no + do Bruno cria a requisição preenchida.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 56–57; passos para reproduzir e evidências entram no relatório de defeito",
+    "practice": "Anexar o cURL ao relatório de defeito de API."
+   },
+   "taught": "Demonstração de Generate Code e importação.",
+   "pitfall": "Mandar print da tela quando o dev pediu o cURL.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "bruno-runner",
+   "pt": "Runner",
+   "en": "Collection Runner",
+   "guide_section": "automation",
+   "ctfl_candidate": "6.1",
+   "editorial_explanation": "Executa as requisições da collection em sequência, com seleção, atraso, tags e iterações; dados de arquivo só na versão paga.",
+   "istqb": {
+    "ctfl_sections": [
+     "6.1"
+    ],
+    "learning_objectives": [
+     "FL-6.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 59; ferramenta de execução de testes",
+    "practice": "Ordenar a collection para que cada requisição só dependa das anteriores."
+   },
+   "taught": "Demonstração do Runner com as requisições do GoRest.",
+   "pitfall": "Colocar o DELETE antes do POST.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "bruno-git-export",
+   "pt": "Git e exportação no Bruno",
+   "en": "Git integration and export",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "A collection pode ser ligada a qualquer repositório Git (não SVN) e exportada para o Postman ou como página HTML.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Versionar a collection num repositório e exportar antes de entregar."
+   },
+   "taught": "Tour e pergunta do quiz.",
+   "pitfall": "Achar que o Bruno só funciona com repositório local.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "gorest-token",
+   "pt": "Token do GoRest",
+   "en": "GoRest access token",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Criado em My tokens, com nome, limite de chamadas, validade e permissões por recurso (leitura e escrita).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Criar com escrita só nos recursos que vai usar e guardar numa variável."
+   },
+   "taught": "Criação do token na tela do GoRest.",
+   "pitfall": "Criar token só de leitura e não conseguir criar usuário.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "bearer-token",
+   "pt": "Bearer token",
+   "en": "Bearer token",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Esquema `Authorization: Bearer <token>`; no Bruno, aba Auth → Bearer Token com `{{token}}`.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Preferir a aba Auth a escrever o header à mão."
+   },
+   "taught": "Pergunta sobre o porquê do Bearer.",
+   "pitfall": "Esquecer o “Bearer ” antes do token, ou colar espaço a mais.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "api-version-uuid",
+   "pt": "Mudança de versão e UUID",
+   "en": "API version change",
+   "guide_section": "api",
+   "ctfl_candidate": "2.2.3",
+   "editorial_explanation": "O GoRest passou da v2 para a v3 e o id virou UUID; a collection antiga precisou ser revista.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.3"
+    ],
+    "learning_objectives": [
+     "FL-2.2.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 30; mudança pede regressão",
+    "practice": "Quando a API muda de versão, rodar a collection inteira e comparar com a documentação nova."
+   },
+   "taught": "Erros 404 e 400 com a collection da academia anterior.",
+   "pitfall": "Insistir na URL antiga achando que o erro é do token.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "set-as-variable",
+   "pt": "Transformar valor em variável",
+   "en": "Set value as variable",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Selecionar o valor, botão direito, dar nome e escolher onde salvar (request, collection ou environment).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Transformar URL e token em variáveis de collection logo na primeira requisição."
+   },
+   "taught": "Demonstração na URL e no token.",
+   "pitfall": "Deixar o padrão “request” e a variável não valer nas outras requisições.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "post-response-script",
+   "pt": "Script pós-resposta",
+   "en": "Post-response script",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "JavaScript que roda depois da resposta para validar (ex.: status) e guardar dados (ex.: o id criado) em variáveis.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Guardar res.body.id depois do POST e usar {{id}} no GET, PATCH e DELETE."
+   },
+   "taught": "Explicação de scripts e do encadeamento entre requisições.",
+   "pitfall": "Ler um campo que a resposta não tem e nunca guardar nada.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "unauthorized-401",
+   "pt": "Diagnóstico de 401",
+   "en": "Troubleshooting 401",
+   "guide_section": "api",
+   "ctfl_candidate": "4.4.1",
+   "editorial_explanation": "401 com token aparentemente certo: comparar o header enviado no Network, procurar espaço ou caractere a mais, header duplicado, token vencido ou revogado.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.4.1"
+    ],
+    "learning_objectives": [
+     "FL-4.4.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 43; suposição de erro a partir da experiência",
+    "practice": "Seguir o roteiro de diagnóstico antes de abrir defeito."
+   },
+   "taught": "O 401 persistente na prática.",
+   "pitfall": "Concluir que a API está quebrada sem olhar o que foi enviado.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "crud-chain",
+   "pt": "Ciclo criar → apagar → 404",
+   "en": "CRUD chain",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Criar, atualizar, consultar, apagar e consultar de novo esperando 404: o último passo confirma que o DELETE funcionou.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Sempre fechar um DELETE com um GET que espera 404."
+   },
+   "taught": "Prática ao vivo de PATCH, GET e DELETE.",
+   "pitfall": "Aceitar o 204 do DELETE sem confirmar com um GET.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "test-order",
+   "pt": "Ordem e dependência dos testes",
+   "en": "Test order and dependency",
+   "guide_section": "techniques",
+   "ctfl_candidate": "1.4.1",
+   "editorial_explanation": "Requisições que dependem de um recurso criado precisam vir depois da criação; o id passa de uma para outra por variável.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.1"
+    ],
+    "learning_objectives": [
+     "FL-1.4.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 18–19; organizar os casos em procedimentos considera dependências",
+    "practice": "Desenhar a sequência antes de montar a collection."
+   },
+   "taught": "Explicação do Runner e do encadeamento.",
+   "pitfall": "Rodar a collection em ordem alfabética.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "challenge-delivery",
+   "pt": "Entrega do desafio de API",
+   "en": "Challenge delivery",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Collection + environment (se usar) + link do vídeo narrado da execução, com acesso liberado, até 17/12 às 23h59.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de ferramentas e prática de testes de API",
+    "practice": "Antes de enviar, abrir o link do vídeo numa aba anônima para conferir o acesso."
+   },
+   "taught": "Apresentação do desafio no fim da aula.",
+   "pitfall": "Mandar o link do vídeo privado.",
+   "section": "s14",
+   "origin": "aula",
+   "difficulty": 1
+  }
+ ],
+ "questions": [
+  {
+   "id": "a05-q01",
+   "concept_id": "api-documentation",
+   "question": "Para que serve a documentação de uma API?",
+   "answer": "Para dizer o que a API oferece e exige: endpoints, parâmetros, payload, headers, autenticação e as respostas de sucesso e de erro.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q02",
+   "concept_id": "api-documentation",
+   "question": "Por que a turma chamou a documentação de contrato?",
+   "answer": "Porque ela define o que quem consome deve mandar e o que vai receber; quem foge disso está fora do combinado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q03",
+   "concept_id": "swagger-editor",
+   "question": "Qual o objetivo do Swagger segundo o slide?",
+   "answer": "Permitir que a documentação evolua no mesmo ritmo da implementação, ao longo de todo o ciclo de vida da API.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q04",
+   "concept_id": "swagger-editor",
+   "question": "Que API de exemplo foi mostrada no Swagger?",
+   "answer": "A PetStore, uma loja de animais pública usada para praticar.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q05",
+   "concept_id": "swagger-contents",
+   "question": "O que o Swagger contém?",
+   "answer": "Lista de URLs e recursos, métodos, corpo das requisições e das respostas, e respostas de sucesso e de erro.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q06",
+   "concept_id": "swagger-no-business-rules",
+   "question": "O Swagger traz regras de negócio?",
+   "answer": "Não. Ele descreve como a API funciona e responde; as regras de negócio ficam nos requisitos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q07",
+   "concept_id": "swagger-no-business-rules",
+   "question": "Onde se identifica se uma API tem boa arquitetura, segundo o slide?",
+   "answer": "No Swagger: faltas de chamadas ou de tratativas de erro aparecem na leitura do documento.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q08",
+   "concept_id": "contract-testing",
+   "question": "O que verifica o teste de contrato?",
+   "answer": "Se uma mudança quebrou a integração ou o funcionamento para quem consome a API, conferindo verbos, sucessos e erros contra a especificação.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q09",
+   "concept_id": "functional-api-testing",
+   "question": "Como a aula exemplificou o teste funcional de API?",
+   "answer": "Inserir um produto no estoque e fazer um GET em seguida para confirmar que ele foi gravado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q10",
+   "concept_id": "integration-checks",
+   "question": "Quais as três perguntas de integração do slide?",
+   "answer": "O verbo HTTP está correto? A ordem dos parâmetros está correta? Os dados passados estão corretos?",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q11",
+   "concept_id": "integration-checks",
+   "question": "Se a documentação pede estado e você manda cidade e a API responde 200, o teste passou?",
+   "answer": "Não. A API aceitou um dado diferente do documentado; isso é falha.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q12",
+   "concept_id": "api-security-testing",
+   "question": "Dê três testes de segurança de API citados.",
+   "answer": "Chamar sem token, sem certificado ou sem API key, e chamar fora da VPN exigida.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q13",
+   "concept_id": "api-performance-testing",
+   "question": "Que sinal simples indica problema de performance?",
+   "answer": "A API que respondia rápido passa a demorar, estourar timeout e fazer a automação falhar de vez em quando.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q14",
+   "concept_id": "contract-vs-integration",
+   "question": "Qual a diferença entre teste de contrato e teste integrado?",
+   "answer": "Contrato é longo e garante a API inteira depois de mudanças; o integrado é curto e confere front e back conversando num fluxo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q15",
+   "concept_id": "api-test-prerequisites",
+   "question": "Quais os pré-requisitos do teste manual de API?",
+   "answer": "Bruno instalado, URL (domínio + basepath), credenciais, estrutura da requisição (Swagger), comportamento esperado, casos de teste e massa de dados.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q16",
+   "concept_id": "api-test-cases",
+   "question": "Dê dois casos de erro para um cadastro via API.",
+   "answer": "E-mail sem arroba e CPF com dígito verificador errado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q17",
+   "concept_id": "test-data",
+   "question": "O que é massa de dados?",
+   "answer": "Tudo o que o teste precisa para ser executado; pode ser um único registro.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q18",
+   "concept_id": "valid-test-data",
+   "question": "O que torna uma massa válida?",
+   "answer": "Atender às pré-condições daquele teste específico.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q19",
+   "concept_id": "valid-test-data",
+   "question": "Por que um cliente em dia não serve para testar bloqueio por falta de pagamento?",
+   "answer": "Porque o teste exige um cliente com faturas em aberto; essa é a pré-condição.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q20",
+   "concept_id": "negative-test-data",
+   "question": "O que é “marretar” uma massa?",
+   "answer": "Inserir o dado direto no banco, fora do fluxo normal, para criar uma massa que provoque erro.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q21",
+   "concept_id": "negative-test-data",
+   "question": "Existe uma massa que sirva para todos os testes?",
+   "answer": "Não. Mesmo a massa “coringa” falha em algum cenário.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q22",
+   "concept_id": "test-data-ownership",
+   "question": "Quem costuma criar a massa?",
+   "answer": "O QA; em projetos antigos ele também procura na base massas já existentes.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q23",
+   "concept_id": "token-precondition",
+   "question": "O que fazer se o token expira no meio da execução?",
+   "answer": "Tornar a geração do token uma pré-condição que roda antes dos testes e guarda o valor em variável.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q24",
+   "concept_id": "bruno-client",
+   "question": "Quais os concorrentes do Bruno citados?",
+   "answer": "Postman e Insomnia.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q25",
+   "concept_id": "api-checks-five",
+   "question": "Quais as cinco verificações do corpo da resposta?",
+   "answer": "Regra de negócio, tipagem conforme o Swagger, método fazendo o que deve, estrutura conforme o Swagger e status corretos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q26",
+   "concept_id": "data-typing",
+   "question": "Por que CPF deve ir como texto?",
+   "answer": "Para não perder os zeros à esquerda que um número descartaria.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q27",
+   "concept_id": "bruno-collection",
+   "question": "Como a collection do GoRest estava organizada?",
+   "answer": "Em pastas por recurso (usuários, postagens, comentários, tarefas), com uma requisição por operação.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q28",
+   "concept_id": "request-anatomy",
+   "question": "Quais as abas de uma requisição no Bruno?",
+   "answer": "Params, Body, Headers, Auth, Vars, Script, Assert, Tests e Docs, além de método e URL.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q29",
+   "concept_id": "variable-scopes",
+   "question": "Quais escopos de variável a aula citou?",
+   "answer": "Runtime, request, collection, environment e global.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q30",
+   "concept_id": "variable-scopes",
+   "question": "Como se usa uma variável no Bruno?",
+   "answer": "Entre chaves duplas: {{nome}}.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q31",
+   "concept_id": "collection-vs-environment",
+   "question": "Por que o instrutor recomendou variável de collection?",
+   "answer": "Porque ela vai junto quando a collection é exportada; a de environment pode ser esquecida na entrega.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q32",
+   "concept_id": "collection-vs-environment",
+   "question": "Se existe a mesma variável na collection e no environment, qual vale?",
+   "answer": "A do environment.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q33",
+   "concept_id": "bruno-devtools",
+   "question": "O que o Network do Bruno mostra?",
+   "answer": "Cada chamada com método, status, caminho, tempo e os headers e body enviados e recebidos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q34",
+   "concept_id": "curl-export-import",
+   "question": "Como exportar uma requisição como cURL no Bruno?",
+   "answer": "Botão direito na requisição → Generate Code → Shell, formato curl.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q35",
+   "concept_id": "curl-export-import",
+   "question": "No cURL, o que significam -H e -d?",
+   "answer": "-H é um header; -d é o corpo (data).",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q36",
+   "concept_id": "bruno-runner",
+   "question": "O que faz o Runner?",
+   "answer": "Executa as requisições da collection em sequência, como uma automação simples.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q37",
+   "concept_id": "bruno-runner",
+   "question": "Por que um DELETE no começo do Runner falha?",
+   "answer": "Porque o recurso ainda não foi criado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q38",
+   "concept_id": "bruno-git-export",
+   "question": "Com que repositórios o Bruno se conecta?",
+   "answer": "Qualquer repositório Git; não funciona com SVN.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q39",
+   "concept_id": "gorest-token",
+   "question": "Que permissão marcar no token do GoRest para criar usuários?",
+   "answer": "Escrita (além de leitura) no recurso de usuários.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q40",
+   "concept_id": "bearer-token",
+   "question": "Onde colocar o token no Bruno, segundo a dica da aula?",
+   "answer": "Na aba Auth, tipo Bearer Token, com {{token}}.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q41",
+   "concept_id": "api-version-uuid",
+   "question": "O que mudou no GoRest da v2 para a v3?",
+   "answer": "O id dos usuários deixou de ser número sequencial e virou UUID, e alguns caminhos mudaram.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q42",
+   "concept_id": "set-as-variable",
+   "question": "Qual o escopo padrão ao transformar um valor em variável?",
+   "answer": "Request; é preciso trocar para collection ou environment se a variável for usada em outras requisições.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q43",
+   "concept_id": "post-response-script",
+   "question": "Para que serve um script pós-resposta?",
+   "answer": "Para validar a resposta e guardar dados dela, como o id criado, em variáveis para as próximas requisições.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q44",
+   "concept_id": "unauthorized-401",
+   "question": "Que resposta o GoRest deu para token inválido?",
+   "answer": "401 Unauthorized, “The token is unknown or revoked”.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q45",
+   "concept_id": "unauthorized-401",
+   "question": "Por que criar o mesmo e-mail duas vezes deu 409?",
+   "answer": "Porque o e-mail já estava cadastrado: conflito com um recurso existente.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q46",
+   "concept_id": "crud-chain",
+   "question": "Como confirmar que o DELETE funcionou?",
+   "answer": "Fazendo um GET do mesmo id e esperando 404 Not Found.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q47",
+   "concept_id": "test-order",
+   "question": "Qual a sequência do ciclo feito na aula?",
+   "answer": "Criar → atualizar → consultar → apagar → consultar (404).",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q48",
+   "concept_id": "challenge-delivery",
+   "question": "O que entregar no desafio de API?",
+   "answer": "Collection, environment se usado, e o link de um vídeo narrado da execução com acesso liberado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a05-q49",
+   "concept_id": "challenge-delivery",
+   "question": "Qual a dica para gravar o vídeo do desafio?",
+   "answer": "Rodar pelo Runner e ir explicando; não precisa aparecer o rosto e o vídeo deve ser objetivo.",
+   "origin": "aula"
+  }
+ ],
+ "examples": [
+  {
+   "concept_id": "swagger-editor",
+   "title": "PetStore no Swagger",
+   "summary": "Cada chamada da loja de animais mostra caminho, payload, headers, um botão para executar e todos os status possíveis.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "swagger-no-business-rules",
+   "title": "Pets com mesmo nome e data",
+   "summary": "Impedir dois cadastros iguais é regra de negócio e não aparece no Swagger.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "functional-api-testing",
+   "title": "Produto no estoque",
+   "summary": "Inserir com POST e confirmar com GET que o produto foi gravado.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "integration-checks",
+   "title": "Estado × cidade",
+   "summary": "A API pedia estado, recebeu cidade e respondeu 200: falha de integração.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "api-security-testing",
+   "title": "Fora da VPN",
+   "summary": "Se a API responde fora da rede exigida, há uma falha de segurança.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "contract-vs-integration",
+   "title": "Formulário de cadastro",
+   "summary": "O front manda o cadastro, o back grava e devolve, e a tela seguinte mostra os dados: teste integrado.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "api-test-cases",
+   "title": "CPF inválido",
+   "summary": "Aceitar um CPF com dígito verificador errado abre brecha para fraude.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "valid-test-data",
+   "title": "Devolução de compra",
+   "summary": "A massa é um cliente que comprou dentro do prazo e recebeu o produto.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "valid-test-data",
+   "title": "Bloqueio de linha",
+   "summary": "A massa é um cliente com faturas em aberto.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "test-data",
+   "title": "Receita de bolo",
+   "summary": "Ingredientes = massa; modo de preparo = passos; bolo pronto = resultado esperado.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "data-typing",
+   "title": "CPF com zero à esquerda",
+   "summary": "Enviado como número, 00123… perde os zeros; por isso vai como texto.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "collection-vs-environment",
+   "title": "base_url2 no environment",
+   "summary": "A mesma URL criada no environment passou a valer no lugar da variável da collection.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "curl-export-import",
+   "title": "“Me manda o cURL”",
+   "summary": "O dev pede o cURL e o QA copia pelo Generate Code.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "api-version-uuid",
+   "title": "Collection da academia anterior",
+   "summary": "Buscas por id deram 404 e 400 porque a API tinha mudado para v3 com UUID.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "unauthorized-401",
+   "title": "Token com um caractere a menos",
+   "summary": "Simulação de token vencido: 401 “token unknown or revoked”.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "crud-chain",
+   "title": "GET depois do DELETE",
+   "summary": "O mesmo GET que dava 200 passou a dar 404.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "token-precondition",
+   "title": "Token de 10 minutos",
+   "summary": "Numa bateria de 40 cenários, o token precisa ser gerado de novo como pré-condição.",
+   "origin": "aula"
+  }
+ ],
+ "tools": [
+  {
+   "name": "Bruno",
+   "context": "Cliente de API da Academia: collections, variáveis, environments, scripts, Runner, Generate Code e integração com Git"
+  },
+  {
+   "name": "GoRest",
+   "context": "API pública de treino (usuários, postagens, comentários, tarefas) usada na prática; exige token Bearer para escrita"
+  },
+  {
+   "name": "Swagger Editor e PetStore",
+   "context": "Onde a documentação de uma API é escrita e consultada; a PetStore é a API de exemplo"
+  },
+  {
+   "name": "cURL",
+   "context": "Formato de linha de comando para descrever uma requisição; exportado e importado no Bruno"
+  },
+  {
+   "name": "Git",
+   "context": "Versionamento da collection do Bruno em qualquer repositório Git"
+  },
+  {
+   "name": "Postman e Insomnia",
+   "context": "Concorrentes do Bruno; a collection do Bruno pode ser exportada para o Postman"
+  },
+  {
+   "name": "Kahoot",
+   "context": "Quiz de revisão no fim da parte prática"
+  },
+  {
+   "name": "OBS (ou outro gravador de tela)",
+   "context": "Sugerido para gravar o vídeo do desafio"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ex1",
+   "level": 1,
+   "title": "Verdadeiro ou falso: Swagger e Bruno",
+   "concepts": [
+    "swagger-no-business-rules",
+    "collection-vs-environment",
+    "bruno-runner",
+    "bruno-git-export"
+   ],
+   "prompt": "Classifique e justifique:\n1. “O Swagger contém as regras de negócio da API.”\n2. “Uma variável de environment sobrescreve a de collection com o mesmo nome.”\n3. “É impossível executar uma collection inteira no Bruno.”\n4. “O Bruno só se conecta a repositórios locais.”\n5. “Variável esconde o token de quem olha o Network.”",
+   "answer": "1. Falso: traz URLs, métodos, corpos e respostas; regra de negócio fica nos requisitos.\n2. Verdadeiro.\n3. Falso: o Runner executa a collection.\n4. Falso: qualquer repositório Git (só não SVN).\n5. Falso: o valor real aparece no Network e no código gerado."
+  },
+  {
+   "id": "ex2",
+   "level": 1,
+   "title": "Massa válida ou não?",
+   "concepts": [
+    "valid-test-data",
+    "negative-test-data"
+   ],
+   "prompt": "Para o teste “bloquear linha por falta de pagamento”, diga se cada massa serve e por quê:\na) cliente em dia;\nb) cliente com duas faturas em aberto;\nc) cliente com uma fatura em aberto inserida direto no banco;\nd) cliente cancelado.",
+   "answer": "a) Não: falta a pré-condição (fatura em aberto).\nb) Sim.\nc) Serve, mas foi “marretada”: avise o time e registre.\nd) Depende da regra; provavelmente não, porque a linha já não está ativa. É um bom caso de erro."
+  },
+  {
+   "id": "ex3",
+   "level": 2,
+   "title": "Leia a resposta",
+   "concepts": [
+    "api-checks-five",
+    "data-typing",
+    "contract-testing"
+   ],
+   "prompt": "A documentação diz que o POST /users devolve 201 com id (UUID), name, email e status. A API devolveu 200 com id numérico, name, email, status e mais cinco campos. Liste os problemas usando as cinco verificações.",
+   "answer": "Status errado (201 esperado); tipo do id diferente do documentado (UUID); estrutura com chaves a mais que o contrato. Faltaria conferir a regra de negócio e se o método fez só o que devia (criar)."
+  },
+  {
+   "id": "ex4",
+   "level": 2,
+   "title": "Monte o ciclo no GoRest",
+   "concepts": [
+    "crud-chain",
+    "post-response-script",
+    "set-as-variable",
+    "bearer-token"
+   ],
+   "prompt": "No Bruno, com seu token do GoRest (v3): crie uma collection com variáveis base_url e token; faça POST de um usuário com e-mail único; guarde o id por script; faça PATCH do nome, GET para conferir, DELETE e GET de novo. Anote o status de cada passo.",
+   "answer": "Esperado: 201, 200 (nome novo), 200 (mesmo e-mail, nome novo), 204, 404. O script usa res.body.id; o token vai na aba Auth como {{token}}. Não publique prints com o token."
+  },
+  {
+   "id": "ex5",
+   "level": 2,
+   "title": "Diagnostique o 401",
+   "concepts": [
+    "unauthorized-401",
+    "bearer-token",
+    "bruno-devtools"
+   ],
+   "prompt": "Seu GET devolve 401 “token unknown or revoked”, mas o mesmo token funciona em outra requisição. Escreva os passos para descobrir a causa antes de abrir um defeito.",
+   "answer": "Comparar no Network o Authorization que saiu nas duas; procurar espaço, quebra de linha ou falta do “Bearer ”; ver se há header manual e aba Auth ao mesmo tempo; conferir se a variável usada é a mesma e se o token não venceu. Se tudo bate e só uma falha, aí sim é defeito, com o cURL das duas como evidência."
+  },
+  {
+   "id": "ex6",
+   "level": 3,
+   "title": "Plano de entrega do desafio",
+   "concepts": [
+    "challenge-delivery",
+    "test-order",
+    "token-precondition",
+    "bruno-collection"
+   ],
+   "prompt": "Sem resolver o desafio, escreva o plano da sua entrega: estrutura de pastas, onde fica a requisição de token, como os ids passam entre requisições, o que vai no vídeo e o que conferir antes de enviar.",
+   "answer": "Resposta pessoal. Confira: uma pasta por funcionalidade; token primeiro e guardado em variável; ids guardados por script pós-resposta; ordem criar → usar → apagar; vídeo pelo Runner, narrado e objetivo; collection e environment exportados; link do vídeo aberto em aba anônima; nenhum token visível."
+  }
+ ],
+ "competencies": [
+  {
+   "id": "c1",
+   "text": "Explico para que serve a documentação de uma API e o que o Swagger contém e não contém."
+  },
+  {
+   "id": "c2",
+   "text": "Diferencio teste de contrato, funcional, de integração, de segurança e de performance numa API."
+  },
+  {
+   "id": "c3",
+   "text": "Defino massa de dados válida para um teste e sei quando preciso de massa de erro."
+  },
+  {
+   "id": "c4",
+   "text": "Aplico as cinco verificações a qualquer resposta de API."
+  },
+  {
+   "id": "c5",
+   "text": "Organizo uma collection no Bruno em pastas, com variáveis de collection e de environment."
+  },
+  {
+   "id": "c6",
+   "text": "Exporto e importo requisições como cURL e leio -X, -H e -d."
+  },
+  {
+   "id": "c7",
+   "text": "Encadeio requisições guardando dados da resposta em variáveis por script pós-resposta."
+  },
+  {
+   "id": "c8",
+   "text": "Executo o ciclo criar → atualizar → consultar → apagar → 404 no GoRest."
+  },
+  {
+   "id": "c9",
+   "text": "Investigo um 401 pelo Network antes de concluir que é defeito."
+  },
+  {
+   "id": "c10",
+   "text": "Preparo a entrega do desafio: collection, environment, vídeo narrado e nenhum segredo exposto."
+  }
+ ],
+ "next_topics": [
+  "IA aplicada a QE (Aulas 06 e 07; é preciso ter conta Google)",
+  "Entrega do desafio final de API até 17/12, às 23h59",
+  "Automação web com Playwright",
+  "Automação com Tosca (janeiro)"
+ ],
+ "ctfl_status": "official_sections_checked",
+ "source_status": "Caderno de estudos organizado a partir da gravação da aula de 14/12/2026, transcrita e revisada fora do repositório, com as telas da prática no Bruno reconstruídas e complementos identificados.",
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL v4.0.1 (inglês), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. Tokens, e-mails e identificadores dos exemplos são fictícios. O desafio final aparece só como orientação de entrega: a resolução não está no caderno. O CTFL não usa a palavra API; as conexões são feitas pelas interfaces, níveis, tipos de teste e técnicas."
+}

@@ -1,6 +1,20 @@
 {
  "releases": [
   {
+   "version": "0.8.2",
+   "date": "2026-12-15",
+   "sections": {
+    "Added": [
+     "Tutorial do Bruno (testando APIs com a GoRest, 15 capítulos) no topo da Academia QE, disponível offline, com a collection pronta para baixar.",
+     "Aula 05 da Academia QE (14/12/2026), segunda do módulo de testes de API: documentação com Swagger (o que tem e o que não tem), o que testar numa API (contrato, funcionalidade, integração, segurança e performance), contrato × teste integrado, pré-requisitos do teste manual, massa de dados (válida, para erro, quem cria), token como pré-condição, as cinco verificações do corpo da resposta, o Bruno por dentro (collection, abas da requisição, escopos de variável, collection × environment, Network, Generate Code e importação de cURL, Runner, Git e exportação), a prática com o GoRest (token, v2 × v3 com UUID, criação, 409, diagnóstico de 401, PATCH, GET, DELETE e o 404 de confirmação), o quiz e as orientações de entrega do desafio final de API (sem a resolução). São 14 seções, 37 conceitos com conexão ao CTFL v4.0.1 (seção e página), 49 perguntas, 17 exemplos, 8 ferramentas, 6 exercícios e 10 competências.",
+     "34 questões objetivas (`aq181` a `aq210` e as difíceis `xq22` a `xq25`), 123 afirmações de verdadeiro ou falso (`vf577` a `vf699`) e 30 flashcards da Aula 05 em `data/review.json`, com a posição da resposta certa variada e a certa nunca como a alternativa mais longa.",
+     "15 palavras da Aula 05 na Forca (`f90` a `f104`): Swagger, contrato, massa de dados, collection, environment, Runner, cURL, Bearer e outras.",
+     "Glossário: Collection, Environment, cURL, Bearer Token, Collection Runner, Post-response Script e Rate Limit.",
+     "Aula 06 (15/12/2026, IA aplicada a QE) registrada como próxima aula."
+    ]
+   }
+  },
+  {
    "version": "0.8.1",
    "date": "2026-12-12",
    "sections": {

@@ -995,6 +995,55 @@
    "pt": "Identificador único universal",
    "definition": "Identificador longo e alfanumérico que não revela a sequência dos registros.",
    "example": "Usado no lugar de 1, 2, 3 no endpoint."
+  },
+  {
+   "id": 142,
+   "term": "Collection",
+   "pt": "Coleção (de requisições)",
+   "definition": "Conjunto das requisições de uma API num cliente como o Bruno, organizado em pastas, com variáveis e autenticação próprias.",
+   "example": "Uma pasta por recurso: usuários, postagens, comentários."
+  },
+  {
+   "id": 143,
+   "term": "Environment",
+   "pt": "Ambiente (conjunto de variáveis)",
+   "definition": "Conjunto de variáveis que muda conforme o ambiente (desenvolvimento, QA, produção), como URL base e token. No Bruno, vence a variável de collection de mesmo nome.",
+   "example": "{{base_url}} aponta para QA ou produção conforme o environment escolhido."
+  },
+  {
+   "id": 144,
+   "term": "cURL",
+   "pt": "Client URL",
+   "definition": "Ferramenta e formato de linha de comando que descreve uma requisição HTTP completa; usado para trocar requisições entre pessoas e ferramentas.",
+   "example": "curl -X POST … -H \"Authorization: Bearer …\" -d '{…}'"
+  },
+  {
+   "id": 145,
+   "term": "Bearer Token",
+   "pt": "Token portador",
+   "definition": "Esquema de autenticação em que o token vai no header Authorization precedido da palavra Bearer: quem porta o token tem acesso.",
+   "example": "Authorization: Bearer <token>"
+  },
+  {
+   "id": 146,
+   "term": "Collection Runner",
+   "pt": "Executor de coleção",
+   "definition": "Recurso que executa as requisições de uma collection em sequência, como uma automação simples.",
+   "example": "Criar → atualizar → consultar → apagar, de uma vez."
+  },
+  {
+   "id": 147,
+   "term": "Post-response Script",
+   "pt": "Script pós-resposta",
+   "definition": "Código que roda depois que a resposta chega, para validá-la ou guardar dados dela em variáveis.",
+   "example": "Guardar o id criado para usar no GET e no DELETE."
+  },
+  {
+   "id": 148,
+   "term": "Rate Limit",
+   "pt": "Limite de requisições",
+   "definition": "Quantidade máxima de chamadas permitidas num intervalo; ao passar, a API responde 429.",
+   "example": "300 chamadas por minuto por token."
   }
  ]
 }

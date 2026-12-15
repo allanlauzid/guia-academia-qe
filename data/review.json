@@ -12129,6 +12129,2586 @@
    "lesson": "qe-aula-04",
    "kind": "vf",
    "difficulty": 2
+  },
+  {
+   "id": "aq181",
+   "concept_id": "swagger-editor",
+   "question": "Qual é a principal funcionalidade do Swagger?",
+   "options": [
+    "Fazer chamadas diretas à API de produção",
+    "Criar os bancos de dados que a API utiliza",
+    "Documentar e descrever APIs REST",
+    "Gerar automaticamente os logs de erro do servidor"
+   ],
+   "correct_index": 2,
+   "explanation": "O Swagger existe para documentar e descrever a API; executar chamadas é um recurso extra, não a função principal.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq182",
+   "concept_id": "contract-testing",
+   "question": "O que é um contrato de API no contexto do Swagger?",
+   "options": [
+    "Uma especificação de como a API deve ser usada",
+    "Um termo legal assinado entre as duas empresas",
+    "Uma lista dos servidores disponíveis para uso no momento",
+    "Um protocolo de segurança exclusivo daquela empresa"
+   ],
+   "correct_index": 0,
+   "explanation": "Contrato é a especificação: o que mandar e o que esperar de volta.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq183",
+   "concept_id": "bruno-git-export",
+   "question": "É possível conectar a collection a um repositório Git no Bruno?",
+   "options": [
+    "Não, o Bruno não oferece nenhum suporte a repositórios Git",
+    "Sim, mas somente quando o repositório estiver na máquina local",
+    "Sim, mas apenas com repositórios hospedados no GitHub ou no GitLab",
+    "Sim, com o Git instalado e um repositório válido"
+   ],
+   "correct_index": 3,
+   "explanation": "Vale qualquer repositório Git; a restrição citada foi só o SVN.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq184",
+   "concept_id": "collection-vs-environment",
+   "question": "Para que serve um environment no Bruno?",
+   "options": [
+    "Armazenar as diferentes versões do código-fonte da API",
+    "Guardar variáveis que mudam por ambiente",
+    "Limitar o número de requisições enviadas por minuto",
+    "Permitir executar as requisições apenas no modo offline"
+   ],
+   "correct_index": 1,
+   "explanation": "O environment guarda valores como URL e token que mudam conforme o ambiente.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq185",
+   "concept_id": "bruno-runner",
+   "question": "Sobre executar uma collection com várias requisições no Bruno, é correto afirmar:",
+   "options": [
+    "É impossível executar mais de uma requisição por vez no Bruno",
+    "Só é possível executar a collection pela linha de comando",
+    "O Runner executa a collection",
+    "Só é possível executar a collection depois de exportá-la ao Postman"
+   ],
+   "correct_index": 2,
+   "explanation": "O Runner roda a collection inteira, com seleção, atraso e tags.",
+   "source": "adaptado do quiz da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq186",
+   "concept_id": "curl-export-import",
+   "question": "Em que lugar do Bruno se gera o cURL de uma requisição?",
+   "options": [
+    "Generate Code, no botão direito",
+    "Na aba Docs, colando o texto da documentação da API",
+    "No painel Console, depois de enviar a requisição",
+    "Em Environments, exportando o arquivo do ambiente atual"
+   ],
+   "correct_index": 0,
+   "explanation": "Botão direito na requisição → Generate Code → curl, httpie ou wget.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq187",
+   "concept_id": "swagger-no-business-rules",
+   "question": "Qual destes itens NÃO costuma estar no Swagger de uma API?",
+   "options": [
+    "A lista de URLs e de recursos disponíveis na API",
+    "Os corpos de requisição e de resposta de cada chamada",
+    "Os códigos de resposta de sucesso e também os de erro",
+    "A regra que impede cadastros repetidos"
+   ],
+   "correct_index": 3,
+   "explanation": "Regra de negócio fica nos requisitos; o Swagger descreve o funcionamento técnico.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq188",
+   "concept_id": "integration-checks",
+   "question": "A documentação pede o campo estado; o teste mandou cidade e a API respondeu 200. Como classificar?",
+   "options": [
+    "Sucesso, porque o status 200 indica que tudo funcionou",
+    "Falha: dado diferente do documentado",
+    "Sucesso, desde que o tempo de resposta tenha ficado baixo",
+    "Inconclusivo, porque o campo cidade costuma ser opcional"
+   ],
+   "correct_index": 1,
+   "explanation": "Status de sucesso não basta: a API aceitou um dado fora do contrato.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq189",
+   "concept_id": "api-security-testing",
+   "question": "Qual destes é um teste de segurança de API citado na aula?",
+   "options": [
+    "Medir quantos milissegundos a resposta leva em média",
+    "Conferir se o JSON da resposta segue a ordem das chaves",
+    "Chamar sem token e esperar recusa",
+    "Criar o mesmo usuário duas vezes para ver o erro 409"
+   ],
+   "correct_index": 2,
+   "explanation": "A API não pode responder sem as credenciais exigidas.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq190",
+   "concept_id": "contract-vs-integration",
+   "question": "Qual frase descreve melhor o teste integrado da aula?",
+   "options": [
+    "Front e back conversando num fluxo curto",
+    "Todas as chamadas da API reexecutadas após uma versão nova",
+    "A leitura do Swagger antes de existir qualquer código",
+    "Muitos usuários simultâneos para medir o tempo de resposta"
+   ],
+   "correct_index": 0,
+   "explanation": "O integrado confere a conversa entre front e back; o contrato cobre a API inteira.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq191",
+   "concept_id": "test-data",
+   "question": "Segundo a aula, o que é massa de dados?",
+   "options": [
+    "Apenas um grande volume de registros para testes de carga",
+    "Somente dados reais copiados do ambiente de produção",
+    "Somente os dados que provocam erros na aplicação testada",
+    "Tudo o que o teste precisa para executar"
+   ],
+   "correct_index": 3,
+   "explanation": "Massa é qualquer dado necessário; pode ser um único registro.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq192",
+   "concept_id": "valid-test-data",
+   "question": "Para testar o bloqueio de uma linha por falta de pagamento, qual massa é válida?",
+   "options": [
+    "Cliente em dia, com todas as faturas pagas no prazo",
+    "Cliente com faturas em aberto",
+    "Qualquer cliente cadastrado, porque o bloqueio é manual",
+    "Cliente recém-criado, ainda sem nenhuma fatura emitida"
+   ],
+   "correct_index": 1,
+   "explanation": "Massa válida é a que atende às pré-condições daquele teste.",
+   "source": "situação da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq193",
+   "concept_id": "negative-test-data",
+   "question": "O que a aula chamou de “marretar” uma massa?",
+   "options": [
+    "Repetir a mesma requisição até a API aceitar o dado",
+    "Usar o Runner com atraso zero entre as requisições",
+    "Inserir o dado direto no banco",
+    "Apagar a massa antiga e esperar o sistema recriá-la"
+   ],
+   "correct_index": 2,
+   "explanation": "É criar a massa fora do fluxo normal, geralmente para provocar um erro.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq194",
+   "concept_id": "test-data-ownership",
+   "question": "Quem normalmente prepara a massa de dados?",
+   "options": [
+    "O próprio QA",
+    "Sempre o time de desenvolvimento, antes de liberar a versão",
+    "O cliente, que envia os dados reais de produção",
+    "O gerente de projeto, junto com o plano de testes"
+   ],
+   "correct_index": 0,
+   "explanation": "O QA cria ou procura a massa; em projetos antigos já há uma base.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq195",
+   "concept_id": "token-precondition",
+   "question": "O token vence em 10 minutos e a bateria tem 40 cenários. O que fazer?",
+   "options": [
+    "Colar um token novo à mão sempre que algum teste falhar",
+    "Remover a autenticação da API no ambiente de testes",
+    "Rodar só os cinco primeiros cenários de cada vez",
+    "Gerar o token como pré-condição"
+   ],
+   "correct_index": 3,
+   "explanation": "A geração do token vira um passo que roda antes e alimenta uma variável.",
+   "source": "situação da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq196",
+   "concept_id": "data-typing",
+   "question": "Por que CPF costuma ser enviado como texto na API?",
+   "options": [
+    "Porque números não podem ser enviados em JSON",
+    "Para não perder zeros à esquerda",
+    "Porque o texto ocupa menos espaço que o número",
+    "Porque o Swagger não aceita campos do tipo número"
+   ],
+   "correct_index": 1,
+   "explanation": "Um número começado por zero perde os zeros e deixa de bater com o documento.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq197",
+   "concept_id": "api-checks-five",
+   "question": "Qual destas NÃO é uma das cinco verificações do slide?",
+   "options": [
+    "A tipagem dos dados conforme o que o Swagger define",
+    "A estrutura da resposta conforme o que o Swagger define",
+    "O layout da tela que consome a API",
+    "Os códigos de status HTTP configurados corretamente"
+   ],
+   "correct_index": 2,
+   "explanation": "As cinco olham regra de negócio, tipagem, método, estrutura e status; não a tela.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq198",
+   "concept_id": "variable-scopes",
+   "question": "Qual variável existe só durante a execução e costuma ser criada por script?",
+   "options": [
+    "Runtime",
+    "De collection, que fica salva no arquivo da collection",
+    "De environment, que fica salva no arquivo do ambiente",
+    "Global, que vale para todas as collections abertas"
+   ],
+   "correct_index": 0,
+   "explanation": "A runtime vive durante a execução; as outras ficam salvas.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq199",
+   "concept_id": "collection-vs-environment",
+   "question": "Se a mesma variável existe na collection e no environment ativo, qual valor é usado?",
+   "options": [
+    "O da collection, porque ela foi criada primeiro",
+    "O primeiro que aparecer em ordem alfabética",
+    "Nenhum dos dois, e a requisição retorna erro",
+    "O do environment"
+   ],
+   "correct_index": 3,
+   "explanation": "Na demonstração, a variável do environment passou a valer no lugar da de collection.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq200",
+   "concept_id": "set-as-variable",
+   "question": "Ao transformar um valor em variável no Bruno, qual escopo vem marcado por padrão?",
+   "options": [
+    "Collection, para valer em todas as requisições",
+    "Request",
+    "Environment, para mudar conforme o ambiente",
+    "Global, para valer também nas outras collections"
+   ],
+   "correct_index": 1,
+   "explanation": "O padrão é request; é preciso trocar para collection se outras requisições usarem.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq201",
+   "concept_id": "bearer-token",
+   "question": "Como o token do GoRest deve ir na requisição?",
+   "options": [
+    "No corpo JSON, num campo chamado token",
+    "Na URL, como parâmetro de query ?token=",
+    "Authorization: Bearer seguido do token",
+    "No header Content-Type, junto do application/json"
+   ],
+   "correct_index": 2,
+   "explanation": "O esquema é Bearer no header Authorization; no Bruno, aba Auth → Bearer Token.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq202",
+   "concept_id": "api-version-uuid",
+   "question": "A collection antiga busca /v2/users/8738020 e dá 404; na v3 o mesmo número dá 400. Qual a causa mais provável?",
+   "options": [
+    "A API mudou de versão e o id virou UUID",
+    "O token venceu e a API devolveu erro de autenticação",
+    "O servidor está fora do ar e responde só com erros",
+    "O Bruno está desatualizado e monta a URL errada"
+   ],
+   "correct_index": 0,
+   "explanation": "Na v3 o identificador é UUID; o número antigo não existe ou tem formato inválido.",
+   "source": "situação da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq203",
+   "concept_id": "unauthorized-401",
+   "question": "Uma requisição dá 401 e outra, com o mesmo token, dá 200. Qual o primeiro passo?",
+   "options": [
+    "Abrir um defeito crítico contra a API imediatamente",
+    "Gerar um token novo e apagar o antigo sem investigar",
+    "Reinstalar o Bruno e importar a collection de novo",
+    "Comparar no Network o header enviado"
+   ],
+   "correct_index": 3,
+   "explanation": "Ver o que realmente saiu (espaço, Bearer, header duplicado) antes de concluir algo.",
+   "source": "situação da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq204",
+   "concept_id": "unauthorized-401",
+   "question": "Que status o GoRest devolveu ao criar de novo um usuário com e-mail já cadastrado?",
+   "options": [
+    "201, criando um segundo usuário com o mesmo e-mail",
+    "409",
+    "401, porque o token não permite criar duplicados",
+    "500, porque o servidor não trata dados repetidos"
+   ],
+   "correct_index": 1,
+   "explanation": "Conflito com um recurso existente: 409.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "aq205",
+   "concept_id": "crud-chain",
+   "question": "Depois de um DELETE com sucesso, o que o GET do mesmo id deve devolver?",
+   "options": [
+    "200, com o mesmo corpo de antes da exclusão",
+    "204, porque o recurso foi apagado sem conteúdo",
+    "404",
+    "201, porque a API recria o recurso apagado"
+   ],
+   "correct_index": 2,
+   "explanation": "O recurso não existe mais; o 404 confirma a exclusão.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq206",
+   "concept_id": "test-order",
+   "question": "Em que ordem montar no Runner as requisições de usuário?",
+   "options": [
+    "Criar, atualizar, consultar, apagar, consultar",
+    "Apagar, criar, consultar e atualizar, para começar limpo",
+    "Consultar, apagar, criar e atualizar, em ordem alfabética",
+    "Qualquer ordem, porque cada requisição é independente"
+   ],
+   "correct_index": 0,
+   "explanation": "Quem usa o id precisa vir depois de quem o cria.",
+   "source": "situação da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq207",
+   "concept_id": "post-response-script",
+   "question": "Num script pós-resposta do POST de usuários do GoRest, onde está o id criado?",
+   "options": [
+    "res.body.id_users, nome que a aula usou no exemplo",
+    "res.headers.id, no cabeçalho de resposta da API",
+    "req.body.id, no corpo que foi enviado na requisição",
+    "res.body.id"
+   ],
+   "correct_index": 3,
+   "explanation": "O GoRest devolve o id no campo id do corpo; o campo usado na tela não existia.",
+   "source": "complemento do caderno",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq208",
+   "concept_id": "curl-export-import",
+   "question": "Num comando cURL, o que indica a opção -d?",
+   "options": [
+    "O domínio da API que será chamada",
+    "O corpo da requisição",
+    "O método DELETE a ser executado",
+    "O diretório onde salvar a resposta"
+   ],
+   "correct_index": 1,
+   "explanation": "-d é data, o body; -H é header e -X é o método.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq209",
+   "concept_id": "challenge-delivery",
+   "question": "O que não pode faltar na entrega do desafio de API?",
+   "options": [
+    "Somente um print da tela com todas as respostas 200",
+    "O token pessoal, para a correção conseguir executar",
+    "Collection, environment e link do vídeo",
+    "O PDF do desafio respondido e assinado à mão"
+   ],
+   "correct_index": 2,
+   "explanation": "Collection exportada, environment se usado e link aberto do vídeo narrado.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "situacional",
+   "difficulty": 1
+  },
+  {
+   "id": "aq210",
+   "concept_id": "functional-api-testing",
+   "question": "Depois de um POST com 201, qual passo confirma o teste funcional?",
+   "options": [
+    "GET do recurso para conferir os dados",
+    "Mandar o mesmo POST mais uma vez para ver o 201",
+    "Olhar apenas o tempo de resposta do POST anterior",
+    "Apagar o recurso antes de conferir qualquer dado"
+   ],
+   "correct_index": 0,
+   "explanation": "O teste funcional confere que o dado foi gravado como enviado.",
+   "source": "síntese da aula",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "situacional",
+   "difficulty": 1
+  },
+  {
+   "id": "xq22",
+   "concept_id": "contract-testing",
+   "question": "Segundo o CTFL v4.0.1 (2.2.3), reexecutar os testes de contrato depois de uma nova versão da API é que tipo de teste?",
+   "options": [
+    "Teste de regressão",
+    "Teste de confirmação, porque corrige um defeito",
+    "Teste de aceite operacional do ambiente novo",
+    "Teste estático da especificação da API"
+   ],
+   "correct_index": 0,
+   "explanation": "Confirmar que nada que funcionava quebrou depois de uma mudança é regressão; confirmação é retestar um defeito corrigido.",
+   "source": "questão difícil criada para estudo; CTFL v4.0.1",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "xq23",
+   "concept_id": "api-documentation",
+   "question": "Ler o Swagger e apontar que faltam respostas de erro antes de existir código é, no CTFL v4.0.1 (3.1.1):",
+   "options": [
+    "Teste dinâmico de componente com dados reais",
+    "Teste de integração de sistemas em ambiente real",
+    "Depuração feita pelo desenvolvedor da API",
+    "Teste estático de uma especificação"
+   ],
+   "correct_index": 3,
+   "explanation": "Especificações são produtos de trabalho revisáveis sem execução.",
+   "source": "questão difícil criada para estudo; CTFL v4.0.1",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "xq24",
+   "concept_id": "negative-test-data",
+   "question": "Massa com e-mail sem arroba e massa com e-mail válido, para o mesmo campo, representam (CTFL 4.2.1):",
+   "options": [
+    "Valores-limite da mesma partição válida",
+    "Partições diferentes",
+    "Casos de uma tabela de decisão com três regras",
+    "Estados diferentes de um diagrama de transição"
+   ],
+   "correct_index": 1,
+   "explanation": "Válido e inválido ficam em partições distintas; cada uma precisa de ao menos um caso.",
+   "source": "questão difícil criada para estudo; CTFL v4.0.1",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "xq25",
+   "concept_id": "curl-export-import",
+   "question": "Ao abrir defeito de API, por que anexar o cURL da requisição ajuda, à luz do CTFL (5.5)?",
+   "options": [
+    "Substitui o resultado esperado no relatório",
+    "Dispensa informar o ambiente onde ocorreu",
+    "Permite reproduzir o defeito",
+    "Classifica sozinho a severidade do defeito"
+   ],
+   "correct_index": 2,
+   "explanation": "Passos para reproduzir e evidências estão entre o que o relatório deve ter; o cURL reproduz a chamada exata.",
+   "source": "questão difícil criada para estudo; CTFL v4.0.1",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "vf577",
+   "concept_id": "api-documentation",
+   "question": "A documentação de uma API descreve também as respostas de erro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Inclusive costuma ter mais casos de erro que de sucesso.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf578",
+   "concept_id": "api-documentation",
+   "question": "Com uma boa documentação, o QA dispensa testar os erros da API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O QA testa se o erro devolvido é o que o documento promete.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf579",
+   "concept_id": "api-documentation",
+   "question": "A turma comparou a documentação da API a um contrato.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ela define o que mandar e o que esperar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf580",
+   "concept_id": "api-documentation",
+   "question": "Quem entra num projeto em andamento se situa pela documentação das APIs.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ela mostra chamadas, tokens, payloads e respostas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf581",
+   "concept_id": "api-documentation",
+   "question": "Documentação de API só interessa ao time que desenvolveu a API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Outras equipes e módulos consomem a mesma API.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf582",
+   "concept_id": "swagger-editor",
+   "question": "O Swagger acompanha todo o ciclo de vida de uma API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. É o que diz o slide.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf583",
+   "concept_id": "swagger-editor",
+   "question": "O objetivo do Swagger é que a documentação evolua no ritmo da implementação.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Mudou a API, muda o documento.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf584",
+   "concept_id": "swagger-editor",
+   "question": "No Swagger não é possível executar nenhuma chamada da API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Dá para executar a chamada pela própria página.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf585",
+   "concept_id": "swagger-editor",
+   "question": "PetStore é a API de exemplo usada para mostrar o Swagger.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Uma loja de animais pública.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf586",
+   "concept_id": "swagger-editor",
+   "question": "O Swagger gera o cURL de uma chamada.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. E esse cURL pode ser importado no Bruno.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf587",
+   "concept_id": "swagger-editor",
+   "question": "A principal função do Swagger é criar o banco de dados da API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. É documentar e descrever a API.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf588",
+   "concept_id": "swagger-contents",
+   "question": "O Swagger lista as URLs e os recursos da API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Junto com métodos e corpos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf589",
+   "concept_id": "swagger-contents",
+   "question": "O Swagger traz os corpos de requisição e de resposta.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. De sucesso e de erro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf590",
+   "concept_id": "swagger-contents",
+   "question": "O Swagger mostra os status possíveis de cada chamada.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Logo abaixo de cada chamada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf591",
+   "concept_id": "swagger-no-business-rules",
+   "question": "Regras de negócio ficam descritas no Swagger.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ficam nos requisitos e histórias.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf592",
+   "concept_id": "swagger-no-business-rules",
+   "question": "Impedir dois cadastros iguais é exemplo de regra de negócio.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Não aparece no Swagger.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf593",
+   "concept_id": "swagger-no-business-rules",
+   "question": "Pelo Swagger já dá para perceber se faltam tratativas de erro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por isso ele mostra a qualidade da arquitetura.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf594",
+   "concept_id": "swagger-no-business-rules",
+   "question": "Seguir o Swagger garante que a API cumpre a regra de negócio.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O QA cruza com a história e os critérios de aceite.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf595",
+   "concept_id": "contract-testing",
+   "question": "Teste de contrato verifica se uma mudança quebrou quem consome a API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. É o que diz o slide.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf596",
+   "concept_id": "contract-testing",
+   "question": "No teste de contrato, só os casos de sucesso importam.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Os de falha também.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf597",
+   "concept_id": "contract-testing",
+   "question": "Contrato de API é um termo legal entre duas empresas.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. É a especificação de como a API deve ser usada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf598",
+   "concept_id": "contract-testing",
+   "question": "Reexecutar o contrato depois de uma versão nova é teste de regressão.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Confirma que nada quebrou (CTFL 2.2.3).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf599",
+   "concept_id": "contract-testing",
+   "question": "O teste de contrato tende a ser mais longo que o teste integrado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Tem mais critérios.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf600",
+   "concept_id": "functional-api-testing",
+   "question": "Teste funcional verifica se a API implementa os requisitos documentados.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. É o que diz o slide.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf601",
+   "concept_id": "functional-api-testing",
+   "question": "Um 201 no POST basta para provar que o dado foi gravado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Confirme com um GET.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf602",
+   "concept_id": "functional-api-testing",
+   "question": "Inserir, atualizar, consultar e remover formam o “CRUD” citado na aula.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Um request para cada operação.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf603",
+   "concept_id": "integration-checks",
+   "question": "Verbo HTTP correto é uma verificação de integração.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Uma das três do slide.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf604",
+   "concept_id": "integration-checks",
+   "question": "Se a API aceita cidade onde pede estado, o teste passou.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Aceitou dado fora do contrato.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf605",
+   "concept_id": "integration-checks",
+   "question": "Os dados passados nos parâmetros devem corresponder à documentação.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Outra verificação do slide.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf606",
+   "concept_id": "integration-checks",
+   "question": "Status 200 com dado errado é um teste aprovado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Sucesso com dado errado é defeito.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf607",
+   "concept_id": "api-security-testing",
+   "question": "Chamar a API sem token e receber os dados é falha de segurança.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A API deveria recusar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf608",
+   "concept_id": "api-security-testing",
+   "question": "Responder fora da VPN exigida é falha de segurança.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Exemplo da aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf609",
+   "concept_id": "api-security-testing",
+   "question": "A duração do token é igual em todos os projetos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Cada arquitetura define; há de 90 minutos a um dia, ou mais.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf610",
+   "concept_id": "api-security-testing",
+   "question": "Alguns sistemas exigem certificado além do token.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Chave pública com o cliente, privada no servidor.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf611",
+   "concept_id": "api-performance-testing",
+   "question": "Timeout e automação que falha às vezes podem indicar problema de performance.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Sinais simples da aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf612",
+   "concept_id": "api-performance-testing",
+   "question": "Performance só pode ser avaliada com ferramenta específica de carga.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Sinais aparecem já em testes simples.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf613",
+   "concept_id": "api-performance-testing",
+   "question": "Performance é uma característica não funcional.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. CTFL 2.2.2.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf614",
+   "concept_id": "contract-vs-integration",
+   "question": "Teste integrado, na aula, é front e back conversando num fluxo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Exemplo do formulário de cadastro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf615",
+   "concept_id": "contract-vs-integration",
+   "question": "Contrato e teste integrado são a mesma coisa.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Têm alcance e duração diferentes.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf616",
+   "concept_id": "contract-vs-integration",
+   "question": "O teste integrado costuma ser mais curto que o de contrato.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Confere um fluxo, não a API inteira.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf617",
+   "concept_id": "api-test-prerequisites",
+   "question": "A URL da API é formada por domínio e basepath.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Item do slide de pré-requisitos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf618",
+   "concept_id": "api-test-prerequisites",
+   "question": "Massa de dados válida está entre os pré-requisitos do teste manual.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Último item do slide.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf619",
+   "concept_id": "api-test-prerequisites",
+   "question": "A estrutura da requisição é tirada do Swagger.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Item do slide.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf620",
+   "concept_id": "api-test-prerequisites",
+   "question": "Credenciais não fazem parte dos pré-requisitos do teste de API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Basic, API key ou token estão no slide.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf621",
+   "concept_id": "api-test-cases",
+   "question": "E-mail sem arroba é um caso de erro para o cadastro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Exemplo da aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf622",
+   "concept_id": "api-test-cases",
+   "question": "Aceitar CPF inválido no cadastro é um risco de fraude.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Exemplo da aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf623",
+   "concept_id": "api-test-cases",
+   "question": "Basta testar o cadastro com dados corretos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Os casos inválidos são os que mais pegam defeitos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf624",
+   "concept_id": "test-data",
+   "question": "Massa de dados pode ser um único registro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Não é questão de quantidade.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf625",
+   "concept_id": "test-data",
+   "question": "Massa de dados é sempre um volume enorme de dados.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Isso é o “balde de massas”.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf626",
+   "concept_id": "test-data",
+   "question": "Massa serve tanto para teste manual quanto para automação.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Dito na aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf627",
+   "concept_id": "test-data",
+   "question": "Na analogia do bolo, os ingredientes são a massa de dados.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Passos e resultado esperado completam a receita.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf628",
+   "concept_id": "valid-test-data",
+   "question": "Massa válida é a que atende às pré-condições daquele teste.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Síntese do instrutor.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf629",
+   "concept_id": "valid-test-data",
+   "question": "Uma massa válida para um teste é válida para todos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Pode não servir para outro teste.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf630",
+   "concept_id": "valid-test-data",
+   "question": "Para testar devolução, a massa é um cliente que comprou e recebeu o produto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Exemplo da aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf631",
+   "concept_id": "valid-test-data",
+   "question": "Cliente em dia é massa válida para bloqueio por falta de pagamento.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Precisa ter faturas em aberto.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf632",
+   "concept_id": "negative-test-data",
+   "question": "Existem massas feitas de propósito para dar erro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Massa para erro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf633",
+   "concept_id": "negative-test-data",
+   "question": "“Marretar” é inserir dado direto no banco, fora do fluxo normal.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Gíria da aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf634",
+   "concept_id": "negative-test-data",
+   "question": "A massa “coringa” passa em todos os testes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Sempre há um cenário em que ela não serve.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf635",
+   "concept_id": "negative-test-data",
+   "question": "Balde de massas é um grande conjunto para testes massivos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Normalmente automatizados ou de performance.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf636",
+   "concept_id": "test-data-ownership",
+   "question": "Normalmente é o QA quem prepara a massa.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Dito na aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf637",
+   "concept_id": "test-data-ownership",
+   "question": "Em projeto antigo, o QA costuma achar massas já existentes na base.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Depende do projeto.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf638",
+   "concept_id": "test-data-ownership",
+   "question": "A massa sempre é entregue pronta pelo cliente.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O QA cria ou procura.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf639",
+   "concept_id": "token-precondition",
+   "question": "Gerar o token antes dos testes evita que a regressão pare no meio.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ele vira pré-condição.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf640",
+   "concept_id": "token-precondition",
+   "question": "Token que vence rápido deve ser copiado à mão em cada requisição.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Melhor gerar e guardar em variável.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf641",
+   "concept_id": "token-precondition",
+   "question": "bru.setVar cria uma variável de runtime.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Dura a execução.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf642",
+   "concept_id": "bruno-client",
+   "question": "Postman e Insomnia são concorrentes do Bruno.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Citados no slide.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf643",
+   "concept_id": "bruno-client",
+   "question": "O Bruno guarda as requisições para reaproveitar depois.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Em collections.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf644",
+   "concept_id": "bruno-client",
+   "question": "O Bruno mostra as respostas de forma visual.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Item do slide.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf645",
+   "concept_id": "api-checks-five",
+   "question": "Conferir se cada método faz o que deve é uma das cinco verificações.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Um GET só consulta.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf646",
+   "concept_id": "api-checks-five",
+   "question": "Se a resposta traz mais chaves que o Swagger promete, está tudo certo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Já fugiu da documentação.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf647",
+   "concept_id": "api-checks-five",
+   "question": "Conferir só o status code basta para aprovar a resposta.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. São cinco verificações.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf648",
+   "concept_id": "api-checks-five",
+   "question": "A própria documentação pode estar com o status errado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Conhecer os códigos ajuda a perceber.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf649",
+   "concept_id": "data-typing",
+   "question": "CPF costuma ir como texto para não perder zeros à esquerda.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. 00123 viraria 123.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf650",
+   "concept_id": "data-typing",
+   "question": "Tipagem diferente do Swagger é motivo para reportar.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Uma das cinco verificações.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf651",
+   "concept_id": "data-typing",
+   "question": "CNPJ deve ir como número inteiro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Também vai como texto.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf652",
+   "concept_id": "bruno-collection",
+   "question": "Uma collection pode ser organizada em pastas por recurso.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Usuários, postagens, comentários, tarefas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf653",
+   "concept_id": "bruno-collection",
+   "question": "A estrutura da collection também é avaliada no desafio.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Dito na aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf654",
+   "concept_id": "request-anatomy",
+   "question": "A aba Auth do Bruno tem o tipo Bearer Token.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Usado no GoRest.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf655",
+   "concept_id": "request-anatomy",
+   "question": "Params guarda parâmetros de query e de path.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Os que vão na URL.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf656",
+   "concept_id": "request-anatomy",
+   "question": "A aba Script roda antes do envio ou depois da resposta.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Pre Request e Post Response.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf657",
+   "concept_id": "variable-scopes",
+   "question": "Variável no Bruno se usa entre chaves duplas.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. {{nome}}.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf658",
+   "concept_id": "variable-scopes",
+   "question": "Variáveis evitam repetir o token em cada requisição.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Troca num lugar só.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf659",
+   "concept_id": "variable-scopes",
+   "question": "Variável de runtime fica salva no arquivo da collection.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ela só existe durante a execução.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf660",
+   "concept_id": "variable-scopes",
+   "question": "Existe também variável global no Bruno.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Citada, mas não usada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf661",
+   "concept_id": "collection-vs-environment",
+   "question": "Variável de collection vai junto quando a collection é exportada.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por isso foi recomendada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf662",
+   "concept_id": "collection-vs-environment",
+   "question": "O environment precisa ser exportado à parte.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Esquecer dele quebra a execução de quem recebe.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf663",
+   "concept_id": "collection-vs-environment",
+   "question": "A variável de collection sempre vence a de environment.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A de environment tem prioridade.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf664",
+   "concept_id": "collection-vs-environment",
+   "question": "Environment serve para guardar valores que mudam por ambiente.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Resposta do quiz.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf665",
+   "concept_id": "bruno-devtools",
+   "question": "O Network do Bruno funciona como o DevTools do navegador.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Mostra o que foi enviado e recebido.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf666",
+   "concept_id": "bruno-devtools",
+   "question": "Guardar o token numa variável o esconde do Network.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O valor real aparece.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf667",
+   "concept_id": "bruno-devtools",
+   "question": "O Console mostra o que os scripts imprimem.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ex.: “usuário não retornado”.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf668",
+   "concept_id": "curl-export-import",
+   "question": "É possível exportar uma requisição em vários formatos de cURL pelo Bruno.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Resposta do quiz.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf669",
+   "concept_id": "curl-export-import",
+   "question": "Colar um cURL no + do Bruno cria a requisição preenchida.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Aparece “cURL command imported successfully”.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf670",
+   "concept_id": "curl-export-import",
+   "question": "No cURL, -H indica o método HTTP.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. -H é header; o método é -X.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf671",
+   "concept_id": "curl-export-import",
+   "question": "Generate Code só gera cURL, sem outras linguagens.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Também httpie, wget e linguagens como Python.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf672",
+   "concept_id": "bruno-runner",
+   "question": "É impossível executar uma collection inteira no Bruno.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O Runner faz isso.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf673",
+   "concept_id": "bruno-runner",
+   "question": "No Runner dá para escolher quais requisições executar.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Com seleção por checkbox.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf674",
+   "concept_id": "bruno-runner",
+   "question": "Rodar o Runner com dados de CSV é recurso da versão paga.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Aparece como upgrade.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf675",
+   "concept_id": "bruno-runner",
+   "question": "A ordem das requisições no Runner não importa.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Um DELETE antes do POST falha.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf676",
+   "concept_id": "bruno-git-export",
+   "question": "O Bruno se conecta a qualquer repositório Git.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. GitHub, GitLab, Azure e outros.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf677",
+   "concept_id": "bruno-git-export",
+   "question": "O Bruno funciona com repositório SVN.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Foi a exceção citada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf678",
+   "concept_id": "bruno-git-export",
+   "question": "A collection do Bruno pode ser exportada para o Postman.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Pelo compartilhamento.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf679",
+   "concept_id": "gorest-token",
+   "question": "O token do GoRest precisa de escrita para criar usuários.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Só leitura permite apenas consultar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf680",
+   "concept_id": "gorest-token",
+   "question": "O token do GoRest aparece só uma vez, ao ser criado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Trate como senha.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf681",
+   "concept_id": "gorest-token",
+   "question": "O limite padrão do token do GoRest é de 600 chamadas por minuto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O padrão é 300; o máximo é 600.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf682",
+   "concept_id": "bearer-token",
+   "question": "O header de autenticação do GoRest é Authorization: Bearer token.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Esquema Bearer.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf683",
+   "concept_id": "bearer-token",
+   "question": "A dica da aula foi preferir a aba Auth a escrever o header à mão.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Evita erro de digitação.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf684",
+   "concept_id": "bearer-token",
+   "question": "Token no header e na aba Auth chegam ao servidor de formas diferentes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Os dois viram o mesmo header.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf685",
+   "concept_id": "api-version-uuid",
+   "question": "Na v3 do GoRest, o id do usuário é um UUID.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Antes era número sequencial.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf686",
+   "concept_id": "api-version-uuid",
+   "question": "Uma collection antiga sempre funciona depois de a API mudar de versão.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Precisa ser revista.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf687",
+   "concept_id": "set-as-variable",
+   "question": "Dá para transformar um valor selecionado em variável pelo botão direito.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Demonstrado na aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf688",
+   "concept_id": "set-as-variable",
+   "question": "O escopo padrão ao criar a variável assim é collection.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. É request.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf689",
+   "concept_id": "post-response-script",
+   "question": "Script pós-resposta pode guardar o id criado numa variável.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Para as próximas requisições.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf690",
+   "concept_id": "post-response-script",
+   "question": "No GoRest, o id criado vem em res.body.id.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Confira sempre o campo real.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf691",
+   "concept_id": "unauthorized-401",
+   "question": "Token com um caractere a menos gera 401 no GoRest.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. “token unknown or revoked”.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf692",
+   "concept_id": "unauthorized-401",
+   "question": "Criar usuário com e-mail repetido gera 409.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Conflito.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf693",
+   "concept_id": "unauthorized-401",
+   "question": "Diante de um 401, o primeiro passo é abrir defeito.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Primeiro compare o que foi enviado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf694",
+   "concept_id": "crud-chain",
+   "question": "Um GET depois do DELETE deve devolver 404.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Confirma a exclusão.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf695",
+   "concept_id": "crud-chain",
+   "question": "O PATCH da aula mandou só o campo que mudava.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O nome.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf696",
+   "concept_id": "test-order",
+   "question": "Para apagar um usuário, ele precisa ter sido criado antes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por isso o DELETE vai para o fim.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf697",
+   "concept_id": "challenge-delivery",
+   "question": "O link do vídeo do desafio precisa estar com acesso liberado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Link privado trava a correção.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf698",
+   "concept_id": "challenge-delivery",
+   "question": "No vídeo do desafio é obrigatório aparecer o rosto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Basta a tela narrada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf699",
+   "concept_id": "challenge-delivery",
+   "question": "Gravar pela execução do Runner deixa o vídeo mais curto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Dica da aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-05",
+   "kind": "vf",
+   "difficulty": 1
   }
  ],
  "cards": [
@@ -13615,6 +16195,306 @@
    "term": "O que validar num teste de API · API test checks",
    "module": "api",
    "lesson": "qe-aula-04"
+  },
+  {
+   "id": "a05-f-api-documentation",
+   "concept_id": "api-documentation",
+   "front": "Documentação de API",
+   "back": "O contrato: endpoints, parâmetros, payload, headers, auth e respostas de sucesso e de erro.",
+   "example": "Ler antes de testar.",
+   "term": "Documentação de API · API documentation",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-swagger-editor",
+   "concept_id": "swagger-editor",
+   "front": "Swagger",
+   "back": "Ferramentas para documentar a API em todo o ciclo de vida.",
+   "example": "PetStore como exemplo.",
+   "term": "Swagger e Swagger Editor · Swagger / OpenAPI",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-swagger-no-business-rules",
+   "concept_id": "swagger-no-business-rules",
+   "front": "O que o Swagger não tem",
+   "back": "Regras de negócio.",
+   "example": "Não cadastrar duplicados fica na história.",
+   "term": "Swagger não tem regra de negócio · Business rules are not in the spec",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-contract-testing",
+   "concept_id": "contract-testing",
+   "front": "Teste de contrato",
+   "back": "Mudou a API? Todos os verbos, sucessos e erros seguem o documento.",
+   "example": "Regressão depois da versão nova.",
+   "term": "Teste de contrato · Contract testing",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-functional-api-testing",
+   "concept_id": "functional-api-testing",
+   "front": "Teste funcional de API",
+   "back": "A API faz o que o requisito diz.",
+   "example": "POST e depois GET para conferir.",
+   "term": "Teste funcional de API · Functional API testing",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-integration-checks",
+   "concept_id": "integration-checks",
+   "front": "Verificações de integração",
+   "back": "Verbo certo, ordem dos parâmetros, dados corretos.",
+   "example": "Cidade no lugar de estado = falha.",
+   "term": "Verificações de integração · Integration checks",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-api-security-testing",
+   "concept_id": "api-security-testing",
+   "front": "Segurança de API",
+   "back": "Sem token, certificado, API key ou VPN, nada de dados.",
+   "example": "Esperar 401.",
+   "term": "Teste de segurança de API · API security testing",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-api-performance-testing",
+   "concept_id": "api-performance-testing",
+   "front": "Performance de API",
+   "back": "Atende aos requisitos de desempenho?",
+   "example": "Timeout é sinal.",
+   "term": "Performance de API · API performance",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-contract-vs-integration",
+   "concept_id": "contract-vs-integration",
+   "front": "Contrato × integrado",
+   "back": "Contrato: API inteira, longo. Integrado: front + back, curto.",
+   "example": "Formulário de cadastro.",
+   "term": "Contrato × teste integrado · Contract vs integration testing",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-api-test-prerequisites",
+   "concept_id": "api-test-prerequisites",
+   "front": "Pré-requisitos do teste de API",
+   "back": "Ferramenta, URL, credenciais, Swagger, comportamento, casos e massa.",
+   "example": "Checklist antes da 1ª requisição.",
+   "term": "Pré-requisitos do teste de API · API test prerequisites",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-test-data",
+   "concept_id": "test-data",
+   "front": "Massa de dados",
+   "back": "Tudo o que o teste precisa. Pode ser um registro só.",
+   "example": "Ingredientes do bolo.",
+   "term": "Massa de dados · Test data",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-valid-test-data",
+   "concept_id": "valid-test-data",
+   "front": "Massa válida",
+   "back": "Atende às pré-condições daquele teste.",
+   "example": "Bloqueio: cliente com fatura em aberto.",
+   "term": "Massa válida · Valid test data for a test",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-negative-test-data",
+   "concept_id": "negative-test-data",
+   "front": "Massa para erro",
+   "back": "Feita para provocar o erro esperado.",
+   "example": "“Marretar” no banco, com aviso ao time.",
+   "term": "Massa para erro · Negative test data",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-token-precondition",
+   "concept_id": "token-precondition",
+   "front": "Token como pré-condição",
+   "back": "Gerar antes dos testes e guardar em variável.",
+   "example": "Token de 10 minutos.",
+   "term": "Token como pré-condição · Token generation as precondition",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-api-checks-five",
+   "concept_id": "api-checks-five",
+   "front": "As cinco verificações",
+   "back": "Regra de negócio, tipagem, método, estrutura, status.",
+   "example": "Nunca só o status.",
+   "term": "As cinco verificações · Five response checks",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-data-typing",
+   "concept_id": "data-typing",
+   "front": "Tipagem",
+   "back": "Cada campo no tipo documentado.",
+   "example": "CPF como texto.",
+   "term": "Tipagem dos dados · Data types",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-bruno-collection",
+   "concept_id": "bruno-collection",
+   "front": "Collection",
+   "back": "Requisições da API em pastas.",
+   "example": "Uma pasta por recurso.",
+   "term": "Collection · Collection",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-variable-scopes",
+   "concept_id": "variable-scopes",
+   "front": "Escopos de variável",
+   "back": "Runtime, request, collection, environment, global.",
+   "example": "{{token}}",
+   "term": "Escopos de variável · Variable scopes",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-collection-vs-environment",
+   "concept_id": "collection-vs-environment",
+   "front": "Collection × environment",
+   "back": "Collection vai junto na exportação; environment troca por ambiente e vence.",
+   "example": "Exporte os dois.",
+   "term": "Collection × environment · Collection vs environment variables",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-bruno-devtools",
+   "concept_id": "bruno-devtools",
+   "front": "Network do Bruno",
+   "back": "O que saiu e o que voltou, como o DevTools.",
+   "example": "O token aparece ali.",
+   "term": "Console e Network do Bruno · Console and Network panels",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-curl-export-import",
+   "concept_id": "curl-export-import",
+   "front": "cURL no Bruno",
+   "back": "Generate Code exporta; + importa.",
+   "example": "-X método, -H header, -d body.",
+   "term": "Exportar e importar cURL · Generate Code / import cURL",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-bruno-runner",
+   "concept_id": "bruno-runner",
+   "front": "Runner",
+   "back": "Executa a collection em sequência.",
+   "example": "DELETE por último.",
+   "term": "Runner · Collection Runner",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-bruno-git-export",
+   "concept_id": "bruno-git-export",
+   "front": "Git no Bruno",
+   "back": "Qualquer repositório Git (não SVN).",
+   "example": "Exportar para Postman ou HTML.",
+   "term": "Git e exportação no Bruno · Git integration and export",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-bearer-token",
+   "concept_id": "bearer-token",
+   "front": "Bearer token",
+   "back": "Authorization: Bearer <token>.",
+   "example": "Aba Auth com {{token}}.",
+   "term": "Bearer token · Bearer token",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-api-version-uuid",
+   "concept_id": "api-version-uuid",
+   "front": "v2 → v3 no GoRest",
+   "back": "Id virou UUID; collection antiga quebrou.",
+   "example": "404 e 400.",
+   "term": "Mudança de versão e UUID · API version change",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-post-response-script",
+   "concept_id": "post-response-script",
+   "front": "Script pós-resposta",
+   "back": "Valida e guarda dados da resposta.",
+   "example": "res.body.id → {{id}}.",
+   "term": "Script pós-resposta · Post-response script",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-unauthorized-401",
+   "concept_id": "unauthorized-401",
+   "front": "Diagnóstico de 401",
+   "back": "Comparar o header enviado no Network.",
+   "example": "Espaço, Bearer, header duplicado, token vencido.",
+   "term": "Diagnóstico de 401 · Troubleshooting 401",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-crud-chain",
+   "concept_id": "crud-chain",
+   "front": "Ciclo do CRUD",
+   "back": "Criar → atualizar → consultar → apagar → 404.",
+   "example": "O 404 confirma o DELETE.",
+   "term": "Ciclo criar → apagar → 404 · CRUD chain",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-test-order",
+   "concept_id": "test-order",
+   "front": "Ordem dos testes",
+   "back": "Quem usa o id vem depois de quem cria.",
+   "example": "Runner em sequência.",
+   "term": "Ordem e dependência dos testes · Test order and dependency",
+   "module": "api",
+   "lesson": "qe-aula-05"
+  },
+  {
+   "id": "a05-f-challenge-delivery",
+   "concept_id": "challenge-delivery",
+   "front": "Entrega do desafio de API",
+   "back": "Collection, environment e link do vídeo narrado, aberto.",
+   "example": "Até 17/12, 23h59.",
+   "term": "Entrega do desafio de API · Challenge delivery",
+   "module": "api",
+   "lesson": "qe-aula-05"
   }
  ]
 }

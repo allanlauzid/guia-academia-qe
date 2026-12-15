@@ -313,7 +313,8 @@ function review() {
 // O Acervo lê direto a planilha do Google (compartilhada com "qualquer pessoa com o link"): tudo que está nela aparece aqui, sem revisão.
 const ACERVO_PLANILHA = 'https://docs.google.com/spreadsheets/d/1etiP2OOxIFtwA3XbQOXDklKZnmOAHEr6WSM02tUSeMg/edit?gid=0#gid=0';
 const ACERVO_CSV = 'https://docs.google.com/spreadsheets/d/1etiP2OOxIFtwA3XbQOXDklKZnmOAHEr6WSM02tUSeMg/gviz/tq?tqx=out:csv&headers=1&gid=0';
-const ACERVO_CACHE = 'guia-qa-acervo-planilha-v1';
+const ACERVO_DRIVE = 'https://drive.google.com/drive/folders/1OJHXBxLmQRxLyjoYRCCJIPzPOFxtCC-m?usp=sharing';
+const ACERVO_CACHE = 'guia-qa-acervo-planilha-v2';
 function parseCsv(text) {
   const rows = []; let row = [], cell = '', q = false;
   for (let i = 0; i < text.length; i++) {
@@ -330,17 +331,38 @@ function parseCsv(text) {
 // Só links http/https viram botão: qualquer outro esquema (javascript:, data:…) é descartado, porque a planilha é aberta para edição por terceiros.
 function safeUrl(v) { try { const u = new URL(String(v).trim()); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null; } catch { return null; } }
 /* Tipo do material, pelo endereço do link: vira a tag e a cor do cartão no Acervo. */
-const TAGS = {youtube: 'YouTube', pdf: 'PDF', doc: 'Doc', quizlet: 'Quizlet', notion: 'Notion', spotify: 'Spotify', drive: 'Drive', site: 'Site'};
+const TAGS = {youtube: 'YouTube', pdf: 'PDF', doc: 'Doc', quizlet: 'Quizlet', notion: 'Notion', spotify: 'Spotify', drive: 'Drive', imagem: 'Imagem', md: 'MD', site: 'Site'};
 /* Tipo escrito na coluna da planilha (entre "Conteúdo" e "Descrição") → tag do site. Valor desconhecido vira tag cinza com o próprio texto. */
 const TYPE_ALIASES = {pdf: 'pdf', site: 'site', link: 'site', web: 'site', plataforma: 'site', youtube: 'youtube', yt: 'youtube', video: 'youtube',
   doc: 'doc', docs: 'doc', documento: 'doc', 'google docs': 'doc', word: 'doc', quizlet: 'quizlet', flashcards: 'quizlet', notion: 'notion',
-  spotify: 'spotify', podcast: 'spotify', drive: 'drive'};
+  spotify: 'spotify', podcast: 'spotify', drive: 'drive', md: 'md', markdown: 'md', '.md': 'md', imagem: 'imagem', imagens: 'imagem', image: 'imagem', img: 'imagem', foto: 'imagem', print: 'imagem', screenshot: 'imagem'};
 // categorias que a versão antiga adivinhava pelo endereço: não aparecem mais (a tag já diz o tipo)
 const GUESSED = new Set(['Vídeo', 'Arquivo', 'Anotações', 'Flashcards', 'Link']);
 const typeKey = v => { const k = norm(String(v || '').trim()); return k ? (TYPE_ALIASES[k] || 'outro') : ''; };
 /** Tipo de um material: o da planilha, quando preenchido; senão, o que o endereço do link indica. */
 function typeOf(x) { const k = typeKey(x.tipo); return k || tagOf(x.url || x.path || ''); }
 function typeLabel(x) { const k = typeOf(x); return k === 'outro' ? String(x.tipo).trim().slice(0, 16) : TAGS[k]; }
+/* Cor do cartão: tipo conhecido e preenchido na planilha → cor cheia. Campo vazio (tipo deduzido do link) ou formato novo → versão pastel das mesmas cores;
+   formato novo escolhe sempre a mesma cor pastel a partir do próprio nome. */
+const SOFT_KEYS = ['site', 'pdf', 'youtube', 'quizlet', 'doc', 'spotify', 'drive', 'imagem', 'notion'];
+function toneClass(x) {
+  const k = typeOf(x), raw = String(x.tipo || '').trim();
+  if (!raw) return 'soft s-' + k;
+  if (k === 'outro') { let n = 0; for (const c of norm(raw)) n = (n * 31 + c.charCodeAt(0)) >>> 0; return 'soft s-' + SOFT_KEYS[n % SOFT_KEYS.length]; }
+  return 'tag-' + k;
+}
+/* Data de postagem (coluna A): aceita 5/11/2026, 05/11/26 14:30, 2026-11-05 e 5/11 (sem ano = ano atual). Devolve {y, m, d} ou null. */
+function parseDate(v) {
+  const t = String(v || '').trim(); let m;
+  if ((m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return ok(+m[1], +m[2], +m[3]);
+  if ((m = t.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?(?!\d)/))) return ok(m[3] ? (m[3].length === 2 ? 2000 + +m[3] : +m[3]) : new Date().getFullYear(), +m[2], +m[1]);
+  return null;
+  function ok(y, mo, d) { const t = new Date(y, mo - 1, d); return t.getFullYear() === y && t.getMonth() === mo - 1 && t.getDate() === d ? {y, m: mo, d} : null; }
+}
+const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+const MESES_LONGO = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const dayStart = dt => new Date(dt.y, dt.m - 1, dt.d).getTime();
+const monthKey = dt => `${dt.y}-${String(dt.m).padStart(2, '0')}`;
 function tagOf(href) {
   let u; try { u = new URL(href, location.href); } catch { return 'site'; }
   const host = u.hostname.replace(/^www\./, ''), path = u.pathname.toLowerCase();
@@ -348,6 +370,7 @@ function tagOf(href) {
   if (host === 'quizlet.com' || host.endsWith('.quizlet.com')) return 'quizlet';
   if (/(^|\.)notion\.(so|site|com)$/.test(host)) return 'notion';
   if (path.endsWith('.pdf')) return 'pdf';
+  if (path.endsWith('.md') || path.endsWith('.markdown')) return 'md';
   if (host === 'drive.google.com' || host === 'docs.google.com') return 'drive';
   return 'site';
 }
@@ -355,19 +378,26 @@ function sheetItems(csv) {
   const rows = parseCsv(csv).filter(r => r.some(x => x.trim()));
   const head = (rows[0] || []).map(norm);
   const col = (names, fb) => { const i = head.findIndex(x => names.some(n => x.startsWith(n))); return i >= 0 ? i : fb; };
-  const iA = col(['aluno', 'nome'], 0), iC = col(['conteudo', 'link'], 1);
+  const iA = col(['aluno', 'nome', 'publicad', 'compartilhad'], 1), iC = col(['conteudo', 'link'], 2);
+  // coluna da data: pelo cabeçalho ("Data") ou, com o cabeçalho vazio, a coluna cujos valores são datas (hoje a A)
+  let iDt = col(['data', 'postad'], -1);
+  if (iDt < 0) {
+    const data = rows.slice(1); let best = -1, bestN = 0;
+    (rows[0] || []).forEach((_, j) => { if (j === iA || j === iC) return; const vals = data.map(r => (r[j] || '').trim()).filter(Boolean); const n = vals.filter(v => parseDate(v)).length; if (vals.length && n / vals.length >= .5 && n > bestN) { best = j; bestN = n; } });
+    iDt = best;
+  }
   // coluna do tipo: pelo cabeçalho ("Tipo", "Categoria", "Formato") ou, com o cabeçalho vazio, pela coluna cujos valores são tipos conhecidos
   let iT = col(['tipo', 'categoria', 'formato'], -1);
   if (iT < 0) {
     const data = rows.slice(1); let best = -1, bestN = 0;
-    (rows[0] || []).forEach((_, j) => { if (j === iA || j === iC) return; const vals = data.map(r => (r[j] || '').trim()).filter(Boolean); const n = vals.filter(v => TYPE_ALIASES[norm(v)]).length; if (vals.length && n / vals.length >= .5 && n > bestN) { best = j; bestN = n; } });
+    (rows[0] || []).forEach((_, j) => { if (j === iA || j === iC || j === iDt) return; const vals = data.map(r => (r[j] || '').trim()).filter(Boolean); const n = vals.filter(v => TYPE_ALIASES[norm(v)]).length; if (vals.length && n / vals.length >= .5 && n > bestN) { best = j; bestN = n; } });
     iT = best;
   }
-  const iD = col(['descricao'], iT === 2 ? 3 : 2), seen = new Set(), out = [];
+  const iD = col(['descricao'], 4), seen = new Set(), out = [];
   for (const r of rows.slice(1)) {
     const url = safeUrl(r[iC] || ''); if (!url || seen.has(url)) continue; seen.add(url);
     const host = new URL(url).hostname.replace(/^www\./, '');
-    out.push({title: (r[iD] || '').trim().slice(0, 200) || host, shared_by: (r[iA] || '').trim().slice(0, 80), category: '', tipo: iT >= 0 ? (r[iT] || '').trim().slice(0, 30) : '', host, url});
+    out.push({title: (r[iD] || '').trim().slice(0, 200) || host, shared_by: (r[iA] || '').trim().slice(0, 80), category: '', tipo: iT >= 0 ? (r[iT] || '').trim().slice(0, 30) : '', date: iDt >= 0 ? parseDate(r[iDt]) : null, host, url});
   }
   return out;
 }
@@ -389,33 +419,48 @@ function acervo() {
   const status = h('p', {class: 'muted small', role: 'status'}, 'Carregando a planilha…');
   root.append(h('header', {class: 'page-head'}, h('h1', {}, 'Acervo dos alunos'),
     h('p', {class: 'lede'}, 'Resumos, mapas mentais, exercícios resolvidos e links compartilhados pela turma. A lista vem direto da planilha do Acervo: o que for adicionado lá aparece aqui. O crédito indica quem compartilhou, não necessariamente quem é o autor.'),
-    h('p', {}, h('a', {class: 'btn primary', href: ACERVO_PLANILHA, target: '_blank', rel: 'noopener noreferrer'}, icon('library', 16), 'Abrir a planilha do Acervo (nova aba)')),
+    h('p', {class: 'acv-actions'},
+      h('a', {class: 'btn primary', href: ACERVO_PLANILHA, target: '_blank', rel: 'noopener noreferrer'}, icon('library', 16), 'Abrir a planilha do Acervo (nova aba)'),
+      h('a', {class: 'btn primary', href: ACERVO_DRIVE, target: '_blank', rel: 'noopener noreferrer'}, icon('folder', 16), 'Abrir o Drive com os PDFs (nova aba)')),
     status));
   let items = [...(idx?.contributions || []), ...(idx?.links || [])];
   const q = h('input', {type: 'search', class: 'field', placeholder: 'Buscar material, assunto ou colaborador', 'aria-label': 'Buscar no acervo'});
   const cat = h('select', {class: 'field', 'aria-label': 'Tipo de material'});
+  const who = h('select', {class: 'field', 'aria-label': 'Quem publicou'});
+  const when_ = h('select', {class: 'field', 'aria-label': 'Período de postagem'});
   const list = h('div', {class: 'example-grid'});
   const empty = h('div', {class: 'empty big'}, h('span', {class: 'empty-ic'}, icon('library', 28)), h('h2', {}, 'Nenhum material por aqui ainda'),
     h('p', {}, 'Quando alguém acrescentar um link na planilha, ele aparece nesta página.'));
-  root.append(h('div', {class: 'filters'}, q, cat), list, empty);
+  root.append(h('div', {class: 'filters'}, q, cat, who, when_), list, empty);
   // filtro pelos tipos que existem na lista (na ordem da legenda), com a contagem de cada um
   const fillCats = () => { const cur = cat.value; const n = {}; items.forEach(x => { const t = typeOf(x); n[t] = (n[t] || 0) + 1; });
     cat.replaceChildren(h('option', {value: ''}, 'Todos os tipos'), ...[...Object.keys(TAGS), 'outro'].filter(t => n[t]).map(t => h('option', {value: t}, `${t === 'outro' ? 'Outros' : TAGS[t]} (${n[t]})`))); cat.value = n[cur] ? cur : ''; };
+  // filtro por quem publicou (nomes iguais, sem diferença de maiúsculas ou acento, contam como uma pessoa)
+  const fillWho = () => { const cur = who.value; const n = new Map(); items.forEach(x => { const nm = (x.shared_by || '').trim(); if (!nm) return; const k = norm(nm); const e = n.get(k) || {name: nm, n: 0}; e.n++; n.set(k, e); });
+    who.replaceChildren(h('option', {value: ''}, 'Todas as pessoas'), ...[...n].sort((a, b) => a[1].name.localeCompare(b[1].name, 'pt-BR')).map(([k, e]) => h('option', {value: k}, `${e.name} (${e.n})`))); who.value = n.has(cur) ? cur : ''; };
+  // filtro de tempo: últimos 7 / 30 dias e cada mês que tem material
+  const fillWhen = () => { const cur = when_.value; const m = new Map(); items.forEach(x => { if (x.date) m.set(monthKey(x.date), (m.get(monthKey(x.date)) || 0) + 1); });
+    when_.replaceChildren(h('option', {value: ''}, 'Qualquer data'), h('option', {value: '7'}, 'Últimos 7 dias'), h('option', {value: '30'}, 'Últimos 30 dias'),
+      ...[...m].sort((a, b) => b[0].localeCompare(a[0])).map(([k, c]) => { const [y, mo] = k.split('-'); return h('option', {value: 'm' + k}, `${MESES_LONGO[+mo - 1][0].toUpperCase()}${MESES_LONGO[+mo - 1].slice(1)} de ${y} (${c})`); })); when_.value = [...when_.options].some(o => o.value === cur) ? cur : ''; };
+  const inPeriod = x => { const v = when_.value; if (!v) return true; if (!x.date) return false;
+    if (v[0] === 'm') return monthKey(x.date) === v.slice(1);
+    const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(); return dayStart(x.date) >= today - (+v - 1) * 864e5 && dayStart(x.date) <= today; };
   const draw = () => {
     list.replaceChildren();
-    const shown = items.filter(x => { const t = typeOf(x); return norm([x.title, x.shared_by, x.category, x.description, x.host, typeLabel(x), ...(x.tags || [])].join(' ')).includes(norm(q.value)) && (!cat.value || t === cat.value); });
-    shown.forEach(x => { const tg = typeOf(x), tl = typeLabel(x);
-      list.append(h('article', {class: 'card acervo-card tag-' + tg}, h('span', {class: 'acv-tag'}, tl), h('h3', {}, x.title), h('p', {class: 'meta'}, [GUESSED.has(x.category) ? null : x.category, x.host, S.lessons.find(l => l.lesson_id === x.lesson_id)?.title].filter(Boolean).join(' · ')), x.description ? h('p', {}, x.description) : null,
+    const shown = items.filter(x => { const t = typeOf(x); return norm([x.title, x.shared_by, x.category, x.description, x.host, typeLabel(x), ...(x.tags || [])].join(' ')).includes(norm(q.value)) && (!cat.value || t === cat.value) && (!who.value || norm(x.shared_by || '') === who.value) && inPeriod(x); });
+    shown.forEach(x => { const tl = typeLabel(x);
+      const dt = x.date ? h('time', {class: 'acv-date', datetime: `${x.date.y}-${String(x.date.m).padStart(2, '0')}-${String(x.date.d).padStart(2, '0')}`, title: `Postado em ${String(x.date.d).padStart(2, '0')}/${String(x.date.m).padStart(2, '0')}/${x.date.y}`}, `${x.date.d} ${MESES[x.date.m - 1]}`) : null;
+      list.append(h('article', {class: 'card acervo-card ' + toneClass(x)}, h('div', {class: 'acv-top'}, h('span', {class: 'acv-tag'}, tl), dt), h('h3', {}, x.title), h('p', {class: 'meta'}, [GUESSED.has(x.category) ? null : x.category, x.host, S.lessons.find(l => l.lesson_id === x.lesson_id)?.title].filter(Boolean).join(' · ')), x.description ? h('p', {}, x.description) : null,
         x.shared_by ? h('small', {class: 'muted'}, 'Compartilhado por ' + x.shared_by) : null, h('div', {class: 'chips'}, (x.tags || []).map(t => badge(t))),
         h('a', {class: 'btn ghost sm', href: x.url || x.path, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Abrir material: ${x.title} (${tl}, abre em nova aba)`}, 'Abrir material'))); });
     empty.hidden = shown.length > 0 || status.dataset.state === 'loading';
   };
   // a planilha cresce para baixo: a última linha é o material mais novo, que fica no topo
-  const apply = (v, note) => { items = [...v.items].reverse().concat(idx?.contributions || [], idx?.links || []); status.dataset.state = 'done'; status.textContent = note; fillCats(); draw();
+  const apply = (v, note) => { items = [...v.items].reverse().concat(idx?.contributions || [], idx?.links || []); status.dataset.state = 'done'; status.textContent = note; fillCats(); fillWho(); fillWhen(); draw();
     const last = v.items.at(-1); if (last) try { localStorage.setItem(ACERVO_SEEN, last.url || last.path || ''); } catch {} };
   const when = iso => { try { return new Date(iso).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'}); } catch { return ''; } };
-  q.oninput = cat.onchange = draw;
-  status.dataset.state = 'loading'; empty.hidden = true; fillCats(); draw();
+  q.oninput = cat.onchange = who.onchange = when_.onchange = draw;
+  status.dataset.state = 'loading'; empty.hidden = true; fillCats(); fillWho(); fillWhen(); draw();
   const old = cachedSheet(); if (old) apply(old, 'Atualizando… mostrando a última cópia de ' + when(old.at));
   loadSheet().then(v => apply(v, `${v.items.length} material${v.items.length === 1 ? '' : 'is'} · planilha lida agora`))
     .catch(() => { status.dataset.state = 'done'; if (old) apply(old, 'Sem conexão com a planilha. Mostrando a última cópia salva, de ' + when(old.at) + '.'); else { status.textContent = 'Não foi possível ler a planilha agora. Verifique a conexão e tente de novo.'; draw(); } });

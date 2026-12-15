@@ -29,6 +29,12 @@ export function viewAcademy() {
   root.append(h('header', {class: 'page-head', 'data-reveal': ''},
     h('h1', {}, 'Academia QE'),
     h('p', {class: 'lede'}, 'Cadernos de estudo das aulas, na ordem em que os temas foram apresentados, com prática para fixar cada conceito.')));
+  // Complemento prático da Academia: fica no topo, antes das aulas.
+  root.append(h('a', {class: 'card lesson-card tool-card', href: 'tutorial-bruno/index.html', 'data-reveal': ''},
+    h('div', {class: 'lesson-card-main'},
+      h('h2', {}, 'Tutorial do Bruno: testando APIs'),
+      h('p', {class: 'muted'}, 'Guia prático em 15 capítulos, do zero, com a API pública de treino GoRest.'),
+      h('div', {class: 'chips'}, badge('15 capítulos'), badge('Bruno 4.4')))));
   const tl = h('ol', {class: 'timeline'});
   for (const l of S.lessons) {
     const st = lessonStats(l), nx = nextSection(l);

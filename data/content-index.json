@@ -28,15 +28,22 @@
       "date": "2026-12-11",
       "path": "data/aula-04.json",
       "visibility": "approved"
+    },
+    {
+      "id": "qe-aula-05",
+      "title": "Testes de API: Swagger, massa de dados e Bruno na prática",
+      "date": "2026-12-14",
+      "path": "data/aula-05.json",
+      "visibility": "approved"
     }
   ],
   "contributions": [],
   "links": [],
   "upcoming": [
     {
-      "n": 5,
-      "date": "2026-12-14",
-      "title": "Testes de API: documentação, prática e desafio"
+      "n": 6,
+      "date": "2026-12-15",
+      "title": "IA aplicada a QE"
     }
   ]
 }
