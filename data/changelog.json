@@ -1,11 +1,81 @@
 {
  "releases": [
   {
+   "version": "0.9.3",
+   "date": "2026-12-17",
+   "sections": {
+    "Added": [
+     "Aula 08 da Academia QE (17/12/2026), abertura do módulo de automação com Playwright + Cucumber (`playwright-bdd`) em JavaScript: regras de uso da IA na codificação e consulta à documentação oficial, teste manual × automatizado (validade dos testes, MFA e feature toggle para CAPTCHA), pirâmide de testes e fluxo em cinco etapas (Feature → `bddgen` → Steps → `playwright test` → Relatório), instalação do ambiente do zero (Node.js LTS, VS Code, Git e extensões), JavaScript essencial (`const`/`let`, template strings, objetos, arrow functions, `async`/`await` e módulos), criação e configuração completa do projeto (`package.json`, `playwright.config.js` + Plano C, `support/bdd.js`, `.gitignore`, `.vscode` com `chat.disableAIFeatures: true`), Checkpoint 1 (`1.66.0`), primeira feature em português (`# language: pt`), `npx bddgen`, depuração em grupo de 7 erros comuns, Codegen (`Pick Locator`), primeiro teste verde (`npm test`) e orientações do desafio final (sem resolução). São 13 seções (157 min), 40 conceitos inéditos (relação honesta com o CTFL v4.0.1: nenhuma ou indireta), 46 perguntas, 16 exemplos, 10 ferramentas, 6 exercícios e 10 competências.",
+     "Mock interativo de IDE (estilo VS Code) no caderno da Academia QE (`src/lesson.mjs`, `assets/components.css` e `data/aula-08-projeto.json`) com coluna esquerda de pastas/arquivos e editor de código à direita, botão para copiar arquivo por arquivo e botão para baixar o projeto inteiro (`academia-playwright.zip`) offline.",
+     "34 questões objetivas (`aq271` a `aq300`, sendo 7 de dificuldade 3, e as difíceis `xq34` a `xq37`), 120 afirmações de verdadeiro ou falso (`vf940` a `vf1059`, equilibradas em 51,7% V / 48,3% F com 23 de dificuldade 3) e 30 flashcards da Aula 08 (`a08-f-*`, todos com perguntas ativas na frente) em `data/review.json`, com posição do gabarito balanceada e a certa nunca como a alternativa mais longa sozinha.",
+     "50 palavras inéditas da Aula 08 na Forca (`f351` a `f400`, todas com 5 letras ou mais e dicas sem entregar a palavra) em `data/minigames.json`, fechando as 10 fases da trilha do Dia 8 sem repetir palavras das Aulas 01–07.",
+     "Glossário (`id` 165 a 172): Playwright, playwright-bdd, bddgen, async / await, package.json, playwright.config.js, Playwright Codegen e Worker (Playwright).",
+     "Aula 09 (18/12/2026, Playwright: seletores, login e Gherkin) registrada como próxima aula."
+    ]
+   }
+  },
+  {
+   "version": "0.9.2",
+   "date": "2026-12-16",
+   "sections": {
+    "Added": [
+     "Aula 07 da Academia QE (16/12/2026), encerramento do módulo de IA aplicada a QE: diferença entre chat e agente de IA, as cinco peças de um agente (modelo, instruções, skills, ferramentas e memória), laço pensar → agir → observar e critério de parada (incluindo self-healing com limite de retentativas), ferramentas e regra de aprovação (leitura × escrita), MCP (Model Context Protocol, cliente × servidor e permissões), memória na janela × externa (risco de base desatualizada), skills carregadas sob demanda (e diferença entre skill e ferramenta), escala prompt único × workflow × agente, autonomia e orquestração de modelos, gabarito da atividade prática ao vivo (6 tarefas), engenharia de agentes (ficha, instruções em Markdown, contexto certo, formato de saída com rastreabilidade, guardrails testados, humano no circuito, avaliação com checklist em múltiplas execuções e boas práticas × vibecoding), demonstração ao vivo de agente analista de testes no Antigravity (geração + revisão cruzada), Kahoot de revisão e orientações de entrega do desafio de IA (sem resolução). São 13 seções (154 min), 35 conceitos inéditos (relação honesta com o CTFL v4.0.1: nenhuma ou indireta), 45 perguntas, 15 exemplos, 7 ferramentas, 6 exercícios e 10 competências.",
+     "34 questões objetivas (`aq241` a `aq270`, sendo 7 de dificuldade 3, e as difíceis `xq30` a `xq33`), 120 afirmações de verdadeiro ou falso (`vf820` a `vf939`, equilibradas em 51,7% V / 48,3% F com 28 de dificuldade 3) e 30 flashcards da Aula 07 (`a07-f-*`, todos com perguntas ativas na frente) em `data/review.json`, com posição do gabarito balanceada e a certa nunca como a alternativa mais longa sozinha.",
+     "50 palavras inéditas da Aula 07 na Forca (`f301` a `f350`, todas com 5 letras ou mais e dicas sem entregar a palavra) em `data/minigames.json`, fechando as 10 fases da trilha do Dia 7 sem repetir palavras das Aulas 01–06.",
+     "Glossário (`id` 157 a 164): AI Agent, MCP (Model Context Protocol), Skill (AI Agent), Workflow (AI), Guardrails (AI), Human-in-the-loop, Stopping Criteria (Agent) e Agent Trace.",
+     "Aula 08 (17/12/2026, Automação web com Playwright) registrada como próxima aula."
+    ],
+    "Changed": [
+     "Objetivas das Aulas 05, 06 e 07 (`aq181`–`aq270`, `xq22`–`xq33`): alternativas reescritas para que a certa deixe de ser sempre a mais curta (antes, escolher a menor acertava 34 de 34 em cada aula); distratores absurdos trocados por erros plausíveis.",
+     "Verdadeiro ou falso das Aulas 06 e 07: 57 afirmações falsas reescritas sem palavras absolutas (“sempre”, “garante”, “apenas”…) que entregavam a resposta.",
+     "Aula 05: verdadeiro ou falso reequilibrado (52% verdadeiras; 20 afirmações viraram falsas com erros conceituais reais), 21 afirmações e 6 objetivas com dificuldade 3, 12 falsas sem palavras absolutas e 7 palavras curtas da Forca trocadas por termos de 5 letras ou mais.",
+     "Aula 07: exercício 6 trocado (o anterior trazia o esqueleto da entrega do desafio de IA) e removida a árvore de pastas do workspace da demonstração; ajustes de fidelidade à gravação (papel do modelo orquestrador, descrição do plano gerado, e-book do desafio); 10 palavras da Forca trocadas (analogias e quase repetições de outros dias) e dicas que dependiam do slide reescritas; termos 157, 159, 160, 161, 163 e 164 do glossário padronizados em português, como na Aula 06.",
+     "Forca: as 5 palavras repetidas entre as Aulas 01–05 (Evidência, Gherkin, Cenário, Refinamento e Swagger) foram trocadas nas Aulas 03 e 05; uma dica da Aula 05 que continha a palavra foi reescrita."
+    ],
+    "Fixed": [
+     "`tools/build.py`: no Windows, a lista de arquivos do cache saía com barra invertida, o `data/build-info.json` entrava duas vezes e o service worker não instalava (`Cache.addAll`: duplicate requests), deixando o app sem modo offline e preso na versão antiga. Os caminhos agora usam `as_posix()`."
+    ]
+   }
+  },
+  {
+   "version": "0.9.1",
+   "date": "2026-12-16",
+   "sections": {
+    "Added": [
+     "Aula 06 da Academia QE (15/12/2026), primeira do módulo de IA aplicada a QE: IA generativa e LLMs (previsão do próximo token, etapas de treino × uso), quatro interfaces de uso (chat, editor, API, agente) e famílias de modelos, tokens e contagem (inglês, português, IDs, JSON e logs), janela de contexto, ausência de memória entre chamadas, efeito perdido no meio, curadoria de contexto e RAG, temperatura × esforço de raciocínio, não determinismo e validação por critério, os cinco limites do LLM (alucinação, data de corte, não determinismo, contexto e conta/lógica), engenharia de prompt (seis peças, instrução de sistema, delimitadores, zero/one/few-shot, saída estruturada, encadeamento, refinamento iterativo e versionamento), privacidade e uso responsável (LGPD, dado sintético, segredos mesmo em HML, ferramenta aprovada, prompt injection, humano no comando e transparência), gabarito da atividade \"pode ou não pode colar?\" e preparação para o Google AI Studio. São 13 seções, 42 conceitos inéditos (relação honesta com o CTFL v4.0.1: nenhuma ou indireta), 54 perguntas, 17 exemplos, 6 ferramentas, 6 exercícios e 10 competências.",
+     "34 questões objetivas (`aq211` a `aq240`, sendo 7 de dificuldade 3, e as difíceis `xq26` a `xq29`), 120 afirmações de verdadeiro ou falso (`vf700` a `vf819`, reequilibradas em 51,7% V / 48,3% F com 25 de dificuldade 3) e 30 flashcards da Aula 06 (`a06-f-*`, com perguntas ativas na frente) em `data/review.json`, com posição do gabarito balanceada e a certa nunca como a alternativa mais longa sozinha.",
+     "50 palavras inéditas da Aula 06 na Forca (`f251` a `f300`, todas com 5 letras ou mais e dicas sem entregar a palavra) em `data/minigames.json`, fechando as 10 fases da trilha do Dia 6 sem repetir palavras das Aulas 01–05.",
+     "Glossário (`id` 149 a 156): LLM (Large Language Model), Token (IA), Janela de contexto, Temperatura (LLM), Alucinação (IA), RAG (Retrieval-Augmented Generation), Few-shot e Prompt Injection.",
+     "Aula 07 (16/12/2026, IA aplicada a QE, parte 2) registrada como próxima aula."
+    ],
+    "Changed": [
+     "Flashcards da Aula 05 (`a05-f-*`): frente dos 30 cartões reescrita em formato de pergunta ativa, alinhando ao padrão das Aulas 01, 02, 04 e 06."
+    ]
+   }
+  },
+  {
+   "version": "0.9.0",
+   "date": "2026-12-15",
+   "sections": {
+    "Added": [
+     "Trilhas nos minigames: cada dia de aula é uma trilha com 10 fases, escolhida num mapa dentro do próprio jogo (KaRoop, Tepow Ran e Forca). Fases de 10 perguntas no KaRoop, 10 portas no Tepow Ran e 5 palavras na Forca; passa com 80% de acerto, ganha de 1 a 3 estrelas e libera a fase seguinte.",
+     "Zerar e platinar: zerar é passar nas 10 fases de um dia; as fases extras (o resto do conteúdo do dia) liberam depois disso, e passar em todas platina o dia. Selos 🏆 e 💎 no mapa e na central de minigames.",
+     "Maratona: o formato clássico de cada jogo, com todas as aulas misturadas; é o único modo que conta para recorde e ranking da turma.",
+     "Tepow Ran em fase: 3 vidas; porta errada ou caixa tiram uma vida, e a fase termina na 10ª porta. A porta pulada com a mola volta para o fim da fila.",
+     "Supergame: tabuleiro de 40 casas com dado e 10 desafios (fases dos três minigames, do Dia 1 até a Release final, que mistura todos os dias), com casas de café, pipeline verde, deploy na sexta, code review, bug em produção e hotfix. Progresso salvo no aparelho.",
+     "Forca: 146 palavras novas (50 por dia), tiradas dos conceitos e das seções de cada aula, com três dicas cada.",
+     "Tutorial do Bruno (testando APIs com a GoRest, 15 capítulos) no topo da Academia QE, disponível offline, com a collection pronta para baixar."
+    ],
+    "Changed": [
+     "O filtro de aula do KaRoop deu lugar ao mapa de trilhas."
+    ]
+   }
+  },
+  {
    "version": "0.8.2",
    "date": "2026-12-15",
    "sections": {
     "Added": [
-     "Tutorial do Bruno (testando APIs com a GoRest, 15 capítulos) no topo da Academia QE, disponível offline, com a collection pronta para baixar.",
      "Aula 05 da Academia QE (14/12/2026), segunda do módulo de testes de API: documentação com Swagger (o que tem e o que não tem), o que testar numa API (contrato, funcionalidade, integração, segurança e performance), contrato × teste integrado, pré-requisitos do teste manual, massa de dados (válida, para erro, quem cria), token como pré-condição, as cinco verificações do corpo da resposta, o Bruno por dentro (collection, abas da requisição, escopos de variável, collection × environment, Network, Generate Code e importação de cURL, Runner, Git e exportação), a prática com o GoRest (token, v2 × v3 com UUID, criação, 409, diagnóstico de 401, PATCH, GET, DELETE e o 404 de confirmação), o quiz e as orientações de entrega do desafio final de API (sem a resolução). São 14 seções, 37 conceitos com conexão ao CTFL v4.0.1 (seção e página), 49 perguntas, 17 exemplos, 8 ferramentas, 6 exercícios e 10 competências.",
      "34 questões objetivas (`aq181` a `aq210` e as difíceis `xq22` a `xq25`), 123 afirmações de verdadeiro ou falso (`vf577` a `vf699`) e 30 flashcards da Aula 05 em `data/review.json`, com a posição da resposta certa variada e a certa nunca como a alternativa mais longa.",
      "15 palavras da Aula 05 na Forca (`f90` a `f104`): Swagger, contrato, massa de dados, collection, environment, Runner, cURL, Bearer e outras.",

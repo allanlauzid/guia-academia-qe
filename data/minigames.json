@@ -656,12 +656,12 @@
   {
    "id": "f60",
    "lesson": "qe-aula-03",
-   "palavra": "GHERKIN",
+   "palavra": "ESQUEMA DO CENÁRIO",
    "tema": "BDD",
    "dicas": [
-    "Linguagem para escrever cenários com Dado, Quando e Então.",
-    "Recomendada, mas não obrigatória no BDD.",
-    "Nome de um pepino pequeno, em inglês."
+    "Estrutura do Gherkin que repete um cenário com dados diferentes",
+    "Vem acompanhada de uma tabela de Exemplos",
+    "Em inglês, Scenario Outline"
    ]
   },
   {
@@ -777,23 +777,23 @@
   {
    "id": "f71",
    "lesson": "qe-aula-03",
-   "palavra": "EVIDÊNCIA",
-   "tema": "Defeitos",
+   "palavra": "DEFEITO NA ESPECIFICAÇÃO",
+   "tema": "BDD",
    "dicas": [
-    "Anexada ao cenário e ao bug.",
-    "Print, vídeo, log ou a requisição que falhou.",
-    "Prova de que algo aconteceu."
+    "Erro que nasce no requisito, antes de existir código",
+    "O BDD ajuda a encontrá-lo cedo, ainda na descoberta",
+    "Exemplo: uma regra contraditória na história"
    ]
   },
   {
    "id": "f72",
    "lesson": "qe-aula-03",
-   "palavra": "CENÁRIO",
+   "palavra": "CENÁRIO POSITIVO",
    "tema": "BDD",
    "dicas": [
-    "Um comportamento descrito com Dado, Quando e Então.",
-    "Fica agrupado dentro de uma Funcionalidade.",
-    "Também é onde se passa uma peça de teatro."
+    "Caminho em que tudo dá certo e o sistema aceita a ação",
+    "Costuma ser o primeiro a ser escrito numa funcionalidade",
+    "Precisa vir acompanhado dos negativos"
    ]
   },
   {
@@ -810,12 +810,12 @@
   {
    "id": "f74",
    "lesson": "qe-aula-03",
-   "palavra": "REFINAMENTO",
+   "palavra": "HISTÓRIA MACRO",
    "tema": "Ágil",
    "dicas": [
-    "Cerimônia onde acontece a descoberta do BDD.",
-    "O time detalha as histórias com o PO.",
-    "Processo de deixar algo mais puro."
+    "História grande que se divide em várias funcionalidades",
+    "Foi comparada com a funcionalidade do Gherkin",
+    "Costuma ser quebrada antes de virar cenários"
    ]
   },
   {
@@ -986,12 +986,12 @@
   {
    "id": "f90",
    "lesson": "qe-aula-05",
-   "palavra": "SWAGGER",
+   "palavra": "OPENAPI",
    "tema": "API",
    "dicas": [
-    "Documenta e descreve APIs REST.",
-    "Tem um Editor e uma loja de pets de exemplo.",
-    "Nome antigo do formato OpenAPI."
+    "Nome atual da especificação que descreve APIs REST",
+    "O Swagger Editor trabalha com arquivos nesse formato",
+    "Pode ser escrita em YAML ou JSON"
    ]
   },
   {
@@ -1063,12 +1063,12 @@
   {
    "id": "f97",
    "lesson": "qe-aula-05",
-   "palavra": "CURL",
+   "palavra": "COMANDO CURL",
    "tema": "API",
    "dicas": [
-    "Formato de linha de comando de uma requisição.",
-    "Gerado pelo Generate Code.",
-    "-X, -H e -d."
+    "Linha de terminal que reproduz uma requisição inteira",
+    "Sai pronto do Generate Code do Bruno",
+    "Usa as opções -X, -H e -d"
    ]
   },
   {
@@ -1107,12 +1107,12 @@
   {
    "id": "f101",
    "lesson": "qe-aula-05",
-   "palavra": "UUID",
+   "palavra": "IDENTIFICADOR ÚNICO",
    "tema": "API",
    "dicas": [
-    "Formato do id dos usuários na v3.",
-    "8-4-4-4-12 caracteres.",
-    "Difícil de repetir."
+    "Formato do id dos usuários na v3 do GoRest",
+    "Tem grupos de 8-4-4-4-12 caracteres",
+    "Praticamente impossível de repetir"
    ]
   },
   {
@@ -1146,6 +1146,3262 @@
     "O que precisa existir antes do teste.",
     "Gerar o token pode virar uma.",
     "Massa válida atende a ela."
+   ]
+  },
+  {
+   "id": "f105",
+   "lesson": "qe-aula-01",
+   "palavra": "SDET",
+   "tema": "Papéis",
+   "dicas": [
+    "Profissional de teste que também desenvolve ferramentas e automação.",
+    "Sigla em inglês: Software Development Engineer in Test.",
+    "Parente do QA e do QE."
+   ]
+  },
+  {
+   "id": "f106",
+   "lesson": "qe-aula-01",
+   "palavra": "TESTE ANTECIPADO",
+   "tema": "Princípios",
+   "dicas": [
+    "Começar a testar o quanto antes no ciclo.",
+    "Achar o defeito cedo custa menos.",
+    "É o shift left com outro nome."
+   ]
+  },
+  {
+   "id": "f107",
+   "lesson": "qe-aula-01",
+   "palavra": "VALIDAÇÃO",
+   "tema": "Objetivos do teste",
+   "dicas": [
+    "Confere se o produto atende à necessidade real do usuário.",
+    "Pergunta: construímos o produto certo?",
+    "Par da verificação."
+   ]
+  },
+  {
+   "id": "f108",
+   "lesson": "qe-aula-01",
+   "palavra": "VERIFICAÇÃO",
+   "tema": "Objetivos do teste",
+   "dicas": [
+    "Confere se o produto atende ao que foi especificado.",
+    "Pergunta: construímos certo o produto?",
+    "Par da validação."
+   ]
+  },
+  {
+   "id": "f109",
+   "lesson": "qe-aula-01",
+   "palavra": "ACEITAÇÃO",
+   "tema": "Tipos de teste",
+   "dicas": [
+    "Teste feito com o usuário ou o cliente antes de liberar.",
+    "É o A da sigla UAT.",
+    "Vem depois do teste de sistema."
+   ]
+  },
+  {
+   "id": "f110",
+   "lesson": "qe-aula-01",
+   "palavra": "HÍBRIDO",
+   "tema": "Ciclo de vida",
+   "dicas": [
+    "Ciclo que mistura cascata e ágil.",
+    "Comum em empresas em transição.",
+    "Nem só um modelo, nem só o outro."
+   ]
+  },
+  {
+   "id": "f111",
+   "lesson": "qe-aula-01",
+   "palavra": "ÉTICA",
+   "tema": "Papéis",
+   "dicas": [
+    "Não esconder defeito nem falsificar evidência.",
+    "Conduta esperada do QA ao reportar resultados.",
+    "Palavra de caráter."
+   ]
+  },
+  {
+   "id": "f112",
+   "lesson": "qe-aula-01",
+   "palavra": "ARTEFATO",
+   "tema": "Artefatos",
+   "dicas": [
+    "Qualquer produto do trabalho de teste: plano, caso, roteiro, relatório.",
+    "Cada um tem um responsável.",
+    "Também se usa para objetos de museu."
+   ]
+  },
+  {
+   "id": "f113",
+   "lesson": "qe-aula-01",
+   "palavra": "SETE PRINCÍPIOS",
+   "tema": "Princípios",
+   "dicas": [
+    "Base do ISTQB sobre como o teste funciona.",
+    "Incluem o paradoxo do pesticida e o agrupamento de defeitos.",
+    "Um número e uma palavra no plural."
+   ]
+  },
+  {
+   "id": "f114",
+   "lesson": "qe-aula-01",
+   "palavra": "PRESENÇA DE DEFEITOS",
+   "tema": "Princípios",
+   "dicas": [
+    "O teste mostra a ______, não a ausência.",
+    "Primeiro dos sete princípios.",
+    "Teste não prova que o software está livre de erros."
+   ]
+  },
+  {
+   "id": "f115",
+   "lesson": "qe-aula-01",
+   "palavra": "EXAUSTIVO",
+   "tema": "Princípios",
+   "dicas": [
+    "Testar todas as combinações possíveis: o teste ______ é impossível.",
+    "Por isso se prioriza por risco.",
+    "Tudo, sem exceção."
+   ]
+  },
+  {
+   "id": "f116",
+   "lesson": "qe-aula-01",
+   "palavra": "AGRUPAMENTO",
+   "tema": "Princípios",
+   "dicas": [
+    "Poucos módulos concentram a maioria dos defeitos.",
+    "Lembra a regra 80/20.",
+    "Defeitos andam em turma."
+   ]
+  },
+  {
+   "id": "f117",
+   "lesson": "qe-aula-01",
+   "palavra": "FALÁCIA",
+   "tema": "Princípios",
+   "dicas": [
+    "A ______ da ausência de defeitos: sem bugs não quer dizer útil.",
+    "Software sem defeito pode não atender ao usuário.",
+    "Um raciocínio enganoso."
+   ]
+  },
+  {
+   "id": "f118",
+   "lesson": "qe-aula-01",
+   "palavra": "COMPONENTE",
+   "tema": "Níveis de teste",
+   "dicas": [
+    "Nível que testa uma unidade isolada do código.",
+    "Outro nome do teste unitário no ISTQB.",
+    "Uma peça do sistema."
+   ]
+  },
+  {
+   "id": "f119",
+   "lesson": "qe-aula-01",
+   "palavra": "SISTEMA",
+   "tema": "Níveis de teste",
+   "dicas": [
+    "Nível que testa o produto inteiro contra os requisitos.",
+    "Vem depois da integração.",
+    "O todo, não a parte."
+   ]
+  },
+  {
+   "id": "f120",
+   "lesson": "qe-aula-01",
+   "palavra": "CONFIRMAÇÃO",
+   "tema": "Tipos de teste",
+   "dicas": [
+    "Roda de novo o caso que falhou, depois da correção.",
+    "É o reteste.",
+    "Olha só o defeito corrigido; a regressão olha o resto."
+   ]
+  },
+  {
+   "id": "f121",
+   "lesson": "qe-aula-01",
+   "palavra": "MANUTENÇÃO",
+   "tema": "Tipos de teste",
+   "dicas": [
+    "Teste de um sistema que já está em produção e mudou.",
+    "Correções, melhorias e migrações pedem esse teste.",
+    "Cuidar do que já existe."
+   ]
+  },
+  {
+   "id": "f122",
+   "lesson": "qe-aula-01",
+   "palavra": "FUNCIONAL",
+   "tema": "Tipos de teste",
+   "dicas": [
+    "Teste do que o sistema faz, conforme os requisitos.",
+    "O outro lado testa desempenho e segurança.",
+    "Foca no comportamento, não no desempenho."
+   ]
+  },
+  {
+   "id": "f123",
+   "lesson": "qe-aula-01",
+   "palavra": "BDD",
+   "tema": "BDD",
+   "dicas": [
+    "Desenvolvimento guiado por comportamento.",
+    "Usa cenários escritos em Gherkin.",
+    "Sigla de Behavior-Driven Development."
+   ]
+  },
+  {
+   "id": "f124",
+   "lesson": "qe-aula-01",
+   "palavra": "ESTEIRA",
+   "tema": "Shift left",
+   "dicas": [
+    "Caminho automatizado do código até a produção.",
+    "Também chamada de pipeline.",
+    "Como a de uma fábrica."
+   ]
+  },
+  {
+   "id": "f125",
+   "lesson": "qe-aula-01",
+   "palavra": "CUSTO DO DEFEITO",
+   "tema": "Shift left",
+   "dicas": [
+    "Cresce quanto mais tarde o defeito é encontrado.",
+    "Principal argumento do shift left.",
+    "Em produção ele é o maior."
+   ]
+  },
+  {
+   "id": "f126",
+   "lesson": "qe-aula-01",
+   "palavra": "RESULTADO ESPERADO",
+   "tema": "Artefatos",
+   "dicas": [
+    "O que o sistema deve fazer ao fim do caso de teste.",
+    "É comparado com o resultado obtido.",
+    "Sem ele não dá para dizer se passou ou falhou."
+   ]
+  },
+  {
+   "id": "f127",
+   "lesson": "qe-aula-01",
+   "palavra": "EXECUÇÃO",
+   "tema": "O que é teste",
+   "dicas": [
+    "Testar vai além da ______: também é planejar, analisar e reportar.",
+    "O momento de rodar o roteiro.",
+    "Pôr em prática."
+   ]
+  },
+  {
+   "id": "f128",
+   "lesson": "qe-aula-01",
+   "palavra": "REQUISITO",
+   "tema": "O que é teste",
+   "dicas": [
+    "O que o sistema precisa fazer; base para os testes.",
+    "Quando é ambíguo, gera defeitos de especificação.",
+    "Necessidade descrita."
+   ]
+  },
+  {
+   "id": "f129",
+   "lesson": "qe-aula-01",
+   "palavra": "ESTRATÉGIA",
+   "tema": "Gestão do teste",
+   "dicas": [
+    "Plano geral de como o teste será feito.",
+    "Define níveis, tipos e abordagem.",
+    "Palavra de xadrez e de guerra."
+   ]
+  },
+  {
+   "id": "f130",
+   "lesson": "qe-aula-01",
+   "palavra": "OBJETIVOS DE TESTE",
+   "tema": "Objetivos do teste",
+   "dicas": [
+    "Achar defeitos, reduzir risco e dar confiança, por exemplo.",
+    "O porquê de testar.",
+    "Metas, no plural."
+   ]
+  },
+  {
+   "id": "f131",
+   "lesson": "qe-aula-01",
+   "palavra": "HISTÓRIA",
+   "tema": "Testes na sprint",
+   "dicas": [
+    "Item do backlog escrito do ponto de vista do usuário.",
+    "“Como…, quero…, para…”.",
+    "Também conta casos de antigamente."
+   ]
+  },
+  {
+   "id": "f132",
+   "lesson": "qe-aula-01",
+   "palavra": "QUALIDADE",
+   "tema": "O que é teste",
+   "dicas": [
+    "Grau em que o produto atende às necessidades.",
+    "O QA cuida da garantia dela.",
+    "O Q de QA e de QE."
+   ]
+  },
+  {
+   "id": "f133",
+   "lesson": "qe-aula-02",
+   "palavra": "NÃO FUNCIONAL",
+   "tema": "Tipos de teste",
+   "dicas": [
+    "Testa como o sistema se comporta: desempenho, segurança, usabilidade.",
+    "Oposto do teste do que o sistema faz.",
+    "Tem um “não” na frente."
+   ]
+  },
+  {
+   "id": "f134",
+   "lesson": "qe-aula-02",
+   "palavra": "MODELO V",
+   "tema": "Ciclo de vida",
+   "dicas": [
+    "Ciclo em que cada fase de desenvolvimento tem um nível de teste.",
+    "Variação do cascata.",
+    "Uma letra que parece um vale."
+   ]
+  },
+  {
+   "id": "f135",
+   "lesson": "qe-aula-02",
+   "palavra": "AUTO-ORGANIZADA",
+   "tema": "Ágil",
+   "dicas": [
+    "Equipe ágil que decide como fazer o próprio trabalho.",
+    "Não depende de um chefe distribuindo tarefas.",
+    "Tem hífen."
+   ]
+  },
+  {
+   "id": "f136",
+   "lesson": "qe-aula-02",
+   "palavra": "EQUIPE COMPLETA",
+   "tema": "Ágil",
+   "dicas": [
+    "Abordagem em que a qualidade é de todo o time.",
+    "Whole team approach, em inglês.",
+    "Ninguém fica de fora."
+   ]
+  },
+  {
+   "id": "f137",
+   "lesson": "qe-aula-02",
+   "palavra": "MÉTRICA",
+   "tema": "Defeitos",
+   "dicas": [
+    "Número usado para acompanhar bugs e testes.",
+    "Sem meta, para não virar disputa.",
+    "Uma medida."
+   ]
+  },
+  {
+   "id": "f138",
+   "lesson": "qe-aula-02",
+   "palavra": "HOTFIX",
+   "tema": "Defeitos",
+   "dicas": [
+    "Correção emergencial de um bug em produção.",
+    "Sai fora do ciclo normal de entrega.",
+    "Conserto “quente”, em inglês."
+   ]
+  },
+  {
+   "id": "f139",
+   "lesson": "qe-aula-02",
+   "palavra": "ERRO",
+   "tema": "Defeitos",
+   "dicas": [
+    "Ação humana que gera um defeito.",
+    "Na cadeia que termina em falha, é o primeiro elo.",
+    "Todo mundo comete."
+   ]
+  },
+  {
+   "id": "f140",
+   "lesson": "qe-aula-02",
+   "palavra": "PROBABILIDADE",
+   "tema": "Riscos",
+   "dicas": [
+    "Chance de um risco acontecer.",
+    "Junto com o impacto, define o nível de risco.",
+    "Palavra da estatística."
+   ]
+  },
+  {
+   "id": "f141",
+   "lesson": "qe-aula-02",
+   "palavra": "IMPACTO",
+   "tema": "Riscos",
+   "dicas": [
+    "Tamanho do estrago se o risco acontecer.",
+    "Junto com a probabilidade, define o nível de risco.",
+    "Efeito de um choque."
+   ]
+  },
+  {
+   "id": "f142",
+   "lesson": "qe-aula-02",
+   "palavra": "REABERTO",
+   "tema": "Ciclo do bug",
+   "dicas": [
+    "Status do bug que voltou a falhar no reteste.",
+    "Volta para o dev corrigir.",
+    "Fechou e abriu de novo."
+   ]
+  },
+  {
+   "id": "f143",
+   "lesson": "qe-aula-02",
+   "palavra": "PRIORIZAÇÃO",
+   "tema": "Riscos",
+   "dicas": [
+    "Ordenar o que testar primeiro, pelo risco.",
+    "O PO faz isso no backlog.",
+    "Decidir o que vem antes."
+   ]
+  },
+  {
+   "id": "f144",
+   "lesson": "qe-aula-02",
+   "palavra": "PRODUCT OWNER",
+   "tema": "Ágil",
+   "dicas": [
+    "Responsável pelo backlog e pela priorização.",
+    "Sigla PO.",
+    "Dono do produto, em inglês."
+   ]
+  },
+  {
+   "id": "f145",
+   "lesson": "qe-aula-02",
+   "palavra": "FECHADO",
+   "tema": "Ciclo do bug",
+   "dicas": [
+    "Status do bug corrigido e confirmado pelo QA.",
+    "QA abre, QA ______.",
+    "Diferente de cancelado."
+   ]
+  },
+  {
+   "id": "f146",
+   "lesson": "qe-aula-03",
+   "palavra": "RELATÓRIO DE BUG",
+   "tema": "Defeitos",
+   "dicas": [
+    "Registro do defeito com passos, resultado esperado e obtido.",
+    "Deve permitir ao dev reproduzir o problema.",
+    "O documento que o QA abre quando algo falha."
+   ]
+  },
+  {
+   "id": "f147",
+   "lesson": "qe-aula-03",
+   "palavra": "PASSOS PARA REPRODUZIR",
+   "tema": "Defeitos",
+   "dicas": [
+    "Sequência que leva ao defeito, dentro do relatório.",
+    "Sem eles o dev não consegue ver o bug.",
+    "Como chegar lá de novo."
+   ]
+  },
+  {
+   "id": "f148",
+   "lesson": "qe-aula-03",
+   "palavra": "DEVTOOLS",
+   "tema": "Evidências",
+   "dicas": [
+    "Ferramentas do navegador para ver console e rede.",
+    "Abre com F12 na maioria dos navegadores.",
+    "Junta “dev” com “tools”."
+   ]
+  },
+  {
+   "id": "f149",
+   "lesson": "qe-aula-03",
+   "palavra": "STATUS REPORT",
+   "tema": "Gestão",
+   "dicas": [
+    "Relatório de andamento dos testes.",
+    "Mostra o que passou, falhou e está bloqueado.",
+    "Situação + relatório, em inglês."
+   ]
+  },
+  {
+   "id": "f150",
+   "lesson": "qe-aula-03",
+   "palavra": "KPI",
+   "tema": "Gestão",
+   "dicas": [
+    "Indicador-chave de desempenho.",
+    "Aparece nos dashboards.",
+    "Sigla de três letras em inglês."
+   ]
+  },
+  {
+   "id": "f151",
+   "lesson": "qe-aula-03",
+   "palavra": "ENCERRAMENTO",
+   "tema": "Gestão",
+   "dicas": [
+    "Atividade de fechar os testes e registrar lições.",
+    "Última fase do processo de teste.",
+    "O fim."
+   ]
+  },
+  {
+   "id": "f152",
+   "lesson": "qe-aula-03",
+   "palavra": "DOCUMENTAÇÃO DINÂMICA",
+   "tema": "BDD",
+   "dicas": [
+    "Cenários BDD que viram documentação sempre atualizada.",
+    "Living documentation, em inglês.",
+    "Documento que acompanha o sistema."
+   ]
+  },
+  {
+   "id": "f153",
+   "lesson": "qe-aula-03",
+   "palavra": "FEATURE",
+   "tema": "Gherkin",
+   "dicas": [
+    "Palavra-chave que abre o arquivo Gherkin.",
+    "Em português, funcionalidade.",
+    "Abre a primeira linha do arquivo de cenários."
+   ]
+  },
+  {
+   "id": "f154",
+   "lesson": "qe-aula-03",
+   "palavra": "DADO",
+   "tema": "Gherkin",
+   "dicas": [
+    "Palavra-chave do Gherkin para o contexto inicial.",
+    "Given, em inglês.",
+    "Também é o cubo de jogar."
+   ]
+  },
+  {
+   "id": "f155",
+   "lesson": "qe-aula-03",
+   "palavra": "QUANDO",
+   "tema": "Gherkin",
+   "dicas": [
+    "Palavra-chave do Gherkin para a ação.",
+    "When, em inglês.",
+    "Vem entre o Dado e o Então."
+   ]
+  },
+  {
+   "id": "f156",
+   "lesson": "qe-aula-03",
+   "palavra": "ENTÃO",
+   "tema": "Gherkin",
+   "dicas": [
+    "Palavra-chave do Gherkin para o resultado esperado.",
+    "Then, em inglês.",
+    "Vem depois do Quando."
+   ]
+  },
+  {
+   "id": "f157",
+   "lesson": "qe-aula-03",
+   "palavra": "EXEMPLOS",
+   "tema": "Gherkin",
+   "dicas": [
+    "Tabela de dados para rodar o mesmo cenário várias vezes.",
+    "Examples, em inglês.",
+    "Casos concretos."
+   ]
+  },
+  {
+   "id": "f158",
+   "lesson": "qe-aula-03",
+   "palavra": "STAKEHOLDER",
+   "tema": "BDD",
+   "dicas": [
+    "Pessoa interessada no produto, que aprova os cenários.",
+    "Cliente, PO, usuários…",
+    "Parte interessada, em inglês."
+   ]
+  },
+  {
+   "id": "f159",
+   "lesson": "qe-aula-03",
+   "palavra": "APROVAÇÃO",
+   "tema": "BDD",
+   "dicas": [
+    "O PO faz a ______ dos cenários.",
+    "Etapa antes de os cenários valerem.",
+    "Dar o ok."
+   ]
+  },
+  {
+   "id": "f160",
+   "lesson": "qe-aula-03",
+   "palavra": "COBERTURA",
+   "tema": "Gestão",
+   "dicas": [
+    "Quanto dos requisitos os testes alcançam.",
+    "Pensar nela evita buracos nos testes.",
+    "Também é de bolo."
+   ]
+  },
+  {
+   "id": "f161",
+   "lesson": "qe-aula-03",
+   "palavra": "VINCULADO",
+   "tema": "Defeitos",
+   "dicas": [
+    "Bug ______ à história de usuário.",
+    "A ligação dá rastreabilidade.",
+    "Amarrado a outro item."
+   ]
+  },
+  {
+   "id": "f162",
+   "lesson": "qe-aula-03",
+   "palavra": "JIRA",
+   "tema": "Ferramentas",
+   "dicas": [
+    "Ferramenta de gestão de projetos e bugs muito usada.",
+    "Tem quadros, histórias e bugs.",
+    "Quatro letras, da Atlassian."
+   ]
+  },
+  {
+   "id": "f163",
+   "lesson": "qe-aula-03",
+   "palavra": "AZURE DEVOPS",
+   "tema": "Ferramentas",
+   "dicas": [
+    "Plataforma da Microsoft com quadros, repositórios e testes.",
+    "Alternativa ao Jira citada na aula.",
+    "Azul em inglês + DevOps."
+   ]
+  },
+  {
+   "id": "f164",
+   "lesson": "qe-aula-03",
+   "palavra": "BLOQUEADO",
+   "tema": "Gestão",
+   "dicas": [
+    "Status do teste que não pôde ser executado.",
+    "Algo externo impede de continuar.",
+    "Travado."
+   ]
+  },
+  {
+   "id": "f165",
+   "lesson": "qe-aula-03",
+   "palavra": "A FAZER",
+   "tema": "Kanban",
+   "dicas": [
+    "Primeira coluna de um quadro Kanban.",
+    "To do, em inglês.",
+    "Ainda não começou."
+   ]
+  },
+  {
+   "id": "f166",
+   "lesson": "qe-aula-03",
+   "palavra": "INDICADOR",
+   "tema": "Gestão",
+   "dicas": [
+    "Número que mostra o andamento ou a qualidade.",
+    "KPI é um deles.",
+    "Também é o dedo que aponta."
+   ]
+  },
+  {
+   "id": "f167",
+   "lesson": "qe-aula-03",
+   "palavra": "CRITÉRIO DE ACEITAÇÃO",
+   "tema": "BDD",
+   "dicas": [
+    "Condição para a história ser aceita.",
+    "Base para os cenários de teste.",
+    "Define quando a história está pronta."
+   ]
+  },
+  {
+   "id": "f168",
+   "lesson": "qe-aula-03",
+   "palavra": "PALAVRAS-CHAVE",
+   "tema": "Gherkin",
+   "dicas": [
+    "Dado, Quando, Então, E e Mas, no Gherkin.",
+    "Começam cada linha do cenário.",
+    "Têm hífen e estão no plural."
+   ]
+  },
+  {
+   "id": "f169",
+   "lesson": "qe-aula-03",
+   "palavra": "COLABORAÇÃO",
+   "tema": "BDD",
+   "dicas": [
+    "BDD junta PO, dev e QA com essa atitude.",
+    "Trabalhar junto.",
+    "Co + labor."
+   ]
+  },
+  {
+   "id": "f170",
+   "lesson": "qe-aula-03",
+   "palavra": "DEFEITO CONHECIDO",
+   "tema": "Defeitos",
+   "dicas": [
+    "Bug que sobe para produção com aval do negócio.",
+    "Fica registrado e comunicado.",
+    "Ninguém é pego de surpresa."
+   ]
+  },
+  {
+   "id": "f171",
+   "lesson": "qe-aula-03",
+   "palavra": "PADRÃO DE EVIDÊNCIA",
+   "tema": "Evidências",
+   "dicas": [
+    "Modelo combinado para registrar as provas dos testes.",
+    "Deixa prints e dados no mesmo formato.",
+    "Regra comum do time."
+   ]
+  },
+  {
+   "id": "f172",
+   "lesson": "qe-aula-03",
+   "palavra": "CENÁRIO NEGATIVO",
+   "tema": "Gherkin",
+   "dicas": [
+    "Cenário que testa entrada inválida ou erro.",
+    "Também precisa estar no Gherkin.",
+    "O caminho triste."
+   ]
+  },
+  {
+   "id": "f173",
+   "lesson": "qe-aula-03",
+   "palavra": "NÍVEL DE DETALHE",
+   "tema": "Gherkin",
+   "dicas": [
+    "Quanto o cenário descreve: nem demais, nem de menos.",
+    "Cenário bom fala do comportamento, não de cada clique.",
+    "Granularidade."
+   ]
+  },
+  {
+   "id": "f174",
+   "lesson": "qe-aula-03",
+   "palavra": "COMPORTAMENTO",
+   "tema": "BDD",
+   "dicas": [
+    "O B do BDD.",
+    "O que o sistema faz do ponto de vista do usuário.",
+    "Behavior, em inglês."
+   ]
+  },
+  {
+   "id": "f175",
+   "lesson": "qe-aula-03",
+   "palavra": "LINGUAGEM NATURAL",
+   "tema": "Gherkin",
+   "dicas": [
+    "O Gherkin é escrito nela, perto da fala do dia a dia.",
+    "Qualquer pessoa do time entende.",
+    "O oposto de código."
+   ]
+  },
+  {
+   "id": "f176",
+   "lesson": "qe-aula-03",
+   "palavra": "CAPTURA DE TELA",
+   "tema": "Evidências",
+   "dicas": [
+    "Print usado como evidência.",
+    "Deve mostrar ambiente e resultado.",
+    "Screenshot, em inglês."
+   ]
+  },
+  {
+   "id": "f177",
+   "lesson": "qe-aula-03",
+   "palavra": "TIPO DE DEFEITO",
+   "tema": "Defeitos",
+   "dicas": [
+    "Classificação do bug pela origem: requisito, código, ambiente.",
+    "Ajuda a ver onde os bugs nascem.",
+    "Categoria do problema."
+   ]
+  },
+  {
+   "id": "f178",
+   "lesson": "qe-aula-03",
+   "palavra": "TAREFA",
+   "tema": "Kanban",
+   "dicas": [
+    "Item de trabalho num quadro.",
+    "Uma história pode ter várias.",
+    "Task, em inglês."
+   ]
+  },
+  {
+   "id": "f179",
+   "lesson": "qe-aula-03",
+   "palavra": "FERRAMENTA DE GESTÃO",
+   "tema": "Ferramentas",
+   "dicas": [
+    "Software para organizar testes, bugs e histórias.",
+    "Jira e Azure DevOps são exemplos.",
+    "Ajuda a dar transparência."
+   ]
+  },
+  {
+   "id": "f180",
+   "lesson": "qe-aula-03",
+   "palavra": "NAVEGADOR",
+   "tema": "Defeitos",
+   "dicas": [
+    "No relatório de bug web, diga qual ______ usou.",
+    "Chrome, Firefox, Edge…",
+    "Browser, em inglês."
+   ]
+  },
+  {
+   "id": "f181",
+   "lesson": "qe-aula-04",
+   "palavra": "INTERFACE",
+   "tema": "API",
+   "dicas": [
+    "O I de API.",
+    "Ponto de contato entre dois sistemas.",
+    "Também existe a de usuário."
+   ]
+  },
+  {
+   "id": "f182",
+   "lesson": "qe-aula-04",
+   "palavra": "REUTILIZAÇÃO",
+   "tema": "Por que APIs",
+   "dicas": [
+    "Usar a mesma função em vários sistemas.",
+    "Evita reescrever código.",
+    "Usar de novo."
+   ]
+  },
+  {
+   "id": "f183",
+   "lesson": "qe-aula-04",
+   "palavra": "MODULARIZAÇÃO",
+   "tema": "Por que APIs",
+   "dicas": [
+    "Dividir o sistema em partes independentes.",
+    "APIs facilitam essa organização.",
+    "Peças que se encaixam."
+   ]
+  },
+  {
+   "id": "f184",
+   "lesson": "qe-aula-04",
+   "palavra": "ECOSSISTEMA",
+   "tema": "Por que APIs",
+   "dicas": [
+    "Conjunto de aplicações que conversam por APIs.",
+    "Como na natureza, tudo se conecta.",
+    "Palavra emprestada da ecologia."
+   ]
+  },
+  {
+   "id": "f185",
+   "lesson": "qe-aula-04",
+   "palavra": "PÚBLICA",
+   "tema": "Tipos de API",
+   "dicas": [
+    "API aberta para qualquer desenvolvedor usar.",
+    "O contrário de privada.",
+    "De todos."
+   ]
+  },
+  {
+   "id": "f186",
+   "lesson": "qe-aula-04",
+   "palavra": "PRIVADA",
+   "tema": "Tipos de API",
+   "dicas": [
+    "API usada só dentro da empresa.",
+    "O contrário de pública.",
+    "Interna."
+   ]
+  },
+  {
+   "id": "f187",
+   "lesson": "qe-aula-04",
+   "palavra": "GESTÃO DE APIS",
+   "tema": "Tipos de API",
+   "dicas": [
+    "Controle de acesso, versões e uso das APIs.",
+    "Inclui limites de requisição.",
+    "Administrar as interfaces."
+   ]
+  },
+  {
+   "id": "f188",
+   "lesson": "qe-aula-04",
+   "palavra": "REST",
+   "tema": "REST e SOAP",
+   "dicas": [
+    "Estilo de API sobre HTTP, comum com JSON.",
+    "Rival do SOAP.",
+    "Descanso, em inglês."
+   ]
+  },
+  {
+   "id": "f189",
+   "lesson": "qe-aula-04",
+   "palavra": "SOAP",
+   "tema": "REST e SOAP",
+   "dicas": [
+    "Protocolo de API baseado em XML.",
+    "Mais antigo e rígido que o REST.",
+    "Sabão, em inglês."
+   ]
+  },
+  {
+   "id": "f190",
+   "lesson": "qe-aula-04",
+   "palavra": "JSON",
+   "tema": "REST e SOAP",
+   "dicas": [
+    "Formato de dados com chaves e colchetes.",
+    "O mais usado em APIs REST.",
+    "JavaScript Object Notation."
+   ]
+  },
+  {
+   "id": "f191",
+   "lesson": "qe-aula-04",
+   "palavra": "XML",
+   "tema": "REST e SOAP",
+   "dicas": [
+    "Formato de dados com tags, usado no SOAP.",
+    "Parece HTML.",
+    "Três letras."
+   ]
+  },
+  {
+   "id": "f192",
+   "lesson": "qe-aula-04",
+   "palavra": "LEGADO",
+   "tema": "REST e SOAP",
+   "dicas": [
+    "Sistema antigo que ainda funciona e é caro de migrar.",
+    "Muitas vezes usa SOAP.",
+    "Uma herança."
+   ]
+  },
+  {
+   "id": "f193",
+   "lesson": "qe-aula-04",
+   "palavra": "RECURSO",
+   "tema": "Endpoint",
+   "dicas": [
+    "O que a API expõe, como /users.",
+    "Cada um tem um identificador.",
+    "Resource, em inglês."
+   ]
+  },
+  {
+   "id": "f194",
+   "lesson": "qe-aula-04",
+   "palavra": "VERSÃO DA API",
+   "tema": "Endpoint",
+   "dicas": [
+    "Parte do endereço como v1 ou v3.",
+    "Mudar pode alterar o formato dos dados.",
+    "Identifica a edição da interface."
+   ]
+  },
+  {
+   "id": "f195",
+   "lesson": "qe-aula-04",
+   "palavra": "GET",
+   "tema": "Métodos HTTP",
+   "dicas": [
+    "Método HTTP para consultar.",
+    "Não deve alterar dados.",
+    "Pegar, em inglês."
+   ]
+  },
+  {
+   "id": "f196",
+   "lesson": "qe-aula-04",
+   "palavra": "POST",
+   "tema": "Métodos HTTP",
+   "dicas": [
+    "Método HTTP para criar.",
+    "Leva os dados no body.",
+    "Também é publicação em rede social."
+   ]
+  },
+  {
+   "id": "f197",
+   "lesson": "qe-aula-04",
+   "palavra": "PUT",
+   "tema": "Métodos HTTP",
+   "dicas": [
+    "Método HTTP que substitui o recurso inteiro.",
+    "Diferente do PATCH.",
+    "Colocar, em inglês."
+   ]
+  },
+  {
+   "id": "f198",
+   "lesson": "qe-aula-04",
+   "palavra": "PATCH",
+   "tema": "Métodos HTTP",
+   "dicas": [
+    "Método HTTP que altera só parte do recurso.",
+    "Diferente do PUT.",
+    "Remendo, em inglês."
+   ]
+  },
+  {
+   "id": "f199",
+   "lesson": "qe-aula-04",
+   "palavra": "DELETE",
+   "tema": "Métodos HTTP",
+   "dicas": [
+    "Método HTTP para apagar.",
+    "Depois dele, um GET deve dar 404.",
+    "A tecla de apagar."
+   ]
+  },
+  {
+   "id": "f200",
+   "lesson": "qe-aula-04",
+   "palavra": "BODY",
+   "tema": "Request e response",
+   "dicas": [
+    "Corpo da requisição ou da resposta.",
+    "Onde vai o JSON do POST.",
+    "Corpo, em inglês."
+   ]
+  },
+  {
+   "id": "f201",
+   "lesson": "qe-aula-04",
+   "palavra": "BAD REQUEST",
+   "tema": "Status HTTP",
+   "dicas": [
+    "Nome do status 400.",
+    "A requisição veio mal formada.",
+    "Pedido ruim, em inglês."
+   ]
+  },
+  {
+   "id": "f202",
+   "lesson": "qe-aula-04",
+   "palavra": "UNAUTHORIZED",
+   "tema": "Status HTTP",
+   "dicas": [
+    "Nome do status 401.",
+    "Falta autenticação ou o token é inválido.",
+    "Não autorizado, em inglês."
+   ]
+  },
+  {
+   "id": "f203",
+   "lesson": "qe-aula-04",
+   "palavra": "FORBIDDEN",
+   "tema": "Status HTTP",
+   "dicas": [
+    "Nome do status 403.",
+    "Autenticado, mas sem permissão.",
+    "Proibido, em inglês."
+   ]
+  },
+  {
+   "id": "f204",
+   "lesson": "qe-aula-04",
+   "palavra": "TOO MANY REQUESTS",
+   "tema": "Status HTTP",
+   "dicas": [
+    "Nome do status 429.",
+    "Passou do limite de requisições.",
+    "Pedidos demais, em inglês."
+   ]
+  },
+  {
+   "id": "f205",
+   "lesson": "qe-aula-04",
+   "palavra": "INTERNAL SERVER ERROR",
+   "tema": "Status HTTP",
+   "dicas": [
+    "Nome do status 500.",
+    "Erro do lado do servidor.",
+    "Erro interno, em inglês."
+   ]
+  },
+  {
+   "id": "f206",
+   "lesson": "qe-aula-04",
+   "palavra": "BASIC AUTH",
+   "tema": "Autenticação",
+   "dicas": [
+    "Autenticação com usuário e senha no header.",
+    "A menos segura entre Basic, token e API key.",
+    "Básica, em inglês."
+   ]
+  },
+  {
+   "id": "f207",
+   "lesson": "qe-aula-04",
+   "palavra": "API KEY",
+   "tema": "Autenticação",
+   "dicas": [
+    "Chave fixa que identifica quem chama a API.",
+    "Vai no header ou na URL.",
+    "Chave da API, em inglês."
+   ]
+  },
+  {
+   "id": "f208",
+   "lesson": "qe-aula-04",
+   "palavra": "BRUNO",
+   "tema": "Ferramentas",
+   "dicas": [
+    "Cliente de API usado na Academia.",
+    "Guarda as collections como arquivos.",
+    "Nome de gente."
+   ]
+  },
+  {
+   "id": "f209",
+   "lesson": "qe-aula-04",
+   "palavra": "ARQUITETURA",
+   "tema": "Onde a API fica",
+   "dicas": [
+    "Desenho de como as partes do sistema se ligam.",
+    "Mostra onde a API fica.",
+    "Também é a profissão de quem projeta prédios."
+   ]
+  },
+  {
+   "id": "f210",
+   "lesson": "qe-aula-04",
+   "palavra": "CLIENTE",
+   "tema": "Onde a API fica",
+   "dicas": [
+    "Quem faz a requisição à API.",
+    "Do outro lado está o servidor.",
+    "Também é quem compra."
+   ]
+  },
+  {
+   "id": "f211",
+   "lesson": "qe-aula-04",
+   "palavra": "SERVIDOR",
+   "tema": "Onde a API fica",
+   "dicas": [
+    "Quem recebe a requisição e responde.",
+    "Os erros 5xx vêm dele.",
+    "Também é o funcionário público."
+   ]
+  },
+  {
+   "id": "f212",
+   "lesson": "qe-aula-04",
+   "palavra": "MÉTODO HTTP",
+   "tema": "Métodos HTTP",
+   "dicas": [
+    "GET, POST, PUT, PATCH e DELETE.",
+    "Também chamado de verbo.",
+    "Diz a ação da requisição."
+   ]
+  },
+  {
+   "id": "f213",
+   "lesson": "qe-aula-04",
+   "palavra": "BACK-END",
+   "tema": "Onde a API fica",
+   "dicas": [
+    "Parte do sistema que roda no servidor.",
+    "A API fica entre ele e a tela.",
+    "O lado de trás, em inglês."
+   ]
+  },
+  {
+   "id": "f214",
+   "lesson": "qe-aula-04",
+   "palavra": "WEBHOOK",
+   "tema": "API assíncrona",
+   "dicas": [
+    "Chamada automática de um sistema a outro quando algo acontece.",
+    "Exemplo de tecnologia assíncrona.",
+    "Gancho da web."
+   ]
+  },
+  {
+   "id": "f215",
+   "lesson": "qe-aula-04",
+   "palavra": "CONTENT-TYPE",
+   "tema": "Request e response",
+   "dicas": [
+    "Header que diz o formato do corpo.",
+    "Exemplo: application/json.",
+    "Tipo de conteúdo, em inglês."
+   ]
+  },
+  {
+   "id": "f216",
+   "lesson": "qe-aula-05",
+   "palavra": "DOCUMENTAÇÃO",
+   "tema": "Swagger",
+   "dicas": [
+    "Descreve endpoints, parâmetros e respostas da API.",
+    "O Swagger é uma.",
+    "O manual."
+   ]
+  },
+  {
+   "id": "f217",
+   "lesson": "qe-aula-05",
+   "palavra": "SWAGGER EDITOR",
+   "tema": "Swagger",
+   "dicas": [
+    "Ferramenta para ler e editar especificações OpenAPI.",
+    "Mostra a documentação ao lado do código.",
+    "Editor + nome da ferramenta."
+   ]
+  },
+  {
+   "id": "f218",
+   "lesson": "qe-aula-05",
+   "palavra": "REGRA DE NEGÓCIO",
+   "tema": "Swagger",
+   "dicas": [
+    "O que o Swagger não traz: a lógica do processo.",
+    "Exemplo: o e-mail não pode repetir.",
+    "Vem do PO e da história."
+   ]
+  },
+  {
+   "id": "f219",
+   "lesson": "qe-aula-05",
+   "palavra": "TESTE INTEGRADO",
+   "tema": "O que testar",
+   "dicas": [
+    "Usa a API real conversando com outros sistemas.",
+    "Diferente do teste de contrato.",
+    "Tudo junto."
+   ]
+  },
+  {
+   "id": "f220",
+   "lesson": "qe-aula-05",
+   "palavra": "MASSA VÁLIDA",
+   "tema": "Massa de dados",
+   "dicas": [
+    "Dados corretos para o caminho feliz.",
+    "Atende às pré-condições do caso.",
+    "Dados bons."
+   ]
+  },
+  {
+   "id": "f221",
+   "lesson": "qe-aula-05",
+   "palavra": "MASSA PARA ERRO",
+   "tema": "Massa de dados",
+   "dicas": [
+    "Dados preparados para provocar uma falha esperada.",
+    "Usada nos testes negativos.",
+    "Dados ruins de propósito."
+   ]
+  },
+  {
+   "id": "f222",
+   "lesson": "qe-aula-05",
+   "palavra": "EXPIRAÇÃO",
+   "tema": "Token",
+   "dicas": [
+    "Quando o token deixa de valer.",
+    "Pode acontecer no meio da execução.",
+    "Prazo de validade."
+   ]
+  },
+  {
+   "id": "f223",
+   "lesson": "qe-aula-05",
+   "palavra": "CONSOLE",
+   "tema": "Bruno",
+   "dicas": [
+    "Painel do Bruno que mostra o que os scripts imprimem.",
+    "Fica na parte de baixo, ao lado do Network.",
+    "Também é de videogame."
+   ]
+  },
+  {
+   "id": "f224",
+   "lesson": "qe-aula-05",
+   "palavra": "VARIÁVEL",
+   "tema": "Bruno",
+   "dicas": [
+    "Nome que guarda um valor, como {{baseUrl}}.",
+    "Evita repetir o mesmo valor em várias requisições.",
+    "Pode variar."
+   ]
+  },
+  {
+   "id": "f225",
+   "lesson": "qe-aula-05",
+   "palavra": "ESCOPO",
+   "tema": "Bruno",
+   "dicas": [
+    "Onde a variável vale: runtime, request, collection, environment…",
+    "Define qual valor ganha.",
+    "Alcance."
+   ]
+  },
+  {
+   "id": "f226",
+   "lesson": "qe-aula-05",
+   "palavra": "GLOBAL",
+   "tema": "Bruno",
+   "dicas": [
+    "Escopo de variável que vale para todas as collections.",
+    "O mais amplo.",
+    "Do mundo todo."
+   ]
+  },
+  {
+   "id": "f227",
+   "lesson": "qe-aula-05",
+   "palavra": "SCRIPT",
+   "tema": "Bruno",
+   "dicas": [
+    "Código em JS que roda antes ou depois da requisição.",
+    "Pre Request ou Post Response.",
+    "Roteiro, em inglês."
+   ]
+  },
+  {
+   "id": "f228",
+   "lesson": "qe-aula-05",
+   "palavra": "PÓS-RESPOSTA",
+   "tema": "Bruno",
+   "dicas": [
+    "Script que roda depois da resposta.",
+    "Bom para guardar o id criado.",
+    "Post response."
+   ]
+  },
+  {
+   "id": "f229",
+   "lesson": "qe-aula-05",
+   "palavra": "PRE REQUEST",
+   "tema": "Bruno",
+   "dicas": [
+    "Script que roda antes de enviar.",
+    "Útil para gerar dados únicos.",
+    "Pré-requisição, em inglês."
+   ]
+  },
+  {
+   "id": "f230",
+   "lesson": "qe-aula-05",
+   "palavra": "GENERATE CODE",
+   "tema": "Bruno",
+   "dicas": [
+    "Opção do Bruno que mostra a requisição como código.",
+    "Gera o cURL equivalente.",
+    "Gerar código, em inglês."
+   ]
+  },
+  {
+   "id": "f231",
+   "lesson": "qe-aula-05",
+   "palavra": "IMPORTAR",
+   "tema": "Bruno",
+   "dicas": [
+    "Trazer uma collection ou um cURL para o Bruno.",
+    "O contrário de exportar.",
+    "Trazer para dentro."
+   ]
+  },
+  {
+   "id": "f232",
+   "lesson": "qe-aula-05",
+   "palavra": "EXPORTAR",
+   "tema": "Bruno",
+   "dicas": [
+    "Levar a collection para outro formato ou pessoa.",
+    "O contrário de importar.",
+    "Mandar para fora."
+   ]
+  },
+  {
+   "id": "f233",
+   "lesson": "qe-aula-05",
+   "palavra": "REPOSITÓRIO",
+   "tema": "Bruno",
+   "dicas": [
+    "Lugar onde o Git guarda o histórico das collections",
+    "O Bruno se conecta a um deles para versionar",
+    "Pode ficar no GitHub, no GitLab ou no Azure"
+   ]
+  },
+  {
+   "id": "f234",
+   "lesson": "qe-aula-05",
+   "palavra": "NOT FOUND",
+   "tema": "Status HTTP",
+   "dicas": [
+    "Nome do status 404.",
+    "Esperado depois de apagar o recurso.",
+    "Não encontrado, em inglês."
+   ]
+  },
+  {
+   "id": "f235",
+   "lesson": "qe-aula-05",
+   "palavra": "CONFLICT",
+   "tema": "Status HTTP",
+   "dicas": [
+    "Nome do status 409.",
+    "Aparece ao criar de novo com o mesmo e-mail.",
+    "Conflito, em inglês."
+   ]
+  },
+  {
+   "id": "f236",
+   "lesson": "qe-aula-05",
+   "palavra": "OPERAÇÕES CRUD",
+   "tema": "Prática",
+   "dicas": [
+    "Criar, ler, atualizar e apagar um recurso",
+    "POST, GET, PATCH ou PUT, e DELETE",
+    "Sequência montada no Runner da aula"
+   ]
+  },
+  {
+   "id": "f237",
+   "lesson": "qe-aula-05",
+   "palavra": "DEPENDÊNCIA",
+   "tema": "Prática",
+   "dicas": [
+    "Quando um teste precisa que outro rode antes.",
+    "Precisa ser documentada.",
+    "Depender de algo."
+   ]
+  },
+  {
+   "id": "f238",
+   "lesson": "qe-aula-05",
+   "palavra": "DIAGNÓSTICO",
+   "tema": "Prática",
+   "dicas": [
+    "Investigar a causa de um 401.",
+    "Conferir token, header e espaços.",
+    "O que o médico faz."
+   ]
+  },
+  {
+   "id": "f239",
+   "lesson": "qe-aula-05",
+   "palavra": "CORPO DA RESPOSTA",
+   "tema": "Verificações",
+   "dicas": [
+    "Parte da resposta com os dados em JSON.",
+    "As cinco verificações olham para ele.",
+    "O body da response."
+   ]
+  },
+  {
+   "id": "f240",
+   "lesson": "qe-aula-05",
+   "palavra": "TEMPO DE RESPOSTA",
+   "tema": "Verificações",
+   "dicas": [
+    "Quanto a API demora para responder.",
+    "Aparece no Bruno ao lado do status.",
+    "Medido em milissegundos."
+   ]
+  },
+  {
+   "id": "f241",
+   "lesson": "qe-aula-05",
+   "palavra": "ESQUEMA BEARER",
+   "tema": "Bruno",
+   "dicas": [
+    "Tipo escolhido na aba Auth do Bruno para o GoRest",
+    "Vai no header Authorization, antes do token",
+    "Em português, portador"
+   ]
+  },
+  {
+   "id": "f242",
+   "lesson": "qe-aula-05",
+   "palavra": "PARAMS",
+   "tema": "Bruno",
+   "dicas": [
+    "Aba do Bruno para os parâmetros da URL.",
+    "Exemplo: ?page=2.",
+    "Parâmetros, abreviado em inglês."
+   ]
+  },
+  {
+   "id": "f243",
+   "lesson": "qe-aula-05",
+   "palavra": "HEADERS",
+   "tema": "Bruno",
+   "dicas": [
+    "Aba do Bruno com os cabeçalhos.",
+    "O Authorization vai aqui.",
+    "Cabeçalhos, em inglês."
+   ]
+  },
+  {
+   "id": "f244",
+   "lesson": "qe-aula-05",
+   "palavra": "CINCO VERIFICAÇÕES",
+   "tema": "Verificações",
+   "dicas": [
+    "Regra de negócio, tipagem, método, estrutura e status.",
+    "Checklist do teste manual de API.",
+    "Um número e uma palavra."
+   ]
+  },
+  {
+   "id": "f245",
+   "lesson": "qe-aula-05",
+   "palavra": "EMAIL DUPLICADO",
+   "tema": "Prática",
+   "dicas": [
+    "Causa do 409 ao criar usuário no GoRest.",
+    "Por isso cada aluno troca o e-mail.",
+    "O mesmo endereço duas vezes."
+   ]
+  },
+  {
+   "id": "f246",
+   "lesson": "qe-aula-05",
+   "palavra": "SECRETS",
+   "tema": "Bruno",
+   "dicas": [
+    "Aba do Bruno para valores sensíveis, como o token.",
+    "Marca o valor como secreto.",
+    "Segredos, em inglês."
+   ]
+  },
+  {
+   "id": "f247",
+   "lesson": "qe-aula-05",
+   "palavra": "ASSERT",
+   "tema": "Bruno",
+   "dicas": [
+    "Aba do Bruno com verificações automáticas da resposta.",
+    "Exemplo: res.status eq 200.",
+    "Afirmar, em inglês."
+   ]
+  },
+  {
+   "id": "f248",
+   "lesson": "qe-aula-05",
+   "palavra": "ANOTAÇÕES",
+   "tema": "Bruno",
+   "dicas": [
+    "Ficam na aba Docs de cada requisição do Bruno",
+    "Bom lugar para explicar o objetivo do teste",
+    "Ajudam quem recebe a collection a entender cada chamada"
+   ]
+  },
+  {
+   "id": "f249",
+   "lesson": "qe-aula-05",
+   "palavra": "VARIÁVEL DE REQUEST",
+   "tema": "Bruno",
+   "dicas": [
+    "Escopo marcado por padrão ao criar uma variável pelo botão direito",
+    "Vale só para aquela requisição",
+    "Aparece na aba Vars"
+   ]
+  },
+  {
+   "id": "f250",
+   "lesson": "qe-aula-05",
+   "palavra": "ORDEM DOS TESTES",
+   "tema": "Prática",
+   "dicas": [
+    "Sequência em que os testes rodam.",
+    "Criar antes de apagar.",
+    "Importa quando há dependência."
+   ]
+  },
+  {
+   "id": "f251",
+   "lesson": "qe-aula-06",
+   "palavra": "MODELO DE LINGUAGEM",
+   "tema": "Fundamentos IA",
+   "dicas": [
+    "Arquitetura de grande porte treinada com enorme volume de texto.",
+    "Funciona prevendo o próximo pedaço mais provável.",
+    "Possui bilhões de parâmetros congelados após o treino."
+   ]
+  },
+  {
+   "id": "f252",
+   "lesson": "qe-aula-06",
+   "palavra": "IA GENERATIVA",
+   "tema": "Fundamentos IA",
+   "dicas": [
+    "Subárea de aprendizado profundo que cria conteúdo novo.",
+    "Produz texto, código e imagem a partir de padrões.",
+    "Entrega rascunhos plausíveis que exigem conferência humana."
+   ]
+  },
+  {
+   "id": "f253",
+   "lesson": "qe-aula-06",
+   "palavra": "TOKENIZADOR",
+   "tema": "Tokens",
+   "dicas": [
+    "Componente que corta a frase em pedaços menores.",
+    "Converte cada parte em um identificador numérico.",
+    "Cada família de modelos recorta o texto de um jeito."
+   ]
+  },
+  {
+   "id": "f254",
+   "lesson": "qe-aula-06",
+   "palavra": "SUBPALAVRA",
+   "tema": "Tokens",
+   "dicas": [
+    "Pedaço menor em que termos raros ou longos são divididos.",
+    "Unidade usada na contagem de entrada e saída.",
+    "Explica por que português costuma gerar mais pedaços que inglês."
+   ]
+  },
+  {
+   "id": "f255",
+   "lesson": "qe-aula-06",
+   "palavra": "JANELA DE CONTEXTO",
+   "tema": "Contexto",
+   "dicas": [
+    "Espaço total visível pelo modelo em uma única chamada.",
+    "Comparada na aula à memória RAM ou mesa de trabalho.",
+    "Abrange instruções, histórico, anexos, pergunta e resposta."
+   ]
+  },
+  {
+   "id": "f256",
+   "lesson": "qe-aula-06",
+   "palavra": "PERDIDO NO MEIO",
+   "tema": "Contexto",
+   "dicas": [
+    "Efeito em textos longos quando regras centrais são ignoradas.",
+    "A atenção tende a ser maior no início e no final.",
+    "Mitigado ao colocar a regra crítica próxima à pergunta."
+   ]
+  },
+  {
+   "id": "f257",
+   "lesson": "qe-aula-06",
+   "palavra": "CURADORIA",
+   "tema": "Contexto",
+   "dicas": [
+    "Prática de selecionar apenas o material essencial na entrada.",
+    "Comparada na aula à montagem enxuta de massa de teste.",
+    "Evita ruído, lentidão e perda de foco no chat."
+   ]
+  },
+  {
+   "id": "f258",
+   "lesson": "qe-aula-06",
+   "palavra": "BUSCA SEMANTICA",
+   "tema": "Contexto",
+   "dicas": [
+    "Consulta por significado em vez de correspondência exata de letras.",
+    "Permite localizar trechos relevantes em bases como o Jira.",
+    "Trabalha com vetores numéricos e alimenta respostas atualizadas."
+   ]
+  },
+  {
+   "id": "f259",
+   "lesson": "qe-aula-06",
+   "palavra": "TEMPERATURA",
+   "tema": "Parâmetros",
+   "dicas": [
+    "Controle de aleatoriedade no sorteio do próximo pedaço.",
+    "Valor baixo traz estabilidade; valor alto traz variedade.",
+    "Para JSON e dados de QA, prefira valor reduzido."
+   ]
+  },
+  {
+   "id": "f260",
+   "lesson": "qe-aula-06",
+   "palavra": "NAO DETERMINISMO",
+   "tema": "Parâmetros",
+   "dicas": [
+    "Propriedade em que a mesma pergunta gera redações diferentes.",
+    "Ocorre porque cada pedaço passa por sorteio probabilístico.",
+    "Exige validar por critérios objetivos e não por texto igual."
+   ]
+  },
+  {
+   "id": "f261",
+   "lesson": "qe-aula-06",
+   "palavra": "SORTEIO DE TOKEN",
+   "tema": "Parâmetros",
+   "dicas": [
+    "Escolha estatística da continuação mais provável do texto.",
+    "Base da tese central de que o sistema prevê em vez de saber.",
+    "Fica mais estável com valor baixo e mais variada com valor alto."
+   ]
+  },
+  {
+   "id": "f262",
+   "lesson": "qe-aula-06",
+   "palavra": "ALUCINACAO",
+   "tema": "Limites",
+   "dicas": [
+    "Resposta plausível e escrita com confiança, mas falsa.",
+    "Inventa regra, número ou fonte que não existe no projeto.",
+    "Um dos cinco limites clássicos destacados em aula."
+   ]
+  },
+  {
+   "id": "f263",
+   "lesson": "qe-aula-06",
+   "palavra": "DATA DE CORTE",
+   "tema": "Limites",
+   "dicas": [
+    "Marco temporal até onde o sistema viu exemplos no treino.",
+    "Explica por que ele desconhece fatos recentes e sua sprint.",
+    "Contornada fornecendo documentos atualizados na entrada."
+   ]
+  },
+  {
+   "id": "f264",
+   "lesson": "qe-aula-06",
+   "palavra": "PRE TREINO",
+   "tema": "Treinamento",
+   "dicas": [
+    "Primeira etapa de construção de um grande modelo.",
+    "Leitura massiva de textos para aprender padrões linguísticos.",
+    "Acontece antes do ajuste por instrução e do alinhamento."
+   ]
+  },
+  {
+   "id": "f265",
+   "lesson": "qe-aula-06",
+   "palavra": "ALINHAMENTO",
+   "tema": "Treinamento",
+   "dicas": [
+    "Etapa em que avaliadores humanos orientam respostas úteis e seguras.",
+    "Vem depois do ajuste por instrução.",
+    "Pode induzir viés de tentar agradar sem dizer não sei."
+   ]
+  },
+  {
+   "id": "f266",
+   "lesson": "qe-aula-06",
+   "palavra": "INFERENCIA",
+   "tema": "Treinamento",
+   "dicas": [
+    "Fase de uso cotidiano do modelo já publicado.",
+    "Os parâmetros permanecem congelados durante essa etapa.",
+    "Não altera o aprendizado permanente a partir do chat."
+   ]
+  },
+  {
+   "id": "f267",
+   "lesson": "qe-aula-06",
+   "palavra": "EMBEDDINGS",
+   "tema": "Modelos",
+   "dicas": [
+    "Especialidade que transforma textos em vetores numéricos.",
+    "Mede similaridade entre frases e documentos.",
+    "Em QA ajuda a localizar relatórios de bugs parecidos."
+   ]
+  },
+  {
+   "id": "f268",
+   "lesson": "qe-aula-06",
+   "palavra": "MULTIMODAL",
+   "tema": "Modelos",
+   "dicas": [
+    "Especialidade capaz de ler imagem, print e PDF além de texto.",
+    "Útil para comparar captura de tela com layout esperado.",
+    "Converte imagens em unidades contadas no contexto."
+   ]
+  },
+  {
+   "id": "f269",
+   "lesson": "qe-aula-06",
+   "palavra": "PESOS ABERTOS",
+   "tema": "Modelos",
+   "dicas": [
+    "Forma de acesso que permite hospedar na infraestrutura própria.",
+    "Contrasta com serviços fechados acessados apenas por fornecedor.",
+    "Amplia o controle corporativo sobre dados internos."
+   ]
+  },
+  {
+   "id": "f270",
+   "lesson": "qe-aula-06",
+   "palavra": "MODELO LOCAL",
+   "tema": "Modelos",
+   "dicas": [
+    "Execução em máquina própria em vez de servidor em nuvem.",
+    "Costuma usar arquiteturas menores e mais enxutas.",
+    "Envolve equilíbrio entre privacidade, hardware e capacidade."
+   ]
+  },
+  {
+   "id": "f271",
+   "lesson": "qe-aula-06",
+   "palavra": "AGENTE",
+   "tema": "Interfaces",
+   "dicas": [
+    "Interface em que o sistema decide passos e aciona ferramentas.",
+    "Pode ler log, consultar regra e rascunhar relatório de bug.",
+    "Tema aprofundado na continuação do módulo."
+   ]
+  },
+  {
+   "id": "f272",
+   "lesson": "qe-aula-06",
+   "palavra": "PROMPT",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Texto enviado ao assistente especificando o que ele deve fazer.",
+    "Comparado na aula à disciplina de um caso de teste.",
+    "Quando vago demais, produz respostas genéricas."
+   ]
+  },
+  {
+   "id": "f273",
+   "lesson": "qe-aula-06",
+   "palavra": "ENGENHARIA DE PROMPT",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Disciplina de estruturar pedidos claros e verificáveis.",
+    "Usa delimitadores, exemplos e ciclos curtos de ajuste.",
+    "Virou prática essencial para desenvolvedores e QAs."
+   ]
+  },
+  {
+   "id": "f274",
+   "lesson": "qe-aula-06",
+   "palavra": "ESTRUTURA DE PROMPT",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Organização completa do pedido em papel, contexto e tarefa.",
+    "Inclui ainda formato desejado, restrições e exemplos.",
+    "Cada parte responde a uma dúvida que o assistente teria."
+   ]
+  },
+  {
+   "id": "f275",
+   "lesson": "qe-aula-06",
+   "palavra": "INSTRUCAO DE SISTEMA",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Regra fixa aplicada à conversa inteira desde o início.",
+    "Define papel, tom e limites permanentes do assistente.",
+    "Possui campo próprio no laboratório do Google."
+   ]
+  },
+  {
+   "id": "f276",
+   "lesson": "qe-aula-06",
+   "palavra": "DELIMITADOR",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Marcação visual que separa comando de material analisado.",
+    "Usa tags XML, aspas triplas ou sequências de cerquilhas.",
+    "Ajuda a evitar mistura entre ordens e dados."
+   ]
+  },
+  {
+   "id": "f277",
+   "lesson": "qe-aula-06",
+   "palavra": "ZERO SHOT",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Pedido enviado sem nenhum exemplo de saída desejada.",
+    "O assistente adivinha formato e nível de detalhe sozinho.",
+    "Contrasta com técnicas que mostram modelos prontos."
+   ]
+  },
+  {
+   "id": "f278",
+   "lesson": "qe-aula-06",
+   "palavra": "ONE SHOT",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Pedido que traz exatamente um exemplo de resposta.",
+    "Ajuda o assistente a copiar a estrutura básica.",
+    "Fica no meio do caminho entre zero e vários exemplos."
+   ]
+  },
+  {
+   "id": "f279",
+   "lesson": "qe-aula-06",
+   "palavra": "FEW SHOT",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Técnica que inclui de dois a cinco exemplos de resposta.",
+    "Ensina o estilo e as colunas do repositório do time.",
+    "Exige cuidado para não replicar vícios antigos."
+   ]
+  },
+  {
+   "id": "f280",
+   "lesson": "qe-aula-06",
+   "palavra": "SAIDA ESTRUTURADA",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Resposta pedida em tabela, CSV ou JSON com contrato fixo.",
+    "Permite checagem automática de campos obrigatórios.",
+    "Facilita passar o resultado para a etapa seguinte."
+   ]
+  },
+  {
+   "id": "f281",
+   "lesson": "qe-aula-06",
+   "palavra": "SCHEMA",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Contrato que define chaves obrigatórias e valores permitidos.",
+    "Usado com JSON para rejeitar casos incompletos.",
+    "Automatiza a conferência de formato antes da revisão."
+   ]
+  },
+  {
+   "id": "f282",
+   "lesson": "qe-aula-06",
+   "palavra": "ENCADEAMENTO",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Usar o resultado validado de um pedido como entrada do próximo.",
+    "Divide tarefas grandes em etapas menores e controladas.",
+    "Exige conferência no meio para não multiplicar erros."
+   ]
+  },
+  {
+   "id": "f283",
+   "lesson": "qe-aula-06",
+   "palavra": "REFINAMENTO ITERATIVO",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Melhoria contínua do pedido em ciclos curtos.",
+    "Avalia contra critérios objetivos e muda uma coisa por vez.",
+    "Acompanhado de histórico v1, v2 e v3."
+   ]
+  },
+  {
+   "id": "f284",
+   "lesson": "qe-aula-06",
+   "palavra": "AUTO REVISAO",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Técnica em que o assistente critica a própria resposta.",
+    "Compara o texto gerado com os critérios da história.",
+    "Citada entre as boas práticas de melhoria de pedidos."
+   ]
+  },
+  {
+   "id": "f285",
+   "lesson": "qe-aula-06",
+   "palavra": "VERSIONAMENTO",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Guardar v1, v2 e v3 de um pedido com o motivo da troca.",
+    "Evita perder versões boas quando um ajuste piora a saída.",
+    "Base para transformar pedidos em ativos reutilizáveis."
+   ]
+  },
+  {
+   "id": "f286",
+   "lesson": "qe-aula-06",
+   "palavra": "GUARDRAILS",
+   "tema": "Prompt Engineering",
+   "dicas": [
+    "Restrições de segurança explícitas no pedido ou agente.",
+    "Impedem invenção de regras e desvios indesejados.",
+    "Complementam o papel e o formato na especificação."
+   ]
+  },
+  {
+   "id": "f287",
+   "lesson": "qe-aula-06",
+   "palavra": "PRIVACIDADE",
+   "tema": "Privacidade",
+   "dicas": [
+    "Proteção de informações que identificam pessoas reais.",
+    "Regulada pela lei brasileira de proteção de dados.",
+    "Impede colar planilhas e logs reais em chats."
+   ]
+  },
+  {
+   "id": "f288",
+   "lesson": "qe-aula-06",
+   "palavra": "DADO PESSOAL",
+   "tema": "Privacidade",
+   "dicas": [
+    "Informação que identifica uma pessoa real, como nome ou CPF.",
+    "Inclui também e-mail, telefone e endereço de clientes.",
+    "Nunca entra em chats de IA, mesmo tentando mascarar."
+   ]
+  },
+  {
+   "id": "f289",
+   "lesson": "qe-aula-06",
+   "palavra": "DADO SINTETICO",
+   "tema": "Privacidade",
+   "dicas": [
+    "Informação fictícia gerada a partir das regras de negócio.",
+    "Tem aparência realista, mas sem nenhuma pessoa real por trás.",
+    "Forma segura de montar massa para trabalhar com IA."
+   ]
+  },
+  {
+   "id": "f290",
+   "lesson": "qe-aula-06",
+   "palavra": "SEGREDO",
+   "tema": "Segurança",
+   "dicas": [
+    "Informação que concede acesso direto a sistemas ou bancos.",
+    "Abrange senhas, credenciais de API e chaves de acesso.",
+    "Nunca deve ser colado em IA, nem em homologação."
+   ]
+  },
+  {
+   "id": "f291",
+   "lesson": "qe-aula-06",
+   "palavra": "STRING DE CONEXAO",
+   "tema": "Segurança",
+   "dicas": [
+    "Endereço com credenciais para abrir um banco de dados.",
+    "Classificada como proibida no exercício da aula.",
+    "Não pode entrar nem no assistente homologado."
+   ]
+  },
+  {
+   "id": "f292",
+   "lesson": "qe-aula-06",
+   "palavra": "FERRAMENTA APROVADA",
+   "tema": "Segurança",
+   "dicas": [
+    "Assistente de IA homologado pela empresa ou projeto.",
+    "Único lugar autorizado para receber material interno.",
+    "Substitui contas pessoais gratuitas no trabalho."
+   ]
+  },
+  {
+   "id": "f293",
+   "lesson": "qe-aula-06",
+   "palavra": "PROMPT INJECTION",
+   "tema": "Segurança",
+   "dicas": [
+    "Instrução escondida no material tentando desviar a IA.",
+    "Comparado na aula ao ataque de injeção em banco SQL.",
+    "Pode vir em história, comentário, log ou página externa."
+   ]
+  },
+  {
+   "id": "f294",
+   "lesson": "qe-aula-06",
+   "palavra": "HUMANO NO COMANDO",
+   "tema": "Uso responsável",
+   "dicas": [
+    "Princípio em que a IA propõe e o QA revisa e decide.",
+    "Exige conferir contra a fonte, corrigir e assinar.",
+    "Mantém a responsabilidade técnica com o profissional."
+   ]
+  },
+  {
+   "id": "f295",
+   "lesson": "qe-aula-06",
+   "palavra": "RASCUNHO",
+   "tema": "Uso responsável",
+   "dicas": [
+    "Forma como toda resposta gerada por IA deve ser encarada.",
+    "Só vira artefato válido após conferência contra a fonte.",
+    "Evita copiar e colar invenções no projeto."
+   ]
+  },
+  {
+   "id": "f296",
+   "lesson": "qe-aula-06",
+   "palavra": "AUTORIA",
+   "tema": "Uso responsável",
+   "dicas": [
+    "Pertence a quem revisa e assina o artefato, não à ferramenta.",
+    "Quem assina responde pelo conteúdo entregue.",
+    "Destacada junto ao princípio de revisão humana."
+   ]
+  },
+  {
+   "id": "f297",
+   "lesson": "qe-aula-06",
+   "palavra": "GEMINI",
+   "tema": "Ferramentas",
+   "dicas": [
+    "Assistente do ecossistema Google citado na aula.",
+    "Recomendado para treinar pedidos e observar variações.",
+    "Usa a mesma conta solicitada para o módulo."
+   ]
+  },
+  {
+   "id": "f298",
+   "lesson": "qe-aula-06",
+   "palavra": "AI STUDIO",
+   "tema": "Ferramentas",
+   "dicas": [
+    "Laboratório gratuito do Google mostrado no fim do encontro.",
+    "Oferece Playground, regras de sistema e nível de raciocínio.",
+    "Usado na continuação do módulo para agentes e desafio."
+   ]
+  },
+  {
+   "id": "f299",
+   "lesson": "qe-aula-06",
+   "palavra": "THINKING LEVEL",
+   "tema": "Ferramentas",
+   "dicas": [
+    "Controle de esforço de raciocínio no laboratório do Google.",
+    "Possui opções como baixo, médio e alto.",
+    "Diferente do parâmetro de aleatoriedade do sorteio."
+   ]
+  },
+  {
+   "id": "f300",
+   "lesson": "qe-aula-06",
+   "palavra": "VALIDACAO POR CRITERIO",
+   "tema": "Prática QA",
+   "dicas": [
+    "Conferir regra, valor e formato em vez de texto idêntico.",
+    "Jeito robusto de testar saídas não determinísticas.",
+    "Substitui comparações literais frágeis em testes."
+   ]
+  },
+  {
+   "id": "f301",
+   "lesson": "qe-aula-07",
+   "palavra": "ESCALA DE AUTONOMIA",
+   "tema": "Autonomia",
+   "dicas": [
+    "Vai do prompt único ao agente totalmente autônomo",
+    "No meio, ficam o workflow e o agente com revisão",
+    "A orientação é começar pelo nível mais baixo que resolve"
+   ]
+  },
+  {
+   "id": "f302",
+   "lesson": "qe-aula-07",
+   "palavra": "ERA AGENTICA",
+   "tema": "Conceito central",
+   "dicas": [
+    "Fase da adoção de IA em que sistemas planejam e executam ações em etapas",
+    "Marca a transição de conversas isoladas para assistentes orientados a objetivos",
+    "Tema principal do segundo encontro do módulo de IA"
+   ]
+  },
+  {
+   "id": "f303",
+   "lesson": "qe-aula-07",
+   "palavra": "MODELO DE FRONTEIRA",
+   "tema": "Modelos",
+   "dicas": [
+    "O mais capaz de uma família, usado para planejar e coordenar",
+    "Na orquestração, distribui subtarefas para modelos menores",
+    "Costuma ser o mais caro e o mais lento da família"
+   ]
+  },
+  {
+   "id": "f304",
+   "lesson": "qe-aula-07",
+   "palavra": "LACO DE EXECUCAO",
+   "tema": "Arquitetura",
+   "dicas": [
+    "Ciclo contínuo de pensar, agir e observar até cumprir o objetivo",
+    "Permite ao sistema conferir cobertura e completar lacunas sozinho",
+    "Precisa de um limite explícito para não rodar indefinidamente"
+   ]
+  },
+  {
+   "id": "f305",
+   "lesson": "qe-aula-07",
+   "palavra": "PENSAR AGIR OBSERVAR",
+   "tema": "Arquitetura",
+   "dicas": [
+    "Três verbos que descrevem cada volta do ciclo autônomo",
+    "Primeiro escolhe o passo, depois chama a ação e confere o retorno",
+    "Se faltar um critério de aceite, inicia uma nova volta"
+   ]
+  },
+  {
+   "id": "f306",
+   "lesson": "qe-aula-07",
+   "palavra": "CRITERIO DE PARADA",
+   "tema": "Controle",
+   "dicas": [
+    "Condição explícita que encerra o ciclo de tentativas de um sistema autônomo",
+    "Pode ser objetivo cumprido, limite de voltas ou falta de informação",
+    "Sem essa regra, o fluxo pode entrar em loop infinito"
+   ]
+  },
+  {
+   "id": "f307",
+   "lesson": "qe-aula-07",
+   "palavra": "LOOP INFINITO",
+   "tema": "Risco",
+   "dicas": [
+    "Falha em que o sistema repete a mesma tentativa sem nunca encerrar",
+    "Consome tempo e cota quando falta um limite máximo de voltas",
+    "Evitado ao definir um teto de 4 ou 5 retentativas"
+   ]
+  },
+  {
+   "id": "f308",
+   "lesson": "qe-aula-07",
+   "palavra": "SELF HEALING",
+   "tema": "Automação",
+   "dicas": [
+    "Tentativa automática de reparar um script de teste quebrado",
+    "Na aula, recebeu limite de 4 a 5 tentativas antes de escalar ao QA",
+    "Quando o reparo falha repetidamente, aciona evidência de bug"
+   ]
+  },
+  {
+   "id": "f309",
+   "lesson": "qe-aula-07",
+   "palavra": "FERRAMENTA",
+   "tema": "Arquitetura",
+   "dicas": [
+    "Ação técnica que o modelo solicita e o sistema em volta executa",
+    "Funciona como as mãos operacionais para ler arquivos ou consultar APIs",
+    "Sem ela, o modelo fica restrito a produzir apenas texto"
+   ]
+  },
+  {
+   "id": "f310",
+   "lesson": "qe-aula-07",
+   "palavra": "PERMISSAO DE ESCRITA",
+   "tema": "Segurança",
+   "dicas": [
+    "Autorização necessária quando uma ação cria, altera ou apaga arquivos",
+    "Diferente da leitura controlada, exige confirmação explícita do QA",
+    "Exemplo: a ferramenta que salva o arquivo .feature no repositório"
+   ]
+  },
+  {
+   "id": "f311",
+   "lesson": "qe-aula-07",
+   "palavra": "LEITURA CONTROLADA",
+   "tema": "Segurança",
+   "dicas": [
+    "Acesso apenas para consultar documentos ou guias sem modificar o repositório",
+    "Pode rodar sem aprovação prévia, porque não muda nada",
+    "Ilustrada por ler_documento e buscar_guia_gherkin"
+   ]
+  },
+  {
+   "id": "f312",
+   "lesson": "qe-aula-07",
+   "palavra": "APROVACAO HUMANA",
+   "tema": "Governança",
+   "dicas": [
+    "Confirmação obrigatória de uma pessoa antes de executar ação sensível",
+    "Indispensável ao gravar no repositório ou propor exclusão de testes",
+    "Garante que nada crítico aconteça sem responsabilidade técnica"
+   ]
+  },
+  {
+   "id": "f313",
+   "lesson": "qe-aula-07",
+   "palavra": "PROTOCOLO MCP",
+   "tema": "Integração",
+   "dicas": [
+    "Padrão aberto criado para conectar sistemas autônomos a dados e serviços",
+    "Comparado na aula a uma tomada padrão para evitar conectores sob medida",
+    "Permite integrar Jira, GitHub e serviços internos de forma uniforme"
+   ]
+  },
+  {
+   "id": "f314",
+   "lesson": "qe-aula-07",
+   "palavra": "PADRAO ABERTO",
+   "tema": "Arquitetura",
+   "dicas": [
+    "Característica do MCP que permite a qualquer cliente compatível se conectar",
+    "Evita escrever um conector sob medida para cada sistema",
+    "É o contrário de uma especificação fechada e proprietária"
+   ]
+  },
+  {
+   "id": "f315",
+   "lesson": "qe-aula-07",
+   "palavra": "SERVIDOR MCP",
+   "tema": "Integração",
+   "dicas": [
+    "Componente exposto por um sistema (como Jira ou GitHub) anunciando ações e dados",
+    "Pode ser oficial do fornecedor ou desenvolvido internamente pela equipe",
+    "Para o QA, é uma porta real que precisa ser testada como integração"
+   ]
+  },
+  {
+   "id": "f316",
+   "lesson": "qe-aula-07",
+   "palavra": "CLIENTE MCP",
+   "tema": "Integração",
+   "dicas": [
+    "Papel desempenhado pelo assistente ao se conectar e descobrir serviços disponíveis",
+    "Lê a lista de capacidades anunciadas e solicita execuções respeitando permissões",
+    "Comunica-se com o outro lado por meio de um padrão aberto"
+   ]
+  },
+  {
+   "id": "f317",
+   "lesson": "qe-aula-07",
+   "palavra": "CATALOGO DE ACOES",
+   "tema": "Integração",
+   "dicas": [
+    "Lista de capacidades e dados anunciada pelo servidor logo após a conexão",
+    "Permite ao cliente descobrir o que pode pedir sem conhecer o código interno",
+    "Primeira informação trocada antes de executar uma chamada no protocolo"
+   ]
+  },
+  {
+   "id": "f318",
+   "lesson": "qe-aula-07",
+   "palavra": "MEMORIA EXTERNA",
+   "tema": "Arquitetura",
+   "dicas": [
+    "Informações guardadas fora da janela atual e consultadas sob demanda",
+    "Inclui bases do time, repositórios e documentos acessados via integração",
+    "Exige curadoria de datas e versões para não contaminar respostas"
+   ]
+  },
+  {
+   "id": "f319",
+   "lesson": "qe-aula-07",
+   "palavra": "BASE DESATUALIZADA",
+   "tema": "Risco",
+   "dicas": [
+    "Problema em que documentos antigos permanecem misturados às regras vigentes",
+    "Pode induzir cenários baseados em comportamento já revogado",
+    "Combatido com regras de precedência por data e versão"
+   ]
+  },
+  {
+   "id": "f320",
+   "lesson": "qe-aula-07",
+   "palavra": "HABILIDADE",
+   "tema": "Arquitetura",
+   "dicas": [
+    "Tradução em português para o pacote de procedimento carregado sob demanda",
+    "Ensina como executar bem uma tarefa específica, como Gherkin ou bug report",
+    "Fica separada das regras funcionais da história de usuário"
+   ]
+  },
+  {
+   "id": "f321",
+   "lesson": "qe-aula-07",
+   "palavra": "DESCRICAO DA SKILL",
+   "tema": "Skills",
+   "dicas": [
+    "Texto curto que o agente lê antes de decidir carregar um manual",
+    "Junto com o nome, é o que fica na janela no início da conversa",
+    "Se for vaga, o manual certo pode deixar de ser usado"
+   ]
+  },
+  {
+   "id": "f322",
+   "lesson": "qe-aula-07",
+   "palavra": "WORKFLOW",
+   "tema": "Orquestração",
+   "dicas": [
+    "Sequência fixa de etapas escrita previamente por uma pessoa",
+    "O modelo executa cada passo, mas não decide a ordem nem cria desvios",
+    "Ideal para rotinas repetitivas como gerar CSV de colunas imutáveis"
+   ]
+  },
+  {
+   "id": "f323",
+   "lesson": "qe-aula-07",
+   "palavra": "CAMINHO FIXO",
+   "tema": "Orquestração",
+   "dicas": [
+    "Característica de processos previsíveis que seguem sempre etapa 1, 2 e 3",
+    "Sinal clássico de que um fluxo estruturado vence uma abordagem dinâmica",
+    "Na analogia da turma, equivale à receita com medidas exatas"
+   ]
+  },
+  {
+   "id": "f324",
+   "lesson": "qe-aula-07",
+   "palavra": "PROMPT UNICO",
+   "tema": "Autonomia",
+   "dicas": [
+    "Abordagem de menor autonomia, resolvida numa só chamada ao modelo",
+    "Indicada para tarefas pontuais, como resumir uma história em cinco linhas",
+    "Fica antes do workflow na escala de autonomia"
+   ]
+  },
+  {
+   "id": "f325",
+   "lesson": "qe-aula-07",
+   "palavra": "AUTONOMIA",
+   "tema": "Governança",
+   "dicas": [
+    "Grau em que o sistema decide passos e ações por conta própria",
+    "Quanto maior esse nível, maior a flexibilidade e também o risco",
+    "Na aula, a orientação é começar pelo mínimo necessário"
+   ]
+  },
+  {
+   "id": "f326",
+   "lesson": "qe-aula-07",
+   "palavra": "ORQUESTRADOR",
+   "tema": "Arquitetura",
+   "dicas": [
+    "Modelo mais capaz responsável por planejar, rotear e validar limites críticos",
+    "Coordena subtarefas delegadas a modelos menores e mais rápidos",
+    "Também pode coordenar o portfólio de automações já existente"
+   ]
+  },
+  {
+   "id": "f327",
+   "lesson": "qe-aula-07",
+   "palavra": "ACAO DESTRUTIVA",
+   "tema": "Segurança",
+   "dicas": [
+    "Operação que remove dados ou apaga casos de teste do repositório",
+    "Exige bloqueio por freio de mão ou confirmação explícita de uma pessoa",
+    "Um erro de escopo pode eliminar centenas de itens em vez de dezenas"
+   ]
+  },
+  {
+   "id": "f328",
+   "lesson": "qe-aula-07",
+   "palavra": "ENGENHARIA DE AGENTES",
+   "tema": "Metodologia",
+   "dicas": [
+    "Disciplina de projetar, testar, versionar e evoluir assistentes como software",
+    "Substitui improviso por ficha de especificação e regressão controlada",
+    "Tema central da segunda metade do encontro"
+   ]
+  },
+  {
+   "id": "f329",
+   "lesson": "qe-aula-07",
+   "palavra": "FICHA DO AGENTE",
+   "tema": "Artefato",
+   "dicas": [
+    "Especificação preenchida antes de abrir a ferramenta de desenvolvimento",
+    "Reúne seis campos: objetivo, entrada, instruções, saída, limites e revisão",
+    "Funciona como o documento de requisitos do assistente"
+   ]
+  },
+  {
+   "id": "f330",
+   "lesson": "qe-aula-07",
+   "palavra": "INSTRUCOES",
+   "tema": "Arquitetura",
+   "dicas": [
+    "Manual permanente que vale para todas as sessões de um assistente",
+    "Define papel, passos, regras, formato e como reagir diante de lacunas",
+    "Costuma ser versionado em texto estruturado leve"
+   ]
+  },
+  {
+   "id": "f331",
+   "lesson": "qe-aula-07",
+   "palavra": "MARKDOWN",
+   "tema": "Artefato",
+   "dicas": [
+    "Formato de texto leve com títulos e listas amplamente adotado em arquivos .md",
+    "Facilita tanto a revisão humana quanto a interpretação pelo modelo",
+    "Usado em arquivos como agente.md, instrucoes.md e SKILL.md"
+   ]
+  },
+  {
+   "id": "f332",
+   "lesson": "qe-aula-07",
+   "palavra": "CONTEXTO LIMPO",
+   "tema": "Revisão",
+   "dicas": [
+    "Conversa nova, sem o histórico de quem gerou o plano",
+    "Condição recomendada para um revisor independente",
+    "Reduz o viés de concordar com a própria resposta"
+   ]
+  },
+  {
+   "id": "f333",
+   "lesson": "qe-aula-07",
+   "palavra": "PRECEDENCIA POR DATA",
+   "tema": "Memória",
+   "dicas": [
+    "Regra que faz a versão mais nova de um documento valer sobre a antiga",
+    "Evita que uma regra revogada contamine os testes gerados",
+    "Proteção para bases de conhecimento externas do agente"
+   ]
+  },
+  {
+   "id": "f334",
+   "lesson": "qe-aula-07",
+   "palavra": "FORMATO DE SAIDA",
+   "tema": "Especificação",
+   "dicas": [
+    "Definição prévia de idioma, seções, padrão e exemplo curto de entrega",
+    "Transforma texto livre em artefato previsível e rápido de conferir",
+    "Sem essa regra, o assistente pode escolher passo a passo em vez de Gherkin"
+   ]
+  },
+  {
+   "id": "f335",
+   "lesson": "qe-aula-07",
+   "palavra": "MATRIZ DE COBERTURA",
+   "tema": "Qualidade",
+   "dicas": [
+    "Tabela que liga cada cenário gerado ao critério de aceite ou regra de origem",
+    "Permite auditar rapidamente se algum requisito da história ficou descoberto",
+    "Presente no plano gerado na prática ao vivo no Antigravity"
+   ]
+  },
+  {
+   "id": "f336",
+   "lesson": "qe-aula-07",
+   "palavra": "MULTIAGENTES",
+   "tema": "Arquitetura",
+   "dicas": [
+    "Fase de adoção em que vários assistentes dividem o trabalho",
+    "Vem depois do chat e do agente único na evolução da IA",
+    "Exige coordenação, revisão e limites ainda mais claros"
+   ]
+  },
+  {
+   "id": "f337",
+   "lesson": "qe-aula-07",
+   "palavra": "TESTE NEGATIVO",
+   "tema": "Qualidade",
+   "dicas": [
+    "Execução proposital forçando um limite proibido para validar bloqueios",
+    "Comprova que as fronteiras de segurança funcionam além do papel",
+    "Indispensável antes de liberar um assistente para o time"
+   ]
+  },
+  {
+   "id": "f338",
+   "lesson": "qe-aula-07",
+   "palavra": "HUMANO NO CIRCUITO",
+   "tema": "Governança",
+   "dicas": [
+    "Ponto obrigatório de revisão e aprovação por uma pessoa antes de publicar",
+    "Exige conferir a entrega contra a história original, nunca só de memória",
+    "Capturou erros sutis como R$ 99,00 no lugar de R$ 99,99"
+   ]
+  },
+  {
+   "id": "f339",
+   "lesson": "qe-aula-07",
+   "palavra": "VALOR LIMITE",
+   "tema": "Qualidade",
+   "dicas": [
+    "Fronteira numérica exata onde erros de um centavo comprometem o teste",
+    "Exemplificado no slide pela diferença entre 99,00 e 99,99",
+    "Um dos itens conferidos no checklist de regressão do assistente"
+   ]
+  },
+  {
+   "id": "f340",
+   "lesson": "qe-aula-07",
+   "palavra": "CHECKLIST",
+   "tema": "Qualidade",
+   "dicas": [
+    "Lista fixa de verificação aplicada em mais de uma execução após cada ajuste",
+    "Funciona como a suíte de regressão de um sistema não determinístico",
+    "Na aula, trouxe 6 critérios cobrindo CAs, limites, mensagens e dúvidas"
+   ]
+  },
+  {
+   "id": "f341",
+   "lesson": "qe-aula-07",
+   "palavra": "REGRESSAO DO AGENTE",
+   "tema": "Qualidade",
+   "dicas": [
+    "Prática de reexecutar a mesma lista de verificação após mudar instruções",
+    "Garante que uma melhoria na v2 não quebrou comportamentos aprovados na v1",
+    "Dialoga indiretamente com a seção 2.2.3 do CTFL v4.0.1"
+   ]
+  },
+  {
+   "id": "f342",
+   "lesson": "qe-aula-07",
+   "palavra": "VIBECODING",
+   "tema": "Risco",
+   "dicas": [
+    "Hábito de gerar e alterar muitas peças de uma vez sem especificar nem testar",
+    "Produz estruturas grandes difíceis de auditar e manter",
+    "Contraposto na aula à evolução simples passo a passo"
+   ]
+  },
+  {
+   "id": "f343",
+   "lesson": "qe-aula-07",
+   "palavra": "REVISAO CRUZADA",
+   "tema": "Qualidade",
+   "dicas": [
+    "Auditoria de um plano por um segundo assistente ou modelo em contexto limpo",
+    "Reduz os pontos cegos da conferência feita na mesma conversa",
+    "Na demonstração ao vivo, gerou o parecer Aprovado com ressalvas"
+   ]
+  },
+  {
+   "id": "f344",
+   "lesson": "qe-aula-07",
+   "palavra": "ANTIGRAVITY",
+   "tema": "Ferramenta",
+   "dicas": [
+    "Ambiente integrado de desenvolvimento usado na demonstração ao vivo",
+    "Serviu para criar agente.md, instrucoes.md e duas habilidades de QA",
+    "Ferramenta indicada para a entrega prática do desafio de IA"
+   ]
+  },
+  {
+   "id": "f345",
+   "lesson": "qe-aula-07",
+   "palavra": "PERSISTENCIA",
+   "tema": "Prática",
+   "dicas": [
+    "Gravação explícita do artefato gerado em arquivo na pasta planos/",
+    "Faltou na primeira execução ao vivo, quando o plano ficou só no chat",
+    "Corrigida ajustando a instrução da habilidade de geração"
+   ]
+  },
+  {
+   "id": "f346",
+   "lesson": "qe-aula-07",
+   "palavra": "RATE LIMIT",
+   "tema": "Segurança",
+   "dicas": [
+    "Limite de requisições por tempo cuja tentativa de burla apareceu na revisão ao vivo",
+    "A auditoria sugeriu testar variações de maiúsculas e minúsculas no e-mail",
+    "Achado prático que fortaleceu o plano de recuperação de senha"
+   ]
+  },
+  {
+   "id": "f347",
+   "lesson": "qe-aula-07",
+   "palavra": "PLANO DE TESTES",
+   "tema": "Prática",
+   "dicas": [
+    "Artefato que o agente analista gerou e salvou na pasta planos/",
+    "Teve 25 casos, numerados de CT-01 a CT-25",
+    "Foi auditado pela skill revisora antes da revisão humana"
+   ]
+  },
+  {
+   "id": "f348",
+   "lesson": "qe-aula-07",
+   "palavra": "TRACE DE EXECUCAO",
+   "tema": "Evidência",
+   "dicas": [
+    "Registro passo a passo do que foi pensado, acionado e produzido",
+    "Permite auditar decisões e falhas durante o funcionamento",
+    "Exigido junto com o plano e o checklist na entrega do desafio"
+   ]
+  },
+  {
+   "id": "f349",
+   "lesson": "qe-aula-07",
+   "palavra": "PLAYWRIGHT",
+   "tema": "Próximos passos",
+   "dicas": [
+    "Ferramenta de automação web anunciada como tema do próximo módulo",
+    "Inicia logo na aula seguinte ao encerramento do módulo de IA",
+    "Substitui o foco teórico de agentes pela prática em navegador"
+   ]
+  },
+  {
+   "id": "f350",
+   "lesson": "qe-aula-07",
+   "palavra": "REVISOR INDEPENDENTE",
+   "tema": "Revisão",
+   "dicas": [
+    "Segundo agente ou modelo que audita o que outro gerou",
+    "Pega lacunas que a auto-revisão costuma deixar passar",
+    "Não substitui o humano no circuito"
+   ]
+  },
+  {
+   "id": "f351",
+   "lesson": "qe-aula-08",
+   "palavra": "BDDGEN",
+   "tema": "Ferramenta",
+   "dicas": [
+    "Comando que lê arquivos .feature e gera testes para o executor",
+    "Antes de criar os passos, lista os trechos faltantes no terminal",
+    "Roda automaticamente no início do script npm test"
+   ]
+  },
+  {
+   "id": "f352",
+   "lesson": "qe-aula-08",
+   "palavra": "PLAYWRIGHT BDD",
+   "tema": "Integração",
+   "dicas": [
+    "Biblioteca que faz a ponte entre Cucumber e o robô de navegador",
+    "Fixada na versão 9.2.1 dentro de devDependencies na aula",
+    "Fornece defineBddConfig e createBdd para o projeto"
+   ]
+  },
+  {
+   "id": "f353",
+   "lesson": "qe-aula-08",
+   "palavra": "NODEJS",
+   "tema": "Ambiente",
+   "dicas": [
+    "Runtime que executa JavaScript fora do navegador e traz o npm",
+    "Instalado na versão LTS como primeiro item do ambiente",
+    "O projeto da aula exige versão 20 ou superior"
+   ]
+  },
+  {
+   "id": "f354",
+   "lesson": "qe-aula-08",
+   "palavra": "VSCODE",
+   "tema": "Ferramenta",
+   "dicas": [
+    "Editor de código usado para estruturar pastas, features e steps",
+    "Recebeu duas extensões recomendadas e o recurso Auto Save",
+    "Guardou as configurações do workspace em uma pasta oculta na raiz"
+   ]
+  },
+  {
+   "id": "f355",
+   "lesson": "qe-aula-08",
+   "palavra": "AUTO SAVE",
+   "tema": "Produtividade",
+   "dicas": [
+    "Opção no menu File do editor que grava cada alteração na hora",
+    "Evitou rodar comandos sobre arquivos recém-editados mas vazios",
+    "Resolveu casos em que o gerador de passos não imprimia nada"
+   ]
+  },
+  {
+   "id": "f356",
+   "lesson": "qe-aula-08",
+   "palavra": "GITIGNORE",
+   "tema": "Git",
+   "dicas": [
+    "Arquivo iniciado por ponto na raiz que impede subir pastas pesadas",
+    "Exclui node_modules, .env, .features-gen e relatórios do repositório",
+    "Em projetos criados do zero, precisa ser criado manualmente"
+   ]
+  },
+  {
+   "id": "f357",
+   "lesson": "qe-aula-08",
+   "palavra": "NODE MODULES",
+   "tema": "Node.js",
+   "dicas": [
+    "Pasta gerada pelo npm install com milhares de arquivos de bibliotecas",
+    "Nunca deve ser enviada para o GitHub por ser pesada e reconstruível",
+    "Ignorada automaticamente na busca global do editor"
+   ]
+  },
+  {
+   "id": "f358",
+   "lesson": "qe-aula-08",
+   "palavra": "PACKAGE JSON",
+   "tema": "Configuração",
+   "dicas": [
+    "Ficha do projeto Node com scripts de atalho e dependências fixas",
+    "Habilita import e export por meio da chave type: module",
+    "Primeiro arquivo criado na raiz de academia-playwright"
+   ]
+  },
+  {
+   "id": "f359",
+   "lesson": "qe-aula-08",
+   "palavra": "PACKAGE LOCK",
+   "tema": "Node.js",
+   "dicas": [
+    "Arquivo gerado automaticamente junto com node_modules no npm install",
+    "Registra a árvore exata de versões instaladas no projeto",
+    "Não precisa ser criado manualmente nem apagado pelo aluno"
+   ]
+  },
+  {
+   "id": "f360",
+   "lesson": "qe-aula-08",
+   "palavra": "CHROMIUM",
+   "tema": "Navegador",
+   "dicas": [
+    "Navegador gerenciado de ~150 MB baixado para o robô controlar",
+    "Instalado com npx playwright install e reforçado com --force no Plano B",
+    "Substituído pelo Edge ou Chrome local apenas no Plano C"
+   ]
+  },
+  {
+   "id": "f361",
+   "lesson": "qe-aula-08",
+   "palavra": "PLANO C",
+   "tema": "Configuração",
+   "dicas": [
+    "Alternativa quando o navegador padrão não baixa nem com --force",
+    "Acrescenta uma linha channel dentro de use na configuração",
+    "Usa msedge no Windows ou chrome no Mac"
+   ]
+  },
+  {
+   "id": "f362",
+   "lesson": "qe-aula-08",
+   "palavra": "MSEDGE",
+   "tema": "Navegador",
+   "dicas": [
+    "Valor usado na propriedade channel para rodar testes no Windows",
+    "Aproveita o navegador que já vem instalado no sistema operacional",
+    "Ativado apenas quando o download do navegador padrão falha"
+   ]
+  },
+  {
+   "id": "f363",
+   "lesson": "qe-aula-08",
+   "palavra": "WORKERS",
+   "tema": "Configuração",
+   "dicas": [
+    "Instâncias paralelas que executam testes ao mesmo tempo",
+    "Configurado com valor 2 na aula para equilibrar velocidade e hardware",
+    "Colocar um valor exagerado satura CPU/RAM e derruba a suíte"
+   ]
+  },
+  {
+   "id": "f364",
+   "lesson": "qe-aula-08",
+   "palavra": "ACTION TIMEOUT",
+   "tema": "Configuração",
+   "dicas": [
+    "Limite de 20 segundos para clicar, preencher ou chamar API",
+    "Definido dentro do objeto use na configuração do projeto",
+    "Evita travamentos infinitos em elementos lentos da página"
+   ]
+  },
+  {
+   "id": "f365",
+   "lesson": "qe-aula-08",
+   "palavra": "EXPECT TIMEOUT",
+   "tema": "Configuração",
+   "dicas": [
+    "Margem de 10 segundos para uma asserção esperar a tela atualizar",
+    "Evita falhas imediatas quando um texto muda via JavaScript",
+    "Não desperdiça o tempo inteiro se a condição aparecer antes"
+   ]
+  },
+  {
+   "id": "f366",
+   "lesson": "qe-aula-08",
+   "palavra": "BASE URL",
+   "tema": "Configuração",
+   "dicas": [
+    "Endereço principal da plataforma definido em um único lugar",
+    "Permite escrever page.goto('/') nos passos sem repetir o domínio",
+    "Fica dentro do bloco use na configuração do projeto"
+   ]
+  },
+  {
+   "id": "f367",
+   "lesson": "qe-aula-08",
+   "palavra": "NO COPY PROMPT",
+   "tema": "Configuração",
+   "dicas": [
+    "Opção true no relatório HTML que esconde o atalho de colar erro em IA",
+    "Reforça a regra pedagógica de ler e depurar mensagens de erro",
+    "Configurada dentro do array reporter na aula"
+   ]
+  },
+  {
+   "id": "f368",
+   "lesson": "qe-aula-08",
+   "palavra": "RETAIN ON FAILURE",
+   "tema": "Evidência",
+   "dicas": [
+    "Modo da propriedade trace que guarda o rastro somente se o teste falhar",
+    "Economiza espaço em disco quando toda a suíte fica verde",
+    "Facilita investigar o passo exato onde ocorreu o problema"
+   ]
+  },
+  {
+   "id": "f369",
+   "lesson": "qe-aula-08",
+   "palavra": "ONLY ON FAILURE",
+   "tema": "Evidência",
+   "dicas": [
+    "Modo de screenshot que captura a tela apenas quando há falha",
+    "Evita acumular centenas de imagens de execuções bem-sucedidas",
+    "Configurado junto com trace dentro do bloco use"
+   ]
+  },
+  {
+   "id": "f370",
+   "lesson": "qe-aula-08",
+   "palavra": "SUPPORT BDD",
+   "tema": "Arquitetura",
+   "dicas": [
+    "Arquivo de apoio que chama createBdd() uma única vez no projeto",
+    "Exporta Given, When e Then para todos os arquivos de passos",
+    "Fica dentro de uma pasta escrita com dois p na raiz"
+   ]
+  },
+  {
+   "id": "f371",
+   "lesson": "qe-aula-08",
+   "palavra": "EXTENSIONS JSON",
+   "tema": "VS Code",
+   "dicas": [
+    "Arquivo dentro de .vscode que sugere duas extensões ao abrir a pasta",
+    "Recomenda a extensão oficial de testes e a de suporte a Gherkin",
+    "Ajuda toda a turma a instalar exatamente os mesmos complementos"
+   ]
+  },
+  {
+   "id": "f372",
+   "lesson": "qe-aula-08",
+   "palavra": "SETTINGS JSON",
+   "tema": "VS Code",
+   "dicas": [
+    "Arquivo dentro de .vscode que liga frases da feature aos passos",
+    "Configura o Ctrl+clique e desliga recursos de IA no editor",
+    "Teve uma chave corrigida de false para true ao vivo na aula"
+   ]
+  },
+  {
+   "id": "f373",
+   "lesson": "qe-aula-08",
+   "palavra": "DISABLE AI",
+   "tema": "Regra",
+   "dicas": [
+    "Parte da chave de configuração que desliga o chat de IA no editor",
+    "Recebe valor true para cumprir a regra pedagógica do módulo",
+    "Complementa a opção noCopyPrompt do relatório HTML"
+   ]
+  },
+  {
+   "id": "f374",
+   "lesson": "qe-aula-08",
+   "palavra": "CHECKPOINT",
+   "tema": "Marco",
+   "dicas": [
+    "Validação intermediária da aula confirmando Version 1.66.0",
+    "Verifica também se as pastas node_modules e support já existem",
+    "Alinha toda a turma antes de começar a escrever o primeiro cenário"
+   ]
+  },
+  {
+   "id": "f375",
+   "lesson": "qe-aula-08",
+   "palavra": "LANGUAGE PT",
+   "tema": "Gherkin",
+   "dicas": [
+    "Diretiva com cerquilha no topo da feature para escrever em português",
+    "Habilita Funcionalidade, Cenário, Dado, Então e E no parser",
+    "Exige espaço após # e dois-pontos sem espaço antes"
+   ]
+  },
+  {
+   "id": "f376",
+   "lesson": "qe-aula-08",
+   "palavra": "ACESSO FEATURE",
+   "tema": "Gherkin",
+   "dicas": [
+    "Primeiro arquivo de especificação digitado na pasta features/",
+    "Contém a tag @acesso e o cenário Abrir a tela de login",
+    "Valida a abertura da plataforma, o título e o botão Entrar"
+   ]
+  },
+  {
+   "id": "f377",
+   "lesson": "qe-aula-08",
+   "palavra": "ACESSO STEPS",
+   "tema": "Código",
+   "dicas": [
+    "Primeiro arquivo JavaScript criado dentro da pasta steps/",
+    "Liga as três frases do cenário em português aos comandos de tela",
+    "Importa expect, Given e Then no topo do arquivo"
+   ]
+  },
+  {
+   "id": "f378",
+   "lesson": "qe-aula-08",
+   "palavra": "MISSING STEPS",
+   "tema": "Depuração",
+   "dicas": [
+    "Aviso do gerador quando faltam implementações para as frases da feature",
+    "Mostra o esqueleto pronto no terminal e não é erro de instalação",
+    "Na aula, exibiu contagem 3 antes de criar o arquivo de passos"
+   ]
+  },
+  {
+   "id": "f379",
+   "lesson": "qe-aula-08",
+   "palavra": "CODEGEN",
+   "tema": "Ferramenta",
+   "dicas": [
+    "Utilitário nativo do Playwright aberto pelo terminal com a URL",
+    "Não usa inteligência artificial: inspeciona o HTML da página",
+    "Abre o navegador junto com o Inspector para mapear elementos"
+   ]
+  },
+  {
+   "id": "f380",
+   "lesson": "qe-aula-08",
+   "palavra": "PICK LOCATOR",
+   "tema": "Ferramenta",
+   "dicas": [
+    "Botão no Playwright Inspector usado após desmarcar Record",
+    "Permite clicar em um elemento da página para copiar seu seletor",
+    "Retornou getByTestId para o título e o botão na prática ao vivo"
+   ]
+  },
+  {
+   "id": "f381",
+   "lesson": "qe-aula-08",
+   "palavra": "GET BY TEST ID",
+   "tema": "Seletor",
+   "dicas": [
+    "Método usado na aula para localizar app-title e submit-auth-button",
+    "Busca elementos marcados com atributo dedicado de teste no HTML",
+    "Será comparado a getByRole na refatoração da próxima aula"
+   ]
+  },
+  {
+   "id": "f382",
+   "lesson": "qe-aula-08",
+   "palavra": "TO BE VISIBLE",
+   "tema": "Asserção",
+   "dicas": [
+    "Validação assíncrona usada com expect para checar se o elemento aparece",
+    "Aguarda até o limite do expect timeout antes de falhar",
+    "Foi usada nos dois passos Then do primeiro teste verde"
+   ]
+  },
+  {
+   "id": "f383",
+   "lesson": "qe-aula-08",
+   "palavra": "PAGE GOTO",
+   "tema": "Playwright",
+   "dicas": [
+    "Comando assíncrono que instrui o navegador a abrir uma rota",
+    "Usado com '/' para navegar direto para o endereço configurado",
+    "Precisa de await na frente para esperar o carregamento"
+   ]
+  },
+  {
+   "id": "f384",
+   "lesson": "qe-aula-08",
+   "palavra": "FIXTURE PAGE",
+   "tema": "Playwright",
+   "dicas": [
+    "Objeto recebido entre chaves na função assíncrona de cada passo",
+    "Representa a aba ativa do navegador controlada pelo teste",
+    "Permite chamar goto, getByTestId e outras ações na tela"
+   ]
+  },
+  {
+   "id": "f385",
+   "lesson": "qe-aula-08",
+   "palavra": "ASYNC AWAIT",
+   "tema": "JavaScript",
+   "dicas": [
+    "Dupla de palavras que controla operações assíncronas em sequência",
+    "Faz cada passo esperar o anterior terminar sem usar sleep fixo",
+    "Omitir a segunda palavra faz as ações se atropelarem"
+   ]
+  },
+  {
+   "id": "f386",
+   "lesson": "qe-aula-08",
+   "palavra": "ARROW FUNCTION",
+   "tema": "JavaScript",
+   "dicas": [
+    "Forma concisa de declarar função usando o símbolo de seta =>",
+    "Aparece nos callbacks de Given e Then dentro dos passos",
+    "Apresentada no slide de ações com o exemplo dobro"
+   ]
+  },
+  {
+   "id": "f387",
+   "lesson": "qe-aula-08",
+   "palavra": "TEMPLATE STRING",
+   "tema": "JavaScript",
+   "dicas": [
+    "Texto delimitado por crases que aceita interpolação com ${...}",
+    "Comparada na aula à f-string do Python e aceita if ternário",
+    "Evita concatenações longas e confusas com vírgulas ou +"
+   ]
+  },
+  {
+   "id": "f388",
+   "lesson": "qe-aula-08",
+   "palavra": "TYPE MODULE",
+   "tema": "Node.js",
+   "dicas": [
+    "Configuração no manifesto do projeto que ativa ES Modules",
+    "Permite usar import e export nos arquivos .js do projeto",
+    "Sem essa linha, o Node trata arquivos .js no formato antigo"
+   ]
+  },
+  {
+   "id": "f389",
+   "lesson": "qe-aula-08",
+   "palavra": "IMPORT EXPORT",
+   "tema": "JavaScript",
+   "dicas": [
+    "Par de palavras que compartilha e reutiliza funções entre arquivos",
+    "Uma oferece recursos do arquivo e a outra traz para onde precisa",
+    "Conecta support/bdd.js aos arquivos dentro de steps/"
+   ]
+  },
+  {
+   "id": "f390",
+   "lesson": "qe-aula-08",
+   "palavra": "TEST HEADED",
+   "tema": "Script",
+   "dicas": [
+    "Atalho no package.json que executa os testes mostrando o navegador",
+    "Passa a flag --headed após rodar o gerador de BDD",
+    "Contrasta com o modo padrão invisível (headless)"
+   ]
+  },
+  {
+   "id": "f391",
+   "lesson": "qe-aula-08",
+   "palavra": "SHOW REPORT",
+   "tema": "Script",
+   "dicas": [
+    "Comando do script report que abre o resultado HTML no navegador",
+    "Mostra se o cenário ficou verde ou vermelho com evidências",
+    "Fica configurado com open: 'never' para não travar o terminal"
+   ]
+  },
+  {
+   "id": "f392",
+   "lesson": "qe-aula-08",
+   "palavra": "INSPECIONAR ELEMENTOS",
+   "tema": "Navegador",
+   "dicas": [
+    "Recurso aberto com F12 para ver a estrutura HTML e o console do browser",
+    "Usado por QAs para analisar a aba Elements ao montar seletores",
+    "Apoia o mapeamento quando páginas reais não foram feitas para automação"
+   ]
+  },
+  {
+   "id": "f393",
+   "lesson": "qe-aula-08",
+   "palavra": "PAGE OBJECT",
+   "tema": "Arquitetura",
+   "dicas": [
+    "Padrão de organização citado na aula para centralizar telas como login",
+    "Evita alterar dezenas de testes quando um único campo muda",
+    "Será aprofundado a partir do segundo encontro do módulo"
+   ]
+  },
+  {
+   "id": "f394",
+   "lesson": "qe-aula-08",
+   "palavra": "EVOLUTIVO",
+   "tema": "Qualidade",
+   "dicas": [
+    "Funcionalidade recém-criada que ainda passa por muitos ajustes",
+    "Deve começar sendo validada manualmente antes de ir para a suíte",
+    "Depois de estabilizada, entra no conjunto de regressão"
+   ]
+  },
+  {
+   "id": "f395",
+   "lesson": "qe-aula-08",
+   "palavra": "FEATURE TOGGLE",
+   "tema": "Automação",
+   "dicas": [
+    "Chave de configuração usada para desligar CAPTCHA em homologação",
+    "Permite rodar testes automatizados sem enfraquecer a produção",
+    "Solução prática apresentada para elementos antibot"
+   ]
+  },
+  {
+   "id": "f396",
+   "lesson": "qe-aula-08",
+   "palavra": "AUTHENTICATOR",
+   "tema": "Automação",
+   "dicas": [
+    "Tipo de biblioteca usada com uma secret de teste para gerar tokens MFA",
+    "Permite automatizar autenticação em dois fatores sem invadir o sistema",
+    "Citada na aula em contraste com o CAPTCHA de imagens"
+   ]
+  },
+  {
+   "id": "f397",
+   "lesson": "qe-aula-08",
+   "palavra": "QUEBRA E CONSERTA",
+   "tema": "Desafio",
+   "dicas": [
+    "Dinâmica obrigatória no vídeo de 5 minutos do desafio final",
+    "Consiste em provocar uma falha de propósito, ler o erro e corrigir ao vivo",
+    "Comprova que o aluno domina o próprio código sem usar IA"
+   ]
+  },
+  {
+   "id": "f398",
+   "lesson": "qe-aula-08",
+   "palavra": "HISTORICO GIT",
+   "tema": "Desafio",
+   "dicas": [
+    "Sequência de commits incrementais avaliada no desafio final",
+    "Mostra o caminho de construção do código, não apenas o arquivo pronto",
+    "Evita a prática ruim de subir tudo num único commit gigante"
+   ]
+  },
+  {
+   "id": "f399",
+   "lesson": "qe-aula-08",
+   "palavra": "TESTA AI QA",
+   "tema": "Prática",
+   "dicas": [
+    "Plataforma de treino da semana com front-end, API e Swagger",
+    "Possui banco compartilhado onde só se devem usar dados fictícios",
+    "Teve a tela de login validada no primeiro teste verde da aula"
+   ]
+  },
+  {
+   "id": "f400",
+   "lesson": "qe-aula-08",
+   "palavra": "GUIA OFICIAL",
+   "tema": "Boas práticas",
+   "dicas": [
+    "Fonte técnica sempre atualizada incentivada acima de respostas de IA",
+    "Liberada para consulta durante todo o desafio individual",
+    "Inclui referências de Playwright, Gherkin, MDN e Git"
    ]
   }
  ]

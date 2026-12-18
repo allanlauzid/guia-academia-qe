@@ -225,6 +225,7 @@ export function block(b, l) {
       copy.onclick = async () => { try { await navigator.clipboard.writeText(b.code); copy.textContent = 'Copiado'; setTimeout(() => copy.textContent = 'Copiar', 1500); } catch { toast('Cópia indisponível', 'err'); } };
       wrap.append(h('div', {class: 'blk-head'}, b.title ? h('h3', {}, b.title) : null, badge(b.lang), b.origin ? originBadge(b.origin) : null, h('span', {class: 'spacer'}), copy), pre); return wrap;
     }
+    case 'ide': return ideBlock(wrap, b);
     case 'table': {
       const max = b.bar ? Math.max(...b.bar) : 0;
       const t = h('table', {}, h('thead', {}, h('tr', {}, b.head.map(x => h('th', {scope: 'col'}, x)))),
@@ -333,4 +334,148 @@ function examplesTab(p, l) {
   }
   p.append(g, h('h2', {'data-reveal': ''}, 'Ferramentas e tecnologias citadas'), h('p', {class: 'muted', 'data-reveal': ''}, 'Citadas como contexto. A escolha de ferramenta depende do projeto.'));
   p.append(h('div', {class: 'tools'}, l.tools.map(t => h('div', {class: 'tool', 'data-reveal': ''}, h('strong', {}, t.name), h('small', {}, t.context)))));
+}
+
+/* ---------- Mock de IDE (VS Code: explorador + visualizador + copiar + baixar .zip) ---------- */
+function ideBadge(path) {
+  if (path.endsWith('.json')) return '{}';
+  if (path.endsWith('.js') || path.endsWith('.mjs')) return 'JS';
+  if (path.endsWith('.ts')) return 'TS';
+  if (path.endsWith('.feature')) return 'BD';
+  if (path.endsWith('.gitignore')) return 'GI';
+  return 'TX';
+}
+
+function buildTree(files) {
+  const root = {folders: new Map(), files: []};
+  for (const f of files) {
+    const parts = f.path.split('/');
+    let cur = root;
+    for (let i = 0; i < parts.length - 1; i++) {
+      if (!cur.folders.has(parts[i])) cur.folders.set(parts[i], {folders: new Map(), files: []});
+      cur = cur.folders.get(parts[i]);
+    }
+    cur.files.push({name: parts[parts.length - 1], file: f});
+  }
+  return root;
+}
+
+const CRC_TBL = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TBL[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function makeZip(rootName, files) {
+  const enc = new TextEncoder();
+  const locals = [], centrals = [];
+  let offset = 0;
+  for (const f of files) {
+    const name = enc.encode(`${rootName}/${f.path}`);
+    const data = enc.encode(f.code);
+    const crc = crc32(data);
+    const lh = new Uint8Array(30 + name.length);
+    const lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+    lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
+    lv.setUint16(26, name.length, true); lh.set(name, 30);
+    locals.push(lh, data);
+
+    const ch = new Uint8Array(46 + name.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+    cv.setUint16(28, name.length, true); cv.setUint32(42, offset, true); ch.set(name, 46);
+    centrals.push(ch);
+    offset += lh.length + data.length;
+  }
+  const cdSize = centrals.reduce((a, x) => a + x.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+  return new Blob([...locals, ...centrals, eocd], {type: 'application/zip'});
+}
+
+function ideBlock(wrap, b) {
+  if (b.title || b.origin) wrap.append(h('div', {class: 'blk-head'}, b.title ? h('h3', {}, b.title) : null, b.origin ? originBadge(b.origin) : null));
+  const shell = h('div', {class: 'ide-shell', role: 'region', 'aria-label': b.title || 'Explorador de código'});
+  const treeEl = h('aside', {class: 'ide-tree', 'aria-label': 'Pastas e arquivos do projeto'});
+  const pathEl = h('span', {class: 'ide-path'}, 'Carregando...');
+  const copyBtn = h('button', {class: 'ide-btn copy', type: 'button'}, 'Copiar arquivo');
+  const dlBtn = h('button', {class: 'ide-btn primary ide-dl', type: 'button'}, 'Baixar projeto (.zip)');
+  const codeEl = h('pre', {class: 'ide-code', tabindex: '0'});
+  const viewEl = h('div', {class: 'ide-view'},
+    h('div', {class: 'ide-bar'}, pathEl, h('div', {class: 'ide-actions'}, copyBtn, dlBtn)),
+    codeEl);
+  shell.append(treeEl, viewEl);
+  wrap.append(shell);
+
+  const mount = (projName, files, defaultPath) => {
+    if (!files?.length) { pathEl.textContent = 'Nenhum arquivo disponível'; return; }
+    let active = files.find(f => f.path === defaultPath) || files[0];
+    const btns = new Map();
+
+    const show = f => {
+      active = f;
+      pathEl.textContent = f.path;
+      btns.forEach((el, p) => { el.classList.toggle('on', p === f.path); el.setAttribute('aria-current', p === f.path ? 'true' : 'false'); });
+      const lines = f.code.replace(/\n$/, '').split('\n');
+      codeEl.replaceChildren(...lines.map((ln, i) =>
+        h('div', {class: 'ide-line'}, h('span', {class: 'ide-ln', 'aria-hidden': 'true'}, String(i + 1)), h('span', {class: 'ide-lt'}, ln || ' '))));
+    };
+
+    const renderNode = (node, container) => {
+      for (const [name, sub] of [...node.folders.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+        const box = h('div', {class: 'ide-folder-items'});
+        renderNode(sub, box);
+        container.append(h('details', {class: 'ide-folder', open: true}, h('summary', {}, name), box));
+      }
+      for (const item of [...node.files].sort((a, b) => a.name.localeCompare(b.name))) {
+        const btn = h('button', {class: 'ide-file', type: 'button', onclick: () => show(item.file)},
+          h('span', {class: 'ide-ext', 'aria-hidden': 'true'}, ideBadge(item.file.path)),
+          h('span', {}, item.name));
+        btns.set(item.file.path, btn);
+        container.append(btn);
+      }
+    };
+
+    treeEl.replaceChildren(h('div', {class: 'ide-root'}, projName));
+    renderNode(buildTree(files), treeEl);
+    show(active);
+
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(active.code);
+        copyBtn.textContent = 'Copiado!';
+        setTimeout(() => { copyBtn.textContent = 'Copiar arquivo'; }, 1500);
+      } catch { toast('Cópia indisponível', 'err'); }
+    };
+    dlBtn.onclick = () => {
+      const blob = makeZip(projName, files);
+      const url = URL.createObjectURL(blob);
+      const a = h('a', {href: url, download: `${projName}.zip`});
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast(`Download iniciado: ${projName}.zip`);
+    };
+  };
+
+  if (b.files?.length) {
+    mount(b.project_name || 'projeto', b.files, b.default_file);
+  } else if (b.files_src) {
+    fetch(b.files_src).then(r => r.json()).then(d => mount(b.project_name || d.project_name || 'projeto', d.files || [], b.default_file || d.default_file))
+      .catch(() => { pathEl.textContent = 'Não foi possível carregar os arquivos do projeto.'; });
+  }
+  return wrap;
 }

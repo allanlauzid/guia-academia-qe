@@ -380,3 +380,45 @@ html[data-tz] #main :is(h1,h2,h3,h4):not(:is(p,ul,ol,dl,table,details,nav) *){zo
 @media (prefers-reduced-motion:reduce){.tz-pop,.tz-pop.out{animation:none}}
 @media print{html[data-tz] #main *{zoom:1!important}}
 .tool-card{margin-bottom:28px}
+
+/* ---------- Mock de IDE (VS Code: explorador de arquivos + visualizador de código) ---------- */
+.blk-ide{margin:20px 0}
+.ide-shell{display:grid;grid-template-columns:230px minmax(0,1fr);border:1px solid #2d2d30;border-radius:12px;overflow:hidden;background:#1e1e1e;color:#d4d4d4;box-shadow:var(--shadow-1)}
+.ide-tree{background:#252526;border-right:1px solid #2d2d30;padding:10px 6px;overflow-y:auto;max-height:480px;font:500 13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ide-root{padding:4px 8px 8px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#cccccc;border-bottom:1px solid #2d2d30;margin-bottom:6px}
+.ide-folder summary{cursor:pointer;list-style:none;padding:4px 8px;border-radius:6px;color:#e5e5e5;user-select:none}
+.ide-folder summary::-webkit-details-marker{display:none}
+.ide-folder summary::before{content:"▸ ";color:#9cdcfe}
+.ide-folder[open]>summary::before{content:"▾ "}
+.ide-folder summary:hover{background:#2a2d2e}
+.ide-folder-items{padding-left:14px}
+.ide-file{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:5px 8px;border:0;border-radius:6px;background:transparent;color:#d4d4d4;font:inherit;cursor:pointer;word-break:break-word}
+.ide-file:hover{background:#2a2d2e}
+.ide-file.on{background:#37373d;color:#ffffff;font-weight:700}
+.ide-file:focus-visible{outline:2px solid #60a5fa;outline-offset:-2px}
+.ide-ext{display:inline-grid;place-items:center;min-width:20px;font-size:10px;font-weight:700;color:#9cdcfe;flex:0 0 auto}
+.ide-view{display:flex;flex-direction:column;min-width:0;background:#1e1e1e}
+.ide-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 12px;background:#2d2d30;border-bottom:1px solid #3c3c3c}
+.ide-path{font:600 13px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#f3f4f6;margin-right:auto;word-break:break-all}
+.ide-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ide-btn{padding:6px 10px;border-radius:7px;border:1px solid #4b5563;background:#374151;color:#f9fafb;font-weight:600;font-size:12.5px;line-height:1.2;font-family:inherit;cursor:pointer}
+.ide-btn:hover{background:#4b5563}
+.ide-btn.primary{background:#2563eb;border-color:#2563eb;color:#ffffff}
+.ide-btn.primary:hover{background:#1d4ed8}
+.ide-btn:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+.ide-code{margin:0;padding:12px 0;overflow:auto;max-height:432px;font:400 13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d4d4d4;tab-size:2;background:#1e1e1e}
+.ide-line{display:grid;grid-template-columns:42px minmax(0,1fr);padding:0 14px 0 0}
+.ide-line:hover{background:rgba(255,255,255,.04)}
+.ide-ln{text-align:right;padding-right:12px;color:#858585;user-select:none}
+.ide-lt{white-space:pre}
+@media (max-width:720px){
+  .ide-shell{grid-template-columns:1fr}
+  .ide-tree{border-right:0;border-bottom:1px solid #2d2d30;max-height:200px}
+}
+@media print{
+  .ide-tree,.ide-actions{display:none!important}
+  .ide-shell{display:block;border-color:#cbd5e1;background:#fff;color:#111}
+  .ide-bar{background:#f1f5f9;border-color:#cbd5e1}
+  .ide-path,.ide-code,.ide-ln{color:#111;background:#fff}
+  .ide-code{max-height:none;overflow:visible}
+}

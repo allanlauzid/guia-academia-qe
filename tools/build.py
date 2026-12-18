@@ -89,7 +89,9 @@ if '<!-- aulas:inicio' in _idx: wr('index.html', re.sub(r'<!-- aulas:inicio.*?<!
 else: errors.append('index.html sem os marcadores <!-- aulas:inicio --> / <!-- aulas:fim -->')
 
 # 4. Lista de arquivos do cache e identificadores
-files = sorted({str(p.relative_to(ROOT)) for d in SHIP_DIRS for p in (ROOT / d).rglob('*') if p.is_file()} | set(SHIP_FILES))
+# as_posix(): no Windows, str() gera 'assets\\app.css'; o filtro GENERATED falha, build-info.json entra duas vezes
+# e o Cache.addAll do service worker recusa a lista inteira (duplicate requests).
+files = sorted({p.relative_to(ROOT).as_posix() for d in SHIP_DIRS for p in (ROOT / d).rglob('*') if p.is_file()} | set(SHIP_FILES))
 files = [f for f in files if f not in GENERATED and not f.endswith('.txt')]
 for f in files:
     if not (ROOT / f).exists(): errors.append(f'arquivo listado não existe: {f}')

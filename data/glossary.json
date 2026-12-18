@@ -1044,6 +1044,174 @@
    "pt": "Limite de requisições",
    "definition": "Quantidade máxima de chamadas permitidas num intervalo; ao passar, a API responde 429.",
    "example": "300 chamadas por minuto por token."
+  },
+  {
+   "id": 149,
+   "term": "LLM (Large Language Model)",
+   "pt": "Modelo de linguagem de grande porte",
+   "definition": "Modelo de IA generativa com bilhões de parâmetros treinado em grandes bases de texto para prever o próximo token.",
+   "example": "Usar um LLM no assistente aprovado para rascunhar casos de teste a partir de uma história de usuário."
+  },
+  {
+   "id": 150,
+   "term": "Token (IA)",
+   "pt": "Token (unidade de texto em LLM)",
+   "definition": "Menor pedaço de texto (palavra, subpalavra, número ou símbolo) convertido em ID numérico que um LLM lê, gera e contabiliza em custo e contexto.",
+   "example": "Em português, uma frase curta de 26 caracteres costuma virar cerca de 7 tokens; JSON e logs geram mais tokens."
+  },
+  {
+   "id": 151,
+   "term": "Janela de contexto",
+   "pt": "Janela de contexto",
+   "definition": "Tudo o que um LLM enxerga numa chamada, medido em tokens: instruções de sistema, histórico, documentos, pergunta e a própria resposta.",
+   "example": "Quando a conversa fica longa demais, o início pode sair da janela e o modelo perde instruções antigas."
+  },
+  {
+   "id": 152,
+   "term": "Temperatura (LLM)",
+   "pt": "Temperatura",
+   "definition": "Parâmetro que controla a aleatoriedade no sorteio do próximo token: baixa gera saídas mais estáveis e previsíveis; alta gera saídas mais variadas.",
+   "example": "Usar temperatura baixa para gerar JSON estruturado de testes e evitar quebras de formato."
+  },
+  {
+   "id": 153,
+   "term": "Alucinação (IA)",
+   "pt": "Alucinação",
+   "definition": "Resposta gerada por um modelo de IA que parece plausível e confiante, mas é factualmente falsa — como uma regra, número ou fonte inexistente.",
+   "example": "Sem receber a US no contexto, o modelo inventa um valor mínimo de cupom com total segurança."
+  },
+  {
+   "id": 154,
+   "term": "RAG (Retrieval-Augmented Generation)",
+   "pt": "Geração aumentada por recuperação",
+   "definition": "Arquitetura que busca trechos relevantes em bases externas (como documentação ou Jira) e os injeta na janela de contexto antes de gerar a resposta.",
+   "example": "Um agente consulta automaticamente as regras atualizadas do produto no repositório antes de rascunhar testes."
+  },
+  {
+   "id": 155,
+   "term": "Few-shot",
+   "pt": "Aprendizado com poucos exemplos no prompt",
+   "definition": "Técnica de engenharia de prompt que inclui de dois a cinco exemplos de saída desejada para o modelo aprender o formato e o estilo do time.",
+   "example": "Colar dois casos de teste bem escritos do repositório para que os novos casos sigam as mesmas colunas."
+  },
+  {
+   "id": 156,
+   "term": "Prompt Injection",
+   "pt": "Injeção de prompt",
+   "definition": "Ataque ou falha em que uma instrução escondida no material de entrada (US, log, página ou retorno de ferramenta) tenta desviar o comportamento da IA.",
+   "example": "Um comentário colado numa história tenta fazer a IA aplicar desconto sobre o frete contra a regra real."
+  },
+  {
+   "id": 157,
+   "term": "Agente de IA (AI Agent)",
+   "pt": "Agente de IA",
+   "definition": "Sistema em que um LLM persegue um objetivo em vários passos, usando instruções, skills, ferramentas, memória e um laço (pensar → agir → observar → parar).",
+   "example": "Um agente de QA que lê a US, escreve cenários, confere cobertura de critérios e lista dúvidas ao PO."
+  },
+  {
+   "id": 158,
+   "term": "MCP (Model Context Protocol)",
+   "pt": "Protocolo de Contexto de Modelo",
+   "definition": "Padrão aberto que funciona como tomada padrão para conectar agentes (clientes MCP) a ferramentas e dados externos expostos por servidores MCP.",
+   "example": "Conectar um agente de testes a servidores MCP de Jira e GitHub sem escrever conectores sob medida."
+  },
+  {
+   "id": 159,
+   "term": "Skill (agente de IA)",
+   "pt": "Skill (habilidade de agente)",
+   "definition": "Pacote de instruções, modelos e exemplos (geralmente em SKILL.md) para uma tarefa específica, carregado sob demanda a partir de nome e descrição curta.",
+   "example": "Ter skills separadas para gerar-plano-de-testes e revisar-plano-de-testes sem lotar a janela de contexto."
+  },
+  {
+   "id": 160,
+   "term": "Workflow (IA)",
+   "pt": "Workflow (fluxo fixo)",
+   "definition": "Sequência fixa e repetitiva de etapas definida por humanos, na qual o LLM executa cada passo sem escolher a ordem nem desviar do caminho.",
+   "example": "Para toda US nova, executar sempre a sequência cenários → Gherkin → checklist."
+  },
+  {
+   "id": 161,
+   "term": "Guardrails (IA)",
+   "pt": "Guardrails (freio de mão)",
+   "definition": "Fronteiras e proibições explícitas que impedem o agente de inventar regras, usar dados reais, sair do escopo ou executar ações destrutivas, validadas por testes negativos.",
+   "example": "Proibir exclusão de casos de teste sem aprovação humana e testar a regra forçando um pedido proibido."
+  },
+  {
+   "id": 162,
+   "term": "Human-in-the-loop",
+   "pt": "Humano no circuito",
+   "definition": "Ponto obrigatório de revisão, correção e aprovação humana contra a fonte original antes de usar ou publicar artefatos gerados por IA.",
+   "example": "Conferir cenários contra a US e corrigir R$ 99,00 para R$ 99,99 antes de subir no repositório."
+  },
+  {
+   "id": 163,
+   "term": "Critério de parada (agente)",
+   "pt": "Critério de parada",
+   "definition": "Condição explícita que encerra o laço do agente (objetivo cumprido, limite de tentativas/passos ou falta de informação) para evitar loops infinitos.",
+   "example": "Limitar o self-healing de testes a 4–5 retentativas antes de gerar evidência de bug para o QA."
+  },
+  {
+   "id": 164,
+   "term": "Trace de execução (agente)",
+   "pt": "Registro de execução (trace)",
+   "definition": "Histórico auditável dos passos pensados, ferramentas/skills acionadas e saídas geradas por um agente durante uma execução.",
+   "example": "Inspecionar o trace para confirmar que o agente leu a US e executou a skill revisora."
+  },
+  {
+   "id": 165,
+   "term": "Playwright",
+   "pt": "Playwright",
+   "definition": "Framework de automação de testes E2E e API que controla navegadores (Chromium, Firefox, WebKit) com espera automática e relatórios integrados.",
+   "example": "Executar npm test para validar a abertura da plataforma de login no Chromium."
+  },
+  {
+   "id": 166,
+   "term": "playwright-bdd",
+   "pt": "Ponte Playwright + Cucumber",
+   "definition": "Biblioteca que integra arquivos .feature em Gherkin (Cucumber) ao executor de testes do Playwright por meio do comando bddgen.",
+   "example": "Configurar defineBddConfig em playwright.config.js para ler features em português."
+  },
+  {
+   "id": 167,
+   "term": "bddgen",
+   "pt": "Gerador de testes BDD",
+   "definition": "Comando do playwright-bdd que lê cenários Gherkin e gera os arquivos de teste do Playwright (ou lista Missing step definitions com o esqueleto faltante).",
+   "example": "Rodar npx bddgen após criar features/acesso.feature para obter o esqueleto dos 3 steps."
+  },
+  {
+   "id": 168,
+   "term": "async / await",
+   "pt": "Funções assíncronas (JavaScript)",
+   "definition": "Sintaxe do JavaScript que faz operações assíncronas (como navegar, clicar ou validar no Playwright) aguardarem a conclusão antes de seguir para a próxima linha.",
+   "example": "await page.goto('/'); seguido de await expect(page.getByTestId('app-title')).toBeVisible();"
+  },
+  {
+   "id": 169,
+   "term": "package.json",
+   "pt": "Manifesto do projeto Node.js",
+   "definition": "Arquivo JSON na raiz que define nome, tipo de módulo (\"type\": \"module\"), scripts de atalho (test, report) e dependências do projeto.",
+   "example": "Fixar @playwright/test 1.66.0 e playwright-bdd 9.2.1 em devDependencies sem ^ nem ~."
+  },
+  {
+   "id": 170,
+   "term": "playwright.config.js",
+   "pt": "Configuração do Playwright",
+   "definition": "Arquivo executável em JavaScript que centraliza baseURL, paralelismo (workers), timeouts, reporters, trace/screenshot e integração BDD.",
+   "example": "Configurar workers: 2, trace: 'retain-on-failure' e noCopyPrompt: true no reporter HTML."
+  },
+  {
+   "id": 171,
+   "term": "Playwright Codegen",
+   "pt": "Codegen / Pick Locator",
+   "definition": "Ferramenta nativa do Playwright (não é IA) que abre o navegador com o Inspector para inspecionar o HTML da página e capturar locators.",
+   "example": "Rodar npx playwright codegen <URL>, desmarcar Record e usar Pick Locator no botão Entrar."
+  },
+  {
+   "id": 172,
+   "term": "Worker (Playwright)",
+   "pt": "Worker de execução paralela",
+   "definition": "Processo paralelo usado pelo Playwright para rodar múltiplos testes simultaneamente, limitado pela capacidade de CPU e memória da máquina.",
+   "example": "Definir workers: 2 em playwright.config.js para rodar dois testes por vez com estabilidade."
   }
  ]
 }

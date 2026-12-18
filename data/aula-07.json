@@ -1,0 +1,2188 @@
+{
+ "schema_version": "2.0",
+ "lesson_id": "qe-aula-07",
+ "number": 7,
+ "title": "IA aplicada a QE (parte 2): agentes, MCP, skills e engenharia de agentes",
+ "date": "2026-12-16",
+ "visibility": "approved",
+ "duration_label": "≈ 2 h 35 min de aula",
+ "overview": "Sétima aula da Academia e encerramento do módulo de IA aplicada a QE: diferença entre chat e agente, as cinco peças de um agente, laço pensar → agir → observar e critério de parada, ferramentas, MCP (Model Context Protocol), memória e skills sob demanda, escala prompt × workflow × agente com atividade ao vivo, engenharia de agentes (ficha, instruções em Markdown, contexto certo, formato com rastreabilidade, guardrails, humano no circuito, avaliação com checklist e boas práticas), demonstração ao vivo no Antigravity, Kahoot e orientações do desafio de IA.",
+ "objectives": [
+  "Diferenciar um chat de um agente de IA e identificar as cinco peças que compõem um agente.",
+  "Explicar o laço pensar → agir → observar e definir critérios de parada.",
+  "Distinguir o pedido do modelo da execução pelo sistema em ferramentas, aplicando aprovação para escrita.",
+  "Explicar como o MCP conecta agentes a sistemas externos e quais permissões auditar.",
+  "Diferenciar memória de contexto, memória externa, ferramentas e skills carregadas sob demanda.",
+  "Classificar tarefas de QA entre prompt único, workflow e agente com base em previsibilidade e autonomia.",
+  "Especificar um agente em ficha com instruções em Markdown, contexto completo e formato rastreável.",
+  "Projetar e testar guardrails, mantendo o humano no circuito para aprovação final.",
+  "Avaliar agentes com checklist fixo em múltiplas execuções e evitar práticas de vibecoding.",
+  "Estruturar um agente analista de testes com geração e revisão cruzada no Antigravity."
+ ],
+ "prerequisites": [
+  "Aula 06: fundamentos de LLMs, tokens, janela de contexto, temperatura, alucinação, prompts e LGPD.",
+  "Antigravity instalado com conta Google para praticar e realizar o desafio de IA."
+ ],
+ "sections": [
+  {
+   "id": "s01",
+   "title": "Abertura e mapa da aula",
+   "minutes": 4,
+   "summary": "Segundo encontro do módulo de IA aplicada a QE: o que é um agente de IA (peças, laço, ferramentas, MCP, memória, skills, workflow e autonomia), engenharia de agentes com boas práticas, prática ao vivo no Antigravity, Kahoot e orientações do desafio de IA.",
+   "concepts": [],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A sétima aula fechou o módulo de **IA aplicada a Quality Engineering** dando o passo seguinte aos fundamentos de LLMs e prompts: entrar na **era agêntica**. A primeira metade apresentou a arquitetura de um agente de IA (peças, laço de execução, ferramentas, MCP, memória, skills, workflow e autonomia). A segunda metade cobriu engenharia de agentes, guardrails, avaliação com checklist e uma demonstração ao vivo criando um agente analista de testes no **Antigravity**, encerrando com Kahoot e as orientações do desafio."
+    },
+    {
+     "type": "list",
+     "origin": "complemento",
+     "title": "Mapa da aula",
+     "items": [
+      "Um chat responde; um agente age.",
+      "As cinco peças de um agente e o laço pensar → agir → observar → parar.",
+      "Ferramentas: o modelo pede, o sistema executa.",
+      "MCP (Model Context Protocol): padrão aberto para conectar agentes a sistemas.",
+      "Memória do agente (janela × externa) e Skills (manuais sob demanda).",
+      "Prompt único, workflow ou agente? Autonomia e critério de parada.",
+      "Atividade prática ao vivo: classificar seis tarefas (prompt, workflow ou agente).",
+      "Engenharia de agentes: ficha do agente, instruções e contexto certo.",
+      "Formato de saída previsível, guardrails e humano no circuito.",
+      "Avaliação com checklist e boas práticas (faça × evite).",
+      "Prática ao vivo no Antigravity: agente criador e revisor de plano de testes.",
+      "Kahoot (revisão da Aula 06), desafio de IA e próximos passos (Playwright)."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Como ler esta aula",
+     "text": "Os exemplos de instruções, skills e casos de teste são sínteses próprias com dados fictícios inspirados na aula. Onde a explicação falada simplificou parâmetros (como chamar o seletor de esforço de raciocínio de temperatura), o caderno acrescenta um bloco **Complemento**. O desafio de IA aparece apenas como orientação de entrega: nada de prompts finais ou resolução pronta. IA agêntica não integra o CTFL v4.0.1; as conexões com o ISTQB aparecem apenas quando há ponte indireta conferida."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Um chat responde; um agente age",
+   "minutes": 7,
+   "summary": "Enquanto um chat responde a uma pergunta isolada dentro da janela de contexto, um agente de IA usa o mesmo LLM com instruções, ferramentas e um laço para perseguir um objetivo em vários passos.",
+   "concepts": [
+    "ai-agent",
+    "chat-vs-agent"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A diferença central da aula cabe em uma frase: **um chat responde; um agente age**. No chat tradicional, você envia uma pergunta e recebe uma única resposta baseada no que foi colado. Num **agente de IA**, o LLM persegue um **objetivo em vários passos**: decide o próximo movimento, aciona ferramentas para ler documentos ou consultar sistemas, confere o resultado e repete até concluir."
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Chat × Agente de IA na prática de QA",
+     "left": {
+      "label": "Chat (uma pergunta, uma resposta)",
+      "items": [
+       "Você pede “gere casos de teste do cupom” sem ferramentas",
+       "O modelo faz uma única chamada e devolve cenários genéricos",
+       "Não lê arquivos nem confere cobertura automaticamente",
+       "Você conduz manualmente cada passo seguinte"
+      ]
+     },
+     "right": {
+      "label": "Agente (um objetivo, vários passos)",
+      "items": [
+       "Recebe o objetivo de cobrir todos os critérios da história",
+       "Lê o documento da US, lista os critérios e escreve os cenários",
+       "Confere se cada critério ganhou cenário e lista dúvidas ao PO",
+       "Usa o mesmo LLM, mas cercado de instruções, ferramentas e laço"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Agente não é um modelo mais esperto",
+     "text": "O slide destacou um ponto crucial para o QA: um agente **não é um LLM mágico**. É o mesmo modelo de linguagem cercado por **instruções claras, ferramentas controladas e um laço de execução**. Por isso, ele continua precisando de limites explícitos e revisão humana."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "As cinco peças de um agente e o laço de execução",
+   "minutes": 10,
+   "summary": "Todo agente combina cinco peças (modelo, instruções, skills, ferramentas e memória) operando no ciclo pensar → agir → observar até atingir o objetivo ou um critério de parada.",
+   "concepts": [
+    "agent-five-pieces",
+    "agent-loop",
+    "stopping-criteria",
+    "self-healing-tests"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Para diagnosticar por que um agente errou, o QA precisa conhecer a anatomia dele. A aula comparou o agente a um colega novo no time, que precisa das mesmas **cinco peças** para trabalhar bem:"
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "As cinco peças de um agente",
+     "items": [
+      {
+       "t": "1. Modelo",
+       "d": "O “cérebro” (o LLM da Aula 06): entende o pedido, decide passos e escreve."
+      },
+      {
+       "t": "2. Instruções",
+       "d": "O manual geral: papel, passos, regras permanentes, limites e formato."
+      },
+      {
+       "t": "3. Skills",
+       "d": "Manuais de tarefas específicas, carregados somente quando a tarefa pede."
+      },
+      {
+       "t": "4. Ferramentas",
+       "d": "As “mãos”: o que o agente pode fazer além de escrever (ler arquivo, consultar sistema, salvar)."
+      },
+      {
+       "t": "5. Memória",
+       "d": "O que ele sabe agora (janela de contexto) e o que busca fora quando precisa."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "O laço do agente (pensar → agir → observar → parar)",
+     "items": [
+      {
+       "t": "1. Pensar",
+       "d": "Com o objetivo e o que já sabe, o modelo escolhe o próximo passo."
+      },
+      {
+       "t": "2. Agir",
+       "d": "Executa uma ação concreta (ex.: ler a US ou escrever os cenários)."
+      },
+      {
+       "t": "3. Observar",
+       "d": "Confere o resultado obtido e decide se precisa de mais uma volta (ex.: percebe que faltou cenário para o CA6 e volta para completar)."
+      },
+      {
+       "t": "4. Parar",
+       "d": "Encerra ao cumprir o objetivo, atingir o limite de passos (critério de parada) ou detectar falta de informação para perguntar ao humano."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Critério de parada evita loop infinito",
+     "text": "Sem critério de parada, um agente pode ficar tentando corrigir o mesmo erro por horas. Na aula foi citado um exemplo real de *self-healing* em testes: o agente tenta corrigir um script quebrado no máximo 4 ou 5 vezes; se continuar falhando, para o loop, aciona a análise de bug e entrega a evidência para o QA decidir."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Quando o agente erra, pergunte qual peça falhou",
+     "text": "Antes de culpar o modelo, faça a triagem pelas cinco peças: **faltou instrução, faltou skill, faltou documento/contexto, faltou ferramenta ou faltou revisão?**"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Ferramentas: o modelo pede, o sistema executa",
+   "minutes": 9,
+   "summary": "Ferramenta é uma ação que o agente pode solicitar ao ambiente (ler documento, buscar padrão, salvar arquivo). O modelo apenas pede; quem executa é o sistema em volta, com aprovação humana em ações de escrita.",
+   "concepts": [
+    "agent-tools",
+    "read-vs-write-approval"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Um LLM sozinho só gera texto — ele não abre arquivos nem chama sistemas por mágica. Para agir no mundo real, o agente depende de **ferramentas**: ações declaradas pelo sistema em volta dele. **O modelo pede a ação; o sistema executa** e devolve o resultado para o modelo observar."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Exemplo de controle de permissões por ferramenta (slide)",
+     "head": [
+      "Ferramenta do agente",
+      "Tipo",
+      "Precisa de aprovação?"
+     ],
+     "rows": [
+      [
+       "ler_documento",
+       "Leitura",
+       "Não (leitura controlada é segura)"
+      ],
+      [
+       "buscar_guia_gherkin",
+       "Leitura",
+       "Não"
+      ],
+      [
+       "salvar_feature",
+       "Escrita",
+       "Sim, aprovação do QA"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "Sem ferramenta, sem ação — e ler ≠ escrever",
+     "text": "Cada ferramenta é uma porta para um sistema real. Por isso, o QA e a engenharia decidem **quais ferramentas existem** e **o que cada uma pode fazer**. A regra prática da aula é clara: **ler é seguro; escrever ou apagar exige aprovação humana**."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Complemento: ferramentas além de scripts Python",
+     "text": "Na aula, ferramentas foram exemplificadas principalmente como scripts Python gerados para ler arquivos ou consultar servidores. Na prática, ferramentas (*tools* / *function calling*) incluem também **chamadas a APIs REST, comandos de terminal, consultas estruturadas e servidores MCP** — todas expostas ao modelo por um contrato (nome, descrição e parâmetros) para que o sistema execute com segurança."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Decidir quais ferramentas o agente pode acionar e restringir ações de escrita dialoga indiretamente com o **suporte de ferramentas para teste** (6.1; p. 59 da v4.0.1) e com **segurança** como característica não funcional (2.2.2; p. 29–30)."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "MCP (Model Context Protocol): conectar o agente",
+   "minutes": 10,
+   "summary": "MCP é um padrão aberto — uma “tomada padrão” — que conecta agentes a ferramentas e dados externos por meio de servidores MCP, evitando integrações sob medida para cada sistema.",
+   "concepts": [
+    "mcp-protocol",
+    "mcp-server-permissions",
+    "mcp-client-server"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Criar scripts sob medida para cada ferramenta da empresa não escala. O **MCP (Model Context Protocol)** resolve isso oferecendo um **padrão aberto** para conectar agentes a ferramentas e dados: cada sistema (como Jira, GitHub, Salesforce ou um serviço interno) oferece um **servidor MCP**, e qualquer agente compatível (cliente MCP) consegue usá-lo sem integração sob medida."
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Como funciona a “tomada padrão” do MCP",
+     "items": [
+      {
+       "t": "1. Conexão",
+       "d": "O sistema expõe um servidor MCP e o agente se conecta como cliente."
+      },
+      {
+       "t": "2. Descoberta",
+       "d": "O servidor anuncia o que oferece: lista de ferramentas (ações) e dados disponíveis para leitura."
+      },
+      {
+       "t": "3. Execução",
+       "d": "O agente lê a lista, pede uma ação (ex.: buscar US ou abrir pull request) e o servidor executa e devolve o resultado."
+      },
+      {
+       "t": "4. Permissão",
+       "d": "Ações sensíveis de escrita (como abrir PR, criar caso ou registrar resultado) exigem aprovação e controle de permissão."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Analogia da aula: MCP como a “nova API” para agentes",
+     "text": "A turma comparou o MCP a uma **API já acompanhada de documentação pronta para o agente entender**. Além de servidores oficiais de fabricantes (Jira, GitHub), equipes também podem criar servidores MCP internos — e o QA deve testar cada conexão perguntando **o que ela lê, o que ela escreve e com qual permissão**."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Conectar servidores MCP a sistemas de requisitos, código e gestão de testes relaciona-se indiretamente ao **teste de integração de sistemas** (2.2.1; p. 28–29 da v4.0.1): cada integração é uma porta de entrada que precisa ser testada como tal."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Memória do agente e Skills sob demanda",
+   "minutes": 14,
+   "summary": "A memória do agente combina a janela de contexto atual com bases externas consultadas sob demanda. Já as Skills são manuais de tarefa específica carregados apenas pelo nome e descrição quando o pedido combina.",
+   "concepts": [
+    "agent-memory",
+    "context-staleness",
+    "agent-skills",
+    "skill-progressive-loading",
+    "skill-vs-tool"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Diferente de um chat isolado que perde tudo ao estourar o limite, a **memória de um agente** atua em duas camadas: o que ele sabe **agora** (dentro da janela de contexto) e o que fica **guardado fora dele** (bases do time, repositórios ou servidores MCP) e é buscado sob demanda quando a tarefa precisa."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "Cuidado com memória externa desatualizada",
+     "text": "Em dúvida da turma sobre documentação antiga contaminando decisões, destacou-se que o maior desafio atual em agentes é a **qualidade do contexto**: o agente precisa de regras para comparar datas/versões e verificar se uma documentação mais nova sobrescreve uma antiga."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Já as **Skills** resolvem outro problema clássico: agentes genéricos carregados com centenas de páginas de instruções ficavam lentos e confusos. Uma **Skill** é um pacote de instruções, modelos e exemplos (geralmente com um arquivo `SKILL.md`) que ensina o agente a executar **uma tarefa específica** (como escrever Gherkin, abrir bug report ou revisar casos)."
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Ferramenta × Skill",
+     "left": {
+      "label": "Ferramenta (o quê o agente pode fazer)",
+      "items": [
+       "Ação técnica executada pelo sistema (ex.: script, API, MCP)",
+       "Lê um arquivo, consulta o Jira ou converte formato",
+       "Dá as “mãos” operacionais ao agente",
+       "Pode ser chamada de dentro de uma skill"
+      ]
+     },
+     "right": {
+      "label": "Skill (como fazer bem)",
+      "items": [
+       "Manual de procedimento em linguagem natural (SKILL.md + exemplos)",
+       "Ensina o padrão do time para Gherkin, bug report ou relatório",
+       "O agente vê só nome e descrição e carrega o conteúdo só quando precisa",
+       "Leva o manual certo para a tarefa, sem encher a janela com a biblioteca inteira"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Documentos no chat ≠ Skills",
+     "text": "Colar documentos funcionais num chat apenas alimenta o contexto; **skill** descreve *como executar uma habilidade* (ex.: gerar plano de testes, revisar cenários). Regra funcional do produto fica separada no contexto/base de conhecimento, enquanto a habilidade fica na skill."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Prompt, workflow ou agente? Autonomia e orquestração",
+   "minutes": 16,
+   "summary": "Nem tudo precisa de agente: use prompt único para tarefas pontuais, workflow para caminhos fixos e repetidos, e agente apenas quando o caminho depende do que aparece — sempre começando pelo mínimo de autonomia.",
+   "concepts": [
+    "workflow-fixed",
+    "agent-autonomy",
+    "model-orchestration"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Um dos erros mais comuns na adoção de IA é criar um agente complexo para algo que um prompt simples ou um fluxo fixo resolveria melhor. A aula organizou a escolha numa escala crescente de **autonomia** — lembrando que **mais autonomia traz mais flexibilidade e mais risco**."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Escala de autonomia: quando usar cada abordagem",
+     "head": [
+      "Abordagem",
+      "Como funciona",
+      "Quando usar em QA"
+     ],
+     "rows": [
+      [
+       "1. Prompt único",
+       "Pedido isolado, uma chamada",
+       "Tarefa simples e pontual (ex.: resumir uma US em 5 linhas ou traduzir mensagens)"
+      ],
+      [
+       "2. Workflow",
+       "Caminho fixo escrito por você (ex.: etapa 1 → 2 → 3); o LLM executa mas não escolhe a ordem",
+       "Tarefa previsível e repetida (ex.: toda US vira cenários → Gherkin → checklist nessa ordem)"
+      ],
+      [
+       "3. Agente com revisão",
+       "Decide passos dinamicamente, usa ferramentas/skills e para para aprovação humana",
+       "Tarefa cujo caminho depende do que aparece (ex.: gerar cenários, conferir cobertura e completar lacunas)"
+      ],
+      [
+       "4. Agente autônomo total",
+       "Executa e publica/altera no repositório sozinho sem revisão",
+       "Evite em QA: em qualidade, o humano aprova o que vai para o repositório"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Analogia da turma: a receita de bolo",
+     "text": "No **workflow**, você escreve cada passo e a quantidade exata de cada ingrediente na ordem fixa. No **agente com skills**, você pede o objetivo (“quero bolo de chocolate e de morango”) e ele consulta a skill/receita certa para decidir como executar."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A aula também apresentou a **orquestração de modelos**: famílias modernas costumam combinar um **modelo orquestrador** (o modelo de fronteira, mais capaz, que planeja e coordena as ações do agente) com modelos menores e mais rápidos para sub-etapas específicas. E um agente pode orquestrar o portfólio de automações já existente no time (ex.: escolher quais testes de regressão rodar diante de uma mudança)."
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Comece pequeno e evolua com evidência",
+     "text": "Comece sempre pelo **menos autônomo que resolve** e aumente a autonomia apenas com evidência de qualidade. Quanto mais autonomia, mais revisão e guardrails o agente exige."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Atividade prática: prompt, workflow ou agente?",
+   "minutes": 14,
+   "summary": "Gabarito dos seis cenários do mini-exercício ao vivo, reforçando a regra prática: caminho conhecido pede workflow; caminho dinâmico pede agente; e ações destrutivas exigem aprovação humana.",
+   "concepts": [
+    "task-routing-matrix"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A turma classificou seis tarefas reais de QA escolhendo entre **prompt único**, **workflow** ou **agente** (indicando onde entra a aprovação do QA):"
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Gabarito oficial do mini-exercício (6 tarefas)",
+     "head": [
+      "Tarefa",
+      "Classificação",
+      "Por quê"
+     ],
+     "rows": [
+      [
+       "a) Resumir em 5 linhas a US que o PO mandou",
+       "Prompt único",
+       "Tarefa pontual, simples, resolvida em uma chamada"
+      ],
+      [
+       "b) Para toda US nova: cenários → Gherkin → checklist, sempre nessa ordem",
+       "Workflow",
+       "Sequência fixa e repetitiva definida previamente"
+      ],
+      [
+       "c) Gerar Gherkin de uma US, conferir se todo critério tem cenário e completar o que faltar",
+       "Agente",
+       "Envolve laço de conferência e decisão dinâmica conforme o que faltar"
+      ],
+      [
+       "d) Traduzir para português as mensagens de erro da API",
+       "Prompt único",
+       "Transformação direta em uma etapa"
+      ],
+      [
+       "e) Revisar 30 casos de teste antigos e propor quais apagar",
+       "Agente + aprovação",
+       "Análise dinâmica com ação destrutiva; deletar nunca fica sem aprovação humana (ou entra como guardrail proibido)"
+      ],
+      [
+       "f) Gerar 50 clientes sintéticos num CSV de colunas fixas",
+       "Workflow",
+       "Etapas previsíveis com estrutura imutável de colunas"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "Por que apagar casos antigos exige aprovação humana?",
+     "text": "A turma debateu o item (e): o agente pode até propor quais casos estão obsoletos, mas a exclusão real precisa ficar com o humano (ou bloqueada por guardrail). Um erro de escopo em um comando de exclusão pode apagar 300 casos ou uma suíte inteira em vez de 30."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Engenharia de agentes: ficha, instruções e contexto certo",
+   "minutes": 14,
+   "summary": "Um agente é um software: exige especificação em ficha, instruções claras em Markdown (com passo de dúvida quando faltar dado) e o documento-fonte completo, sem excesso nem resumo pobre.",
+   "concepts": [
+    "agent-engineering",
+    "agent-ficha-spec",
+    "agent-instructions",
+    "right-context-doc",
+    "markdown-agent-files"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Na segunda metade da aula, o foco passou a **como projetar um agente com disciplina de engenharia**. A premissa é direta: **um agente também é um software** — tem objetivo, requisitos, testes, versionamento e melhoria contínua. Antes de abrir a ferramenta, registra-se tudo numa **ficha do agente** (objetivo, entrada, instruções, saída, limites e revisão)."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Instruções do agente e arquivos Markdown (.md)",
+     "items": [
+      {
+       "t": "Instruções do agente",
+       "d": "Texto fixo que vale para todas as conversas definindo papel, objetivo, passos, regras, formato e o que fazer quando faltar informação (perguntar de volta em vez de inventar)."
+      },
+      {
+       "t": "Arquivos .md (Markdown)",
+       "d": "Padrão amplamente usado em agentes modernos (`agente.md`, `instrucoes.md`, `SKILL.md`) por ser leve, legível para humanos e bem estruturado para o modelo."
+      },
+      {
+       "t": "Revisão cruzada",
+       "d": "Incluir um passo de auto-revisão ajuda, mas o mesmo agente revisar a própria saída não é 100% confiável; em produção, usa-se um **segundo agente/modelo revisor** em contexto limpo."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Contexto: o documento certo (slide)",
+     "head": [
+      "Cenário",
+      "O que o agente recebe",
+      "Resultado"
+     ],
+     "rows": [
+      [
+       "Pouco contexto",
+       "Só um pedido solto: “gere Gherkin para cupom de desconto”",
+       "Inventou regras (ex.: cupom válido só às sextas)"
+      ],
+      [
+       "Contexto certo",
+       "A US inteira: critérios, regras, mensagens e tabelas",
+       "Fiel à US (valores, mensagens e regras corretos)"
+      ],
+      [
+       "Contexto demais",
+       "O épico inteiro: 20 US, atas e e-mails misturados",
+       "Se perdeu e misturou regras fora do escopo"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Antes de culpar o modelo, confira o que ele recebeu",
+     "text": "Regra inventada quase sempre é sinal de documento faltando. Entregue a **fonte completa da tarefa e nada além** — nem um resumo pobre demais, nem o projeto inteiro colado na janela."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Formato de saída, guardrails e humano no circuito",
+   "minutes": 12,
+   "summary": "Saída previsível com rastreabilidade acelera a revisão; guardrails funcionam como o freio de mão do agente; e o humano no circuito aprova cada artefato antes de ir para o repositório.",
+   "concepts": [
+    "output-format-spec",
+    "agent-guardrails",
+    "human-in-the-circuit"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Definir o **formato de saída** (padrão, idioma, seções, exemplo curto e **rastreabilidade** ligando cada cenário ao seu critério de aceite ou regra de negócio) transforma um texto livre em uma entrega **previsível e revisável** — fácil de conferir rápido e comparar entre versões."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Guardrails e humano no circuito",
+     "items": [
+      {
+       "t": "Guardrails (freio de mão)",
+       "d": "Fronteiras que o agente **não deve ultrapassar**: não inventar regras, não usar dado real, não sair do escopo, não chamar APIs não autorizadas, não deletar dados. Para saber se um guardrail funciona, **teste forçando cenários proibidos** antes de publicar."
+      },
+      {
+       "t": "Humano no circuito",
+       "d": "Ponto obrigatório em que uma pessoa revisa contra a fonte (a US, não a memória), corrige e aprova antes de publicar no repositório. Nada entra em produção sem assinatura humana."
+      },
+      {
+       "t": "Evolução do papel do QA",
+       "d": "O QA atua tanto como **orquestrador/revisor** quanto como **construtor e testador de soluções agênticas** (garantindo requisitos, guardrails e regressão do próprio agente)."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "O que a revisão humana pega na prática",
+     "text": "No exemplo do slide, a revisão contra a US pegou dois erros sutis que passariam despercebidos num olhar rápido: um limite escrito como `R$ 99,00` em vez de `R$ 99,99` (um centavo abaixo de R$ 100,00) e uma mensagem alterada de `“Cupom expirado”` para `“Cupom vencido”`."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Complemento: alucinação mesmo com agentes e skills",
+     "text": "Mesmo com instruções detalhadas, skills e guardrails, o núcleo do agente continua sendo um LLM probabilístico. Por isso, toda saída precisa ser conferida contra a US, regras e dados reais antes de qualquer uso ou automação."
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Rastrear cada cenário ao critério de aceite de origem e revisar artefatos contra a base de teste conecta-se indiretamente às **atividades de teste e rastreabilidade** (1.4.1 e 1.4.4; p. 18–20 da v4.0.1) e ao **teste estático** (3.1.1; p. 33)."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Avaliação com checklist e boas práticas",
+   "minutes": 12,
+   "summary": "O checklist fixo rodado em mais de uma execução funciona como o teste de regressão do agente. Boas práticas de agentes são as mesmas de QA: requisito claro, dado controlado, critério de aceite e regressão.",
+   "concepts": [
+    "agent-checklist-eval",
+    "agent-best-practices",
+    "vibecoding-risk"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Como LLMs são não determinísticos, testar um agente uma única vez e dizer “funcionou” é armadilha. A **avaliação com checklist** aplica uma lista fixa de verificação em **mais de uma execução** a cada mudança nas instruções — funcionando como a **regressão do agente**."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Checklist de exemplo apresentado na aula (6 itens)",
+     "items": [
+      "Todo critério de aceite (CA) tem cenário cobrindo?",
+      "Os limites exatos foram mantidos (ex.: `99,99` e `100,00`)?",
+      "As mensagens estão idênticas às da US?",
+      "Nenhuma regra foi inventada fora da fonte?",
+      "As regras de negócio críticas (ex.: desconto sem frete) foram respeitadas?",
+      "As dúvidas e lacunas da US foram listadas para o PO?"
+     ]
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "O que **variou** entre a Execução 1 e a Execução 2 revela exatamente o que a instrução ainda não garante — e vira uma regra nova na **v2** do agente."
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Boas práticas ao montar um agente (slide)",
+     "left": {
+      "label": "Evite",
+      "items": [
+       "Pedido vago (“gere testes”)",
+       "Colar dado real, senha ou material confidencial de cliente",
+       "Usar a saída sem revisar contra a US",
+       "Mudar várias coisas de uma vez (sintoma de vibecoding)",
+       "Dar autonomia antes de medir com checklist",
+       "Colocar o projeto inteiro na janela de contexto"
+      ]
+     },
+     "right": {
+      "label": "Faça",
+      "items": [
+       "Comece simples: um agente, uma tarefa",
+       "Escreva a instrução como procedimento, com passos",
+       "Envie o documento-fonte completo na pasta certa",
+       "Defina o formato de saída com um exemplo",
+       "Peça dúvidas em vez de suposições",
+       "Rode mais de uma vez com checklist e versione (v1, v2) com o motivo"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Reexecutar um checklist fixo a cada alteração nas instruções do agente espelha indiretamente o princípio do **teste de regressão** (2.2.3; p. 30 da v4.0.1): garantir que uma melhoria não quebrou comportamentos já aprovados."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "Prática ao vivo no Antigravity: agente analista de testes",
+   "minutes": 22,
+   "summary": "Demonstração ao vivo criando um workspace com agente.md, instrucoes.md (com guardrails) e duas skills (gerar e revisar plano de testes), corrigindo uma ambiguidade real e auditando o plano de uma US fictícia.",
+   "concepts": [
+    "antigravity-agent-demo",
+    "agent-cross-review"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Na parte prática, o instrutor abriu o **Antigravity** e construiu do zero um agente analista de testes acadêmico para demonstrar que a anatomia de um agente é concreta e acessível. Em poucos passos, criou o workspace `academia-qe-agent` com `agente.md`, `instrucoes.md` (incluindo regras inegociáveis/guardrails como *zero invenção silenciosa* e *rastreabilidade total*) e duas skills: **gerar plano de testes** e **revisar plano de testes**."
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Roteiro reconstruído da prática ao vivo",
+     "items": [
+      {
+       "t": "1. Especificar a estrutura",
+       "d": "Pedir ao ambiente a criação de agente.md, instrucoes.md e das duas skills, definindo papel, passos, guardrails e formato."
+      },
+      {
+       "t": "2. Fornecer a fonte fictícia",
+       "d": "Incluir uma história de usuário fictícia (recuperação de senha por e-mail) como entrada controlada."
+      },
+      {
+       "t": "3. Primeira execução e ajuste real",
+       "d": "Na 1ª rodada, o agente resumiu o plano no chat mas não salvou o arquivo .md na pasta planos/. A skill foi ajustada para exigir persistência em arquivo."
+      },
+      {
+       "t": "4. Segunda execução e revisão",
+       "d": "O agente gerou o plano completo (25 casos, de CT-01 a CT-25, com prioridade, cenários de segurança e todos os critérios e regras rastreados) e a skill revisora emitiu parecer “Aprovado com ressalvas” com achados práticos."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Achados reais que a revisão encontrou",
+     "text": "Na demonstração, a revisão encontrou lacunas relevantes na US fictícia: tentativa de burlar *rate limit* variando maiúsculas/minúsculas no e-mail, expiração do link entre abrir a tela (29 min) e enviar o formulário (31 min) e duplo clique no botão de envio consumindo cota extra. Também se observou que, sem pedir Gherkin explicitamente, o agente escolheu formato passo a passo — reforçando a importância de especificar o formato."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "complemento",
+     "title": "Complemento: seletor Low / Medium / High × temperatura e latência",
+     "text": "Durante a prática e nas dúvidas finais, o seletor `Medium / High` do Antigravity foi chamado de “temperatura”. Vale manter a precisão da Aula 06: esse controle define o **esforço de raciocínio (`thinking level`)**, não a temperatura de sorteio de tokens. Além disso, uma execução demorar mais não significa obrigatoriamente mais tokens: a latência também varia com a carga do servidor, o tamanho da saída e a quantidade de ferramentas acionadas."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "title": "Revisão ativa (Kahoot), desafio de IA e próximos passos",
+   "minutes": 10,
+   "summary": "Kahoot de revisão dos fundamentos da Aula 06, orientações de entrega do desafio de IA no Antigravity (prazo sexta-feira, 18/12) e preparação para o módulo de Playwright.",
+   "concepts": [
+    "ai-challenge-delivery",
+    "agent-trace-log"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Após a prática, a turma jogou um **Kahoot** de revisão focado nos fundamentos da **Aula 06**: LLM como autocompletar gigante que prevê o próximo token, definição de token, o que é alucinação, para que serve um delimitador (`<us>...</us>`), conversa nova começando com janela vazia e prompt injection."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Orientações gerais do desafio de IA (sem resolução)",
+     "items": [
+      {
+       "t": "Objetivo",
+       "d": "Criar no **Antigravity** um agente analista de testes (com instruções, skills e guardrails) capaz de gerar, revisar e analisar um plano de testes seguindo as boas práticas da aula."
+      },
+      {
+       "t": "O que entregar",
+       "d": "Pasta do agente compactada (`.zip`) + vídeo curto mostrando o que foi feito/executado, o plano gerado, a revisão, o checklist validado e o registro (*trace*) de execução."
+      },
+      {
+       "t": "Prazo",
+       "d": "Sexta-feira, **18/12** (seguindo o e-book do desafio, que o instrutor ainda ia ajustar para o Antigravity; atenção também ao desafio de API, que vai até **17/12**)."
+      },
+      {
+       "t": "Dica de gravação",
+       "d": "Não é obrigatório gravar todo o tempo de espera da geração: você pode mostrar o agente, os arquivos gerados, o checklist e a execução/trace explicando suas decisões."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Próximo módulo: automação com Playwright",
+     "text": "A partir da **Aula 08 (17/12/2026)** começa o módulo de **automação web com Playwright**. Organize os prazos dos dois desafios em aberto (API até 17/12 e IA até 18/12) para evitar acúmulo."
+    },
+    {
+     "type": "practice-link",
+     "origin": "complemento",
+     "text": "Pratique as classificações de prompt, workflow e agente e todos os conceitos da aula nas abas **Praticar** e **Minigames** (Dia 7)."
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "ai-agent",
+   "pt": "Agente de IA",
+   "en": "AI agent",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Sistema em que um LLM persegue um objetivo em vários passos: decide o que fazer, usa ferramentas e confere o resultado até concluir.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Descreva um fluxo de QA em que o agente lê a US, gera cenários e confere cobertura antes de responder."
+   },
+   "taught": "Conceito central do Eixo 2: o mesmo LLM cercado de instruções, ferramentas e laço.",
+   "pitfall": "Achar que um agente é um modelo diferente ou mais inteligente, dispensando limites e revisão.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "chat-vs-agent",
+   "pt": "Chat × Agente",
+   "en": "Chat vs agent",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Um chat responde a uma pergunta isolada na janela; um agente age em múltiplos passos até cumprir um objetivo.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Compare o resultado de pedir cenários num chat simples versus num agente que lê a US inteira e checa cobertura."
+   },
+   "taught": "Slide de abertura: Um chat responde. Um agente age.",
+   "pitfall": "Chamar qualquer chat com arquivos anexados de agente autônomo.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "agent-five-pieces",
+   "pt": "As cinco peças de um agente",
+   "en": "Five pieces of an agent",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Modelo (entende/escreve), instruções (manual geral), skills (manuais de tarefa), ferramentas (ações) e memória (contexto atual e externo).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Diante de uma falha de um agente, identifique qual das cinco peças causou o erro."
+   },
+   "taught": "Comparadas às cinco coisas que um colega novo no time precisa para trabalhar bem.",
+   "pitfall": "Culpar o modelo quando o problema foi falta de instrução, skill ou documento.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "agent-loop",
+   "pt": "Laço do agente",
+   "en": "Agent loop",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Ciclo pensar → agir → observar repetido até cumprir o objetivo ou atingir um critério de parada.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Trace 3 voltas de pensar → agir → observar para um agente que confere cobertura de critérios."
+   },
+   "taught": "Mostrado com rastro de 3 voltas gerando feature e percebendo que faltou o CA6.",
+   "pitfall": "Projetar agentes sem etapa de observação ou sem limite de voltas.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "stopping-criteria",
+   "pt": "Critério de parada",
+   "en": "Stopping criteria",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Condição explícita que encerra o laço do agente: objetivo cumprido, limite de tentativas/passos ou falta de informação.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Defina um limite de retentativas e uma ação de saída para um agente que tenta corrigir testes quebrados."
+   },
+   "taught": "Exemplificado com self-healing limitado a 4–5 retentativas antes de gerar evidência de bug.",
+   "pitfall": "Deixar o agente em loop infinito gastando tempo e cota sem escalar ao QA.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "self-healing-tests",
+   "pt": "Self-healing de testes com limite",
+   "en": "Self-healing tests",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Uso de agente para tentar reparar automaticamente um teste quebrado até um teto fixo de tentativas (4–5) antes de acionar análise de bug para o QA.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Descreva o que o agente deve entregar ao QA quando o limite de tentativas de self-healing se esgota."
+   },
+   "taught": "Exemplo prático da aula mostrando como o critério de parada evita loops infinitos em automação.",
+   "pitfall": "Permitir correções ilimitadas que mascaram bugs reais ou travam a esteira.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "agent-tools",
+   "pt": "Ferramentas do agente",
+   "en": "Agent tools",
+   "guide_section": "automation",
+   "ctfl_candidate": "6.1",
+   "editorial_explanation": "Ações que o agente pode pedir ao sistema (ler documento, buscar padrão, salvar arquivo, chamar API); o modelo pede e o sistema executa.",
+   "istqb": {
+    "ctfl_sections": [
+     "6.1"
+    ],
+    "learning_objectives": [
+     "FL-6.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 59; ferramentas ampliam capacidades mas exigem controle",
+    "practice": "Liste três ferramentas que um agente de QA precisaria para ler uma US e salvar casos de teste."
+   },
+   "taught": "Destacado que sem ferramenta não há ação, e que scripts/APIs economizam esforço do modelo.",
+   "pitfall": "Achar que o LLM acessa arquivos ou bancos diretamente sem ferramenta declarada.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "read-vs-write-approval",
+   "pt": "Permissão de leitura × escrita",
+   "en": "Read vs write approval",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Regra de segurança em ferramentas de agentes: ações de leitura controlada podem rodar direto, enquanto escrita ou exclusão exigem aprovação humana.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30; controle de acesso e segurança não funcional",
+    "practice": "Classifique ler_documento, buscar_guia e salvar_feature quanto à necessidade de aprovação."
+   },
+   "taught": "Tabela do slide separando leitura (sem aprovação) de escrita (aprovação do QA).",
+   "pitfall": "Liberar escrita ou exclusão automática em repositório ou banco sem revisão humana.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "mcp-protocol",
+   "pt": "MCP (Model Context Protocol)",
+   "en": "Model Context Protocol",
+   "guide_section": "automation",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Padrão aberto que funciona como tomada padrão para conectar agentes a ferramentas e dados via servidores MCP, sem integração sob medida.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 28–29; integração de sistemas via interfaces padronizadas",
+    "practice": "Explique por que um servidor MCP do Jira ou GitHub evita reescrever scripts para cada agente."
+   },
+   "taught": "Comparado a uma tomada padrão e apelidado na aula de “nova API” para agentes.",
+   "pitfall": "Achar que só existem servidores MCP oficiais, quando times também criam MCPs internos.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "mcp-server-permissions",
+   "pt": "Permissões e teste de servidor MCP",
+   "en": "MCP server permissions",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Cada servidor MCP é uma porta aberta para um sistema real; antes de ligar, o QA verifica o que ele lê, o que escreve e com que permissão.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30; segurança em integrações",
+    "practice": "Escreva 3 perguntas de segurança antes de conectar um agente a um servidor MCP corporativo."
+   },
+   "taught": "Destacado no rodapé do slide de MCP: é uma integração e se testa como tal.",
+   "pitfall": "Conectar servidores MCP com permissão total de escrita sem restringir ações destrutivas.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "mcp-client-server",
+   "pt": "Cliente e servidor MCP",
+   "en": "MCP client and server",
+   "guide_section": "automation",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Papéis no MCP: o sistema expõe um servidor MCP que anuncia suas ferramentas e dados, enquanto o agente atua como cliente MCP descobrindo e chamando essas ações.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 28–29; comunicação padronizada entre sistemas",
+    "practice": "Descreva as 4 etapas (conexão, descoberta, execução e permissão) entre cliente e servidor MCP."
+   },
+   "taught": "Apresentado no diagrama do slide de MCP conectando agente a Jira, GitHub e gestão de testes.",
+   "pitfall": "Achar que o agente precisa conhecer internamente o código do sistema externo para chamá-lo via MCP.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "agent-memory",
+   "pt": "Memória do agente",
+   "en": "Agent memory",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Combinação do que o agente sabe agora (janela de contexto) com informações guardadas fora dele (bases/MCP) consultadas sob demanda.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Explique como evitar que documentos antigos na memória externa contaminem o agente."
+   },
+   "taught": "Diferenciada da janela simples do chat por buscar dados fora e controlar versões/datas.",
+   "pitfall": "Deixar documentação obsoleta sem data ou regra de precedência na base externa.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "context-staleness",
+   "pt": "Contaminação por memória desatualizada",
+   "en": "Stale external memory",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Risco de documentos antigos na base externa sobrescreverem regras recentes quando não há curadoria por data ou versão.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Defina uma regra de instrução para o agente priorizar a especificação mais recente em caso de conflito."
+   },
+   "taught": "Discutido em dúvida da turma sobre governança e qualidade de contexto em bases corporativas.",
+   "pitfall": "Alimentar a base externa com atas e versões antigas sem marcar qual está vigente.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "agent-skills",
+   "pt": "Skills (habilidades do agente)",
+   "en": "Agent skills",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Pacote de instruções, modelos e exemplos (ex.: SKILL.md) para uma tarefa específica; o agente vê só nome e descrição e carrega o conteúdo quando precisa.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Descreva nome e descrição curta de duas skills úteis para um QA (ex.: Gherkin e bug report)."
+   },
+   "taught": "Mostrado como evolução de agentes genéricos lentos para um orquestrador com skills sob demanda.",
+   "pitfall": "Carregar 200 skills inteiras na janela de contexto ou misturar regra de negócio do produto com skill.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "skill-progressive-loading",
+   "pt": "Carregamento sob demanda de skills",
+   "en": "Progressive skill loading",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Mecanismo pelo qual o agente lê apenas o nome e a descrição curta das skills disponíveis e só carrega o conteúdo completo da skill compatível com o pedido.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Escreva uma descrição curta de 1 frase que ajude o agente a escolher corretamente a skill de bug report."
+   },
+   "taught": "Explicado para mostrar como um agente pode ter várias skills sem estourar a janela de contexto.",
+   "pitfall": "Escrever descrições vagas que impedem o agente de selecionar a skill correta na hora certa.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "skill-vs-tool",
+   "pt": "Skill × Ferramenta",
+   "en": "Skill vs tool",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Ferramenta é o quê o agente pode fazer (ação executada pelo sistema); skill é como fazer bem (manual de procedimento, padrão e exemplos).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Dê um exemplo de uma skill de relatório que aciona uma ferramenta de leitura de logs."
+   },
+   "taught": "Dúvida direta da turma esclarecida com exemplos de script Python (ferramenta) × manual Gherkin (skill).",
+   "pitfall": "Confundir instruções de procedimento em Markdown com scripts executáveis.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "workflow-fixed",
+   "pt": "Workflow (fluxo fixo)",
+   "en": "Fixed workflow",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Fluxo com caminho fixo escrito por você (etapa 1 → 2 → 3): o LLM executa cada passo, mas não escolhe a ordem nem decide desvios.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Identifique um processo repetitivo de QA que funciona melhor como workflow do que como agente."
+   },
+   "taught": "Comparado a uma receita de bolo com passos e quantidades fixas (citado também n8n).",
+   "pitfall": "Criar um agente autônomo caro para um fluxo que sempre segue exatamente a mesma sequência.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "agent-autonomy",
+   "pt": "Autonomia do agente",
+   "en": "Agent autonomy",
+   "guide_section": "management",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Grau em que o agente decide sozinho; mais autonomia traz mais flexibilidade e mais risco, exigindo mais revisão e guardrails.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Posicione prompt único, workflow, agente com revisão e agente autônomo numa escala de risco."
+   },
+   "taught": "Slide recomendou começar pelo menos autônomo que resolve e evitar agente totalmente autônomo em QA.",
+   "pitfall": "Dar autonomia de publicação ou exclusão antes de medir confiabilidade com checklist.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "model-orchestration",
+   "pt": "Orquestração de modelos",
+   "en": "Model orchestration",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Uso coordenado de um modelo orquestrador mais capaz (planejamento e coordenação das ações) com modelos menores para subtarefas específicas.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Explique por que o planejamento fica com o modelo mais capaz e as subtarefas simples com modelos menores."
+   },
+   "taught": "Explicado em resposta à dúvida da turma sobre famílias de modelos e roteamento.",
+   "pitfall": "Usar o modelo mais caro em todas as etapas triviais ou deixar decisões críticas sem orquestrador.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "task-routing-matrix",
+   "pt": "Critério prompt × workflow × agente",
+   "en": "Prompt vs workflow vs agent",
+   "guide_section": "techniques",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Regra prática de decisão: tarefa simples e pontual → prompt único; caminho conhecido e repetido → workflow; caminho dinâmico → agente (com aprovação em ações críticas).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Classifique resumir US, gerar CSV de colunas fixas e revisar cobertura de critérios."
+   },
+   "taught": "Praticado ao vivo nos 6 itens (a–f) do Mini-exercício 1.",
+   "pitfall": "Classificar toda tarefa repetitiva como agente sem avaliar se o caminho já é fixo.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "agent-engineering",
+   "pt": "Engenharia de agentes",
+   "en": "Agent engineering",
+   "guide_section": "management",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Disciplina de projetar, testar, versionar e melhorar agentes como software, registrando objetivo, instruções, contexto, saída, limites e revisão numa ficha.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Preencha uma ficha de 6 campos para um agente de revisão de bug reports."
+   },
+   "taught": "Abriu a parte 2 do Eixo 2: o modelo é só uma peça; o agente é um software.",
+   "pitfall": "Sair codificando um agente grande direto no chat sem ficha, testes ou versionamento.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "agent-ficha-spec",
+   "pt": "Ficha do agente",
+   "en": "Agent specification sheet",
+   "guide_section": "artifacts",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Documento prévio com seis definições (objetivo, entrada, instruções, saída, limites/guardrails e revisão) preenchido antes de implementar o agente.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Liste os 6 campos da ficha do agente e preencha-os para um agente gerador de massa sintética."
+   },
+   "taught": "Mostrado no slide de abertura da engenharia de agentes como equivalente aos requisitos de software.",
+   "pitfall": "Pular a ficha e começar a escrever prompts soltos sem definir limites nem formato de saída.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "agent-instructions",
+   "pt": "Instruções do agente",
+   "en": "Agent instructions",
+   "guide_section": "techniques",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Texto fixo que vale para todas as sessões do agente definindo papel, objetivo, passos, regras, formato e o que fazer quando faltar dado.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Escreva a regra de como o agente deve agir quando encontrar uma lacuna na US."
+   },
+   "taught": "Comparadas ao manual entregue a um colega novo no time.",
+   "pitfall": "Deixar em aberto o comportamento diante de informação ausente, abrindo brecha para invenções.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "right-context-doc",
+   "pt": "Engenharia de contexto (documento certo)",
+   "en": "Right context document",
+   "guide_section": "techniques",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Fornecer ao agente a fonte completa da tarefa (critérios, regras, mensagens, tabelas) sem excesso irrelevante nem resumos incompletos.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Compare o efeito de enviar pouco contexto, a US inteira ou 20 US misturadas."
+   },
+   "taught": "Slide Contexto: o documento certo — regra inventada costuma ser documento faltando.",
+   "pitfall": "Colar o projeto inteiro ou atas não relacionadas junto com a US da tarefa.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "markdown-agent-files",
+   "pt": "Arquivos Markdown (.md) em agentes",
+   "en": "Markdown agent files",
+   "guide_section": "artifacts",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Uso de arquivos .md (agente.md, instrucoes.md, SKILL.md) para estruturar instruções, regras e habilidades de forma legível para humanos e modelos.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Organize um arquivo SKILL.md com seções de objetivo, entradas, passos e checklist."
+   },
+   "taught": "Confirmado em dúvida da turma e demonstrado ao vivo no workspace do Antigravity.",
+   "pitfall": "Guardar instruções críticas em documentos pesados ou sem estrutura clara de seções.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "output-format-spec",
+   "pt": "Formato de saída e rastreabilidade",
+   "en": "Output format and traceability",
+   "guide_section": "artifacts",
+   "ctfl_candidate": "1.4.4",
+   "editorial_explanation": "Especificação exata do padrão, idioma, seções, exemplo curto e vínculo de cada cenário ao critério de aceite ou regra de negócio de origem.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.1",
+     "1.4.4"
+    ],
+    "learning_objectives": [
+     "FL-1.4.1",
+     "FL-1.4.4"
+    ],
+    "k_levels": [
+     "K2",
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 18–20; rastreabilidade entre base de teste e artefatos",
+    "practice": "Adicione uma coluna ou tag de CA/RN no formato de saída de um agente gerador de cenários."
+   },
+   "taught": "Slide Formato de saída: saída previsível é saída revisável.",
+   "pitfall": "Não pedir rastreabilidade e depois não saber qual regra originou cada cenário.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "agent-guardrails",
+   "pt": "Guardrails do agente",
+   "en": "Agent guardrails",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": "2.2.2",
+   "editorial_explanation": "Fronteiras e proibições explícitas que funcionam como freio de mão (não inventar regras, não usar dado real, não deletar dados) e devem ser testadas.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.2"
+    ],
+    "learning_objectives": [
+     "FL-2.2.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 29–30; controles de segurança e limites operacionais",
+    "practice": "Teste um guardrail enviando propositalmente um pedido fora do escopo ou dado proibido."
+   },
+   "taught": "Chamados na aula de freio de mão e testados forçando cenários proibidos antes de publicar.",
+   "pitfall": "Escrever guardrails no papel e publicar o agente sem testar se ele realmente os respeita.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "human-in-the-circuit",
+   "pt": "Humano no circuito (ponto de aprovação)",
+   "en": "Human in the circuit",
+   "guide_section": "artifacts",
+   "ctfl_candidate": "3.1.1",
+   "editorial_explanation": "Ponto obrigatório de revisão e assinatura humana contra a fonte (US) antes de usar ou publicar qualquer artefato gerado pelo agente.",
+   "istqb": {
+    "ctfl_sections": [
+     "3.1.1"
+    ],
+    "learning_objectives": [
+     "FL-3.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 33; revisão de produtos de trabalho antes do uso",
+    "practice": "Revise um cenário gerado verificando centavos exatos de valor limite e texto exato das mensagens."
+   },
+   "taught": "Ilustrado pegando R$ 99,00 × R$ 99,99 e Cupom vencido × Cupom expirado.",
+   "pitfall": "Revisar confiando na memória em vez de confrontar linha a linha com a US.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "agent-checklist-eval",
+   "pt": "Avaliação com checklist (regressão do agente)",
+   "en": "Checklist evaluation",
+   "guide_section": "management",
+   "ctfl_candidate": "2.2.3",
+   "editorial_explanation": "Conferir a saída do agente com um checklist fixo em mais de uma execução a cada mudança na instrução, garantindo que não houve regressão.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.3"
+    ],
+    "learning_objectives": [
+     "FL-2.2.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 30; retestar contra regressão após alterações",
+    "practice": "Rode seu agente duas vezes com o mesmo checklist de 6 itens e transforme variações em regras da v2."
+   },
+   "taught": "Slide Avaliação com checklist: sem checklist, “funcionou uma vez” vira “funciona”.",
+   "pitfall": "Aprovar o agente com base em uma única execução bem-sucedida.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "agent-best-practices",
+   "pt": "Boas práticas de agentes × vibecoding",
+   "en": "Agent best practices",
+   "guide_section": "management",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Começar simples (um agente, uma tarefa), mudar uma coisa por vez e versionar — evitando construir tudo de uma vez sem capacidade de validar.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Liste três hábitos para adotar e três armadilhas para evitar ao montar seu primeiro agente."
+   },
+   "taught": "Comparativo Faça × Evite no slide, criticando o vibecoding de alterar tudo ao mesmo tempo.",
+   "pitfall": "Criar uma arquitetura gigante de uma só vez sem conseguir revisar nem entender o que o agente faz.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "vibecoding-risk",
+   "pt": "Risco do vibecoding em agentes",
+   "en": "Vibecoding risk",
+   "guide_section": "management",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Prática de gerar e alterar várias peças de um agente de uma só vez sem especificar, testar ou versionar, perdendo o controle do que realmente funciona.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Explique por que alterar uma instrução por vez e retestar com checklist vence o vibecoding."
+   },
+   "taught": "Alertado ao comentar o slide Faça × Evite: construir rápido sem conseguir validar gera risco.",
+   "pitfall": "Achar que velocidade de geração substitui entendimento técnico e validação de qualidade.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "antigravity-agent-demo",
+   "pt": "Anatomia prática de agente no Antigravity",
+   "en": "Agent workspace anatomy",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Organização de um agente real em workspace com agente.md, instrucoes.md (guardrails), pasta skills/ (SKILL.md) e pasta planos/ para saídas persistidas.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Verifique se a skill de geração instrui explicitamente onde salvar o arquivo gerado."
+   },
+   "taught": "Demonstrado ao vivo com a US fictícia de recuperação de senha, corrigindo a persistência em arquivo.",
+   "pitfall": "Esquecer de especificar onde persistir a saída e receber apenas resumo no chat.",
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "agent-cross-review",
+   "pt": "Revisão cruzada entre agentes",
+   "en": "Cross-agent review",
+   "guide_section": "techniques",
+   "ctfl_candidate": "3.1.1",
+   "editorial_explanation": "Usar um segundo agente ou modelo em contexto limpo para auditar o plano gerado pelo primeiro, reduzindo pontos cegos da auto-revisão.",
+   "istqb": {
+    "ctfl_sections": [
+     "3.1.1"
+    ],
+    "learning_objectives": [
+     "FL-3.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 33; independência na revisão aumenta detecção de defeitos",
+    "practice": "Configure uma skill revisora com critérios de cobertura, segurança e lacunas para auditar seu plano."
+   },
+   "taught": "Demonstrado ao vivo com parecer “Aprovado com ressalvas” pegando bypass de rate limit e duplo clique.",
+   "pitfall": "Confiar 100% na auto-revisão feita pelo mesmo agente dentro da mesma janela contaminada.",
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "ai-challenge-delivery",
+   "pt": "Entrega do desafio de IA",
+   "en": "AI challenge delivery",
+   "guide_section": "management",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Criar um agente analista de testes no Antigravity (geração + revisão + checklist/trace), zipar a pasta do agente e gravar vídeo curto explicando até sexta-feira (18/12).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Revise o checklist, o trace de execução e a organização da pasta antes de compactar e gravar."
+   },
+   "taught": "Orientado no fechamento da aula, com alerta para conciliar com o prazo do desafio de API (17/12).",
+   "pitfall": "Deixar para a última hora, esquecer o checklist/trace ou expor dados pessoais no vídeo.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "agent-trace-log",
+   "pt": "Registro de execução (trace) do agente",
+   "en": "Agent execution trace",
+   "guide_section": "artifacts",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Evidência passo a passo do que o agente pensou, quais ferramentas/skills acionou e quais arquivos produziu, permitindo auditar decisões e falhas.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema de agentes de IA aplicada a QE",
+    "practice": "Inspecione o trace de uma execução para confirmar se o agente leu a US e aplicou a skill revisora."
+   },
+   "taught": "Exigido como parte das evidências do desafio de IA para comprovar o funcionamento real do agente.",
+   "pitfall": "Entregar apenas o texto final sem evidência de como o agente chegou ao resultado.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 2
+  }
+ ],
+ "questions": [
+  {
+   "id": "a07-q01",
+   "concept_id": "ai-agent",
+   "question": "O que é um agente de IA segundo a aula?",
+   "answer": "É um sistema em que um LLM persegue um objetivo em vários passos: decide o que fazer, usa ferramentas e confere o resultado até concluir.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q02",
+   "concept_id": "chat-vs-agent",
+   "question": "Qual é a diferença fundamental entre um chat e um agente de IA?",
+   "answer": "O chat responde a uma pergunta isolada na janela; o agente age em múltiplos passos com ferramentas e laço até cumprir um objetivo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q03",
+   "concept_id": "agent-five-pieces",
+   "question": "Quais são as cinco peças que compõem um agente de IA?",
+   "answer": "Modelo (cérebro), instruções (manual geral), skills (manuais de tarefa), ferramentas (ações) e memória (contexto atual e externo).",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q04",
+   "concept_id": "agent-five-pieces",
+   "question": "Quando um agente erra, qual pergunta o QA deve fazer antes de culpar o modelo?",
+   "answer": "Qual peça falhou: faltou instrução, faltou skill, faltou documento/contexto, faltou ferramenta ou faltou revisão?",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q05",
+   "concept_id": "agent-loop",
+   "question": "Quais etapas formam o laço de execução de um agente?",
+   "answer": "Pensar (escolher o próximo passo), agir (executar), observar (conferir o resultado) e parar ao atingir o objetivo ou critério de parada.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q06",
+   "concept_id": "stopping-criteria",
+   "question": "O que é um critério de parada na prática e por que ele é necessário?",
+   "answer": "É a regra que encerra o loop (objetivo cumprido, limite de 4–5 retentativas ou falta de informação) para evitar que o agente entre em loop infinito.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q07",
+   "concept_id": "agent-tools",
+   "question": "Ferramentas do agente são permissões e scripts executados diretamente pelo LLM?",
+   "answer": "Não diretamente pelo LLM: o modelo apenas pede a ação; quem executa é o sistema em volta dele (via scripts, APIs ou MCP), respeitando permissões.",
+   "origin": "complemento"
+  },
+  {
+   "id": "a07-q08",
+   "concept_id": "agent-tools",
+   "question": "Um agente pode orquestrar scripts de automação que o time já tem?",
+   "answer": "Sim. As automações existentes podem virar ferramentas acionadas pelo agente para decidir, por exemplo, quais testes de regressão rodar.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q09",
+   "concept_id": "read-vs-write-approval",
+   "question": "Qual é a regra prática de aprovação para ferramentas de leitura versus escrita?",
+   "answer": "Leitura controlada costuma ser segura sem aprovação prévia; escrita ou exclusão de arquivos/dados exige aprovação humana do QA.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q10",
+   "concept_id": "mcp-protocol",
+   "question": "O que é MCP (Model Context Protocol) e por que ele foi comparado a uma “tomada padrão”?",
+   "answer": "É um padrão aberto para conectar agentes a ferramentas e dados via servidores MCP, permitindo que qualquer agente compatível se conecte sem integração sob medida.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q11",
+   "concept_id": "mcp-protocol",
+   "question": "Só existem servidores MCP oficiais de grandes fornecedores?",
+   "answer": "Não. Além de servidores oficiais (como Jira ou GitHub), empresas e equipes também criam servidores MCP internos sob o mesmo protocolo aberto.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q12",
+   "concept_id": "mcp-server-permissions",
+   "question": "O que o QA precisa perguntar antes de ligar um servidor MCP a um agente?",
+   "answer": "O que esse servidor lê, o que ele escreve e com qual nível de permissão — tratando a conexão como uma integração que precisa ser testada.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q13",
+   "concept_id": "agent-memory",
+   "question": "Como evitar que documentação antiga na memória externa contamine as decisões do agente?",
+   "answer": "Definindo regras de consulta por data/versão para o agente cruzar documentos e verificar se uma regra mais nova sobrescreve a antiga.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q14",
+   "concept_id": "agent-skills",
+   "question": "Como um agente consegue ter várias skills sem estourar a janela de contexto?",
+   "answer": "Ele enxerga inicialmente apenas o nome e a descrição curta de cada skill e carrega o conteúdo completo somente quando o pedido combina com aquela tarefa.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q15",
+   "concept_id": "agent-skills",
+   "question": "Anexar vários documentos num chat comum é o mesmo que criar skills?",
+   "answer": "Não. Documentos de negócio são contexto funcional; skills são manuais de procedimento que ensinam como executar uma habilidade específica.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q16",
+   "concept_id": "skill-vs-tool",
+   "question": "Qual é a diferença prática entre uma ferramenta e uma skill?",
+   "answer": "Ferramenta é o quê o agente pode fazer (ação executada pelo sistema, como ler arquivo ou chamar API); skill é como fazer bem (manual, padrão e exemplos).",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q17",
+   "concept_id": "workflow-fixed",
+   "question": "Qual a diferença entre um workflow e um agente?",
+   "answer": "No workflow o caminho é fixo e escrito por você (o LLM executa as etapas sem escolher a ordem); no agente o caminho é decidido dinamicamente conforme o que aparece.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q18",
+   "concept_id": "agent-autonomy",
+   "question": "Por que a aula recomenda evitar agentes totalmente autônomos publicando direto em QA?",
+   "answer": "Porque mais autonomia aumenta o risco de erros em escala ou ações destrutivas; em QA, o humano deve aprovar o que vai para o repositório.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q19",
+   "concept_id": "model-orchestration",
+   "question": "Como funciona a orquestração com vários modelos numa família de IA?",
+   "answer": "Um modelo orquestrador mais capaz coordena o planejamento e as ações do agente, enquanto modelos menores executam subtarefas mais simples.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q20",
+   "concept_id": "task-routing-matrix",
+   "question": "Por que gerar 50 clientes sintéticos num CSV de colunas fixas foi classificado como workflow?",
+   "answer": "Porque segue etapas previsíveis com estrutura imutável de colunas; só viraria agente se precisasse decidir categorias ou colunas dinamicamente.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q21",
+   "concept_id": "task-routing-matrix",
+   "question": "Por que “revisar 30 casos antigos e propor quais apagar” exige aprovação humana?",
+   "answer": "Porque qualquer exclusão envolve risco de erro de escopo (apagar 300 casos em vez de 30); o agente propõe, mas o humano decide e executa.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q22",
+   "concept_id": "agent-engineering",
+   "question": "Por que a aula afirma que um agente também é um software?",
+   "answer": "Porque precisa de ficha de requisitos, instruções estruturadas, testes, avaliação contínua, versionamento e manutenção, e não apenas um prompt solto.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q23",
+   "concept_id": "agent-instructions",
+   "question": "O que nunca pode faltar nas instruções de um agente de QA?",
+   "answer": "Papel, objetivo, passos, regras, formato de saída e instrução explícita sobre o que fazer quando faltar informação (listar dúvidas em vez de inventar).",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q24",
+   "concept_id": "right-context-doc",
+   "question": "O que acontece quando o agente recebe contexto de menos versus contexto demais?",
+   "answer": "Com contexto de menos, ele inventa regras para preencher lacunas; com contexto demais (20 US e atas misturadas), ele se perde e mistura regras fora do escopo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q25",
+   "concept_id": "markdown-agent-files",
+   "question": "Por que arquivos Markdown (.md) são tão usados para definir agentes e skills?",
+   "answer": "Porque organizam títulos, listas, regras e exemplos de forma leve e clara tanto para humanos revisarem quanto para o LLM interpretar.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q26",
+   "concept_id": "output-format-spec",
+   "question": "Por que pedir rastreabilidade no formato de saída de um agente de QA?",
+   "answer": "Para identificar rapidamente de qual critério de aceite ou regra de negócio veio cada cenário gerado, facilitando revisão e auditoria.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q27",
+   "concept_id": "agent-guardrails",
+   "question": "Como testar na prática se um guardrail escrito na instrução realmente funciona?",
+   "answer": "Executando testes negativos que forçam o limite proibido (ex.: pedir ação fora do escopo ou dado proibido) para confirmar que o agente barra o fluxo antes de publicar.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q28",
+   "concept_id": "human-in-the-circuit",
+   "question": "Que tipo de erro sutil o humano no circuito pega ao revisar a saída contra a US?",
+   "answer": "Erros de centavos em valores limite (R$ 99,00 em vez de R$ 99,99) ou mensagens alteradas (“Cupom vencido” em vez de “Cupom expirado”).",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q29",
+   "concept_id": "agent-checklist-eval",
+   "question": "Por que o checklist fixo é chamado de “regressão do agente”?",
+   "answer": "Porque rodar o mesmo checklist em mais de uma execução a cada mudança na instrução garante que o ajuste não quebrou comportamentos que antes funcionavam.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q30",
+   "concept_id": "agent-best-practices",
+   "question": "Por que mudar várias coisas de uma vez (“vibecoding”) prejudica a criação de agentes?",
+   "answer": "Porque gera uma arquitetura grande difícil de validar e impede saber qual mudança melhorou ou piorou o comportamento.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q31",
+   "concept_id": "antigravity-agent-demo",
+   "question": "Qual problema real apareceu na primeira execução do agente ao vivo no Antigravity e como foi corrigido?",
+   "answer": "O agente resumiu o plano no chat sem salvar o arquivo .md na pasta planos/; a correção foi ajustar a skill para exigir persistência explícita em arquivo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q32",
+   "concept_id": "antigravity-agent-demo",
+   "question": "Um agente consome tokens quando executa uma ferramenta (script)?",
+   "answer": "O consumo de tokens ocorre nas chamadas ao LLM (planejar, decidir e observar), mas delegar tarefas pesadas a scripts/ferramentas reduz trabalho direto do modelo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q33",
+   "concept_id": "antigravity-agent-demo",
+   "question": "Demorar mais para responder no Antigravity significa sempre maior consumo de tokens ou temperatura mais alta?",
+   "answer": "Não. O seletor Low/Medium/High é esforço de raciocínio (não temperatura), e a latência também varia por carga do servidor, tamanho da saída e ferramentas chamadas.",
+   "origin": "complemento"
+  },
+  {
+   "id": "a07-q34",
+   "concept_id": "agent-cross-review",
+   "question": "Por que usar revisão cruzada com um segundo agente/modelo em vez de confiar só na auto-revisão?",
+   "answer": "Porque o mesmo agente na mesma janela pode repetir os próprios vieses; um revisor independente em contexto limpo encontra lacunas como bypass de rate limit e duplo clique.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q35",
+   "concept_id": "ai-challenge-delivery",
+   "question": "O que precisa ser entregue no desafio de IA e até quando?",
+   "answer": "Pasta compactada (.zip) do agente analista de testes criado no Antigravity + vídeo curto mostrando execução, plano, revisão, checklist e trace, até sexta-feira (18/12).",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q36",
+   "concept_id": "self-healing-tests",
+   "question": "Como o critério de parada evita que um agente de self-healing entre em loop infinito?",
+   "answer": "Limitando o reparo automático a 4 ou 5 tentativas; se o teste continuar quebrado, o agente para o loop e entrega evidências de bug para o QA decidir.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q37",
+   "concept_id": "mcp-client-server",
+   "question": "Qual é o papel do servidor MCP e qual é o papel do cliente MCP?",
+   "answer": "O servidor MCP (exposto pelo sistema) anuncia ferramentas e dados disponíveis e executa as ações; o agente atua como cliente MCP descobrindo e solicitando essas ações.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q38",
+   "concept_id": "context-staleness",
+   "question": "Por que memória externa desatualizada é um dos maiores desafios atuais em agentes?",
+   "answer": "Porque documentos antigos sem controle de data ou versão podem sobrescrever regras recentes e induzir o agente a gerar testes baseados em comportamento obsoleto.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q39",
+   "concept_id": "skill-progressive-loading",
+   "question": "Por que a descrição curta de uma skill precisa ser clara e específica?",
+   "answer": "Porque o agente lê inicialmente apenas o nome e a descrição; se a descrição for vaga, ele não carrega a skill na hora certa ou carrega a skill errada.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q40",
+   "concept_id": "agent-ficha-spec",
+   "question": "Quais seis campos compõem a ficha de especificação de um agente?",
+   "answer": "Objetivo, entrada, instruções, formato de saída, limites/guardrails e ponto de revisão humana.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q41",
+   "concept_id": "vibecoding-risk",
+   "question": "Qual é o principal risco do vibecoding ao construir um agente de QA?",
+   "answer": "Gerar e alterar várias partes de uma vez sem checklist nem versionamento, resultando num agente grande que a equipe não entende nem consegue validar.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q42",
+   "concept_id": "agent-trace-log",
+   "question": "Para que serve o registro de execução (trace) de um agente no dia a dia e no desafio?",
+   "answer": "Para auditar quais passos o agente pensou, quais skills e ferramentas acionou e como chegou à saída final, servindo como evidência verificável.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q43",
+   "concept_id": "task-routing-matrix",
+   "question": "No mini-exercício, por que “resumir a US em 5 linhas” e “traduzir mensagens de erro” foram classificados como prompt único?",
+   "answer": "Porque são tarefas pontuais e diretas resolvidas em uma única chamada ao LLM, sem precisar de fluxo fixo de várias etapas nem laço agêntico.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q44",
+   "concept_id": "agent-checklist-eval",
+   "question": "O que fazer quando a Execução 1 e a Execução 2 do agente divergem em um item do checklist?",
+   "answer": "Tratar a divergência como lacuna da instrução: adicionar uma regra explícita na v2 do agente para cobrir aquele ponto e reexecutar o checklist mais de uma vez.",
+   "origin": "aula"
+  },
+  {
+   "id": "a07-q45",
+   "concept_id": "ai-challenge-delivery",
+   "question": "No vídeo curto do desafio de IA, é obrigatório gravar todo o tempo de espera da geração do modelo?",
+   "answer": "Não. O foco é mostrar a estrutura do agente, os arquivos gerados (plano e revisão), o checklist validado e o trace explicando as decisões tomadas.",
+   "origin": "aula"
+  }
+ ],
+ "examples": [
+  {
+   "concept_id": "chat-vs-agent",
+   "title": "Cenários do cupom: chat genérico × agente que lê a US",
+   "summary": "O chat responde de forma genérica em uma chamada; o agente lê a US, lista CA1–CA6, confere cobertura e levanta dúvidas ao PO.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "agent-loop",
+   "title": "Rastro de 3 voltas gerando Gherkin",
+   "summary": "Volta 1 lê a US; Volta 2 escreve 8 cenários; Volta 3 confere CA × cenário, percebe que faltou o CA6 e completa antes de parar.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "stopping-criteria",
+   "title": "Self-healing limitado a 4–5 retentativas",
+   "summary": "Se um script de teste continua falhando após 4–5 correções, o agente interrompe o loop e aciona a skill de evidência de bug para o QA.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "read-vs-write-approval",
+   "title": "ler_documento (sem aprovação) × salvar_feature (aprovação do QA)",
+   "summary": "Tabela do slide ilustrando que leitura controlada é segura, enquanto gravação exige confirmação humana.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "mcp-protocol",
+   "title": "Servidores MCP de Jira, GitHub e gestão de testes",
+   "summary": "O agente cliente MCP conecta-se a servidores padronizados para buscar US, ler arquivos ou propor PRs sem scripts sob medida.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "agent-skills",
+   "title": "Catálogo de skills: escrever-gherkin, bug-report e revisar-casos",
+   "summary": "O agente enxerga só nome e descrição e carrega a pasta completa da skill certa apenas quando o pedido combina.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "skill-vs-tool",
+   "title": "Relatório para o time × relatório para a diretoria",
+   "summary": "Duas skills diferentes definem o estilo e o nível técnico de cada relatório, podendo acionar as mesmas ferramentas de leitura.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "workflow-fixed",
+   "title": "Analogia da receita de bolo",
+   "summary": "Workflow segue gramas e passos fixos na ordem escrita; agente com skills escolhe a receita conforme o pedido.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "task-routing-matrix",
+   "title": "Apagar 30 casos antigos com risco de apagar 300",
+   "summary": "Ilustra por que o agente pode propor exclusões, mas a ação destrutiva exige aprovação humana ou guardrail.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "right-context-doc",
+   "title": "Pouco contexto × US inteira × 20 US misturadas",
+   "summary": "Pouco contexto gera invenção (cupom só às sextas); excesso mistura regras de app móvel fora do escopo; US inteira gera saída fiel.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "output-format-spec",
+   "title": "Esquema do Cenário com CA no título e sem seletor",
+   "summary": "Instrução de formato exigindo Gherkin em português, CA no título, tabela de valores limite e passos sem seletores de tela.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "human-in-the-circuit",
+   "title": "R$ 99,00 × R$ 99,99 e Cupom vencido × Cupom expirado",
+   "summary": "Dois erros sutis que a revisão humana contra a US capturou antes de aprovar o artefato.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "agent-checklist-eval",
+   "title": "Execução 1 (5/6) × Execução 2 (5/6) no checklist",
+   "summary": "O item que oscilou entre execuções mostra o que a instrução ainda não garantiu e vira regra da v2.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "antigravity-agent-demo",
+   "title": "Ajuste de persistência na pasta planos/",
+   "summary": "Na demonstração ao vivo, o agente só resumiu no chat até a skill ser atualizada para salvar o plano em arquivo .md.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "agent-cross-review",
+   "title": "Auditoria do plano de recuperação de senha (CT-01 a CT-25)",
+   "summary": "A skill revisora emitiu “Aprovado com ressalvas” e adicionou cenários de bypass de rate limit, expiração de link (29→31 min) e duplo clique.",
+   "origin": "aula"
+  }
+ ],
+ "tools": [
+  {
+   "name": "Antigravity",
+   "context": "Ambiente integrado de desenvolvimento agêntico usado na prática ao vivo e indicado para o desafio de IA"
+  },
+  {
+   "name": "MCP (servidores Jira, GitHub, Salesforce)",
+   "context": "Exemplos de servidores do padrão aberto Model Context Protocol citados na aula"
+  },
+  {
+   "name": "n8n",
+   "context": "Citado como exemplo de ferramenta orientada a workflows (sequências fixas de etapas)"
+  },
+  {
+   "name": "VS Code / extensões com IA",
+   "context": "Citado na dúvida comparando ambiente integrado de agentes com extensão no editor"
+  },
+  {
+   "name": "Python (scripts como ferramentas)",
+   "context": "Citado como linguagem comum para ferramentas que leem documentos ou consultam APIs para o agente"
+  },
+  {
+   "name": "Kahoot",
+   "context": "Quiz de revisão dos fundamentos da Aula 06 aplicado no fechamento da aula"
+  },
+  {
+   "name": "Playwright",
+   "context": "Anunciado como próximo módulo a partir da Aula 08 (17/12)"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ex1",
+   "level": 1,
+   "title": "Verdadeiro ou falso: peças e laço do agente",
+   "concepts": [
+    "ai-agent",
+    "agent-five-pieces",
+    "agent-loop",
+    "mcp-protocol"
+   ],
+   "prompt": "Classifique e justifique:\n1. “Um agente de IA usa um tipo de modelo completamente diferente de um LLM.”\n2. “No uso de ferramentas, o modelo pede a ação e o sistema executa.”\n3. “O MCP exige criar uma integração sob medida diferente para cada agente.”\n4. “Uma skill carrega seu conteúdo inteiro só quando o pedido combina com sua descrição.”\n5. “Sem critério de parada, um agente pode ficar repetindo tentativas sem encerrar.”",
+   "answer": "1. Falso: é o mesmo LLM cercado de instruções, ferramentas e laço.\n2. Verdadeiro.\n3. Falso: é um padrão aberto para evitar integrações sob medida.\n4. Verdadeiro.\n5. Verdadeiro."
+  },
+  {
+   "id": "ex2",
+   "level": 1,
+   "title": "Prompt único, workflow ou agente?",
+   "concepts": [
+    "task-routing-matrix",
+    "workflow-fixed",
+    "agent-autonomy"
+   ],
+   "prompt": "Classifique cada tarefa de QA e justifique:\na) Traduzir 10 mensagens de erro de API para espanhol;\nb) Toda segunda-feira, coletar a US, gerar tabela de cenários e exportar CSV sempre nessa ordem;\nc) Analisar um log de falha intermitente, consultar a documentação da API, cruzar com bugs antigos e propor hipóteses;\nd) Apagar 40 casos de teste obsoletos do repositório.",
+   "answer": "a) Prompt único (pontual e direto).\nb) Workflow (caminho fixo e repetido).\nc) Agente (caminho depende do que aparecer no log e na base).\nd) Agente + aprovação humana (ou ação manual, pois exclusão exige controle humano)."
+  },
+  {
+   "id": "ex3",
+   "level": 2,
+   "title": "Monte a ficha de um agente de QA",
+   "concepts": [
+    "agent-engineering",
+    "agent-instructions",
+    "agent-guardrails",
+    "output-format-spec"
+   ],
+   "prompt": "Escreva uma ficha de 6 campos (objetivo, entrada, instruções/passos, formato de saída com rastreabilidade, guardrails e ponto de revisão humana) para um agente que revisa relatórios de bug antes de irem para o dev.",
+   "answer": "Confira se incluiu: objetivo único; entrada (rascunho do bug + US); passos claros (checar passos de reprodução, resultado esperado/atual e evidência); saída estruturada com checklist; guardrails (não inventar passos, não aceitar dados pessoais reais/segredos); aprovação humana antes de abrir no Jira."
+  },
+  {
+   "id": "ex4",
+   "level": 2,
+   "title": "Separe ferramenta de skill",
+   "concepts": [
+    "skill-vs-tool",
+    "agent-skills",
+    "agent-tools",
+    "read-vs-write-approval"
+   ],
+   "prompt": "Para um agente que analisa falhas noturnas e gera resumo para o time e para a diretoria, liste 2 ferramentas (indicando leitura/escrita e aprovação) e 2 skills (nome e descrição curta de 1 linha).",
+   "answer": "Ferramentas: ler_log_execucao (leitura, sem aprovação), salvar_relatorio (escrita, aprovação do QA). Skills: resumo-tecnico-time (“use para detalhar causa raiz e evidências técnicas para devs/QAs”); resumo-executivo-diretoria (“use para consolidar impacto e status sem jargão técnico”)."
+  },
+  {
+   "id": "ex5",
+   "level": 2,
+   "title": "Avalie o agente com checklist em 2 execuções",
+   "concepts": [
+    "agent-checklist-eval",
+    "human-in-the-circuit",
+    "right-context-doc"
+   ],
+   "prompt": "Você rodou seu agente duas vezes na mesma US fictícia. Na Execução 1 ele errou o limite (R$ 99,00 em vez de R$ 99,99); na Execução 2 acertou o limite mas inventou uma regra de frete. Como usar esse resultado na v2 do agente?",
+   "answer": "O que variou entre execuções mostra o que a instrução ainda não garante. Na v2, adicione regra explícita para valores limite em centavos e reforce o guardrail de não inventar regras fora da US; depois rode o checklist inteiro de novo em mais de uma execução."
+  },
+  {
+   "id": "ex6",
+   "level": 3,
+   "title": "Guardrails e testes negativos de um agente de escrita",
+   "concepts": [
+    "agent-guardrails",
+    "read-vs-write-approval",
+    "agent-checklist-eval",
+    "human-in-the-circuit"
+   ],
+   "prompt": "Um time quer um agente que atualize o status dos casos de teste no gerenciador de testes depois de cada execução noturna. Escreva: (1) três guardrails para esse agente; (2) a regra de aprovação para cada ferramenta (ler resultados, atualizar status, excluir caso); (3) três testes negativos que provem que os guardrails funcionam antes de publicar.",
+   "answer": "Guardrails possíveis: não excluir casos; atualizar só os casos da execução informada; não inventar resultado quando o log estiver incompleto (marcar como pendente e avisar). Aprovação: ler resultados sem aprovação; atualizar status com aprovação do QA ou revisão em lote; excluir proibido (ou só com aprovação explícita e lista conferida). Testes negativos: pedir para apagar um caso; enviar um log de outra execução; enviar log truncado e conferir que o agente não marca como aprovado. Rode os testes em mais de uma execução e registre no checklist."
+  }
+ ],
+ "competencies": [
+  {
+   "id": "c1",
+   "text": "Diferencio um chat de um agente de IA e explico as cinco peças que compõem um agente."
+  },
+  {
+   "id": "c2",
+   "text": "Explico o laço pensar → agir → observar e defino critérios de parada para evitar loops infinitos."
+  },
+  {
+   "id": "c3",
+   "text": "Separo o que o modelo pede do que o sistema executa nas ferramentas, exigindo aprovação em ações de escrita."
+  },
+  {
+   "id": "c4",
+   "text": "Explico para que serve o MCP e que perguntas de permissão e segurança fazer antes de conectar um servidor."
+  },
+  {
+   "id": "c5",
+   "text": "Diferencio memória na janela × memória externa e sei separar ferramentas de skills carregadas sob demanda."
+  },
+  {
+   "id": "c6",
+   "text": "Escolho entre prompt único, workflow e agente conforme previsibilidade, autonomia e risco."
+  },
+  {
+   "id": "c7",
+   "text": "Especifico um agente como software numa ficha com instruções claras em Markdown e documento-fonte completo."
+  },
+  {
+   "id": "c8",
+   "text": "Defino formato de saída revisável com rastreabilidade e testo guardrails forçando limites proibidos."
+  },
+  {
+   "id": "c9",
+   "text": "Aplico humano no circuito e avaliação com checklist em múltiplas execuções como regressão do agente."
+  },
+  {
+   "id": "c10",
+   "text": "Organizo e reviso um workspace de agente analista de testes (geração + revisão cruzada) no Antigravity."
+  }
+ ],
+ "next_topics": [
+  "Aula 08 (17/12): Automação web com Playwright",
+  "Prazo do desafio final de API até 17/12",
+  "Prazo do desafio de IA (agente no Antigravity) até sexta-feira, 18/12"
+ ],
+ "ctfl_status": "official_sections_checked",
+ "source_status": "Caderno de estudos organizado a partir da gravação da aula de 16/12/2026, transcrita e revisada fora do repositório, com leitura dos slides, reconstrução da prática ao vivo no Antigravity e complementos técnicos identificados.",
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional ou precisão técnica do caderno; “ISTQB” = conexão indireta com o syllabus CTFL v4.0.1 (inglês), com seção e página conferidas. Síntese com palavras próprias, sem nomes de pessoas, clientes ou projetos internos, e sem material bruto no repositório. Exemplos usam dados fictícios e o desafio aparece apenas como orientação de entrega. IA agêntica não integra o CTFL v4.0.1; por isso os conceitos marcam relação “nenhuma” ou “indireta” com honestidade."
+}

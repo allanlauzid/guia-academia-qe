@@ -1,0 +1,2317 @@
+{
+ "schema_version": "2.0",
+ "lesson_id": "qe-aula-08",
+ "number": 8,
+ "title": "Automação web com Playwright (Dia 1): ambiente, JavaScript essencial e primeiro teste BDD",
+ "date": "2026-12-17",
+ "visibility": "approved",
+ "duration_label": "≈ 2 h 40 min de aula",
+ "overview": "Oitava aula da Academia e abertura do módulo de automação com Playwright + Cucumber (playwright-bdd) em JavaScript: regras de IA na codificação, teste manual × automatizado, pirâmide de testes, arquitetura em três peças, instalação do ambiente do zero, JavaScript essencial (const/let, crases, objetos, funções, async/await e módulos), criação do projeto (package.json, playwright.config.js, support/bdd.js, .gitignore, .vscode), explorador interativo do projeto final do VS Code, primeira feature em Gherkin, npx bddgen, depuração em grupo, Codegen e primeiro teste verde.",
+ "objectives": [
+  "Aplicar a regra de não usar IA para codificar nas aulas e no desafio, priorizando a documentação oficial.",
+  "Diferenciar testes manuais de automatizados e decidir quando automatizar fluxos repetitivos, críticos e de regressão.",
+  "Explicar a pirâmide de testes e o fluxo em cinco etapas conectando Playwright, Cucumber e playwright-bdd.",
+  "Instalar e validar Node.js LTS, VS Code, Git e extensões recomendadas em ambiente limpo.",
+  "Aplicar os fundamentos de JavaScript necessários para Playwright (const/let, template strings, objetos, arrow functions, async/await e import/export).",
+  "Configurar package.json, instalar o Chromium (Planos A, B e C) e ativar Auto Save no VS Code.",
+  "Configurar playwright.config.js, support/bdd.js, .gitignore e .vscode (com IA desativada) e validar o Checkpoint 1.",
+  "Escrever uma feature em Gherkin em português (# language: pt) e interpretar a saída de npx bddgen.",
+  "Diagnosticar e corrigir erros comuns de configuração inicial em projetos Playwright + BDD.",
+  "Implementar steps com { page }, inspecionar elementos no Codegen (Pick Locator) e rodar o primeiro teste verde com npm test."
+ ],
+ "prerequisites": [
+  "Aulas 01–05: fundamentos de testes, BDD/Gherkin e conceitos básicos de API.",
+  "Permissão de administrador para instalar Node.js LTS, VS Code e Git (~600 MB em disco)."
+ ],
+ "sections": [
+  {
+   "id": "s01",
+   "title": "Abertura, regras da IA e cronograma do módulo",
+   "minutes": 12,
+   "summary": "Abertura dos quatro encontros de automação com Playwright + Cucumber em JavaScript, regra de não usar IA para escrever código durante o aprendizado e no desafio, e visão do cronograma.",
+   "concepts": [
+    "playwright-module-scope",
+    "no-ai-coding-rule",
+    "official-docs-first"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A oitava aula abriu o módulo de **automação web com Playwright** (quatro encontros de cerca de três horas e um desafio individual no fim). A escolha pelo **Playwright** em JavaScript reflete a adoção crescente da ferramenta e sua integração nativa com ecossistemas modernos, com curva de aprendizado direta para quem vem de testes manuais ou de ferramentas como Cypress e Selenium."
+    },
+    {
+     "type": "list",
+     "origin": "complemento",
+     "title": "Mapa da aula",
+     "items": [
+      "Regras do módulo, postura sobre IA na codificação e cronograma dos 4 dias.",
+      "Teoria enxuta: manual × automatizado, pirâmide de testes e validade dos testes.",
+      "BDD em 3 frases e arquitetura em 3 peças (Playwright + Cucumber + playwright-bdd).",
+      "Instalação do zero: Node.js LTS, VS Code, Git e extensões.",
+      "JavaScript essencial: const/let, template strings, objetos, funções, async/await e módulos.",
+      "Criação do projeto: package.json, npm install e Chromium (Planos A, B e C).",
+      "Configuração completa: playwright.config.js, support/bdd.js, .gitignore e .vscode.",
+      "Tour no VS Code, Checkpoint 1 e explorador interativo do projeto final.",
+      "Primeira feature em Gherkin (features/acesso.feature) e npx bddgen.",
+      "Depuração real em grupo (7 erros comuns resolvidos ao vivo).",
+      "Primeiro step (steps/acesso.steps.js), Codegen e primeiro teste verde (npm test).",
+      "Orientações do desafio final de automação e próximos passos."
+     ]
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Regra da IA no módulo de automação (slide)",
+     "left": {
+      "label": "Proibido",
+      "items": [
+       "Pedir para a IA escrever ou corrigir o seu código durante as aulas",
+       "Usar extensões que completam código automaticamente (ex.: Copilot)",
+       "Qualquer ajuda de IA no desafio final individual"
+      ]
+     },
+     "right": {
+      "label": "Permitido e recomendado",
+      "items": [
+       "Durante o curso: perguntar à IA apenas para entender um conceito (ex.: locator ou await)",
+       "Consultar sempre a documentação oficial (Playwright, playwright-bdd, Gherkin, MDN e Git)",
+       "Treinar leitura de erros e depuração manual para construir raciocínio próprio"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Como ler esta aula",
+     "text": "Os conceitos, comandos e arquivos abaixo foram reconstruídos a partir da gravação, dos slides e das telas finais do VS Code. Na seção do projeto final há um **simulador de IDE** com a árvore de pastas/arquivos à esquerda e o código exato à direita, permitindo copiar arquivo por arquivo ou baixar o projeto inteiro em `.zip`."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Teste manual × automatizado e validade dos testes",
+   "minutes": 14,
+   "summary": "Teste manual explora e descobre problemas novos; teste automatizado repete fluxos estáveis, críticos e de regressão. Testes caducam quando a tela muda — e falhas exigem checar se é bug ou mudança intencional.",
+   "concepts": [
+    "manual-vs-automated",
+    "regression-automation",
+    "test-decay-maintenance",
+    "captcha-vs-mfa-automation"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Uma funcionalidade recém-criada (**evolutivo**) deve começar no **teste manual**: nessa fase há muitos ajustes e descobertas. Depois de estabilizada e validada manualmente, ela entra no conjunto de **testes automatizados** — especialmente para o que é **repetitivo**, **crítico** (como login) e **regressão** (garantir que uma mudança nova não quebrou o que já funcionava)."
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Teste manual × Teste automatizado",
+     "left": {
+      "label": "Teste manual (exploração humana)",
+      "items": [
+       "Excelente para explorar e descobrir problemas novos em telas recém-entregues",
+       "Percebe defeitos visuais óbvios (botão gigante, cor errada, layout quebrado)",
+       "Cansa em fluxos longos e repetidos todo dia",
+       "Pode deixar escapar uma vírgula ou maiúscula sutil por fadiga"
+      ]
+     },
+     "right": {
+      "label": "Teste automatizado (execução repetível)",
+      "items": [
+       "Repete os mesmos passos sempre igual, sem cansaço, a cada subida",
+       "Ideal para fluxos repetitivos, críticos e suítes de regressão",
+       "Detecta com rigor textos, atributos e regras codificadas",
+       "Não substitui o teste manual nem enxerga defeitos visuais sem validação específica"
+      ]
+     }
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Dúvidas práticas da turma sobre limites da automação",
+     "items": [
+      {
+       "t": "Testes automatizados caducam?",
+       "d": "Sim. Quando o cliente muda um botão ou há atualização de framework (como Angular), o mapeamento quebra. Ao ver uma falha, **confirme antes se é bug ou mudança intencional** — atualizar o teste sem checar pode validar um bug."
+      },
+      {
+       "t": "E CAPTCHA ou MFA?",
+       "d": "No **MFA**, usa-se uma *secret* de teste com biblioteca autenticadora para gerar o token. Já **CAPTCHA** (“não sou um robô”) foi feito para barrar robôs: em homologação ele é desligado via *feature toggle*, permanecendo ativo em produção."
+      },
+      {
+       "t": "Playwright clica por pixels/coordenadas?",
+       "d": "Não. Ele localiza elementos pela estrutura HTML/atributos da página (*locators*), por isso funciona mesmo se o tamanho ou a cor de um botão mudar."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "A necessidade de revisar e atualizar automações quando o sistema evolui conecta-se ao **paradoxo dos testes** (1.3; p. 17–18 da v4.0.1), enquanto o foco em evitar quebras após mudanças dialoga com o **teste de regressão** (2.2.3; p. 30)."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Pirâmide de testes, BDD e as três peças da stack",
+   "minutes": 11,
+   "summary": "A pirâmide equilibra testes de unidade, API e E2E. Na stack da aula, Playwright controla o navegador, Cucumber traduz Gherkin e playwright-bdd faz a ponte em um fluxo de cinco etapas.",
+   "concepts": [
+    "test-pyramid-e2e-api",
+    "bdd-three-sentences",
+    "playwright-bdd-bridge",
+    "bdd-to-report-flow"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A **pirâmide de testes** organiza a automação em três camadas: **Unidade** na base (rápidos e numerosos, feitos pelos desenvolvedores), **API** no meio (testam o back-end sem interface) e **E2E (End-to-End)** no topo (simulam a jornada completa do usuário no navegador; são mais lentos e sensíveis a mudanças, por isso existem em menor quantidade). O módulo atua em **E2E e API**."
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Para aproximar negócio e técnica na mesma língua, o projeto usa **BDD** escrito em **Gherkin** com três frases essenciais: **Dado** (ponto de partida), **Quando** (ação) e **Então** (resultado esperado), complementadas por **E**."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "As três peças da arquitetura da aula",
+     "items": [
+      {
+       "t": "Playwright",
+       "d": "O “robô” que controla o navegador (clica, preenche campos, faz asserções e também testa APIs)."
+      },
+      {
+       "t": "Cucumber",
+       "d": "Ecossistema que transforma cenários escritos em Gherkin em testes executáveis."
+      },
+      {
+       "t": "playwright-bdd",
+       "d": "A biblioteca que faz a ponte entre o Cucumber/Gherkin e o executor do Playwright, já que o Playwright não traz BDD nativo."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Fluxo completo: do texto em Gherkin ao relatório",
+     "items": [
+      {
+       "t": "1. Feature",
+       "d": "Você escreve o cenário legível em Gherkin (arquivo .feature)."
+      },
+      {
+       "t": "2. bddgen",
+       "d": "Lê as features e gera os testes compatíveis com o Playwright na pasta .features-gen/."
+      },
+      {
+       "t": "3. Steps",
+       "d": "Cada frase da feature se conecta a um passo implementado em JavaScript."
+      },
+      {
+       "t": "4. playwright test",
+       "d": "O Playwright executa os testes gerados no navegador."
+      },
+      {
+       "t": "5. Relatório",
+       "d": "Gera o resultado verde (passou) ou vermelho (falhou) com evidências."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "istqb",
+     "origin": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "A divisão entre unidade, API e E2E corresponde aos **níveis de teste** (2.2.1; p. 28–29 da v4.0.1), e o uso combinado de Playwright e `playwright-bdd` ilustra o **suporte de ferramentas para teste** (6.1; p. 59)."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Instalação do zero e preparação do ambiente",
+   "minutes": 14,
+   "summary": "Ordem recomendada de instalação (Node.js LTS, VS Code, Git e duas extensões), política do PowerShell, validação das versões no terminal reaberto e abertura da pasta do projeto.",
+   "concepts": [
+    "env-setup-order",
+    "vscode-extensions-playwright",
+    "terminal-version-check"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A instalação do ambiente segue uma ordem simples para evitar conflitos de variáveis de ambiente. Reserve de 40 a 60 minutos e cerca de 600 MB em disco com internet estável."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Programas e extensões instalados na aula (slide)",
+     "head": [
+      "Ordem / Item",
+      "Para que serve",
+      "Observação prática"
+     ],
+     "rows": [
+      [
+       "1. Node.js (LTS)",
+       "Executa JavaScript fora do navegador e traz o npm",
+       "Playwright exige Node.js 20 ou superior; não marcar Chocolatey na instalação"
+      ],
+      [
+       "2. Visual Studio Code",
+       "Editor onde os testes são escritos e executados",
+       "Marcar as opções Abrir com Code no instalador e ativar File > Auto Save"
+      ],
+      [
+       "3. Git",
+       "Controla o histórico de commits e envia para o GitHub",
+       "Instalação padrão (traz o Git Bash); usado a partir da Aula 10"
+      ],
+      [
+       "4. Playwright Test for VSCode",
+       "Roda, depura testes e ajuda a encontrar seletores pelo editor",
+       "Extensão recomendada via .vscode/extensions.json"
+      ],
+      [
+       "5. Cucumber (Gherkin) Full Support",
+       "Coloração do Gherkin e Ctrl+clique da frase para o step",
+       "Extensão recomendada via .vscode/extensions.json"
+      ]
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "bash",
+     "origin": "aula",
+     "title": "Comandos de verificação no PowerShell (reaberto após instalar)",
+     "code": "node -v\nnpm -v\ngit --version\ncode -v"
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Por que fechar e reabrir o PowerShell?",
+     "text": "Um terminal já aberto antes da instalação não enxerga as novas variáveis de ambiente do sistema (`PATH`). Reabrir o PowerShell garante que `node`, `npm`, `git` e `code` sejam reconhecidos. Além disso, o comando de política de execução no PowerShell costuma concluir em silêncio — ausência de erro significa sucesso."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "JavaScript essencial: valores, funções, async/await e módulos",
+   "minutes": 15,
+   "summary": "Apenas o JavaScript necessário para automação: const/let, template strings com crases, objetos, funções e arrow functions, por que quase toda ação no Playwright exige await, e import/export.",
+   "concepts": [
+    "js-const-let-template",
+    "js-objects-functions",
+    "js-async-await",
+    "js-esm-import-export"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Não é preciso dominar JavaScript avançado para começar a automatizar no Playwright. Quatro blocos de base cobrem quase todo o código das aulas: **variáveis e textos**, **objetos**, **funções assíncronas (`async`/`await`)** e **módulos (`import`/`export`)**."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Fundamentos de JavaScript vistos nos slides",
+     "items": [
+      {
+       "t": "const e let",
+       "d": "`const` declara um valor que não será reatribuído (padrão no curso); `let` é usado apenas quando o valor precisa mudar. Evite `var`."
+      },
+      {
+       "t": "Template strings (crases)",
+       "d": "Usar crases com `${variavel}` interpola valores dentro do texto (equivalente à f-string do Python; aceita inclusive expressões curtas como `if` ternário)."
+      },
+      {
+       "t": "Objeto",
+       "d": "Agrupa propriedades relacionadas em um pacote só, como `const aluno = { nome: 'Ana', turma: 'A' };`, acessando via `aluno.nome`."
+      },
+      {
+       "t": "Função e arrow function (=>)",
+       "d": "Bloco reutilizável que recebe entradas e pode retornar um resultado. A seta `=>` é apenas outra sintaxe mais enxuta de escrever a função."
+      },
+      {
+       "t": "import e export",
+       "d": "`export` oferece funções/variáveis de um arquivo; `import` traz recursos de outro arquivo local ou de bibliotecas instaladas (como `@playwright/test`)."
+      }
+     ]
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Com await × Sem await no Playwright (slide)",
+     "left": {
+      "label": "Sem await (atropela as etapas)",
+      "items": [
+       "page.goto('/') manda abrir o site e NÃO espera carregar",
+       "campoEmail.fill(email) roda na hora com a página ainda vazia",
+       "Passos correm em paralelo fora de ordem",
+       "Gera erro confuso ou o teste encerra antes da ação terminar"
+      ]
+     },
+     "right": {
+      "label": "Com await (execução sequencial segura)",
+      "items": [
+       "await page.goto('/') abre o site e espera terminar",
+       "await campoEmail.fill(email) preenche com a página pronta",
+       "await botaoEntrar.click() clica somente após preencher",
+       "Substitui esperas fixas (sleep) respeitando o ritmo real da tela"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Complemento: escopo de var e por que evitá-lo",
+     "text": "Em JavaScript moderno com módulos (`\"type\": \"module\"`), `var` tem **escopo de função** (não de bloco como `let` e `const`) e sofre *hoisting*, o que pode vazar valores dentro de `if`/`for` e gerar bugs sutis. Por isso, comece sempre com `const` e troque para `let` apenas quando realmente precisar reatribuir."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Criando o projeto: package.json, npm install e Chromium",
+   "minutes": 12,
+   "summary": "O package.json funciona como a ficha do projeto Node (módulos ESM, scripts de atalho e dependências fixas). Em seguida, npm install baixa as bibliotecas e npx playwright install chromium baixa o navegador.",
+   "concepts": [
+    "package-json-manifest",
+    "npm-vs-npx",
+    "playwright-browser-install",
+    "vscode-autosave"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Com a pasta `academia-playwright` aberta no VS Code (`File > Open Folder`), o primeiro arquivo criado na raiz é o **`package.json`** — a ficha de configuração do projeto Node.js."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "O que cada bloco do package.json configura",
+     "items": [
+      {
+       "t": "\"type\": \"module\"",
+       "d": "Habilita a sintaxe moderna de `import` e `export` (ES Modules) nos arquivos `.js`."
+      },
+      {
+       "t": "scripts",
+       "d": "Atalhos de terminal: `npm test` (`bddgen && playwright test`), `test:headed` (mostrando o navegador), `test:ui` (modo visual) e `report` (`playwright show-report`)."
+      },
+      {
+       "t": "devDependencies",
+       "d": "Versões fixas sem `^` nem `~` (`@playwright/test`: `1.66.0` e `playwright-bdd`: `9.2.1`) para garantir que toda a turma rode exatamente a mesma versão."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "bash",
+     "origin": "aula",
+     "title": "Instalação das dependências e do navegador no terminal do VS Code",
+     "code": "npm install\nnpx playwright install chromium\n\n# Plano B (caso o download do Chromium falhe ou trave):\nnpx playwright install --force chromium"
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Ative o Auto Save no VS Code",
+     "text": "Na prática ao vivo, um dos erros mais comuns foi rodar `npm install` ou `npx bddgen` sem ter salvo o arquivo editado. Ativar **File > Auto Save** evita rodar comandos sobre versões antigas dos arquivos."
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Complemento: diferença prática entre npm e npx",
+     "text": "Enquanto **`npm`** gerencia e instala pacotes listados no `package.json` (gerando `node_modules/` e `package-lock.json`) e executa `scripts`, o **`npx`** executa diretamente um binário de pacote (como `playwright` ou `bddgen` dentro de `node_modules/.bin`) sem precisar instalá-lo globalmente na máquina."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Configurando o Playwright: playwright.config.js e Plano C",
+   "minutes": 15,
+   "summary": "O playwright.config.js liga o BDD ao Playwright, define paralelismo (workers), timeouts, baseURL da plataforma de treino, relatório sem noCopyPrompt, evidências apenas na falha e Plano C de navegador.",
+   "concepts": [
+    "playwright-config-js",
+    "playwright-workers-timeouts",
+    "playwright-trace-screenshot",
+    "playwright-plan-c-channel"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Diferente do `package.json`, a configuração do Playwright é um arquivo **JavaScript** (`playwright.config.js`), e não `.json`, porque precisa executar lógica real: importar bibliotecas (`import`), chamar `defineBddConfig(...)` e carregar variáveis de ambiente via `process.loadEnvFile()` dentro de um `try/catch`."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Principais opções configuradas em playwright.config.js",
+     "head": [
+      "Propriedade",
+      "Valor na aula",
+      "Para que serve"
+     ],
+     "rows": [
+      [
+       "defineBddConfig",
+       "features, steps, language: 'pt'",
+       "Conecta features em Gherkin (português) aos steps em JavaScript"
+      ],
+      [
+       "workers",
+       "2",
+       "Quantidade de testes rodando em paralelo (depende do hardware/pipeline)"
+      ],
+      [
+       "timeout",
+       "60_000 (60 s)",
+       "Tempo máximo total de um teste antes de falhar"
+      ],
+      [
+       "expect.timeout",
+       "10_000 (10 s)",
+       "Tempo que cada asserção aguarda a condição aparecer na tela"
+      ],
+      [
+       "actionTimeout",
+       "20_000 (20 s)",
+       "Tempo máximo para clicar, preencher ou chamar API"
+      ],
+      [
+       "reporter",
+       "list + html (noCopyPrompt: true)",
+       "Lista no terminal e relatório HTML sem botão de copiar erro para IA"
+      ],
+      [
+       "baseURL",
+       "URL da plataforma de treino",
+       "Endereço base usado quando o teste chama page.goto('/')"
+      ],
+      [
+       "trace / screenshot",
+       "retain-on-failure / only-on-failure",
+       "Guarda rastro detalhado e captura de tela só quando o teste falha"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Plano C: usar o navegador da máquina",
+     "text": "Se mesmo com `--force` o Chromium não baixar por restrição de rede, basta acrescentar uma linha dentro de `use` logo abaixo de `baseURL`: `channel: 'msedge'` no Windows (o Edge já vem instalado) ou `channel: 'chrome'` no Mac."
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Por que noCopyPrompt: true no relatório HTML?",
+     "text": "Quando um teste falha, o relatório HTML do Playwright costuma exibir um botão que copia o erro pronto para colar numa IA. Desligá-lo com `noCopyPrompt: true` incentiva o aluno a ler a mensagem de erro e depurar por conta própria."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "support/bdd.js, .gitignore, .vscode e Checkpoint 1",
+   "minutes": 14,
+   "summary": "Centralização de Given/When/Then em support/bdd.js, exclusão de pastas pesadas e sensíveis no .gitignore, configuração das extensões e desativação da IA em .vscode/, e validação no Checkpoint 1.",
+   "concepts": [
+    "support-bdd-file",
+    "gitignore-playwright",
+    "vscode-workspace-config",
+    "checkpoint-playwright-version"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Antes de escrever o primeiro cenário, quatro arquivos de apoio deixam o projeto limpo, padronizado e alinhado às regras da Academia:"
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Os quatro arquivos de apoio",
+     "items": [
+      {
+       "t": "support/bdd.js",
+       "d": "Chama `createBdd()` do `playwright-bdd` uma única vez e exporta `{ Given, When, Then }` para todos os arquivos de steps importarem do mesmo lugar."
+      },
+      {
+       "t": ".gitignore",
+       "d": "Impede subir para o Git pastas pesadas ou geradas (`node_modules/`, `.features-gen/`, `test-results/`, `playwright-report/`) e segredos (`.env`)."
+      },
+      {
+       "t": ".vscode/extensions.json",
+       "d": "Recomenda automaticamente as extensões `ms-playwright.playwright` e `alexkrechik.cucumberautocomplete` ao abrir o projeto."
+      },
+      {
+       "t": ".vscode/settings.json",
+       "d": "Conecta cada frase da `.feature` aos arquivos em `steps/**/*.js` (permitindo `Ctrl + clique`) e define `\"chat.disableAIFeatures\": true` para desligar a IA no editor."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "aula",
+     "title": "Atenção ao chat.disableAIFeatures",
+     "text": "Durante a aula, a turma detectou ao vivo que uma cópia enviada no chat tinha `false` em vez de `true` nessa chave. O valor correto para desabilitar recursos de IA do VS Code é **`true`**."
+    },
+    {
+     "type": "code",
+     "lang": "bash",
+     "origin": "aula",
+     "title": "Checkpoint 1: confirmar a instalação antes do primeiro teste",
+     "code": "npx playwright --version\n# Saída esperada: Version 1.66.0"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Projeto completo no VS Code (explorador interativo)",
+   "minutes": 6,
+   "summary": "Visualize, copie arquivo por arquivo ou baixe em .zip a estrutura exata do projeto academia-playwright reconstruída a partir das telas finais do VS Code na Aula 08.",
+   "concepts": [
+    "vscode-project-structure"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Abaixo está o **projeto final exato** montado ao vivo no VS Code durante a Aula 08. Use a coluna da esquerda para navegar pelas pastas e arquivos, copie cada arquivo individualmente ou clique em **Baixar projeto (.zip)** para baixar a pasta completa pronta para rodar `npm install`, `npx playwright install chromium` e `npm test`."
+    },
+    {
+     "type": "ide",
+     "origin": "aula",
+     "title": "Projeto da Aula 08 — academia-playwright (VS Code)",
+     "project_name": "academia-playwright",
+     "files_src": "data/aula-08-projeto.json",
+     "default_file": "steps/acesso.steps.js"
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Pastas geradas automaticamente (fora do .zip)",
+     "text": "As pastas `node_modules/`, `.features-gen/`, `playwright-report/` e `test-results/` (além de `package-lock.json`) são criadas automaticamente ao rodar `npm install` e `npm test`, por isso ficam listadas no `.gitignore`."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Primeira feature em Gherkin e npx bddgen",
+   "minutes": 12,
+   "summary": "Escrita manual de features/acesso.feature em português com tag @acesso e execução de npx bddgen para gerar o esqueleto dos três steps faltantes.",
+   "concepts": [
+    "gherkin-feature-pt",
+    "gherkin-tags",
+    "npx-bddgen-skeleton"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Com o ambiente validado no Checkpoint 1, a turma criou a pasta `features/` na **raiz do projeto** (fora de `.vscode/`) e digitou manualmente `features/acesso.feature` em português usando `# language: pt`."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Anatomia da primeira feature (features/acesso.feature)",
+     "items": [
+      {
+       "t": "# language: pt",
+       "d": "Avisa ao parser que as palavras-chave serão escritas em português (`Funcionalidade`, `Cenário`, `Dado`, `Então`, `E`). Precisa ter `#`, espaço e `:`."
+      },
+      {
+       "t": "@acesso",
+       "d": "Tag usada para filtrar e executar apenas esta funcionalidade ou cenário quando o projeto crescer."
+      },
+      {
+       "t": "Funcionalidade + narrativa",
+       "d": "Título e texto descritivo (*Como... Quero... Para...*) que documentam o objetivo para negócio e QA."
+      },
+      {
+       "t": "Cenário e passos",
+       "d": "Cenário curto sem `Quando` (apenas `Dado`, `Então` e `E`), validando que a tela de login abriu com o título e o botão **Entrar**."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "bash",
+     "origin": "aula",
+     "title": "Rodar bddgen antes de criar os steps",
+     "code": "npx bddgen\n# Saída esperada: Missing step definitions: 3 (não é erro de instalação!)"
+    },
+    {
+     "type": "callout",
+     "tone": "key",
+     "origin": "aula",
+     "title": "Missing step definitions: 3 não é erro de instalação",
+     "text": "Quando `npx bddgen` lista 3 steps faltantes e imprime o esqueleto (`Given(...)`, `Then(...)`), significa que o Gherkin foi lido com sucesso e só falta criar o arquivo `steps/acesso.steps.js` correspondente."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Depuração em grupo: 7 erros comuns resolvidos ao vivo",
+   "minutes": 10,
+   "summary": "Durante a prática, a turma depurou sete problemas clássicos de configuração inicial — um checklist prático para consultar sempre que npx bddgen falhar.",
+   "concepts": [
+    "live-debugging-checklist"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Parte valiosa da aula foi resolver ao vivo os erros que apareceram nas máquinas da turma. Guardar esse diagnóstico economiza tempo em qualquer projeto novo:"
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Erros reais da prática e como resolver",
+     "head": [
+      "Sintoma observado",
+      "Causa raiz",
+      "Correção"
+     ],
+     "rows": [
+      [
+       "npx bddgen não imprime nada",
+       "Arquivo .feature não salvo (Auto Save desligado)",
+       "Salvar arquivo e ativar File > Auto Save"
+      ],
+      [
+       "bdd is not defined",
+       "Nome do arquivo colado na linha 1 do código",
+       "Remover cabeçalho colado; começar no import"
+      ],
+      [
+       "Erro de extensão ou sintaxe JSON",
+       "Arquivo salvo como .js ou .ts em vez de .json/.js",
+       "Conferir package.json, settings.json e playwright.config.js"
+      ],
+      [
+       "Arquivo não encontrado na raiz",
+       "Pasta features/ criada dentro de .vscode/ ou suport com 1 p",
+       "Mover features/ para a raiz e renomear para support/"
+      ],
+      [
+       "Erro de sintaxe na feature",
+       "Falta de # ou espaço em # language: pt ou espaço antes de :",
+       "Usar # language: pt e Cenário: sem espaço antes dos dois-pontos"
+      ],
+      [
+       "Palavras-chave sem cor",
+       "Minúscula em funcionalidade ou falta de acento em Cenário",
+       "Respeitar maiúsculas e acentos (case-sensitive)"
+      ],
+      [
+       "Playwright requires Node.js 20+",
+       "Versão antiga do Node instalada na máquina",
+       "Atualizar para Node.js LTS e reabrir o terminal"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "Primeiro step, Codegen e primeiro teste verde",
+   "minutes": 14,
+   "summary": "Criação de steps/acesso.steps.js com Given, Then, expect e page.goto('/'), uso do Codegen com Pick Locator para mapear título e botão, e execução de npm test com resultado 1 passed.",
+   "concepts": [
+    "step-definition-page-fixture",
+    "playwright-codegen-locator",
+    "playwright-expect-visible",
+    "npm-test-green"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Na etapa final, a turma criou `steps/acesso.steps.js` conectando cada frase exata da feature a comandos do Playwright. O passo `Given('que acesso a plataforma', ...)` recebe `{ page }` (fixture da página) e chama `await page.goto('/')`, que usa automaticamente o `baseURL` do `playwright.config.js`."
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Como a turma mapeou os elementos e rodou o primeiro teste verde",
+     "items": [
+      {
+       "t": "1. Abrir o Codegen",
+       "d": "Executar npx playwright codegen <baseURL> no terminal para abrir o navegador junto com o Playwright Inspector."
+      },
+      {
+       "t": "2. Desmarcar Record e usar Pick Locator",
+       "d": "Desligar a gravação automática e clicar em Pick Locator para inspecionar o título e o botão Entrar."
+      },
+      {
+       "t": "3. Escrever as asserções com expect",
+       "d": "Usar await expect(page.getByTestId('app-title')).toBeVisible() e await expect(page.getByTestId('submit-auth-button')).toBeVisible()."
+      },
+      {
+       "t": "4. Executar npm test",
+       "d": "O script roda bddgen && playwright test e conclui com 1 passed no terminal."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "note",
+     "origin": "aula",
+     "title": "Codegen não é IA",
+     "text": "Na aula, destacou-se que o **Playwright Codegen** não é ferramenta de inteligência artificial: é um utilitário nativo do Playwright que inspeciona o DOM/HTML da página para ajudar a identificar locators."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "origin": "complemento",
+     "title": "Complemento: refatoração prevista para a Aula 09 e extensão .js no import",
+     "text": "Como avisado no fechamento da aula, os steps de `Then` receberam os parâmetros `titulo` e `nome` da feature, mas ainda validaram apenas `.toBeVisible()` pelo `data-testid` — na Aula 09 eles serão refatorados para conferir o texto real (ex.: `.toHaveText(titulo)` ou `getByRole`). Além disso, em ESM puro (`\"type\": \"module\"`), vale manter `.js` no import relativo (`\"../support/bdd.js\"`), como mostrado no slide de Módulos."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "title": "Orientações do desafio final e próximos passos",
+   "minutes": 8,
+   "summary": "Visão geral das regras de entrega do desafio individual de automação (sem IA, prazo 27/12/2026 às 23h59) e o que vem nos próximos três encontros de Playwright.",
+   "concepts": [
+    "playwright-challenge-rules"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "O módulo de automação terá mais três encontros antes do desafio individual, que será lançado oficialmente na **terça-feira (22/12)**."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Orientações gerais do desafio de automação (sem resolução)",
+     "items": [
+      {
+       "t": "Escopo previsto",
+       "d": "Desafio individual, **sem ajuda de IA**, com 3 cenários no sistema do desafio (lançado na Aula 11, em 22/12)."
+      },
+      {
+       "t": "Como comprovar autoria",
+       "d": "Vídeo de até **5 minutos** explicando o código + demonstração de **quebra e conserta** (quebrar um teste de propósito, ler o erro e corrigir ao vivo) + **histórico de commits no Git** mostrando a evolução passo a passo."
+      },
+      {
+       "t": "O que entregar e prazo",
+       "d": "Link do repositório no GitHub + vídeo enviados para o **e-mail da Academia indicado no slide** até **27/12/2026, às 23h59**."
+      },
+      {
+       "t": "Dica de Git",
+       "d": "Faça commits incrementais a cada etapa concluída em vez de subir tudo em um único commit no final."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Próximos encontros do módulo de Playwright",
+     "items": [
+      "Aula 09 (sex 18/12): Seletores, refatoração dos steps, login e Gherkin.",
+      "Aula 10 (seg 21/12): Cadastro, asserções e Git/GitHub.",
+      "Aula 11 (ter 22/12): Testes de API com Playwright e lançamento do desafio."
+     ]
+    },
+    {
+     "type": "practice-link",
+     "origin": "complemento",
+     "text": "Fixe os conceitos de Playwright, JavaScript assíncrono, `playwright-bdd` e configuração do projeto nas abas **Praticar** e **Minigames** (Dia 8)."
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "playwright-module-scope",
+   "pt": "Escopo do módulo Playwright",
+   "en": "Playwright module scope",
+   "guide_section": "automation",
+   "ctfl_candidate": "6.1",
+   "editorial_explanation": "Módulo prático em 4 encontros usando Playwright + Cucumber (playwright-bdd) em JavaScript para automação E2E e de API.",
+   "istqb": {
+    "ctfl_sections": [
+     "6.1"
+    ],
+    "learning_objectives": [
+     "FL-6.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 59; suporte de ferramentas para automação",
+    "practice": "Revise o roteiro dos 4 encontros para organizar seu estudo até o desafio."
+   },
+   "taught": "Apresentado na abertura destacando a migração de Cypress para Playwright.",
+   "pitfall": "Achar que o Playwright serve apenas para testes de navegador, ignorando testes de API.",
+   "section": "s01",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "no-ai-coding-rule",
+   "pt": "Regra de não usar IA para codificar",
+   "en": "No-AI coding rule",
+   "guide_section": "management",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Diretriz pedagógica do módulo: proibido pedir para a IA escrever ou corrigir código nas aulas e proibido qualquer uso de IA no desafio final.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Desative extensões de autocompletar por IA no VS Code antes de praticar os cenários."
+   },
+   "taught": "Comparada a usar calculadora sem saber fazer contas na mão.",
+   "pitfall": "Aceitar sugestões de IA por Tab sem entender o que o teste está validando.",
+   "section": "s01",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "official-docs-first",
+   "pt": "Consulta à documentação oficial",
+   "en": "Official documentation first",
+   "guide_section": "management",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Hábito de consultar documentação oficial (Playwright, playwright-bdd, Gherkin, MDN e Git) como fonte principal e atualizada durante aulas e desafio.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Busque um exemplo de locator ou expect diretamente na documentação oficial do Playwright."
+   },
+   "taught": "Destacada no slide como melhor opção que perguntar para IA, e liberada no desafio.",
+   "pitfall": "Depender apenas de respostas prontas desatualizadas em vez da documentação oficial.",
+   "section": "s01",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "manual-vs-automated",
+   "pt": "Teste manual × automatizado",
+   "en": "Manual vs automated testing",
+   "guide_section": "fund",
+   "ctfl_candidate": "6.1",
+   "editorial_explanation": "Manual explora e descobre problemas novos (inclusive defeitos visuais); automatizado repete fluxos estáveis, críticos e repetitivos com rigor.",
+   "istqb": {
+    "ctfl_sections": [
+     "6.1"
+    ],
+    "learning_objectives": [
+     "FL-6.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 59; benefícios e limites da automação",
+    "practice": "Classifique três cenários do seu dia a dia entre manual exploratório e candidato à automação."
+   },
+   "taught": "Ilustrado pelo botão gigante (manual pega, automação passa) versus vírgula trocada (automação pega).",
+   "pitfall": "Tentar automatizar uma tela recém-criada que ainda nem passou por validação manual.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "regression-automation",
+   "pt": "Automação para regressão",
+   "en": "Regression test automation",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.2.3",
+   "editorial_explanation": "Uso de suítes automatizadas para garantir rapidamente que novas mudanças não quebraram fluxos críticos já validados.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.3"
+    ],
+    "learning_objectives": [
+     "FL-2.2.3"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 30; teste de regressão",
+    "practice": "Explique por que um fluxo manual de 30 minutos a cada entrega pede automação de regressão."
+   },
+   "taught": "Mostrado como destino natural do evolutivo após estabilizar no teste manual.",
+   "pitfall": "Rodar regressão manual completa em sistemas grandes a cada pequena alteração.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "test-decay-maintenance",
+   "pt": "Validade e manutenção de testes automatizados",
+   "en": "Test decay and maintenance",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.3",
+   "editorial_explanation": "Testes automatizados caducam quando a interface ou framework muda; ao falhar, o QA confirma se é bug real ou alteração intencional antes de atualizar o código.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.3"
+    ],
+    "learning_objectives": [
+     "FL-1.3.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 17–18; paradoxo dos testes e manutenção contínua",
+    "practice": "Descreva o passo de verificação antes de alterar um teste que quebrou por mudança de texto no botão."
+   },
+   "taught": "Respondido em dúvida da turma citando troca de botão e atualização de Angular.",
+   "pitfall": "Atualizar o teste cegamente quando ele falha e acabar validando um bug em produção.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "captcha-vs-mfa-automation",
+   "pt": "Automação diante de CAPTCHA e MFA",
+   "en": "CAPTCHA vs MFA in automation",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "MFA pode ser automatizado em teste usando secret controlada (Authenticator); CAPTCHA antibot deve ser desligado em homologação via feature toggle.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Explique a um desenvolvedor por que pedir feature toggle para CAPTCHA em homologação."
+   },
+   "taught": "Respondido em dúvida da turma sobre o que é possível ou não automatizar.",
+   "pitfall": "Tentar burlar CAPTCHA de produção no script em vez de alinhar toggle de ambiente.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "test-pyramid-e2e-api",
+   "pt": "Pirâmide de testes (Unidade, API e E2E)",
+   "en": "Test pyramid",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Modelo com muitos testes rápidos de unidade na base, testes de API no meio e menos testes E2E no topo por serem mais lentos e sensíveis.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 28–29; níveis de teste",
+    "practice": "Justifique por que a camada E2E tem menos testes do que a base de unidade."
+   },
+   "taught": "Slide destacou que o módulo foca nas camadas de API e E2E.",
+   "pitfall": "Inverter a pirâmide concentrando toda a validação em testes E2E lentos e frágeis.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "bdd-three-sentences",
+   "pt": "BDD em três frases (Dado, Quando, Então)",
+   "en": "BDD three sentences",
+   "guide_section": "techniques",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Estrutura em Gherkin que alinha negócio e técnica: Dado (ponto de partida), Quando (ação) e Então (resultado esperado), com apoio de E.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Escreva um cenário curto em português usando Dado, Quando e Então sem citar código."
+   },
+   "taught": "Reforçado que PO e cliente não precisam ler código Playwright para entender o cenário.",
+   "pitfall": "Misturar seletores técnicos de HTML diretamente nas frases do arquivo .feature.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "playwright-bdd-bridge",
+   "pt": "Integração Playwright + Cucumber (playwright-bdd)",
+   "en": "playwright-bdd bridge",
+   "guide_section": "automation",
+   "ctfl_candidate": "6.1",
+   "editorial_explanation": "Arquitetura em três peças: Playwright controla o navegador, Cucumber modela Gherkin em testes e playwright-bdd faz a ponte entre os dois.",
+   "istqb": {
+    "ctfl_sections": [
+     "6.1"
+    ],
+    "learning_objectives": [
+     "FL-6.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 59; integração de ferramentas de teste",
+    "practice": "Explique o papel de cada uma das três peças na stack da aula."
+   },
+   "taught": "Explicado que o Playwright não traz BDD nativo, exigindo a biblioteca playwright-bdd.",
+   "pitfall": "Achar que basta instalar @playwright/test para executar arquivos .feature diretamente.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "bdd-to-report-flow",
+   "pt": "Fluxo Feature → bddgen → Steps → Relatório",
+   "en": "BDD to report flow",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Caminho em cinco etapas: escrever .feature, gerar testes com bddgen, conectar steps em JS, executar com playwright test e inspecionar o relatório.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Desenhe as 5 etapas em ordem indicando qual comando liga cada fase."
+   },
+   "taught": "Diagrama numerado de 01 a 05 no slide Playwright + Cucumber.",
+   "pitfall": "Rodar playwright test sem rodar bddgen antes após alterar uma frase da feature.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "env-setup-order",
+   "pt": "Ordem de instalação do ambiente",
+   "en": "Environment setup order",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Sequência recomendada: Node.js LTS (≥20), Visual Studio Code (com Abrir com Code), Git e as duas extensões do VS Code.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Liste os 5 itens de instalação na ordem correta e o motivo de cada um."
+   },
+   "taught": "Instalado do zero ao vivo com toda a turma (~40–60 min, ~600 MB).",
+   "pitfall": "Marcar Chocolatey sem necessidade no instalador do Node ou usar Node antigo (<20).",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "vscode-extensions-playwright",
+   "pt": "Extensões Playwright e Cucumber no VS Code",
+   "en": "VS Code Playwright & Cucumber extensions",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Playwright Test for VSCode ajuda a rodar/depurar e achar seletores; Cucumber (Gherkin) Full Support colore .feature e habilita Ctrl+clique para o step.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Instale as duas extensões recomendadas e teste a coloração em um arquivo .feature."
+   },
+   "taught": "Recomendadas automaticamente pelo arquivo .vscode/extensions.json.",
+   "pitfall": "Instalar extensões de IA que geram código descumprindo a regra do módulo.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "terminal-version-check",
+   "pt": "Validação de versões no terminal reaberto",
+   "en": "Terminal version check",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Após instalar, fechar e reabrir o PowerShell para carregar o PATH e confirmar com node -v, npm -v, git --version e code -v.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Execute os quatro comandos de versão num terminal recém-aberto."
+   },
+   "taught": "Demonstrado ao vivo explicando por que o terminal antigo não enxerga programas recém-instalados.",
+   "pitfall": "Testar node -v no mesmo PowerShell aberto antes da instalação e achar que falhou.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "js-const-let-template",
+   "pt": "Variáveis (const/let) e template strings",
+   "en": "const/let and template strings",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "const guarda valor fixo (padrão); let permite reatribuição; crases com ${variavel} interpolam valores no texto sem concatenação confusa.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Escreva uma frase interpolada usando const nome e const idade com crases e ${...}."
+   },
+   "taught": "Slide JavaScript: Valores, comparando template string à f-string do Python.",
+   "pitfall": "Usar aspas simples ou duplas achando que ${nome} será interpolado.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "js-objects-functions",
+   "pt": "Objetos, funções e arrow functions",
+   "en": "Objects, functions and arrow functions",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Objetos agrupam propriedades ({ nome, turma }); funções encapsulam ações e arrow functions (=>) oferecem sintaxe concisa usada nos steps.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Reescreva function dobro(n) { return n * 2; } como arrow function."
+   },
+   "taught": "Slide JavaScript: Ações mostrando function somar e const dobro = (n) => n * 2.",
+   "pitfall": "Estranhar a seta => nos callbacks de Given/Then achando que é um operador de comparação.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "js-async-await",
+   "pt": "Funções assíncronas com async e await",
+   "en": "Async and await in Playwright",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "async marca uma função que contém operações assíncronas; await faz cada ação do Playwright terminar antes de avançar para a próxima linha.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Explique o que ocorre se page.goto('/') rodar sem await antes de preencher um campo."
+   },
+   "taught": "Comparativo visual Com await × Sem await e explicação de por que substitui sleep fixo.",
+   "pitfall": "Esquecer await em ações ou expect do Playwright, gerando falhas intermitentes ou falso verde.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "js-esm-import-export",
+   "pt": "Módulos JavaScript (import e export)",
+   "en": "ES Modules import/export",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "export disponibiliza funções/constantes de um arquivo; import traz recursos de outro arquivo local ou de pacotes como @playwright/test.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Escreva os dois imports no topo de steps/acesso.steps.js."
+   },
+   "taught": "Slide JavaScript: Módulos ligado à configuração \"type\": \"module\" no package.json.",
+   "pitfall": "Tentar usar import/export sem definir \"type\": \"module\" no package.json.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "package-json-manifest",
+   "pt": "Arquivo package.json (ficha do projeto)",
+   "en": "package.json manifest",
+   "guide_section": "artifacts",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Configuração do projeto Node.js contendo metadados, \"type\": \"module\", scripts de atalho (test, test:headed, test:ui, report) e devDependencies fixas.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Identifique no package.json qual comando npm test executa por baixo dos panos."
+   },
+   "taught": "Destacado o uso de versões fixas (sem ^ nem ~) para evitar divergências na turma.",
+   "pitfall": "Salvar o arquivo como package.js ou deixar vírgula sobrando no JSON.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "npm-vs-npx",
+   "pt": "Diferença entre npm e npx",
+   "en": "npm vs npx",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "npm instala/gerencia pacotes e roda scripts do package.json; npx executa diretamente binários de pacotes (como playwright e bddgen) sem instalação global.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Diga quando usar npm (install, test) versus npx (playwright install, bddgen)."
+   },
+   "taught": "Dúvida direta da turma esclarecida com Complemento técnico no caderno.",
+   "pitfall": "Confundir npm com npx ao tentar rodar bddgen ou playwright diretamente no terminal.",
+   "section": "s06",
+   "origin": "complemento",
+   "difficulty": 2
+  },
+  {
+   "id": "playwright-browser-install",
+   "pt": "Instalação do Chromium (Planos A, B e C)",
+   "en": "Playwright Chromium installation",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "npx playwright install chromium baixa o navegador gerenciado (~150 MB); Plano B usa --force; Plano C usa o navegador da máquina via channel.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Liste os comandos dos Planos A e B e a linha de configuração do Plano C."
+   },
+   "taught": "Apresentado nos slides NPM Install e Plano C para destravar redes restritas.",
+   "pitfall": "Rodar npm install achando que ele já baixa automaticamente o binário do Chromium.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "vscode-autosave",
+   "pt": "Auto Save no VS Code",
+   "en": "VS Code Auto Save",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Opção File > Auto Save que grava automaticamente cada edição, evitando rodar comandos sobre versões desatualizadas dos arquivos.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Verifique se o menu File > Auto Save está marcado no seu VS Code."
+   },
+   "taught": "Salvou vários alunos na prática quando npx bddgen não encontrava cenários recém-digitados.",
+   "pitfall": "Editar uma feature ou step e rodar npm test sem salvar o arquivo antes.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "playwright-config-js",
+   "pt": "Arquivo playwright.config.js",
+   "en": "playwright.config.js",
+   "guide_section": "artifacts",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Arquivo executável em JavaScript que carrega .env, conecta defineBddConfig e centraliza baseURL, timeouts, workers, reporter e evidências.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Explique por que a configuração do Playwright é um arquivo .js e não .json."
+   },
+   "taught": "Explicado linha a linha ao vivo, incluindo por que .json não suporta import nem lógica.",
+   "pitfall": "Criar o arquivo como .ts ou errar a grafia de playwright (write/wrigth).",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "playwright-workers-timeouts",
+   "pt": "Workers e timeouts no Playwright",
+   "en": "Workers and timeouts",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "workers define quantos testes rodam em paralelo; timeout (60 s), actionTimeout (20 s) e expect.timeout (10 s) controlam quanto esperar antes de falhar.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Diferencie o papel de timeout, actionTimeout e expect.timeout na configuração."
+   },
+   "taught": "Explicado que colocar workers demais sobrecarrega a máquina e derruba testes.",
+   "pitfall": "Aumentar workers indiscriminadamente ou zerar expect.timeout em telas assíncronas.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "playwright-trace-screenshot",
+   "pt": "Evidências na falha (trace, screenshot e noCopyPrompt)",
+   "en": "Failure trace, screenshot and noCopyPrompt",
+   "guide_section": "artifacts",
+   "ctfl_candidate": null,
+   "editorial_explanation": "trace: 'retain-on-failure' e screenshot: 'only-on-failure' guardam provas apenas quando o teste falha; noCopyPrompt: true remove o botão de copiar erro para IA.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Explique por que gravar trace apenas na falha economiza disco e acelera o diagnóstico."
+   },
+   "taught": "Configurado no reporter HTML e em use dentro de playwright.config.js.",
+   "pitfall": "Habilitar trace em todos os testes de uma suíte grande sem considerar espaço em disco.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "playwright-plan-c-channel",
+   "pt": "Plano C com channel (msedge / chrome)",
+   "en": "Browser channel fallback",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Configuração use.channel: 'msedge' (Windows) ou 'chrome' (Mac) para rodar testes usando o navegador já instalado no computador quando o Chromium não baixa.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Indique onde inserir channel: 'msedge' dentro de playwright.config.js."
+   },
+   "taught": "Slide dedicado ao Plano C como alternativa imediata a falhas de download.",
+   "pitfall": "Adicionar channel fora do bloco use no arquivo de configuração.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "support-bdd-file",
+   "pt": "Arquivo support/bdd.js",
+   "en": "support/bdd.js helper",
+   "guide_section": "artifacts",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Arquivo que executa createBdd() uma única vez e exporta Given, When e Then para todos os arquivos de steps reutilizarem.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Explique por que centralizar createBdd() em support/bdd.js evita duplicação."
+   },
+   "taught": "Criado dentro da pasta support/ (com dois p) na raiz do projeto.",
+   "pitfall": "Criar a pasta como suport (um p) ou colar o nome do arquivo na linha 1 do código.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "gitignore-playwright",
+   "pt": "Arquivo .gitignore em projetos Playwright",
+   "en": "Playwright .gitignore",
+   "guide_section": "artifacts",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Lista pastas geradas e arquivos sensíveis que não devem ir para o Git: node_modules/, .env, .features-gen/, test-results/ e playwright-report/.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Justifique por que node_modules/ e .env nunca devem ser commitados no GitHub."
+   },
+   "taught": "Criado na raiz do projeto começando com ponto (.gitignore).",
+   "pitfall": "Subir node_modules/ (milhares de arquivos) ou senhas do .env para o repositório.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "vscode-workspace-config",
+   "pt": "Pasta .vscode (extensions.json e settings.json)",
+   "en": "VS Code workspace config",
+   "guide_section": "artifacts",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Configura extensões recomendadas, mapeia cucumberautocomplete.steps para steps/**/*.js e define chat.disableAIFeatures: true.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Verifique se chat.disableAIFeatures está como true no seu .vscode/settings.json."
+   },
+   "taught": "Turma corrigiu ao vivo um falso/true na chave de desativação de IA.",
+   "pitfall": "Salvar settings.json como settings.js ou deixar chat.disableAIFeatures como false.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "checkpoint-playwright-version",
+   "pt": "Checkpoint 1 (npx playwright --version)",
+   "en": "Checkpoint 1 version check",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Marco de validação da aula confirmando Version 1.66.0 e a presença das pastas node_modules e support antes de escrever o primeiro cenário.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Rode npx playwright --version no terminal do VS Code e confira o número exibido."
+   },
+   "taught": "Slide Checkpoint 1 alinhando toda a turma antes da escrita do teste.",
+   "pitfall": "Avançar para a escrita da feature sem validar se o Playwright está instalado corretamente.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "vscode-project-structure",
+   "pt": "Estrutura de pastas do projeto academia-playwright",
+   "en": "Project folder structure",
+   "guide_section": "artifacts",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Árvore organizada na raiz com .vscode/, features/, steps/, support/, .gitignore, package.json e playwright.config.js.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Explore os 8 arquivos no simulador de IDE do caderno e compare com sua pasta local."
+   },
+   "taught": "Reconstruída integralmente a partir das telas finais do VS Code na Aula 08.",
+   "pitfall": "Criar features/ ou steps/ dentro de .vscode/ por clique acidental no Explorer.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "gherkin-feature-pt",
+   "pt": "Feature Gherkin em português (# language: pt)",
+   "en": "Portuguese Gherkin feature",
+   "guide_section": "techniques",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Arquivo .feature iniciado por # language: pt usando Funcionalidade, Cenário, Dado, Então e E com grafia e acentuação exatas.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Escreva features/acesso.feature verificando # language: pt, acento em Cenário e indentação."
+   },
+   "taught": "Digitada manualmente com a turma para fixar a estrutura do Gherkin.",
+   "pitfall": "Esquecer o #, o espaço após #, o acento em Cenário ou colocar espaço antes dos dois-pontos.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "gherkin-tags",
+   "pt": "Tags no Gherkin (@acesso)",
+   "en": "Gherkin tags",
+   "guide_section": "techniques",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Etiquetas iniciadas por @ colocadas acima de uma Funcionalidade ou Cenário para selecionar subconjuntos específicos na execução.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Explique a diferença entre aplicar uma tag acima de Funcionalidade versus acima de um único Cenário."
+   },
+   "taught": "Usada como @acesso em features/acesso.feature.",
+   "pitfall": "Deixar espaço entre @ e o nome da tag.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "npx-bddgen-skeleton",
+   "pt": "Geração de esqueleto com npx bddgen",
+   "en": "npx bddgen step skeleton",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Comando que lê as features e gera os testes do Playwright; quando faltam steps, imprime Missing step definitions com os trechos prontos.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Rode npx bddgen após criar um novo passo na feature e leia o snippet gerado."
+   },
+   "taught": "Explicado que Missing step definitions: 3 não é erro de instalação.",
+   "pitfall": "Achar que a mensagem Missing step definitions indica falha na instalação do Playwright.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "live-debugging-checklist",
+   "pt": "Depuração de erros comuns de setup",
+   "en": "Setup debugging checklist",
+   "guide_section": "bugs",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Diagnóstico estruturado dos erros iniciais (Auto Save, cabeçalho colado, extensão errada, pasta aninhada, grafia e sintaxe Gherkin).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Diante de npx bddgen vazio, verifique primeiro se o arquivo .feature está salvo e na raiz."
+   },
+   "taught": "Construído a partir de 7 erros reais resolvidos em grupo ao vivo.",
+   "pitfall": "Copiar o título da mensagem do chat junto com o código do arquivo.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "step-definition-page-fixture",
+   "pt": "Step definition e fixture { page }",
+   "en": "Step definition and page fixture",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Função assíncrona registrada com Given/When/Then que recebe { page } do Playwright e executa ações como await page.goto('/').",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Explique por que page.goto('/') abre a plataforma sem repetir a URL completa no step."
+   },
+   "taught": "Digitado ao vivo em steps/acesso.steps.js com correspondência exata da frase da feature.",
+   "pitfall": "Alterar uma letra ou maiúscula na frase do step e quebrar o vínculo com a feature.",
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "playwright-codegen-locator",
+   "pt": "Playwright Codegen e Pick Locator",
+   "en": "Playwright Codegen and Pick Locator",
+   "guide_section": "automation",
+   "ctfl_candidate": "6.1",
+   "editorial_explanation": "Ferramenta nativa (não é IA) acionada por npx playwright codegen <URL> que abre o Inspector e permite inspecionar elementos com Pick Locator.",
+   "istqb": {
+    "ctfl_sections": [
+     "6.1"
+    ],
+    "learning_objectives": [
+     "FL-6.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 59; suporte de ferramentas para captura de elementos",
+    "practice": "Abra o Codegen, desmarque Record e use Pick Locator para inspecionar um título e um botão."
+   },
+   "taught": "Usado ao vivo para descobrir getByTestId('app-title') e getByTestId('submit-auth-button').",
+   "pitfall": "Confundir Codegen com ferramenta de IA proibida ou esquecer de desmarcar Record.",
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "playwright-expect-visible",
+   "pt": "Asserção com expect e toBeVisible",
+   "en": "Playwright expect and toBeVisible",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Validação assíncrona (await expect(locator).toBeVisible()) que aguarda até expect.timeout o elemento ficar visível na tela antes de falhar.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Escreva uma asserção verificando que um botão está visível e explique como refatorá-la para checar o texto."
+   },
+   "taught": "Usada nos dois steps Then de acesso.steps.js, com aviso de refatoração na Aula 09.",
+   "pitfall": "Receber parâmetros {string} no step e esquecer de usá-los na asserção final.",
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "npm-test-green",
+   "pt": "Execução do teste com npm test",
+   "en": "Running tests with npm test",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Atalho do package.json que encadeia bddgen && playwright test, garantindo que os arquivos gerados estejam atualizados antes de rodar.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Rode npm test no terminal e identifique quantos workers e segundos a execução levou."
+   },
+   "taught": "Resultado final ao vivo: 1 passed (22.4s) no primeiro teste da turma.",
+   "pitfall": "Executar apenas npx playwright test após editar uma feature sem rodar bddgen.",
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "playwright-challenge-rules",
+   "pt": "Regras de entrega do desafio de automação",
+   "en": "Automation challenge rules",
+   "guide_section": "management",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Desafio individual sem IA (3 cenários, lançado em 22/12): entregar link do GitHub + vídeo (≤5 min com quebra e conserta) até 27/12/2026 às 23h59.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
+    "practice": "Planeje seus commits incrementais no Git e o roteiro de 5 minutos incluindo quebra e conserta."
+   },
+   "taught": "Detalhado nos slides O Código do Desafio é Seu e Cronograma e Desafio.",
+   "pitfall": "Fazer um único commit gigante no fim ou usar IA no código do desafio.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 1
+  }
+ ],
+ "questions": [
+  {
+   "id": "a08-q01",
+   "concept_id": "playwright-module-scope",
+   "question": "O Playwright serve apenas para automatizar telas no navegador?",
+   "answer": "Não. Embora seja mais usado em testes de navegador (E2E) e simulação de viewport mobile, também executa testes de API sem abrir navegador.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q02",
+   "concept_id": "no-ai-coding-rule",
+   "question": "O que é proibido e o que é permitido em relação à IA neste módulo de automação?",
+   "answer": "É proibido pedir à IA para escrever ou corrigir código nas aulas e usar qualquer ajuda de IA no desafio final; durante o curso pode-se perguntar apenas para entender conceitos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q03",
+   "concept_id": "official-docs-first",
+   "question": "Qual fonte de consulta é recomendada como principal durante o curso e liberada no desafio?",
+   "answer": "A documentação oficial (Playwright, playwright-bdd, Gherkin, MDN JavaScript e Git).",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q04",
+   "concept_id": "manual-vs-automated",
+   "question": "Por que uma funcionalidade recém-entregue (evolutivo) deve começar pelo teste manual?",
+   "answer": "Porque na fase inicial há muitos bugs e ajustes de requisito; depois de validada manualmente e estável, ela passa para a suíte automatizada.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q05",
+   "concept_id": "manual-vs-automated",
+   "question": "Que tipo de defeito o teste manual pega com facilidade, mas a automação padrão pode deixar passar?",
+   "answer": "Defeitos visuais como um botão gigante ou de cor errada: se o elemento existir no HTML com o texto esperado, o teste automatizado passa.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q06",
+   "concept_id": "regression-automation",
+   "question": "Quais três características indicam que um teste vale a pena ser automatizado?",
+   "answer": "Ser repetitivo (roda sempre igual), crítico (não pode quebrar, como login) e parte da regressão.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q07",
+   "concept_id": "test-decay-maintenance",
+   "question": "O que o QA deve fazer primeiro quando um teste automatizado quebra após uma entrega?",
+   "answer": "Investigar e confirmar se é um bug real ou uma mudança intencional na tela antes de alterar o teste, para não acabar validando um bug.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q08",
+   "concept_id": "captcha-vs-mfa-automation",
+   "question": "Como lidar com MFA e CAPTCHA na automação de testes?",
+   "answer": "Para MFA, gera-se o token usando uma secret de teste com biblioteca autenticadora; para CAPTCHA antibot, o desenvolvedor desliga em homologação via feature toggle.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q09",
+   "concept_id": "test-pyramid-e2e-api",
+   "question": "Por que os testes E2E ficam no topo da pirâmide em menor quantidade do que os de unidade?",
+   "answer": "Porque simulam o fluxo completo no navegador, sendo mais lentos e mais suscetíveis a quebras por mudanças na interface.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q10",
+   "concept_id": "bdd-three-sentences",
+   "question": "Qual é o papel de Dado, Quando e Então no Gherkin?",
+   "answer": "Dado define o ponto de partida, Quando descreve a ação executada e Então valida o resultado esperado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q11",
+   "concept_id": "playwright-bdd-bridge",
+   "question": "Por que o projeto precisa da biblioteca playwright-bdd além do @playwright/test?",
+   "answer": "Porque o Playwright não possui suporte nativo a BDD/Gherkin; a biblioteca playwright-bdd faz a ponte entre o Cucumber e o Playwright.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q12",
+   "concept_id": "bdd-to-report-flow",
+   "question": "Quais são as cinco etapas do fluxo do texto em Gherkin até o relatório?",
+   "answer": "1. Feature (.feature) → 2. bddgen → 3. Steps (.js) → 4. playwright test → 5. Relatório (verde ou vermelho).",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q13",
+   "concept_id": "env-setup-order",
+   "question": "Qual é a ordem de instalação recomendada na aula para o ambiente de automação?",
+   "answer": "Node.js LTS, Visual Studio Code, Git e as duas extensões (Playwright Test for VSCode e Cucumber Gherkin Full Support).",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q14",
+   "concept_id": "vscode-extensions-playwright",
+   "question": "Para que serve a extensão Cucumber (Gherkin) Full Support no VS Code?",
+   "answer": "Para colorir a sintaxe dos arquivos .feature e permitir Ctrl+clique da frase em Gherkin direto para o código do step.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q15",
+   "concept_id": "terminal-version-check",
+   "question": "Por que é necessário fechar e reabrir o PowerShell depois de instalar o Node.js e o Git?",
+   "answer": "Porque o terminal aberto antes da instalação não carrega as novas variáveis de ambiente (PATH).",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q16",
+   "concept_id": "js-const-let-template",
+   "question": "Quando usar const versus let em JavaScript, e por que evitar var?",
+   "answer": "Usa-se const por padrão quando o valor não muda e let quando precisa ser reatribuído; evita-se var pelo escopo de função e risco de vazamento.",
+   "origin": "complemento"
+  },
+  {
+   "id": "a08-q17",
+   "concept_id": "js-const-let-template",
+   "question": "Para que servem as crases com ${...} em JavaScript e é possível usar if ternário dentro delas?",
+   "answer": "Servem para interpolação de strings (equivalente à f-string do Python) e aceitam expressões de uma linha, incluindo if ternário.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q18",
+   "concept_id": "js-objects-functions",
+   "question": "O que é a seta => vista nos arquivos de steps do Playwright?",
+   "answer": "É uma arrow function (função de seta), uma forma mais concisa de declarar uma função em JavaScript.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q19",
+   "concept_id": "js-async-await",
+   "question": "Por que quase toda ação do Playwright leva await na frente?",
+   "answer": "Para obrigar o teste a esperar a ação terminar antes de ir para a próxima linha, evitando que passos se atropelem ou o teste encerre antes da hora.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q20",
+   "concept_id": "js-async-await",
+   "question": "Posso preencher vários campos sem await e colocar await só no final?",
+   "answer": "Não é recomendado: sem await não há garantia de ordem nem de conclusão antes da próxima etapa, gerando falhas imprevisíveis.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q21",
+   "concept_id": "js-async-await",
+   "question": "Por que usar await no Playwright é melhor do que colocar um sleep fixo de 3 segundos?",
+   "answer": "Porque o await espera apenas até a condição acontecer na tela e segue imediatamente, sem desperdiçar o tempo fixo inteiro.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q22",
+   "concept_id": "js-esm-import-export",
+   "question": "Qual configuração no package.json habilita o uso de import e export no projeto?",
+   "answer": "A propriedade \"type\": \"module\".",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q23",
+   "concept_id": "package-json-manifest",
+   "question": "Por que as versões em devDependencies no package.json da aula foram fixadas sem ^ nem ~?",
+   "answer": "Para garantir que toda a turma instale exatamente a mesma versão (@playwright/test 1.66.0 e playwright-bdd 9.2.1), evitando erros de compatibilidade.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q24",
+   "concept_id": "npm-vs-npx",
+   "question": "Qual é a diferença prática entre npm e npx?",
+   "answer": "npm instala/gerencia pacotes e executa scripts do package.json; npx executa diretamente binários de pacotes (como playwright e bddgen) sem instalação global.",
+   "origin": "complemento"
+  },
+  {
+   "id": "a08-q25",
+   "concept_id": "playwright-browser-install",
+   "question": "Quais são os Planos A, B e C para conseguir rodar o navegador no Playwright?",
+   "answer": "Plano A: npx playwright install chromium; Plano B: npx playwright install --force chromium; Plano C: configurar channel: 'msedge' (Windows) ou 'chrome' (Mac) no playwright.config.js.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q26",
+   "concept_id": "vscode-autosave",
+   "question": "Por que ativar File > Auto Save no VS Code antes de rodar os testes?",
+   "answer": "Para evitar rodar npm install, npx bddgen ou npm test sobre arquivos editados mas não salvos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q27",
+   "concept_id": "playwright-config-js",
+   "question": "Por que o arquivo de configuração do Playwright é .js e não .json?",
+   "answer": "Porque um .js permite executar lógica, usar import, chamar funções como defineBddConfig e ler variáveis de ambiente com process.loadEnvFile(), algo que JSON estático não faz.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q28",
+   "concept_id": "playwright-workers-timeouts",
+   "question": "O que são workers no playwright.config.js e por que não devemos colocar um número gigantesco?",
+   "answer": "São instâncias paralelas que executam testes ao mesmo tempo; excesso de workers sobrecarrega CPU/RAM da máquina e faz os testes falharem.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q29",
+   "concept_id": "playwright-workers-timeouts",
+   "question": "Por que expect.timeout é configurado para 10 segundos em vez de falhar no primeiro milissegundo?",
+   "answer": "Porque elementos e textos podem levar alguns instantes para atualizar via JavaScript; aguardar evita falsos negativos por demora de carregamento.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q30",
+   "concept_id": "playwright-trace-screenshot",
+   "question": "Para que serve noCopyPrompt: true no reporter HTML do playwright.config.js?",
+   "answer": "Remove do relatório o botão que copia o erro pronto para colar numa IA, estimulando a leitura e depuração manual do erro.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q31",
+   "concept_id": "playwright-trace-screenshot",
+   "question": "Por que trace e screenshot foram configurados como retain-on-failure e only-on-failure?",
+   "answer": "Para registrar provas detalhadas quando um teste falha sem consumir disco desnecessariamente nos testes que passam.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q32",
+   "concept_id": "playwright-plan-c-channel",
+   "question": "Qual valor de channel usar no Plano C no Windows e qual usar no Mac?",
+   "answer": "No Windows usa-se channel: 'msedge' (já vem com o sistema); no Mac usa-se channel: 'chrome'.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q33",
+   "concept_id": "support-bdd-file",
+   "question": "Qual é a função do arquivo support/bdd.js?",
+   "answer": "Executar createBdd() uma única vez e exportar { Given, When, Then } para serem importados em todos os arquivos de steps.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q34",
+   "concept_id": "gitignore-playwright",
+   "question": "Quais cinco itens o .gitignore da aula exclui do Git e por quê?",
+   "answer": "node_modules/ (pesado, vem do npm install), .env (dados sensíveis), .features-gen/ (gerado pelo bddgen), test-results/ e playwright-report/ (resultados de execução).",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q35",
+   "concept_id": "vscode-workspace-config",
+   "question": "Qual valor deve ter \"chat.disableAIFeatures\" em .vscode/settings.json?",
+   "answer": "Deve ser true, para desligar os recursos de IA integrados ao VS Code conforme a regra do módulo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q36",
+   "concept_id": "checkpoint-playwright-version",
+   "question": "O que confirma que o Checkpoint 1 da Aula 08 foi concluído com sucesso?",
+   "answer": "O comando npx playwright --version exibir Version 1.66.0 e as pastas node_modules e support existirem no projeto.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q37",
+   "concept_id": "vscode-project-structure",
+   "question": "Onde devem ficar as pastas features/, steps/ e support/ na árvore do projeto?",
+   "answer": "Todas diretamente na raiz de academia-playwright/, nunca dentro de .vscode/.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q38",
+   "concept_id": "gherkin-feature-pt",
+   "question": "Quais cuidados de sintaxe evitam erro ao escrever uma feature em português?",
+   "answer": "Colocar # language: pt no topo (com # e espaço), respeitar maiúsculas e acento (Funcionalidade:, Cenário:) sem espaço antes dos dois-pontos e indentar os passos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q39",
+   "concept_id": "gherkin-tags",
+   "question": "Para que serve a tag @acesso no topo de features/acesso.feature?",
+   "answer": "Para identificar e permitir executar seletivamente apenas os cenários marcados com aquela tag.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q40",
+   "concept_id": "npx-bddgen-skeleton",
+   "question": "A mensagem Missing step definitions: 3 ao rodar npx bddgen significa erro de instalação?",
+   "answer": "Não. Significa que o bddgen leu a feature corretamente e está mostrando o esqueleto dos 3 passos que ainda precisam ser implementados em steps/.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q41",
+   "concept_id": "live-debugging-checklist",
+   "question": "O que costuma causar o erro bdd is not defined ao rodar npx bddgen?",
+   "answer": "Copiar o cabeçalho com o nome do arquivo (support/bdd.js) na primeira linha do código em vez de começar diretamente no import.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q42",
+   "concept_id": "step-definition-page-fixture",
+   "question": "Por que page.goto('/') consegue abrir a plataforma sem digitar o endereço completo?",
+   "answer": "Porque a barra '/' usa automaticamente o baseURL configurado em playwright.config.js.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q43",
+   "concept_id": "playwright-codegen-locator",
+   "question": "O Playwright Codegen é uma ferramenta de IA? Como ele foi usado na aula?",
+   "answer": "Não é IA; é uma ferramenta nativa do Playwright. Foi aberto com npx playwright codegen <URL>, desmarcando Record e usando Pick Locator para copiar getByTestId.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q44",
+   "concept_id": "playwright-expect-visible",
+   "question": "O que ficou pendente de refatoração nos steps Then de acesso.steps.js para a Aula 09?",
+   "answer": "Usar os parâmetros titulo e nome recebidos da feature dentro das asserções (ex.: toHaveText ou getByRole), pois na Aula 08 validou-se apenas toBeVisible pelo testId.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q45",
+   "concept_id": "playwright-challenge-rules",
+   "question": "O que precisa ser entregue no desafio final de automação e até quando?",
+   "answer": "Link do GitHub (com histórico de commits) + vídeo de até 5 minutos explicando o código com demonstração de quebra e conserta, sem uso de IA, até 27/12/2026 às 23h59 no e-mail da Academia indicado no slide.",
+   "origin": "aula"
+  },
+  {
+   "id": "a08-q46",
+   "concept_id": "npm-test-green",
+   "question": "Por que rodar npm test em vez de chamar apenas npx playwright test após editar uma feature?",
+   "answer": "Porque o script test do package.json executa bddgen && playwright test em sequência, garantindo que os arquivos de teste gerados a partir do Gherkin estejam atualizados antes da execução.",
+   "origin": "aula"
+  }
+ ],
+ "examples": [
+  {
+   "concept_id": "manual-vs-automated",
+   "title": "Botão gigante na tela × vírgula trocada",
+   "summary": "Teste manual percebe o botão gigante/amarelo imediatamente; teste automatizado passa se o HTML tiver o texto, mas pega uma vírgula trocada sem cansar.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "test-decay-maintenance",
+   "title": "Botão mudou de 'Acessar' para 'Entrar'",
+   "summary": "A automação quebra na execução e o QA investiga antes se foi mudança pedida pelo cliente ou bug introduzido na tela.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "captcha-vs-mfa-automation",
+   "title": "Feature toggle para CAPTCHA em homologação",
+   "summary": "Em produção o CAPTCHA permanece ativo contra robôs; em homologação é desligado por toggle para permitir a execução da suíte.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "playwright-bdd-bridge",
+   "title": "Três peças: Playwright + Cucumber + playwright-bdd",
+   "summary": "O robô (Playwright) recebe os testes gerados pelo bddgen a partir do Gherkin escrito para negócio e QA.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "js-const-let-template",
+   "title": "Interpolação com crases: `Olá, ${nome}! Você tem ${idade} anos.`",
+   "summary": "Substitui concatenações longas por uma leitura direta semelhante à f-string do Python.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "js-async-await",
+   "title": "Login em 3 passos com await",
+   "summary": "await page.goto('/'), await campoEmail.fill(email) e await botaoEntrar.click() garantem ordem sequencial sem sleep fixo.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "package-json-manifest",
+   "title": "Scripts de atalho no package.json",
+   "summary": "npm test roda bddgen && playwright test; npm run test:headed abre o navegador visível; npm run report abre o relatório HTML.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "playwright-plan-c-channel",
+   "title": "Fallback channel: 'msedge' no Windows",
+   "summary": "Adicionando uma linha em use no playwright.config.js, o teste usa o Edge da máquina se o Chromium não baixar.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "gitignore-playwright",
+   "title": "Cinco entradas essenciais no .gitignore",
+   "summary": "Ignora node_modules/, .env, .features-gen/, test-results/ e playwright-report/ para manter o repositório limpo e seguro.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "vscode-workspace-config",
+   "title": "Correção ao vivo de chat.disableAIFeatures: true",
+   "summary": "A turma identificou que a cópia do chat tinha false e ajustou para true, alinhando ao slide da regra da IA.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "gherkin-feature-pt",
+   "title": "Cenário Abrir a tela de login (@acesso)",
+   "summary": "Primeiro cenário em português validando abertura da plataforma, título e botão Entrar.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "npx-bddgen-skeleton",
+   "title": "Missing step definitions: 3",
+   "summary": "Saída esperada do bddgen antes de criar steps/acesso.steps.js, fornecendo a casca dos 3 passos.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "live-debugging-checklist",
+   "title": "Auto Save desligado deixando bddgen vazio",
+   "summary": "Ativar File > Auto Save resolveu imediatamente os casos em que o comando não listava os steps.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "playwright-codegen-locator",
+   "title": "Pick Locator descobrindo app-title e submit-auth-button",
+   "summary": "Com Record desmarcado no Playwright Inspector, Pick Locator retornou os testIds usados no primeiro teste verde.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "npm-test-green",
+   "title": "Primeiro teste verde: 1 passed (22.4s)",
+   "summary": "Execução completa de npm test passando no cenário @acesso no fechamento da aula.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "playwright-challenge-rules",
+   "title": "Dinâmica de quebra e conserta no desafio",
+   "summary": "Alterar propositalmente uma validação para ver o teste falhar, ler o erro, corrigir ao vivo e comprovar o raciocínio no vídeo de 5 minutos.",
+   "origin": "aula"
+  }
+ ],
+ "tools": [
+  {
+   "name": "Playwright (@playwright/test 1.66.0)",
+   "context": "Framework principal de automação E2E e API adotado no módulo"
+  },
+  {
+   "name": "playwright-bdd (9.2.1)",
+   "context": "Biblioteca que integra cenários Cucumber/Gherkin ao executor do Playwright"
+  },
+  {
+   "name": "Node.js (LTS) e npm/npx",
+   "context": "Runtime JavaScript, gerenciador de pacotes e executor de binários locais"
+  },
+  {
+   "name": "Visual Studio Code",
+   "context": "Editor de código usado na aula com Auto Save e pasta .vscode configurada"
+  },
+  {
+   "name": "Playwright Test for VSCode",
+   "context": "Extensão oficial para rodar, depurar e inspecionar seletores no editor"
+  },
+  {
+   "name": "Cucumber (Gherkin) Full Support",
+   "context": "Extensão para colorir .feature e navegar via Ctrl+clique até os steps"
+  },
+  {
+   "name": "Playwright Codegen / Inspector",
+   "context": "Utilitário nativo (npx playwright codegen) usado com Pick Locator para mapear elementos"
+  },
+  {
+   "name": "Git e GitHub",
+   "context": "Controle de versão instalado hoje e usado a partir da Aula 10 e no desafio final"
+  },
+  {
+   "name": "Cypress / Selenium / Robot Framework",
+   "context": "Citados na abertura como comparação de mercado e histórico da turma"
+  },
+  {
+   "name": "Plataforma Testa aí QA",
+   "context": "Site de treino da semana com front-end, API (/api) e Swagger (/docs/), banco compartilhado só com dados fictícios"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ex1",
+   "level": 1,
+   "title": "Manual ou automatizado?",
+   "concepts": [
+    "manual-vs-automated",
+    "regression-automation",
+    "test-decay-maintenance"
+   ],
+   "prompt": "Classifique e justifique:\n1. Tela nova de cadastro que acabou de sair do desenvolvimento e ainda muda todo dia.\n2. Fluxo crítico de login que precisa ser validado em toda subida.\n3. Verificar se um botão ficou visualmente torto ou fora da paleta da marca.\n4. Conferir 20 mensagens de erro exatas após uma atualização de back-end.",
+   "answer": "1. Manual (evolutivo instável).\n2. Automatizado (crítico e repetitivo/regressão).\n3. Manual (avaliação visual humana).\n4. Automatizado (rigor textual e repetição sem fadiga)."
+  },
+  {
+   "id": "ex2",
+   "level": 1,
+   "title": "Ordene o fluxo do Gherkin ao relatório",
+   "concepts": [
+    "playwright-bdd-bridge",
+    "bdd-to-report-flow",
+    "npm-test-green"
+   ],
+   "prompt": "Coloque na ordem correta e explique o papel de cada peça:\n( ) playwright test\n( ) Relatório HTML\n( ) features/acesso.feature\n( ) steps/acesso.steps.js\n( ) npx bddgen",
+   "answer": "Ordem: 1. features/acesso.feature (cenário Gherkin) → 2. npx bddgen (lê a feature e gera o teste) → 3. steps/acesso.steps.js (código JS ligado às frases) → 4. playwright test (executa no navegador) → 5. Relatório HTML (evidência verde/vermelha)."
+  },
+  {
+   "id": "ex3",
+   "level": 2,
+   "title": "Corrija o await que faltou",
+   "concepts": [
+    "js-async-await",
+    "step-definition-page-fixture",
+    "playwright-expect-visible"
+   ],
+   "prompt": "Encontre os 3 erros no trecho abaixo e explique o que aconteceria ao rodar:\nGiven('que acesso a plataforma', ({ page }) => {\n  page.goto('/');\n});\nThen('vejo o título {string}', async ({ page }, titulo) => {\n  expect(page.getByTestId('app-title')).toBeVisible();\n});",
+   "answer": "1. Faltou async na função do Given.\n2. Faltou await antes de page.goto('/').\n3. Faltou await antes de expect(...).toBeVisible().\nSem await, as ações correm fora de ordem e o teste pode encerrar antes de concluir ou dar falso positivo."
+  },
+  {
+   "id": "ex4",
+   "level": 2,
+   "title": "Diagnostique os erros de setup da turma",
+   "concepts": [
+    "live-debugging-checklist",
+    "vscode-autosave",
+    "gitignore-playwright",
+    "vscode-workspace-config"
+   ],
+   "prompt": "Para cada sintoma, diga a causa mais provável e a correção:\na) npx bddgen não imprime nada no terminal.\nb) Erro 'bdd is not defined' na linha 1 de support/bdd.js.\nc) O VS Code continua sugerindo código com IA.\nd) O git quer subir 15.000 arquivos da pasta node_modules/.",
+   "answer": "a) Arquivo .feature não salvo → ativar File > Auto Save.\nb) Nome do arquivo colado na linha 1 → remover e iniciar pelo import.\nc) chat.disableAIFeatures está false ou ausente em .vscode/settings.json → ajustar para true.\nd) Falta node_modules/ no .gitignore na raiz do projeto."
+  },
+  {
+   "id": "ex5",
+   "level": 2,
+   "title": "Reproduza o projeto no seu VS Code",
+   "concepts": [
+    "vscode-project-structure",
+    "package-json-manifest",
+    "playwright-config-js",
+    "checkpoint-playwright-version"
+   ],
+   "prompt": "Baixe o projeto pelo simulador de IDE da seção 9 (ou copie arquivo por arquivo), rode npm install, npx playwright install chromium, confira o Checkpoint 1 (npx playwright --version) e execute npm test.",
+   "answer": "Validação esperada: npx playwright --version exibe Version 1.66.0 e npm test executa bddgen && playwright test concluindo com 1 passed no cenário Abrir a tela de login (@acesso)."
+  },
+  {
+   "id": "ex6",
+   "level": 3,
+   "title": "Refatore os steps para validar o texto real",
+   "concepts": [
+    "playwright-expect-visible",
+    "playwright-codegen-locator",
+    "gherkin-feature-pt"
+   ],
+   "prompt": "Em steps/acesso.steps.js, os parâmetros titulo e nome foram recebidos mas ainda não usados nas asserções. Proponha como atualizar os dois steps Then para validar que o texto real exibido bate com o que está escrito na feature.",
+   "answer": "No primeiro Then: await expect(page.getByTestId('app-title')).toHaveText(titulo); (ou validar visibilidade + toHaveText).\nNo segundo Then: await expect(page.getByTestId('submit-auth-button')).toHaveText(nome); (ou usar page.getByRole('button', { name: nome })). Assim, se o texto mudar na feature ou na tela, o teste realmente detecta a diferença."
+  }
+ ],
+ "competencies": [
+  {
+   "id": "c1",
+   "text": "Explico a regra de uso da IA no módulo de automação e priorizo a documentação oficial."
+  },
+  {
+   "id": "c2",
+   "text": "Diferencio o que deve ficar no teste manual do que vale automatizar e sei lidar com validade dos testes, MFA e CAPTCHA."
+  },
+  {
+   "id": "c3",
+   "text": "Explico a pirâmide de testes (Unidade, API, E2E) e o fluxo de 5 etapas entre Playwright, Cucumber e playwright-bdd."
+  },
+  {
+   "id": "c4",
+   "text": "Instalo e valido Node.js LTS, VS Code, Git e extensões, conferindo versões num terminal reaberto."
+  },
+  {
+   "id": "c5",
+   "text": "Uso const/let, template strings, objetos, arrow functions, async/await e import/export no nível necessário para Playwright."
+  },
+  {
+   "id": "c6",
+   "text": "Estruturo package.json, instalo dependências/Chromium (Planos A, B e C) e ativo Auto Save no VS Code."
+  },
+  {
+   "id": "c7",
+   "text": "Explico as opções de playwright.config.js (defineBddConfig, workers, timeouts, baseURL, trace, screenshot e noCopyPrompt)."
+  },
+  {
+   "id": "c8",
+   "text": "Configuro support/bdd.js, .gitignore e .vscode (extensions.json e settings.json com IA desabilitada) e valido o Checkpoint 1."
+  },
+  {
+   "id": "c9",
+   "text": "Escrevo features em português (# language: pt), gero esqueletos com npx bddgen e depuro erros comuns de configuração."
+  },
+  {
+   "id": "c10",
+   "text": "Implemento steps com { page }, uso o Codegen (Pick Locator) e executo o primeiro teste verde com npm test."
+  }
+ ],
+ "next_topics": [
+  "Aula 09 (sex 18/12): Playwright — seletores, refatoração dos steps, login e Gherkin",
+  "Aula 10 (seg 21/12): Cadastro, asserções e Git/GitHub",
+  "Aula 11 (ter 22/12): API com Playwright e lançamento do desafio (entrega até 27/12/2026 às 23h59)",
+  "Lembrete: entrega do desafio de IA até sexta-feira, 18/12"
+ ],
+ "ctfl_status": "official_sections_checked",
+ "source_status": "Caderno de estudos organizado a partir da gravação da aula de 17/12/2026, transcrita e revisada fora do repositório, com leitura dos 27 slides, reconstrução integral dos 8 arquivos finais do VS Code e complementos técnicos identificados.",
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional ou precisão técnica do caderno; “ISTQB” = conexão indireta com o syllabus CTFL v4.0.1 (inglês), com seção e página conferidas. Síntese com palavras próprias, sem nomes de pessoas ou e-mails reais no repositório. Ferramentas específicas (Playwright, Node.js, playwright-bdd) não integram o CTFL v4.0.1; por isso os conceitos marcam relação “nenhuma” ou “indireta” com honestidade."
+}

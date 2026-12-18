@@ -1,8 +1,10 @@
-// KaRoop: quiz-relâmpago solo. 5 perguntas, 30 s cada, no máximo 2 difíceis e 3 médias; quanto mais rápido o acerto, mais pontos.
+// KaRoop: quiz-relâmpago solo. Trilhas por dia (fases de 10 perguntas) e Maratona (5 perguntas de todas as aulas, no máximo 2 difíceis
+// e 3 médias). 30 s cada; quanto mais rápido o acerto, mais pontos.
 import {h, icon, reduced} from '../ui.mjs';
 import {S} from '../store.mjs';
-import {GAMES, gameFrame, intro, isUntimed, countdown, showResults, pool, difficulty, isTF, shuffle, shuffled, recordAttempt, conceptOf, sfx, vibrate, enterFs, touchFirst, statement} from './common.mjs';
+import {GAMES, gameFrame, isUntimed, countdown, showResults, pool, difficulty, isTF, shuffle, shuffled, recordAttempt, conceptOf, sfx, vibrate, enterFs, touchFirst, statement} from './common.mjs';
 import {flyText, burst, shake, rollTo} from './juice.mjs';
+import {trailMap, phaseResult, sgChallenge, resolveItems} from './trails.mjs';
 
 const ROUND = 5, TIME = 30;
 const LETTERS = 'ABCDE';
@@ -28,19 +30,16 @@ export const pointsFor = (secs, streak) => Math.round(1000 * (1 - (Math.min(secs
 export function viewKaRoop() {
   const game = GAMES.karoop;
   let timer = null, paused = false;
-  const f = gameFrame(game, {onPause: () => { paused = true; }, onResume: () => { paused = false; }});
-  let lesson = 'all';
-  const lessons = S.lessons.map(l => [l.lesson_id, `Aula ${String(l.number).padStart(2, '0')}`]);
-  const filter = h('div', {class: 'gm-filter', role: 'radiogroup', 'aria-label': 'Conteúdo das perguntas'},
-    [['all', 'Todas as aulas'], ...lessons].map(([id, label]) => h('button', {type: 'button', role: 'radio', 'aria-checked': String(id === lesson), class: 'chip' + (id === lesson ? ' on' : ''), onclick: e => { lesson = id; filter.querySelectorAll('button').forEach(b => { const on = b === e.currentTarget; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); }); }}, label)));
-  const start = () => { if (touchFirst()) enterFs(); countdown(f.stage, play); };
-  const showIntro = () => intro(f.stage, game, {
-    rules: ['5 perguntas de múltipla escolha e de verdadeiro ou falso.', '30 segundos para cada uma. Acertar rápido vale até 1.000 pontos.', 'Acertos seguidos dão bônus. Errar ou deixar o tempo acabar vale zero.', 'Depois de cada resposta, leia a explicação: é aí que você aprende.'],
-    controls: touchFirst() ? 'Toque na alternativa.' : 'Teclado: 1 a 4 ou A a D; V ou F; Enter para continuar.',
-    options: filter, onStart: start, timed: true});
+  const sg = sgChallenge('karoop');
+  const f = gameFrame(game, {onPause: () => { paused = true; }, onResume: () => { paused = false; }, exitHref: sg ? '#minigames/supergame' : '#minigames'});
+  const RULES = ['Perguntas de múltipla escolha e de verdadeiro ou falso: 10 por fase; 5 na Maratona.', '30 segundos para cada uma. Acertar rápido vale até 1.000 pontos.', 'Acertos seguidos dão bônus. Errar ou deixar o tempo acabar vale zero.', 'Depois de cada resposta, leia a explicação: é aí que você aprende.'];
+  const CONTROLS = touchFirst() ? 'Toque na alternativa.' : 'Teclado: 1 a 4 ou A a D; V ou F; Enter para continuar.';
+  const showMap = () => trailMap(f, 'karoop', {rules: RULES, controls: CONTROLS, onPlay: go, onMaratona: () => go(null, null)});
+  function go(items, ctx) { if (touchFirst()) enterFs(); countdown(f.stage, () => play(items, ctx)); }
 
-  function play() {
-    const list = pickRound(pool({lesson}).filter(q => q.options.length <= 5)).map(shuffled);
+  function play(items, ctx) {
+    const list = (items ? shuffle(items.slice()) : pickRound(pool({lesson: 'all'}).filter(q => q.options.length <= 5))).map(shuffled);
+    const N = list.length;
     let i = 0, score = 0, streak = 0, best = 0, hits = 0; const t0 = Date.now(); const times = []; const free = isUntimed();
     const dots = h('ol', {class: 'kr-dots', 'aria-label': 'Progresso'}, list.map(() => h('li')));
     const scoreEl = h('span', {class: 'kr-score', 'aria-live': 'polite'}, '0');
@@ -109,13 +108,17 @@ export function viewKaRoop() {
     const finish = () => {
       f.slot.replaceChildren();
       const avg = times.length ? (times.reduce((a, b) => a + b, 0) / times.length) : 0;
-      showResults(f.stage, {game: 'karoop', practice: free, score, hits, ratio: hits / ROUND, duration: (Date.now() - t0) / 1000,
-        headline: hits === ROUND ? 'Gabaritou!' : hits >= 3 ? 'Mandou bem!' : 'Bora mais uma?',
-        stats: [{label: 'Acertos', value: `${hits} de ${ROUND}`}, {label: 'Melhor sequência', value: best}, {label: 'Tempo médio', value: `${avg.toFixed(1).replace('.', ',')} s`}],
-        onReplay: () => countdown(f.stage, play)});
+      const stats = [{label: 'Melhor sequência', value: best}, {label: 'Tempo médio', value: `${avg.toFixed(1).replace('.', ',')} s`}];
+      if (ctx) return phaseResult(f, 'karoop', ctx, {hits, total: N, score, practice: free, stats, onPlay: go, onMap: showMap});
+      showResults(f.stage, {game: 'karoop', practice: free, score, hits, ratio: hits / N, duration: (Date.now() - t0) / 1000,
+        headline: hits === N ? 'Gabaritou!' : hits >= 3 ? 'Mandou bem!' : 'Bora mais uma?',
+        stats: [{label: 'Acertos', value: `${hits} de ${N}`}, ...stats],
+        onReplay: () => countdown(f.stage, () => play(null, null))});
+      f.stage.querySelector('.res-actions')?.append(h('button', {class: 'btn ghost lg', type: 'button', onclick: showMap}, icon('map', 18), 'Trilhas'));
     };
     next();
   }
-  showIntro();
+  if (sg) resolveItems('karoop', sg.ids).then(items => go(items, {sg: true}));
+  else showMap();
   return f.root;
 }

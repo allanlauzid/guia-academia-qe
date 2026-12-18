@@ -1,9 +1,10 @@
-// Forca: 5 rodadas com termos das aulas, três dicas, ajudas e o boneco da Sala de Estudo (em roxo).
+// Forca: trilhas por dia (fases de 5 palavras) e Maratona (5 palavras de todas as aulas), com termos das aulas, três dicas, ajudas e o boneco da Sala de Estudo (em roxo).
 // Cada rodada começa com 1.000 pontos: erros, tempo, dicas extras e ajudas descontam. 45 s por tentativa; se o tempo acabar, conta como erro.
 import {h, icon, reduced, norm} from '../ui.mjs';
-import {GAMES, gameFrame, intro, isUntimed, showResults, loadMinigames, shuffle, sfx, vibrate, enterFs, touchFirst} from './common.mjs';
+import {GAMES, gameFrame, isUntimed, showResults, loadMinigames, shuffle, sfx, vibrate, enterFs, touchFirst} from './common.mjs';
 import {POSES, PIECE_ORDER} from './forca-poses.mjs';
 import {flyText, rollTo, shake, burst} from './juice.mjs';
+import {trailMap, phaseResult, sgChallenge, resolveItems} from './trails.mjs';
 
 const ROUNDS = 5, MAX_ERR = 6, TURN = 45;
 const COST = {error: 120, second: 2, hint: 50, aid: 100, elim: 50};
@@ -36,13 +37,15 @@ function poseSvg(pose) {
 export function viewForca() {
   const game = GAMES.forca;
   let paused = false, timer = null;
-  const f = gameFrame(game, {landscape: true, onPause: () => { paused = true; }, onResume: () => { paused = false; }});
-  let words = [], round = 0, total = 0, results = [];
-  const t0 = Date.now();
+  const sg = sgChallenge('forca');
+  const f = gameFrame(game, {landscape: true, onPause: () => { paused = true; }, onResume: () => { paused = false; }, exitHref: sg ? '#minigames/supergame' : '#minigames'});
+  let words = [], round = 0, total = 0, results = [], phase = null; // phase = {items, ctx}: fase de trilha ou desafio do Supergame
+  let t0 = Date.now();
 
   async function begin() {
     const [mg] = await Promise.all([loadMinigames(), loadGsap()]);
-    words = shuffle([...(mg.forca || [])]).slice(0, ROUNDS);
+    words = phase ? shuffle(phase.items.slice()) : shuffle([...(mg.forca || [])]).slice(0, ROUNDS);
+    t0 = Date.now();
     if (!words.length) { f.stage.replaceChildren(h('p', {}, 'Banco de palavras indisponível.')); return; }
     round = 0; total = 0; results = []; playRound();
   }
@@ -73,7 +76,7 @@ export function viewForca() {
     const msg = h('p', {class: 'fc-msg', 'aria-live': 'polite'});
     const kb = h('div', {class: 'fc-kb', role: 'group', 'aria-label': 'Teclado'}, ROWS.map(r => h('div', {class: 'fc-row'}, [...r].map(L => h('button', {type: 'button', class: 'fc-key', 'data-l': L, onclick: () => guess(L)}, L)))));
     const panel = h('div', {class: 'fc-panel'},
-      h('div', {class: 'fc-top'}, h('span', {class: 'fc-round'}, `Palavra ${round + 1} de ${ROUNDS}`), h('span', {class: 'fc-theme'}, w.tema), h('span', {class: 'spacer'}), errEl, ptsEl),
+      h('div', {class: 'fc-top'}, h('span', {class: 'fc-round'}, `Palavra ${round + 1} de ${words.length}`), h('span', {class: 'fc-theme'}, w.tema), h('span', {class: 'spacer'}), errEl, ptsEl),
       h('div', {class: 'fc-hint'}, h('span', {class: 'fc-hint-l'}, 'Dica'), hintText),
       h('div', {class: 'fc-tools'}, hintBtn, elimBtn, aidBtn),
       slots, h('div', {class: 'fc-tline'}, tbar, tsec), msg, kb);
@@ -128,7 +131,7 @@ export function viewForca() {
       else { sfx('lose'); if (G && !reduced()) { PIECE_ORDER.forEach(k => { if (!shownPieces.includes(k)) G.to(parts[k], {opacity: 1, duration: .3}); }); G.fromTo(fig, {rotation: -6, transformOrigin: '50% 0%'}, {rotation: 6, duration: .7, yoyo: true, repeat: 3, ease: 'sine.inOut'}); } else PIECE_ORDER.forEach(k => parts[k].style.opacity = '1'); }
       const totalEl = f.slot.querySelector('.fc-total');
       if (won && pts > 0) flyText(ptsEl, totalEl.parentElement, `+${pts.toLocaleString('pt-BR')}`).then(() => rollTo(totalEl, total, {from: before})); else totalEl.textContent = total.toLocaleString('pt-BR');
-      const last = round + 1 >= ROUNDS;
+      const last = round + 1 >= words.length;
       panel.querySelector('.fc-tools').hidden = true;
       kb.replaceWith(h('div', {class: 'fc-end ' + (won ? 'ok' : 'no')},
         h('p', {}, h('strong', {}, won ? `Acertou! +${pts.toLocaleString('pt-BR')} pontos` : 'Não foi dessa vez: 0 ponto nesta palavra.'), ' A palavra era ', h('b', {}, w.palavra), '.'),
@@ -181,16 +184,22 @@ export function viewForca() {
   function finish() {
     f.slot.replaceChildren();
     const won = results.filter(r => r.won).length, errs = results.reduce((a, r) => a + r.errors, 0);
+    const list = h('div', {class: 'res-extra ok'}, h('p', {}, h('strong', {}, 'Palavras: '), results.map(r => `${r.word}${r.won ? ' ✓' : ' ✗'}`).join(' · ')));
+    if (phase) return phaseResult(f, 'forca', phase.ctx, {hits: won, total: words.length, score: total, practice: isUntimed(), extra: list,
+      stats: [{label: 'Erros', value: errs}, {label: 'Ajudas usadas', value: results.filter(r => r.aid).length}], onPlay: playPhase, onMap: showMap});
     showResults(f.stage, {game: 'forca', practice: isUntimed(), score: total, hits: won, ratio: won / ROUNDS, duration: (Date.now() - t0) / 1000,
       headline: won === ROUNDS ? 'Salvou todos!' : won >= 3 ? 'Mandou bem!' : 'Bora mais uma?',
       stats: [{label: 'Palavras certas', value: `${won} de ${ROUNDS}`}, {label: 'Erros', value: errs}, {label: 'Ajudas usadas', value: results.filter(r => r.aid).length}],
       extra: h('div', {class: 'res-extra ok'}, h('p', {}, h('strong', {}, 'Palavras: '), results.map(r => `${r.word}${r.won ? ' ✓' : ' ✗'}`).join(' · '))),
       onReplay: begin});
+    f.stage.querySelector('.res-actions')?.append(h('button', {class: 'btn ghost lg', type: 'button', onclick: showMap}, icon('map', 18), 'Trilhas'));
   }
 
-  intro(f.stage, game, {
-    rules: ['5 palavras das aulas. Cada uma começa valendo 1.000 pontos.', `Cada erro desenha um membro do boneco e tira ${COST.error} pontos. No 6º erro, a rodada acaba.`, `Você tem ${TURN} segundos para cada letra; se o tempo acabar, conta como erro. Demorar também desconta pontos.`, 'Use a dica, peça mais dicas ou escolha uma ajuda por palavra (cada uma custa pontos).'],
-    controls: touchFirst() ? 'No celular, o jogo fica na horizontal. Toque nas letras.' : 'Digite as letras no teclado ou clique nelas.',
-    onStart: () => { if (touchFirst()) enterFs({landscape: true}); begin(); }, timed: true});
+  const RULES = ['5 palavras das aulas. Cada uma começa valendo 1.000 pontos.', `Cada erro desenha um membro do boneco e tira ${COST.error} pontos. No 6º erro, a rodada acaba.`, `Você tem ${TURN} segundos para cada letra; se o tempo acabar, conta como erro. Demorar também desconta pontos.`, 'Use a dica, peça mais dicas ou escolha uma ajuda por palavra (cada uma custa pontos).'];
+  const CONTROLS = touchFirst() ? 'No celular, o jogo fica na horizontal. Toque nas letras.' : 'Digite as letras no teclado ou clique nelas.';
+  function showMap() { phase = null; clearInterval(timer); trailMap(f, 'forca', {rules: RULES, controls: CONTROLS, onPlay: playPhase, onMaratona: () => { phase = null; if (touchFirst()) enterFs({landscape: true}); begin(); }}); }
+  function playPhase(items, ctx) { phase = {items, ctx}; if (touchFirst()) enterFs({landscape: true}); begin(); }
+  if (sg) resolveItems('forca', sg.ids).then(items => playPhase(items, {sg: true}));
+  else showMap();
   return f.root;
 }

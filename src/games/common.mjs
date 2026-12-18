@@ -6,9 +6,9 @@ import {attempt} from '../adaptive.mjs';
 import {starsFor, setShake, shakeOn} from './juice.mjs';
 
 export const GAMES = {
-  karoop: {id: 'karoop', tab: 'KaRoop', title: 'KaRoop', tagline: '5 perguntas, 30 segundos cada. Responda rápido e acerte para somar mais.', colors: ['#7C3AED', '#DB2777']},
-  tepow: {id: 'tepow', tab: 'Tepow Ran', title: 'Tepow Ran', tagline: 'Corra, escolha a porta V ou F e não bata de cara.', colors: ['#0EA5E9', '#22C55E']},
-  forca: {id: 'forca', tab: 'Forca', title: 'Forca', tagline: '5 palavras das aulas, com dicas e ajudas. Cada erro vira um membro do boneco.', colors: ['#F59E0B', '#EF4444']},
+  karoop: {id: 'karoop', tab: 'KaRoop', title: 'KaRoop', tagline: 'Trilhas de 10 perguntas por dia de aula, 30 segundos cada. Responda rápido e acerte para somar mais.', colors: ['#7C3AED', '#DB2777']},
+  tepow: {id: 'tepow', tab: 'Tepow Ran', title: 'Tepow Ran', tagline: 'Corra, escolha a porta V ou F e não bata de cara. Trilhas de 10 portas por dia.', colors: ['#0EA5E9', '#22C55E']},
+  forca: {id: 'forca', tab: 'Forca', title: 'Forca', tagline: 'Trilhas de 5 palavras por dia de aula, com dicas e ajudas. Cada erro vira um membro do boneco.', colors: ['#F59E0B', '#EF4444']},
 };
 const LS = {records: 'guia-qa-mg-records', nick: 'guia-qa-mg-nick', queue: 'guia-qa-mg-queue', rank: 'guia-qa-mg-rank', sound: 'guia-qa-mg-sound', notice: 'guia-qa-mg-aviso'};
 const ls = {get(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch { return f; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }};
@@ -162,7 +162,7 @@ export function fitScreens(stage) {
   return () => { ro.disconnect(); mo.disconnect(); cancelAnimationFrame(raf); stage.removeEventListener('animationend', ask); };
 }
 
-export function gameFrame(game, {landscape = false, onPause = () => {}, onResume = () => {}} = {}) {
+export function gameFrame(game, {landscape = false, onPause = () => {}, onResume = () => {}, exitHref = '#minigames'} = {}) {
   document.documentElement.classList.add('gm');
   const soundBtn = h('button', {class: 'gm-ic', type: 'button', 'aria-pressed': String(soundOn()), 'aria-label': 'Som'}, icon(soundOn() ? 'sound' : 'mute', 20));
   const syncSound = () => { soundBtn.setAttribute('aria-pressed', String(soundOn())); soundBtn.replaceChildren(icon(soundOn() ? 'sound' : 'mute', 20)); };
@@ -173,7 +173,7 @@ export function gameFrame(game, {landscape = false, onPause = () => {}, onResume
   const unlock = () => { if (soundOn()) try { ctx(); } catch {} }; addEventListener('pointerdown', unlock, {once: true, capture: true}); addEventListener('keydown', unlock, {once: true, capture: true});
   const fsBtn = h('button', {class: 'gm-ic', type: 'button', 'aria-label': 'Tela cheia', hidden: !fsSupported()}, icon('expand', 20));
   fsBtn.onclick = () => (isFs() ? exitFs() : enterFs({landscape}));
-  const exit = h('a', {class: 'gm-ic gm-exit', href: '#minigames', 'aria-label': 'Sair do jogo'}, icon('x', 20));
+  const exit = h('a', {class: 'gm-ic gm-exit', href: exitHref, 'aria-label': exitHref === '#minigames' ? 'Sair do jogo' : 'Voltar ao tabuleiro'}, icon('x', 20));
   const bar = h('header', {class: 'gm-bar'}, exit, h('strong', {class: 'gm-title'}, game.title), h('span', {class: 'gm-slot'}), soundBtn, fsBtn);
   const stage = h('div', {class: 'gm-stage'});
   const rotate = h('div', {class: 'gm-rotate', role: 'alertdialog', 'aria-label': 'Gire o celular', hidden: true},
@@ -370,7 +370,7 @@ const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2
 /* Modo "Sem tempo (treino)": desliga o cronômetro (WCAG 2.2.1); a partida não conta para recorde nem ranking. */
 let untimed = false;
 export const isUntimed = () => untimed;
-function prefs(timed = false) {
+export function prefs(timed = false) {
   const tog = (label, get, set) => { const b = h('button', {type: 'button', class: 'chip gm-pref', role: 'switch', 'aria-checked': String(get())}, label);
     b.onclick = () => { set(!get()); b.setAttribute('aria-checked', String(get())); if (get()) sfx('click'); }; return b; };
   const snd = tog('Som', soundOn, setSound);

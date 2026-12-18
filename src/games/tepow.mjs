@@ -2,8 +2,9 @@
 // Acertar a moeda dá +100 m ou uma mola, que lança o corredor por cima da próxima porta.
 // Simulação em passo fixo (1/120 s) separada do desenho; canvas com densidade limitada para rodar bem no celular.
 import {h, icon, reduced} from '../ui.mjs';
-import {GAMES, gameFrame, intro, countdown, showResults, pool, difficulty, isTF, shuffle, shuffled, recordAttempt, sfx, vibrate, enterFs, touchFirst, statement} from './common.mjs';
+import {GAMES, gameFrame, countdown, showResults, pool, difficulty, isTF, shuffle, shuffled, recordAttempt, sfx, vibrate, enterFs, touchFirst, statement} from './common.mjs';
 import {flyText, burst as sparks, shake} from './juice.mjs';
+import {trailMap, phaseResult, sgChallenge, resolveItems, coinsFor} from './trails.mjs';
 
 const STEP = 1 / 120;
 const LANE_X = 1.35;            // metros do centro até o meio de cada faixa
@@ -47,10 +48,21 @@ const mix = (a, b, k) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v,
 export function viewTepow() {
   const game = GAMES.tepow;
   let running = false, paused = false, raf = 0;
-  const f = gameFrame(game, {onPause: () => pause(true), onResume: () => {}});
+  const sg = sgChallenge('tepow');
+  const f = gameFrame(game, {onPause: () => pause(true), onResume: () => {}, exitHref: sg ? '#minigames/supergame' : '#minigames'});
+  // modo: null = Maratona (corrida sem fim, todas as aulas); {items, ctx} = fase de trilha ou desafio do Supergame (3 vidas, termina nas portas da fase)
+  let mode = null;
+  const LIVES = 3;
   const canvas = h('canvas', {class: 'tp-canvas', 'aria-hidden': 'true'});
   const banner = h('div', {class: 'tp-banner', 'aria-live': 'polite', hidden: true});
-  const hud = h('div', {class: 'tp-hud'}, h('span', {class: 'tp-chip m'}, icon('bolt', 16), h('b', {class: 'tp-m'}, '0'), ' m'), h('span', {class: 'tp-chip s'}, icon('trophy', 16), h('b', {class: 'tp-s'}, '0')));
+  const hud = h('div', {class: 'tp-hud'}, h('span', {class: 'tp-chip m'}, icon('bolt', 16), h('b', {class: 'tp-m'}, '0'), ' m'), h('span', {class: 'tp-chip s'}, icon('trophy', 16), h('b', {class: 'tp-s'}, '0')),
+    h('span', {class: 'tp-chip ph', hidden: true, 'aria-live': 'polite'}, h('b', {class: 'tp-lv'}), h('span', {class: 'tp-pd'})));
+  function syncPhase() {
+    const c = hud.querySelector('.tp-chip.ph'); c.hidden = !st?.ph; if (!st?.ph) return;
+    c.querySelector('.tp-lv').textContent = '♥'.repeat(st.ph.lives) + '♡'.repeat(LIVES - st.ph.lives);
+    c.querySelector('.tp-lv').setAttribute('aria-label', `${st.ph.lives} vidas`);
+    c.querySelector('.tp-pd').textContent = ` ${st.ph.answered}/${st.ph.total}`;
+  }
   const hint = h('div', {class: 'tp-hint'});
   const pauseBtn = h('button', {class: 'gm-ic', type: 'button', 'aria-label': 'Pausar'}, icon('pause', 20));
   const overlay = h('div', {class: 'tp-overlay', hidden: true});
@@ -65,14 +77,15 @@ export function viewTepow() {
 
   /* ---------- Estado ---------- */
   let st;
-  const tfPool = () => shuffle(pool({type: 'tf'}));
-  const hardPool = () => shuffle(pool({type: 'mc'}).filter(q => q.options.length <= 4)); // perguntas fechadas (alternativas) de todas as aulas
+  const tfPool = () => shuffle(mode ? mode.items.slice() : pool({type: 'tf'}));
+  const hardPool = () => shuffle(mode?.coins ? mode.coins.slice() : pool({type: 'mc'}).filter(q => q.options.length <= 4)); // perguntas fechadas (alternativas); na fase, do mesmo dia
   function reset() {
     st = {t: 0, dist: 0, speed: 9, lane: 0, laneX: -LANE_X, laneTarget: -LANE_X, y: 0, vy: 0, run: 0, entities: [], props: [], nextProp: 0,
       theme: Math.floor(Math.random() * THEMES.length), prevTheme: null, themeK: 1, doors: 0, streak: 0, best: 0, score: 0, hits: 0,
-      qs: tfPool(), hq: hardPool(), lastBonusAt: -99, cycle: 0, crash: null, dash: 0, knock: 0, current: null, startedAt: Date.now(), particles: [], squash: 0, learned: {lane: false, jump: false}, springs: 0, spring: null, skipped: 0, grace: 0};
+      qs: tfPool(), hq: hardPool(), lastBonusAt: -99, cycle: 0, crash: null, dash: 0, knock: 0, current: null, startedAt: Date.now(), particles: [], squash: 0, learned: {lane: false, jump: false}, springs: 0, spring: null, skipped: 0, grace: 0,
+      ph: mode ? {total: mode.items.length, answered: 0, lives: LIVES, wrong: []} : null};
     st.lane = -1; st.laneX = st.laneTarget = -LANE_X;
-    syncSpring();
+    syncSpring(); syncPhase();
     for (let z = 4; z < 120; z += 9) spawnProps(z);
     nextDoor(55);
   }
@@ -82,7 +95,7 @@ export function viewTepow() {
   // Fixo, para não depender da afirmação mais curta do banco (uma afirmação curta nova deixava todas as portas mais lentas).
   const SEC_PER_WORD = 1.2, MIN_READ = 6;
   function nextDoor(minAhead) {
-    let q = st.qs.pop(); if (!q) { st.qs = tfPool(); q = st.qs.pop(); }
+    let q = st.qs.pop(); if (!q) { if (st.ph) { st.current = null; banner.hidden = true; return; } st.qs = tfPool(); q = st.qs.pop(); }
     q = shuffled(q);
     const read = Math.max(MIN_READ, SEC_PER_WORD * words(q));
     const z = Math.max(minAhead, st.speed * read);
@@ -168,7 +181,7 @@ export function viewTepow() {
             const correctIsV = e.q.correct_index === 0;
             e.decided = pickedV === correctIsV; e.pickedV = pickedV; e.side = st.lane;
             recordAttempt(e.q, pickedV ? 0 : 1);
-            if (!e.decided) return crash('door', e);
+            if (!e.decided) { if (!st.ph) return crash('door', e); if (phaseMiss(e)) return; continue; }
             sfx('bump', {vol: .45}); sfx('open'); vibrate(20); st.squash = .18; shake(wrap, .5);
           }
         }
@@ -183,17 +196,23 @@ export function viewTepow() {
             const at = anchor(); flyText(at, hud.querySelector('.tp-chip.s'), `+${gain}`).then(() => at.remove());
             if (st.doors % 3 === 0) { st.prevTheme = st.theme; st.theme = (st.theme + 1 + Math.floor(Math.random() * (THEMES.length - 1))) % THEMES.length; st.themeK = 0; }
           }
+          if (st.ph && e.skipped) st.qs.unshift(e.q); // na fase, a porta pulada com a mola volta para o fim da fila
+          if (st.ph && e.decided) { st.ph.answered++; syncPhase(); if (st.ph.answered >= st.ph.total) return phaseEnd(); }
           nextDoor(40);
         }
       } else if (e.type === 'obst') {
-        if (!e.hit && !st.spring && st.grace <= 0 && Math.abs(e.z - PLAYER_Z) < .55 && e.lanes.includes(st.lane) && st.y < .55) { e.hit = true; return crash('obst', e); }
+        if (!e.hit && !st.spring && st.grace <= 0 && Math.abs(e.z - PLAYER_Z) < .55 && e.lanes.includes(st.lane) && st.y < .55) {
+          e.hit = true;
+          if (!st.ph) return crash('obst', e);
+          if (loseLife('Tropeçou: −1 vida')) return crash('obst', e);
+        }
       } else if (e.type === 'bonus') {
         e.spin += dt * 4.5;
         // pega a moeda só no chão e na mesma faixa: dá para desviar trocando de faixa ou pular por cima
         if (!e.taken && !st.spring && Math.abs(e.z - PLAYER_Z) < .8 && e.lane === st.lane && st.y < .55) { e.taken = true; bonusQuestion(); }
       }
     }
-    st.entities = st.entities.filter(e => e.z > -2 && !(e.type === 'bonus' && e.taken));
+    st.entities = st.entities.filter(e => e.z > -2 && !e.gone && !(e.type === 'bonus' && e.taken));
     for (const p of st.particles) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.dust ? 120 : 600) * dt; p.life -= dt; }
     st.particles = st.particles.filter(p => p.life > 0);
     if (Math.floor(st.dist / 5) !== st._m) { st._m = Math.floor(st.dist / 5); hud.querySelector('.tp-m').textContent = Math.round(st.dist).toLocaleString('pt-BR'); hud.querySelector('.tp-s').textContent = Math.round(st.score).toLocaleString('pt-BR'); }
@@ -203,6 +222,20 @@ export function viewTepow() {
   function dust(n) { if (reduced() || !st) return; const p = proj(st.laneX, 0, PLAYER_Z); for (let i = 0; i < n; i++) st.particles.push({x: p.x + (Math.random() - .5) * p.s * .6, y: p.y - 2, vx: (Math.random() - .5) * 160, vy: -40 - Math.random() * 90, life: .45, c: 'rgba(255,255,255,.75)', sz: 5 + Math.random() * 5, dust: true}); }
   // ponto da tela (sobre o jogador) de onde saem os textos de pontos
   function anchor() { const p = proj(st.laneX, 1.4, PLAYER_Z), r = canvas.getBoundingClientRect(); const a = h('span', {class: 'tp-anchor', style: {left: `${r.left + p.x}px`, top: `${r.top + p.y}px`}}); document.body.append(a); setTimeout(() => a.remove(), 1500); return a; }
+  /* Fase: errar a porta ou bater na caixa tira uma vida e o corredor recua; sem vidas, a fase acaba. */
+  function loseLife(text) {
+    st.ph.lives--; st.streak = 0; st.knock = .6; st.grace = 1.2; syncPhase();
+    sfx('err'); vibrate([40, 40, 40]); shake(wrap, 1.6);
+    const at = anchor(); flyText(at, null, text, {cls: 'bad'}).then(() => at.remove());
+    return st.ph.lives <= 0;
+  }
+  function phaseMiss(e) {
+    st.ph.answered++; st.ph.wrong.push(e.q); e.scored = true; e.gone = true;
+    if (loseLife('Porta errada: −1 vida')) { crash('door', e); return true; }
+    if (st.ph.answered >= st.ph.total) { phaseEnd(); return true; }
+    nextDoor(40); return false;
+  }
+  function phaseEnd() { st.crash = {kind: 'phase', t: 0}; banner.hidden = true; sfx('win'); setTimeout(() => finish('phase', null), reduced() ? 200 : 700); }
   function crash(kind, e) {
     st.crash = {kind, e, t: 0}; sfx('bump'); vibrate([60, 40, 120]); shake(wrap, 2.4); setTimeout(() => sfx('lose'), 450);
     banner.hidden = true;
@@ -536,6 +569,7 @@ export function viewTepow() {
       ctx.scale((1 + hit * .1) * (1 + k * .28), (1 - hit * .08) * (1 - k * .58)); // deitado de costas: fica baixo e mais largo
       ctx.rotate(Math.sin(u * Math.PI) * .1);
     }
+    else if (c && c.kind === 'phase') { ctx.translate(0, -Math.abs(Math.sin(c.t * 9)) * s * .5); } // venceu a fase: pulinhos de comemoração
     else if (c) { const k = Math.min(1, c.t / .5); ctx.translate(0, k * s * 1.2); ctx.rotate(-k * 1.35); }
     else if (st.spring) {
       const sg = st.spring.stage;
@@ -600,6 +634,15 @@ export function viewTepow() {
   pauseBtn.onclick = () => pause(!paused);
   function finish(kind, e) {
     running = false; cancelAnimationFrame(raf); document.removeEventListener('keydown', keys); f.slot.replaceChildren();
+    if (st.ph) {
+      springBtn.hidden = true;
+      const wrong = st.ph.wrong.concat(kind === 'door' && e && !st.ph.wrong.includes(e.q) ? [e.q] : []);
+      const extra = wrong.length ? h('div', {class: 'res-extra'}, h('p', {}, h('strong', {}, wrong.length === 1 ? 'A porta que você errou:' : 'As portas que você errou:')),
+        wrong.map(q => h('p', {}, `${q.question} `, h('strong', {}, q.correct_index === 0 ? 'Verdadeiro.' : 'Falso.'), ` ${q.explanation}`))) : null;
+      return phaseResult(f, 'tepow', mode.ctx, {hits: st.hits, total: st.ph.total, completed: kind === 'phase', score: Math.round(st.score), extra,
+        stats: [{label: 'Distância', value: `${Math.round(st.dist).toLocaleString('pt-BR')} m`}, {label: 'Vidas restantes', value: Math.max(0, st.ph.lives)}],
+        onPlay: playPhase, onMap: showMap});
+    }
     const doorsRatio = Math.min(1, st.hits / 12); springBtn.hidden = true;
     const score = Math.round(st.score);
     let extra = null;
@@ -611,6 +654,7 @@ export function viewTepow() {
       headline: kind === 'door' ? 'Bateu de cara na porta!' : 'Tropeçou!',
       stats: [{label: 'Distância', value: `${Math.round(st.dist).toLocaleString('pt-BR')} m`}, {label: 'Portas certas', value: st.hits}, {label: 'Melhor sequência', value: st.best}, ...(st.skipped ? [{label: 'Portas puladas com a mola', value: st.skipped}] : [])],
       extra, onReplay: () => start(true)});
+    f.stage.querySelector('.res-actions')?.append(h('button', {class: 'btn ghost lg', type: 'button', onclick: showMap}, icon('map', 18), 'Trilhas'));
   }
   function start(again = false) {
     f.stage.replaceChildren(wrap); f.slot.replaceChildren(hud, pauseBtn);
@@ -629,9 +673,12 @@ export function viewTepow() {
     step();
   }
   addEventListener('hashchange', () => { running = false; cancelAnimationFrame(raf); ro.disconnect(); document.removeEventListener('keydown', keys); }, {once: true});
-  intro(f.stage, game, {
-    rules: ['Leia a afirmação no alto e corra para a porta certa: V (verdadeiro) ou F (falso). A porta só se decide quando você encosta nela.', 'Porta certa: ela gira na dobradiça e você passa e acelera. Errada: você bate de cara, cai para trás e a corrida acaba.', 'Pule as caixas de madeira no caminho.', `Moedas douradas com “?” trazem uma pergunta de alternativas. Para pegar, passe por elas no chão; para evitar, pule ou troque de faixa. Acertou: escolha +${BONUS_M} m ou uma mola que pula a próxima porta. Errou: volta ${BONUS_M} m.`],
-    controls: touchFirst() ? 'Celular: deslize para a esquerda ou a direita para trocar de porta e para cima para pular. Tocar em cada metade da tela também troca de lado. A mola fica no canto de baixo, à esquerda.' : 'PC: setas ← → ou A/D trocam de porta; ↑, W ou espaço pulam; E (ou ↓) usa a mola; P pausa.',
-    onStart: () => { if (touchFirst()) enterFs(); start(); }});
+  const RULES = ['Leia a afirmação no alto e corra para a porta certa: V (verdadeiro) ou F (falso). A porta só se decide quando você encosta nela.', 'Porta certa: ela gira na dobradiça e você passa e acelera. Errada: você bate de cara, cai para trás e a corrida acaba.', 'Pule as caixas de madeira no caminho.', `Moedas douradas com “?” trazem uma pergunta de alternativas. Para pegar, passe por elas no chão; para evitar, pule ou troque de faixa. Acertou: escolha +${BONUS_M} m ou uma mola que pula a próxima porta. Errou: volta ${BONUS_M} m.`];
+  const CONTROLS = touchFirst() ? 'Celular: deslize para a esquerda ou a direita para trocar de porta e para cima para pular. Tocar em cada metade da tela também troca de lado. A mola fica no canto de baixo, à esquerda.' : 'PC: setas ← → ou A/D trocam de porta; ↑, W ou espaço pulam; E (ou ↓) usa a mola; P pausa.';
+  RULES.splice(1, 1, 'Porta certa: ela gira na dobradiça e você passa e acelera. Errada: na Maratona você bate de cara e a corrida acaba; na fase, perde uma das 3 vidas.', 'Fase: 10 portas do mesmo dia. Termine com 8 certas para passar. Bater numa caixa também tira uma vida.');
+  function showMap() { mode = null; f.stage.replaceChildren(); trailMap(f, 'tepow', {rules: RULES, controls: CONTROLS, timed: false, onPlay: playPhase, onMaratona: () => { mode = null; if (touchFirst()) enterFs(); start(); }}); }
+  function playPhase(items, ctx) { mode = {items, ctx, coins: ctx.coins || null}; if (touchFirst()) enterFs(); start(); }
+  if (sg) resolveItems('tepow', sg.ids).then(items => playPhase(items, {sg: true, coins: coinsFor(sg.lesson)}));
+  else showMap();
   return f.root;
 }

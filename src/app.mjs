@@ -687,7 +687,7 @@ addEventListener('pageshow', async e => { if (e.persisted && S.repo) { await cha
 function lazyMinigames(sub) {
   const box = h('div', {class: 'page', 'aria-busy': 'true'});
   box.append(h('h1', {class: 'sr-only'}, 'Minigames'));
-  import('./games/hub.mjs').then(m => whenMounted(box, () => { const v = m.viewMinigames(sub); box.replaceWith(v); document.title = ({karoop: 'KaRoop · ', tepow: 'Tepow Ran · ', forca: 'Forca · '}[sub] || '') + 'Minigames · Guia Academia QE'; }))
+  import('./games/hub.mjs').then(m => whenMounted(box, () => { const v = m.viewMinigames(sub); box.replaceWith(v); document.title = ({karoop: 'KaRoop · ', tepow: 'Tepow Ran · ', forca: 'Forca · ', supergame: 'Supergame · '}[sub] || '') + 'Minigames · Guia Academia QE'; }))
     .catch(e => box.replaceChildren(h('p', {}, 'Não foi possível abrir os minigames: ' + e.message)));
   return box;
 }
