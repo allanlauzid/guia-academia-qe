@@ -4,7 +4,7 @@
 // - Quem abriu o #admin (o dono) é ignorado, para não inflar os números.
 // - Se o envio falhar ou a pessoa estiver offline, os eventos esperam numa fila local e saem depois. Erros nunca aparecem na tela.
 import {S, bus, lessonStats, isDone} from './store.mjs';
-import {SUPABASE_URL, SUPABASE_KEY} from './analytics-config.mjs';
+import {ANALYTICS_URL} from './analytics-config.mjs';
 
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const K = {vid: 'guia-qa-vid', sess: 'guia-qa-sess', visits: 'guia-qa-visits', last: 'guia-qa-lastvisit', who: 'guia-qa-who', adm: 'guia-qa-adm', queue: 'guia-qa-aq', prog: 'guia-qa-prog-last', dev: 'guia-qa-analytics-dev'};
@@ -18,9 +18,9 @@ let vid, sid, who, sessionIsNew = false, queue = [], sent = 0;
 const SESSION_MS = 30 * 60 * 1000, MAX_PER_SESSION = 1500;
 
 function config() {
-  let url = SUPABASE_URL, key = SUPABASE_KEY;
-  if (LOCAL) { url = key = ''; try { const o = JSON.parse(ls.get(K.dev) || 'null'); if (o?.url && o?.key) { url = o.url; key = o.key; } } catch {} }
-  return url && key ? {url: url.replace(/\/$/, ''), key} : null;
+  let url = ANALYTICS_URL;
+  if (LOCAL) { url = ''; try { const o = JSON.parse(ls.get(K.dev) || 'null'); if (o?.url) url = o.url; } catch {} }
+  return url ? {url} : null;
 }
 const optedOut = () => navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
 
@@ -54,7 +54,7 @@ export function track(ev, p = {}, path = null) {
     if (adm || !init()) return;
     if (sent >= MAX_PER_SESSION) return;
     sent++;
-    const e = {vid, sid, ev, path: (path ?? route()).slice(0, 160), p};
+    const e = {t: Date.now(), vid, sid, ev, path: (path ?? route()).slice(0, 160), p};
     if (who) e.who = who;
     queue.push(e);
     touchSession();
@@ -67,11 +67,9 @@ function flush() {
   if (!conf || !queue.length || flushing || !navigator.onLine) return;
   flushing = true;
   const batch = queue.splice(0, 60);
-  fetch(conf.url + '/rest/v1/analytics_events', {
-    method: 'POST', keepalive: true,
-    headers: {apikey: conf.key, Authorization: 'Bearer ' + conf.key, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
-    body: JSON.stringify(batch)
-  }).then(r => { if (!r.ok && r.status >= 500) queue.unshift(...batch); })
+  // text/plain evita a checagem prévia (preflight) do navegador, que o Apps Script não responde
+  fetch(conf.url, {method: 'POST', keepalive: true, headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({a: 'ev', events: batch})})
+    .then(r => r.json()).then(j => { if (j && j.ok === false && j.retry) queue.unshift(...batch); })
     .catch(() => queue.unshift(...batch))
     .finally(() => { flushing = false; queue = queue.slice(-300); if (queue.length > 0 && navigator.onLine && !document.hidden) setTimeout(flush, 2000); });
 }

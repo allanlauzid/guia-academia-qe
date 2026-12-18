@@ -49,6 +49,8 @@ function clean_(s) { return String(s || '').replace(/[\u0000-\u001f<>"'`]/g, '')
 function int_(v, min, max) { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= min && n <= max ? n : null; }
 
 function doPost(e) {
+  // Mensagens da medição de acessos (campo "a") vão para analytics.gs, sem passar pela trava do ranking.
+  try { const m = JSON.parse(e.postData.contents); if (m && m.a) return analyticsPost_(m); } catch (err) {}
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(10000);

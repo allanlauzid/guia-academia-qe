@@ -1,7 +1,8 @@
 // #admin: tela em branco. Segurar o dedo (ou o botão do mouse) por um instante habilita digitar; ao completar o código, o painel abre sem Enter.
 // O hash do código fica neste arquivo de configuração e só afasta curiosos: os números só saem do servidor se ele reconhecer o mesmo código
-// (supabase/setup.sql). Carregado só quando alguém abre o endereço #admin; o resto do site nem baixa este arquivo.
-import {ADMIN_HASH, ADMIN_SALT, SUPABASE_URL, SUPABASE_KEY, TZ} from './analytics-config.mjs';
+// (tools/apps-script/analytics.gs). Carregado só quando alguém abre o endereço #admin; o resto do site nem baixa este arquivo.
+import {ADMIN_HASH, ADMIN_SALT, ANALYTICS_URL, TZ} from './analytics-config.mjs';
+import {dashboard, clicks} from './analytics-agg.mjs';
 import {S} from './store.mjs';
 
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
@@ -53,15 +54,20 @@ const LABELS = {
 
 /* ---------- servidor ---------- */
 function endpoint() {
-  let url = SUPABASE_URL, key = SUPABASE_KEY;
-  if (LOCAL) { url = key = ''; try { const o = JSON.parse(ls.get('guia-qa-analytics-dev') || 'null'); if (o?.url && o?.key) { url = o.url; key = o.key; } } catch {} }
-  return url && key ? {url: url.replace(/\/$/, ''), key} : null;
+  let url = ANALYTICS_URL;
+  if (LOCAL) { url = ''; try { const o = JSON.parse(ls.get('guia-qa-analytics-dev') || 'null'); if (o?.url) url = o.url; } catch {} }
+  return url || null;
 }
-async function rpc(fn, args) {
-  const c = endpoint(); if (!c) throw Error('nocfg');
-  let r; try { r = await fetch(`${c.url}/rest/v1/rpc/${fn}`, {method: 'POST', headers: {apikey: c.key, Authorization: 'Bearer ' + c.key, 'Content-Type': 'application/json'}, body: JSON.stringify(args)}); } catch { throw Error('net'); }
-  if (!r.ok) throw Error(r.status === 404 ? 'setup' : r.status === 401 || r.status === 403 ? 'forbidden' : 'http' + r.status);
-  return r.json();
+// O Apps Script confere o código e devolve os eventos; a soma e os gráficos são calculados aqui (analytics-agg.mjs).
+let cache = null;
+async function events(force) {
+  if (!force && cache && Date.now() - cache.at < 20000) return cache;
+  const url = endpoint(); if (!url) throw Error('nocfg');
+  let r; try { r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({a: 'raw', code})}); } catch { throw Error('net'); }
+  if (!r.ok) throw Error('http' + r.status);
+  let j; try { j = await r.json(); } catch { throw Error('setup'); }
+  if (!j.ok) throw Error(j.error === 'forbidden' ? 'forbidden' : 'http');
+  return cache = {at: Date.now(), now: j.now || Date.now(), rows: j.rows || []};
 }
 async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
 const track = (ev, p) => import('./analytics.mjs').then(m => m.track(ev, p, 'admin')).catch(() => {});
@@ -303,7 +309,7 @@ function render(d) {
   const publico = sect('Quem acessa', 'Aparelho, origem e preferências nas sessões dos últimos 30 dias.', h('div', {class: 'grid gauto'},
     card('De onde vieram', barList(dist(d.ref))), card('Aparelho', barList(dist(d.kind, LABELS.kind), {pct: 1})), card('Sistema', barList(dist(d.os))), card('Navegador', barList(dist(d.br))),
     card('Tamanho da tela', barList(dist(d.vp))), card('Tema', barList(dist(d.theme, LABELS.theme))), card('Como abriram', barList(dist(d.pwa, LABELS.pwa))), card('Conexão', barList(dist(d.net))),
-    card('Idioma', barList(dist(d.lang))), card('Fuso horário', barList(dist(d.tzs))), card('País', barList(dist(d.country)), 'Vem da rede; o endereço IP não é guardado.'), card('Versão do app', barList(dist(d.ver))),
+    card('Idioma', barList(dist(d.lang))), card('Fuso horário', barList(dist(d.tzs))), card('Versão do app', barList(dist(d.ver))),
     card('Tipo de abertura', barList(dist(d.nav, LABELS.nav))), card('Menos movimento', barList(dist(d.rm, LABELS.rm)))));
 
   const ret = d.retention || {}, retorno = sect('Retorno', 'Quantas pessoas voltam. O "navegador" é a unidade: a mesma pessoa em dois aparelhos conta duas vezes.', h('div', {class: 'grid g2'},
@@ -332,7 +338,7 @@ function render(d) {
 
   const ad = d.admin || {}, seg = sect('Tentativas no #admin', 'Quem abriu a tela em branco e quem errou o código (últimos 30 dias). Suas próprias aberturas não entram depois que você digita o código uma vez neste navegador.',
     h('div', {class: 'c'}, h('div', {class: 'tiles', style: 'margin-bottom:12px'}, h('div', {class: 'tile'}, h('b', null, num(ad.open)), h('span', null, 'aberturas da tela')), h('div', {class: 'tile'}, h('b', null, num(ad.fail)), h('span', null, 'códigos errados'))),
-      table([{t: 'Quando'}, {t: 'O quê'}, {t: 'País'}, {t: 'Aparelho'}], (ad.recent || []).map(r => [when(r.t), r.ev === 'adm_fail' ? 'Código errado' : 'Abriu a tela', r.c || '–', r.k || '–']), 'Nenhuma tentativa de outras pessoas.')));
+      table([{t: 'Quando'}, {t: 'O quê'}, {t: 'Aparelho'}], (ad.recent || []).map(r => [when(r.t), r.ev === 'adm_fail' ? 'Código errado' : 'Abriu a tela', r.k || '–']), 'Nenhuma tentativa de outras pessoas.')));
 
   const mine = ls.get(ADM_KEY) === '1';
   const foot = h('div', {class: 'm', style: 'margin-top:36px;display:flex;gap:12px;align-items:center;flex-wrap:wrap'},
@@ -354,7 +360,7 @@ async function clickMap(path) {
   modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
   root.append(modal);
   try {
-    const r = await rpc('analytics_clicks', {p_code: code, p_path: path, p_tz: TZ});
+    const r = clicks((await events()).rows, path);
     const grid = Array.from({length: 40}, () => Array(20).fill(0)); let max = 1;
     for (const [gx, gy, n] of r.grid || []) { grid[gy][gx] = n; max = Math.max(max, n); }
     const map = h('div', {class: 'map'}, grid.flat().map(n => h('i', {style: n ? `background:color-mix(in srgb,var(--s1) ${Math.round(15 + 85 * n / max)}%,var(--surf))` : null, title: n ? n + ' cliques' : null})));
@@ -368,12 +374,12 @@ function message(title, ...kids) { body().replaceChildren(h('div', {class: 'msg'
 async function load(showSkeleton) {
   if (mode !== 'panel') return;
   if (showSkeleton || !lastData) body().replaceChildren(h('div', {class: 'top'}, h('h1', null, 'Acessos')), h('div', {class: 'sk', style: 'height:260px'}), h('div', {class: 'grid g2', style: 'margin-top:16px'}, h('div', {class: 'sk', style: 'height:300px'}), h('div', {class: 'sk', style: 'height:300px'})));
-  let d; try { d = await rpc('analytics_dashboard', {p_code: code, p_tz: TZ}); }
+  let d; try { const ev = await events(!showSkeleton); d = dashboard(ev.rows, Date.now(), TZ); }
   catch (e) {
     const m = e.message;
-    if (m === 'nocfg') message('Falta ligar o banco de dados', h('p', null, 'Preencha ', h('code', null, 'SUPABASE_URL'), ' e ', h('code', null, 'SUPABASE_KEY'), ' em ', h('code', null, 'src/analytics-config.mjs'), ', rode o arquivo ', h('code', null, 'supabase/setup.sql'), ' no Supabase e publique de novo. O passo a passo está em ', h('code', null, 'docs/analytics.md'), '.'));
-    else if (m === 'setup') message('O banco ainda não foi preparado', h('p', null, 'Rode o arquivo ', h('code', null, 'supabase/setup.sql'), ' no SQL Editor do Supabase.'));
-    else if (m === 'forbidden') message('O servidor não reconheceu o código', h('p', null, 'O código do site e o do banco são diferentes. Rode ', h('code', null, "select analytics_set_code('000000')"), ' no Supabase, ou atualize ', h('code', null, 'ADMIN_HASH'), '.'));
+    if (m === 'nocfg') message('Falta ligar a planilha', h('p', null, 'Preencha ', h('code', null, 'ANALYTICS_URL'), ' em ', h('code', null, 'src/analytics-config.mjs'), ' com a URL do Apps Script e publique de novo. O passo a passo está em ', h('code', null, 'docs/analytics.md'), '.'));
+    else if (m === 'setup') message('O script ainda não foi preparado', h('p', null, 'A URL respondeu, mas não como o script de medição. Confira se o arquivo ', h('code', null, 'analytics.gs'), ' foi colado no Apps Script e se a implantação foi atualizada (Nova versão).'));
+    else if (m === 'forbidden') message('O script não reconheceu o código', h('p', null, 'O código do site e o do script são diferentes. Execute ', h('code', null, "trocarCodigo('000000')"), ' no Apps Script, ou atualize ', h('code', null, 'ADMIN_HASH'), '.'));
     else message('Não foi possível carregar', h('p', null, m === 'net' ? 'Sem conexão com o servidor.' : 'O servidor respondeu com erro (' + m + ').'));
     return;
   }

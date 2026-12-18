@@ -1,6 +1,6 @@
 # Guia Academia QE
 
-PWA de estudo de Quality Assurance e Quality Engineering: cadernos das aulas da Academia QE, um Guia QA permanente e o material compartilhado pela turma. Funciona offline, sem cadastro e sem servidor próprio. Publicado no GitHub Pages. A medição anônima de acessos e o painel `#admin` são opcionais e só ligam depois de configurar o Supabase (veja [docs/analytics.md](docs/analytics.md)).
+PWA de estudo de Quality Assurance e Quality Engineering: cadernos das aulas da Academia QE, um Guia QA permanente e o material compartilhado pela turma. Funciona offline, sem cadastro e sem servidor próprio. Publicado no GitHub Pages. A medição anônima de acessos e o painel `#admin` são opcionais e só ligam depois de configurar o Apps Script (veja [docs/analytics.md](docs/analytics.md)).
 
 Projeto educacional independente, sem vínculo oficial com a Accenture ou com o ISTQB/BSTQB.
 
@@ -21,7 +21,7 @@ legacy.html           só redireciona endereços antigos
 assets/               app.css (base), tokens.css (cores por ambiente), components.css, print.css (PDF)
 data/                 conteúdo: aulas, guia/, glossário, questões, versão (release.json) e arquivos gerados
 src/                  app.mjs (shell e rotas), lesson.mjs, guide.mjs, export.mjs, about.mjs, pwa.mjs, store.mjs, analytics.mjs e admin.mjs (carregados sob demanda)…
-supabase/             setup.sql: banco da medição de acessos
+tools/apps-script/    ranking.gs e analytics.gs (Google Apps Script)
 tools/                build.py, smoke.py, contrast.py, sw.template.js, migrate_legacy.py
 docs/                 arquitetura, design system, versionamento, exportação, novos conteúdos, relatório
 ```
