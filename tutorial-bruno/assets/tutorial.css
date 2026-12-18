@@ -9,7 +9,7 @@
 --bg:#F7F7FA;--surface:#fff;--surface-2:#F1F0F6;--ink:#242331;--ink-2:#4A4959;--muted:#6A6979;--line:#DADCE5;--line-2:#E8E8EF;
 --ok:#1F7A55;--ok-bg:#E3F4EC;--warn:#8A5A00;--warn-bg:#FBF1DC;--info:#245C9E;--info-bg:#E5EEF9;
 --r-sm:10px;--r:14px;--ease:cubic-bezier(.16,1,.3,1);--font:"Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif;--display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"Cascadia Code",Consolas,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--accent:#60A5FA;--accent-2:#93C5FD;--accent-fg:#0B1530;--accent-subtle:#172554;--accent-border:#1E3A8A;--accent-ink:#BFDBFE;--bg:#14141C;--surface:#1E1E29;--surface-2:#252533;--ink:#ECECF3;--ink-2:#C9C8D6;--muted:#A3A2B4;--line:#383846;--line-2:#2D2D3A;--ok:#6FCFA2;--ok-bg:#183428;--warn:#E9C06A;--warn-bg:#3A2E14;--info:#8DB8F0;--info-bg:#1B2B42;color-scheme:dark}}
+html[data-theme=dark]{--accent:#60A5FA;--accent-2:#93C5FD;--accent-fg:#0B1530;--accent-subtle:#172554;--accent-border:#1E3A8A;--accent-ink:#BFDBFE;--bg:#14141C;--surface:#1E1E29;--surface-2:#252533;--ink:#ECECF3;--ink-2:#C9C8D6;--muted:#A3A2B4;--line:#383846;--line-2:#2D2D3A;--ok:#6FCFA2;--ok-bg:#183428;--warn:#E9C06A;--warn-bg:#3A2E14;--info:#8DB8F0;--info-bg:#1B2B42;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
@@ -110,3 +110,14 @@ pre.code{position:relative}.cp{position:absolute;top:8px;right:8px;min-height:32
 /* volta ao site do Guia */
 .top .guia{flex:none;margin-right:14px;font-weight:700;white-space:nowrap;text-decoration:none;color:var(--accent);padding:8px 0}
 .top .guia .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@layer components{
+.tools{display:flex;align-items:center;gap:6px;margin-left:12px;flex:none}
+.tools button{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:600 14px/1 var(--font);cursor:pointer}
+.tools button:hover:not(:disabled){background:var(--surface-2)}
+.tools button:disabled{opacity:.4;cursor:default}
+.tools button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tools .tz-val{min-width:42px;text-align:center;font-size:13px;color:var(--ink-2)}
+main{zoom:var(--tz,1)}
+@media (max-width:640px){.tools .tz-val{display:none}.tools{margin-left:6px}}
+}

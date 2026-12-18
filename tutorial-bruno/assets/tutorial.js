@@ -1,3 +1,14 @@
+(()=>{const R=document.documentElement,top=document.querySelector("header.top");if(!top)return;
+const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const mk=(t,l,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-label",l);b.title=l;b.onclick=fn;return b};
+const box=document.createElement("div");box.className="tools";box.setAttribute("role","group");box.setAttribute("aria-label","Opções de leitura");
+const th=mk("","Alternar tema claro e escuro",()=>{const v=R.dataset.theme==="dark"?"light":"dark";ls.s("guia-qa-theme",v);R.dataset.theme=v;paint()});
+const paint=()=>{const d=R.dataset.theme==="dark";th.textContent=d?"☀":"☾";th.setAttribute("aria-label",d?"Mudar para o tema claro":"Mudar para o tema escuro");th.title=th.getAttribute("aria-label")};
+const out=document.createElement("span");out.className="tz-val";out.setAttribute("aria-live","polite");
+const tz=()=>{const v=+ls.g("guia-qa-text-zoom");return v>=80&&v<=200?v:100};
+const setz=v=>{v=Math.max(80,Math.min(200,v));ls.s("guia-qa-text-zoom",String(v));R.style.setProperty("--tz",String(v/100));out.textContent=v+"%";dn.disabled=v<=80;up.disabled=v>=200};
+const dn=mk("A−","Diminuir o texto",()=>setz(tz()-10)),up=mk("A+","Aumentar o texto",()=>setz(tz()+10));
+box.append(th,dn,out,up);top.append(box);paint();setz(tz())})();
 (()=>{const K="tbruno:done";let d=[];try{d=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};
 document.querySelectorAll("[data-done]").forEach(a=>a.addEventListener("click",()=>{const s=a.dataset.done;if(!d.includes(s)){d.push(s);save()}}));

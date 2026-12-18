@@ -1,6 +1,6 @@
 const conceptRoute=(l,c)=>'#academy/'+encodeURIComponent(l.lesson_id)+'/'+encodeURIComponent(c.id||'');
 import {validate,empty,merge} from './study.mjs';
-export const legacyKeys=['qe-done','qe-quiz','qe-dark','qe-notes','qe-flashLevels','qe-errors','qe-studyNotes','guia-qa-theme','guia-qa-resume-academy','guia-qa-resume-guide','guia-qa-reading'];
+export const legacyKeys=['qe-done','qe-quiz','qe-dark','qe-notes','qe-flashLevels','qe-errors','qe-studyNotes','guia-qa-theme','guia-qa-resume-academy','guia-qa-resume-guide','guia-qa-reading','guia-qa-focus','guia-qa-focus-zoom','guia-qa-focus-ruler'];
 export function snapshot(storage){return Object.fromEntries(legacyKeys.flatMap(k=>{const v=storage.getItem(k);return v===null?[]:[[k,v]]}));}
 export function checkLegacy(x){if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Dados legados inválidos');for(const [k,v] of Object.entries(x)){if(!legacyKeys.includes(k)||typeof v!=='string')throw Error('Chave legada inválida');if(k.startsWith('guia-qa-resume-')){if(!/^[a-z0-9/-]+$/.test(v))throw Error('Rota inválida')}else if(k==='guia-qa-theme'){if(!['light','dark','auto'].includes(v))throw Error('Tema inválido')}else JSON.parse(v);}return x;}
 export function bundle(state,legacy){return JSON.stringify({format:'guia-qa-unified',version:1,state:validate(state),legacy:checkLegacy(legacy)},null,2)}

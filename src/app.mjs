@@ -8,11 +8,13 @@ import {snapshot, bundle, decode, restoreLegacy, replacement, factory} from './c
 import {legacyMetrics, clearLegacyMetrics} from './legacy-metrics.mjs';
 import {clearLearningLegacy, clearOffline, rememberReading, restoreReading} from './release-fixes.mjs';
 import {rememberRoute, migrateCompletions} from './finalize.mjs';
+import {MG_HISTORY, MG_ALL, mgSnapshot, mgClear, mgRestore} from './mg-data.mjs';
 import {dueCards, competence} from './adaptive.mjs';
 import {mountOffline, forceUpdate} from './pwa.mjs';
 import {viewGuide, viewModule, viewGlossary, guideMeta} from './guide.mjs';
 import {aboutButton, viewChangelog} from './about.mjs';
 import {viewApostila} from './export.mjs';
+import {mountFocus} from './focus.mjs';
 
 const $ = id => document.getElementById(id);
 const main = $('main');
@@ -497,11 +499,12 @@ function study() {
       h('button', {class: 'btn primary', onclick: exportBackup, disabled: !S.state}, icon('download', 16), 'Exportar backup'),
       h('label', {class: 'btn ghost file' + (S.repo ? '' : ' disabled')}, 'Importar backup', h('input', {type: 'file', class: 'sr-only', accept: '.json,application/json', onchange: e => importBackup(e.target), disabled: !S.repo}))),
     h('h3', {}, 'Redefinir'),
-    h('p', {class: 'muted small'}, 'Notas e preferências são preservadas, exceto em “Apagar todos os dados locais”. Exporte um backup antes.'),
+    h('p', {class: 'muted small'}, 'Notas e preferências são preservadas, exceto em “Apagar todos os dados locais”. Os minigames (recordes, trilhas, ranking local e Supergame) só são redefinidos se você marcar essa opção ao confirmar, ou em “Redefinir minigames”. Exporte um backup antes.'),
     h('div', {class: 'row wrap'},
       h('button', {class: 'btn ghost', disabled: !S.repo, onclick: resetAcademy}, 'Redefinir Academia'),
       h('button', {class: 'btn ghost', disabled: !S.repo, onclick: resetGuide}, 'Redefinir Guia QA'),
       h('button', {class: 'btn ghost', disabled: !S.repo, onclick: resetAll}, 'Redefinir todo o progresso'),
+      h('button', {class: 'btn ghost', onclick: resetMinigames}, 'Redefinir só os minigames'),
       S.undo ? h('button', {class: 'btn ghost', onclick: undoReset}, 'Desfazer última redefinição') : null),
     h('details', {class: 'danger-zone'}, h('summary', {}, 'Mais opções'),
       h('div', {class: 'row wrap'}, h('button', {class: 'btn danger', disabled: !S.repo, onclick: factoryReset}, 'Apagar todos os dados locais'),
@@ -539,45 +542,64 @@ async function importBackup(input) {
     } catch (e) { restoreLegacy(localStorage, before, true); throw e; }
   } catch (e) { toast('Não foi possível importar: ' + e.message, 'err'); }
 }
-async function doReset(ids, label) {
-  const before = S.state, legacy = snapshot(localStorage);
+function mgOption() {
+  const box = h('input', {type: 'checkbox'});
+  return {box, node: h('label', {class: 'ck'}, box, 'Também redefinir o histórico dos minigames (recordes, trilhas, ranking local e Supergame)')};
+}
+async function doReset(ids, label, withMg = false) {
+  const before = S.state, legacy = snapshot(localStorage), mg = mgSnapshot(localStorage, MG_HISTORY);
   await change(s => { const n = reset(s, {ids, confirmed: true, reinforced: ids === null}); return ids === null ? clearLegacyMetrics(n) : n; });
   if (ids === null) clearLearningLegacy(localStorage, null);
-  S.undo = {before, after: S.state.revision, legacy};
-  toast(label + ' redefinido'); render();
+  if (withMg) mgClear(localStorage, MG_HISTORY);
+  S.undo = {before, after: S.state.revision, legacy, mg: withMg ? mg : null};
+  toast(withMg ? label + ' e histórico dos minigames redefinidos' : label + ' redefinido'); render();
+}
+async function resetMinigames() {
+  if (!await confirmDialog({title: 'Redefinir só os minigames?', body: 'Recordes, progresso das trilhas, ranking local e o tabuleiro do Supergame voltam ao início. Progresso das aulas, questões, flashcards, notas e preferências são preservados. As respostas dos minigames que já entraram em “Meus erros” e no Revisar continuam; use “Redefinir Academia” para limpá-las.', confirm: 'Redefinir minigames', danger: true})) return;
+  const mg = mgSnapshot(localStorage, MG_HISTORY);
+  mgClear(localStorage, MG_HISTORY);
+  S.undo = {before: null, after: null, legacy: null, mg};
+  toast('Histórico dos minigames redefinido'); render();
 }
 async function resetAcademy() {
   const ids = new Set((S.state?.records || []).map(r => r.entityId).filter(id => S.lessons.some(l => id.startsWith(l.lesson_id + ':'))));
   for (const l of S.lessons) for (const c of l.concepts) ids.add(K.concept(l, c.id));
   for (const c of S.bank.cards) ids.add(c.module);
   for (const q of S.bank.questions) ids.add(q.module);
-  if (await confirmDialog({title: 'Redefinir a Academia?', body: 'Seções, conceitos, competências, exercícios, questões e flashcards da Academia voltam ao início. Notas são preservadas.', confirm: 'Redefinir', danger: true}))
-    doReset([...ids].filter(Boolean), 'Progresso da Academia').catch(e => toast(e.message, 'err'));
+  const mg = mgOption();
+  if (await confirmDialog({title: 'Redefinir a Academia?', body: 'Seções, conceitos, competências, exercícios, questões e flashcards da Academia voltam ao início. Notas são preservadas.', confirm: 'Redefinir', danger: true, extra: mg.node}))
+    doReset([...ids].filter(Boolean), 'Progresso da Academia', mg.box.checked).catch(e => toast(e.message, 'err'));
 }
 async function resetGuide() {
   if (await confirmDialog({title: 'Redefinir o Guia QA?', body: 'Os módulos do Guia voltam a “não concluído”. A Academia não é afetada.', confirm: 'Redefinir', danger: true}))
     doReset(S.catalog.map(c => c.id), 'Progresso do Guia').catch(e => toast(e.message, 'err'));
 }
 async function resetAll() {
-  if (await confirmDialog({title: 'Redefinir todo o progresso?', body: 'Academia, Guia QA, questões, flashcards e registros legados voltam ao início. Notas e preferências são preservadas.', confirm: 'Redefinir tudo', danger: true, require: 'REDEFINIR'}))
-    doReset(null, 'Todo o progresso').catch(e => toast(e.message, 'err'));
+  const mg = mgOption();
+  if (await confirmDialog({title: 'Redefinir todo o progresso?', body: 'Academia, Guia QA, questões, flashcards e registros legados voltam ao início. Notas e preferências são preservadas.', confirm: 'Redefinir tudo', danger: true, require: 'REDEFINIR', extra: mg.node}))
+    doReset(null, 'Todo o progresso', mg.box.checked).catch(e => toast(e.message, 'err'));
 }
 async function undoReset() {
   const u = S.undo; if (!u) return;
   try {
-    await change(s => { if (s.revision !== u.after) throw Error('Os dados mudaram desde a redefinição.'); return {...u.before, revision: s.revision + 1}; });
-    restoreLegacy(localStorage, u.legacy, true); S.undo = null; toast('Redefinição desfeita'); render();
+    if (u.before) {
+      await change(s => { if (s.revision !== u.after) throw Error('Os dados mudaram desde a redefinição.'); return {...u.before, revision: s.revision + 1}; });
+      restoreLegacy(localStorage, u.legacy, true);
+    }
+    if (u.mg) mgRestore(localStorage, u.mg, MG_HISTORY);
+    S.undo = null; toast('Redefinição desfeita'); render();
   } catch (e) { toast(e.message, 'err'); }
 }
 async function factoryReset() {
   if (!await confirmDialog({title: 'Apagar todos os dados locais?', body: 'Progresso, notas, preferências, registros legados e conteúdo offline serão apagados deste navegador. **Não há como desfazer.**', confirm: 'Apagar tudo', danger: true, require: 'APAGAR'})) return;
-  const before = snapshot(localStorage);
+  const before = snapshot(localStorage), mgBefore = mgSnapshot(localStorage, MG_ALL);
   try {
     restoreLegacy(localStorage, {}, true); localStorage.removeItem('guia-qa-legacy-edited');
     await change(s => factory(s, true)); S.undo = null;
+    mgClear(localStorage, MG_ALL);
     try { await clearOffline(new URL('./', location.href).href); } catch {}
     toast('Dados locais apagados'); render();
-  } catch (e) { restoreLegacy(localStorage, before, true); toast(e.message, 'err'); }
+  } catch (e) { restoreLegacy(localStorage, before, true); mgRestore(localStorage, mgBefore, MG_ALL); toast(e.message, 'err'); }
 }
 async function migrate() {
   if (await confirmDialog({title: 'Importar conclusões da v5?', body: 'Módulos marcados como concluídos na versão antiga do Guia e ainda não registrados aqui serão importados.', confirm: 'Importar'}))
@@ -655,6 +677,7 @@ buildNav();
 applyTheme(themePref());
 mountTTS();
 mountTextZoom();
+mountFocus();
 $('theme').onclick = () => { const v = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('guia-qa-theme', v); } catch {} applyTheme(v); };
 $('search-btn').onclick = () => openSearch('tap');
 $('theme').before(aboutButton());
