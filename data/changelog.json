@@ -1,6 +1,19 @@
 {
  "releases": [
   {
+   "version": "0.10.0",
+   "date": "2026-12-18",
+   "sections": {
+    "Added": [
+     "Medição anônima de acessos (`src/analytics.mjs`), carregada depois da primeira tela e sem efeito visível: páginas abertas, tempo ativo e rolagem por página, cliques, buscas, cópias, desempenho (Web Vitals), erros e um resumo numérico do progresso por aula. Sem IP, sem impressão digital do navegador e sem texto de anotações; respeita \"Não rastrear\" e o Global Privacy Control. Só liga depois de configurar o Supabase (`src/analytics-config.mjs`, `supabase/setup.sql` e `docs/analytics.md`).",
+     "Painel `#admin` (`src/admin.mjs`): tela em branco que abre ao segurar o dedo ou o mouse e digitar o código de seis dígitos, sem Enter. Mostra hoje, últimos 7 e 30 dias em destaque, histórico completo, horários de maior uso, conteúdo mais visto, mapa de cliques por página, buscas sem resultado, progresso da turma, aparelhos, retorno, qualidade e tentativas de acesso. Os dados só saem do servidor com o código correto."
+    ],
+    "Changed": [
+     "A ajuda e o rodapé do menu passaram a informar que os acessos são medidos de forma anônima."
+    ]
+   }
+  },
+  {
    "version": "0.9.3",
    "date": "2026-12-17",
    "sections": {

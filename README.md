@@ -1,6 +1,6 @@
 # Guia Academia QE
 
-PWA de estudo de Quality Assurance e Quality Engineering: cadernos das aulas da Academia QE, um Guia QA permanente e o material compartilhado pela turma. Funciona offline, sem cadastro e sem servidor próprio. Publicado no GitHub Pages.
+PWA de estudo de Quality Assurance e Quality Engineering: cadernos das aulas da Academia QE, um Guia QA permanente e o material compartilhado pela turma. Funciona offline, sem cadastro e sem servidor próprio. Publicado no GitHub Pages. A medição anônima de acessos e o painel `#admin` são opcionais e só ligam depois de configurar o Supabase (veja [docs/analytics.md](docs/analytics.md)).
 
 Projeto educacional independente, sem vínculo oficial com a Accenture ou com o ISTQB/BSTQB.
 
@@ -20,7 +20,8 @@ classico.html         ferramentas do Guia QA v0.5 ainda não migradas (simulado,
 legacy.html           só redireciona endereços antigos
 assets/               app.css (base), tokens.css (cores por ambiente), components.css, print.css (PDF)
 data/                 conteúdo: aulas, guia/, glossário, questões, versão (release.json) e arquivos gerados
-src/                  app.mjs (shell e rotas), lesson.mjs, guide.mjs, export.mjs, about.mjs, pwa.mjs, store.mjs…
+src/                  app.mjs (shell e rotas), lesson.mjs, guide.mjs, export.mjs, about.mjs, pwa.mjs, store.mjs, analytics.mjs e admin.mjs (carregados sob demanda)…
+supabase/             setup.sql: banco da medição de acessos
 tools/                build.py, smoke.py, contrast.py, sw.template.js, migrate_legacy.py
 docs/                 arquitetura, design system, versionamento, exportação, novos conteúdos, relatório
 ```
@@ -38,6 +39,7 @@ Nunca edite `sw.js`, `data/build-info.json`, `data/catalog.json` ou `data/change
 ## Documentação
 
 - [Arquitetura e mapa do site](docs/arquitetura.md)
+- [Medição de acessos e painel #admin](docs/analytics.md)
 - [Design system e cores por ambiente](docs/design-system.md)
 - [DESIGN.md: regras de estilo para novas telas](docs/DESIGN.md)
 - [Versionamento e atualização do PWA](docs/versionamento.md)

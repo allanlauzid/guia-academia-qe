@@ -141,7 +141,7 @@ function render() {
   try {
     if (base === 'academy' && a) { const l = S.lessons.find(x => x.lesson_id === a); view = l ? viewLesson(l, b) : notFound(); }
     else if (base === 'guia' && a) view = viewModule(a);
-    else view = ({home, academy: viewAcademy, acervo, guia: () => viewGuide('modulos'), 'guia-trilhas': () => viewGuide('trilhas'), 'guia-ferramentas': () => viewGuide('ferramentas'), glossario: () => viewGlossary(a), changelog: viewChangelog, apostila: viewApostila, review, adaptive: review, practice: review, minigames: () => lazyMinigames(a), study, help})[base]?.() || notFound();
+    else view = ({home, academy: viewAcademy, acervo, guia: () => viewGuide('modulos'), 'guia-trilhas': () => viewGuide('trilhas'), 'guia-ferramentas': () => viewGuide('ferramentas'), glossario: () => viewGlossary(a), changelog: viewChangelog, apostila: viewApostila, review, adaptive: review, practice: review, minigames: () => lazyMinigames(a), study, help, admin: lazyAdmin})[base]?.() || notFound();
   } catch (e) { console.error(e); view = h('div', {class: 'page'}, h('h1', {}, 'Algo deu errado'), h('p', {}, e.message)); }
   const sameLesson = base === 'academy' && a && current.split('/')[1] === a;
   const swap = () => { main.replaceChildren(view); stackTables(main); document.title = [view.dataset.part, view.querySelector('h1')?.textContent || 'Início', 'Guia Academia QE'].filter(Boolean).join(' · '); };
@@ -611,7 +611,7 @@ function help() {
   const root = h('div', {class: 'page narrow'});
   root.append(h('header', {class: 'page-head'}, h('h1', {}, 'Como o Guia funciona')));
   const items = [
-    ['Onde ficam meus dados?', 'Só neste navegador, no IndexedDB e no localStorage. Não há contas, servidor de dados nem rastreamento.'],
+    ['Onde ficam meus dados?', 'Seu progresso, favoritos e anotações ficam só neste navegador, no IndexedDB e no localStorage. Não há contas. O Guia mede os acessos de forma anônima (páginas abertas, tempo de leitura, buscas e um resumo numérico do progresso), sem nome, e-mail ou endereço IP, e respeita o sinal "Não rastrear" do navegador. Suas anotações nunca saem do aparelho.'],
     ['Posso perder meu progresso?', 'Sim, se você limpar os dados do navegador ou trocar de dispositivo. Exporte um backup em **Meu estudo** de vez em quando e importe no outro aparelho.'],
     ['Preciso instalar?', 'Não. A instalação como aplicativo é opcional e deixa o acesso mais rápido. Depois da primeira visita, o conteúdo das aulas fica disponível offline.'],
     ['O que significam os selos “Aula”, “Complemento” e “ISTQB”?', '**Aula** marca o que foi apresentado no encontro. **Complemento** é uma explicação adicional do caderno. **ISTQB** aponta a referência no syllabus; confira sempre no documento oficial.'],
@@ -687,10 +687,11 @@ addEventListener('keydown', e => {
 $('skip-content').addEventListener('click', e => { e.preventDefault(); main.focus(); });
 let prev = route();
 addEventListener('hashchange', () => {
-  rememberReading(localStorage, prev, scrollY);
+  if (prev.split('/')[0] !== 'admin') rememberReading(localStorage, prev, scrollY);
   const r = route(), [base, a, sub] = r.split('/');
   const sameLesson = base === 'academy' && a && prev.split('/')[1] === a;
   const prevBase = prev.split('/')[0];
+  if (prevBase === 'admin' && base !== 'admin') adminP?.then(m => m.unmount());
   const inPage = sameLesson && /^s\d+$/.test(sub || '') && document.getElementById('sec-' + sub);
   prev = r;
   document.querySelectorAll('dialog[open]').forEach(d => { d.close(); d.remove(); });
@@ -704,8 +705,15 @@ addEventListener('hashchange', () => {
   // com a transição animada, a tela nova entra um instante depois: o foco espera a troca
   renderDone.then(() => { const cur = (sameLesson || sameGuide) && document.querySelector('main .tabs a[aria-current="page"]'); (cur || main).focus({preventScroll: true}); });
 });
-addEventListener('pagehide', () => rememberReading(localStorage, prev, scrollY));
+addEventListener('pagehide', () => { if (prev.split('/')[0] !== 'admin') rememberReading(localStorage, prev, scrollY); });
 addEventListener('pageshow', async e => { if (e.persisted && S.repo) { await change(s => syncFromLegacy(s)); render(); } });
+// #admin: tela em branco que só carrega o código do painel quando o endereço é aberto (src/admin.mjs)
+let adminP = null;
+function lazyAdmin() {
+  adminP ||= import('./admin.mjs');
+  adminP.then(m => { if (route().split('/')[0] === 'admin') m.mount(); }).catch(() => {});
+  return h('div', {class: 'page'});
+}
 // Minigames só carregam o código quando alguém abre a central (não pesam na primeira visita)
 function lazyMinigames(sub) {
   const box = h('div', {class: 'page', 'aria-busy': 'true'});
@@ -742,3 +750,5 @@ $('side-update').onclick = () => forceUpdate();
 $('side-version').textContent = S.build ? 'v' + S.build.app_version : '';
 render();
 if (!/^academy\//.test(route())) restoreReading(localStorage, route());
+// medição anônima de acessos (src/analytics.mjs): carregada quando o navegador está ocioso, sem mudar nada do que a pessoa vê
+(window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => import('./analytics.mjs').then(m => m.start()).catch(() => {}), {timeout: 4000});
