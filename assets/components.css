@@ -854,14 +854,9 @@ html.cm-notop .topbar{display:none}
 @media print{.pw-dialog{display:none!important}}
 
 /* Cores por setor (19/12): Laboratório de QA em amarelo; os outros setores mantêm o fundo e mudam só o destaque (tokens.css). */
-.btn.lab-btn{background:#C98500;color:#fff;border-color:#C98500;font-size:19px;font-weight:700;min-height:46px;padding:0 22px;letter-spacing:.005em}
+.btn.lab-btn{background:#C98500;color:#fff;border-color:#C98500;font-weight:700}
 .btn.lab-btn:hover:not(:disabled){background:#B87500;border-color:#B87500;color:#fff;box-shadow:var(--shadow-hover)}
 .btn.lab-btn:focus-visible{outline:3px solid #2B0A47;outline-offset:3px}
-html[data-area=lab] main{--bg:#FFE57A;--surface:#FFFFFF;--surface-2:#FFF6D1;--ink:#2B0A47;--ink-2:#4A2A66;--muted:#5E4A72;--line:#E3CB6A;--line-2:#F0DE93;--accent:#FFF3C4;--accent-ink:#2B0A47;--ok:#1F7A55;--ok-bg:#E3F4EC;--err:#B42335;--err-bg:#FBE7EA;color-scheme:light;background:var(--bg);color:var(--ink)}
-html[data-area=lab] main .btn.primary{background:#C98500;color:#fff;font-size:19px;font-weight:700;min-height:46px;padding:0 22px}
+html[data-area=lab] main .btn.primary{background:#C98500;color:#fff;font-weight:700}
 html[data-area=lab] main .btn.primary:hover:not(:disabled){background:#B87500}
-html[data-area=lab] main .btn.primary:focus-visible{outline:3px solid #2B0A47;outline-offset:3px}
-html[data-area=lab] main .btn.ghost{background:#fff;border-color:#C98500;color:#2B0A47}
-html[data-area=lab] main .btn.ghost:hover:not(:disabled){background:#FFF3C4;border-color:#B87500;color:#2B0A47}
-html[data-area=lab] main a:not(.btn){color:#460073}
-html[data-area=lab] main .card{background:#fff;border-color:#E3CB6A}
+html[data-area=lab] main .btn.primary:focus-visible{outline:3px solid var(--ctx-focus);outline-offset:3px}
