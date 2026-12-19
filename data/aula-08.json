@@ -288,6 +288,13 @@
      ]
     },
     {
+     "type": "callout",
+     "tone": "note",
+     "origin": "complemento",
+     "title": "Qual versão do Node.js instalar?",
+     "text": "Na aula foi dito que o Playwright exige **Node.js 20 ou superior**. A documentação oficial do Playwright (consultada em 18/12/2026) lista hoje o **Node.js 22, 24 ou 26**. Na dúvida, instale a versão **LTS mais recente** do site oficial do Node.js."
+    },
+    {
      "type": "code",
      "lang": "bash",
      "origin": "aula",
@@ -760,7 +767,7 @@
       },
       {
        "t": "3. Escrever as asserções com expect",
-       "d": "Usar await expect(page.getByTestId('app-title')).toBeVisible() e await expect(page.getByTestId('submit-auth-button')).toBeVisible()."
+       "d": "Na tela, a primeira versão usou o que o Pick Locator mostrou: await expect(page.getByTestId('app-title')).toBeVisible() e o mesmo para submit-auth-button. Na versão final, entregue pelo instrutor depois da aula, os dois steps usam o texto que vem da feature: page.getByRole('heading', { name: titulo }) e page.getByRole('button', { name: nome })."
       },
       {
        "t": "4. Executar npm test",
@@ -777,10 +784,10 @@
     },
     {
      "type": "callout",
-     "tone": "warn",
-     "origin": "complemento",
-     "title": "Complemento: refatoração prevista para a Aula 09 e extensão .js no import",
-     "text": "Como avisado no fechamento da aula, os steps de `Then` receberam os parâmetros `titulo` e `nome` da feature, mas ainda validaram apenas `.toBeVisible()` pelo `data-testid` — na Aula 09 eles serão refatorados para conferir o texto real (ex.: `.toHaveText(titulo)` ou `getByRole`). Além disso, em ESM puro (`\"type\": \"module\"`), vale manter `.js` no import relativo (`\"../support/bdd.js\"`), como mostrado no slide de Módulos."
+     "tone": "note",
+     "origin": "aula",
+     "title": "Versão final dos steps (material do instrutor)",
+     "text": "O instrutor entregou depois da aula o projeto pronto do Dia 1, para quem quisesse conferir o que fez ao vivo. A diferença está em `steps/acesso.steps.js`. **Na tela da aula**, os steps usavam `getByTestId('app-title')` e `getByTestId('submit-auth-button')` só com `.toBeVisible()`: os parâmetros `titulo` e `nome` chegavam ao step, mas não eram usados. **Na versão final**, eles entram no locator: `getByRole('heading', { name: titulo })` e `getByRole('button', { name: nome })`. Se o título ou o botão mudar na tela, o teste falha. O import também usa a extensão, `'../support/bdd.js'`, que é o jeito certo em módulos ES. O simulador da seção 9 traz a versão final."
     }
    ]
   },
@@ -1653,7 +1660,7 @@
     "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 59; suporte de ferramentas para captura de elementos",
     "practice": "Abra o Codegen, desmarque Record e use Pick Locator para inspecionar um título e um botão."
    },
-   "taught": "Usado ao vivo para descobrir getByTestId('app-title') e getByTestId('submit-auth-button').",
+   "taught": "Usado ao vivo para descobrir getByTestId('app-title') e getByTestId('submit-auth-button'); a versão final dos steps trocou para getByRole.",
    "pitfall": "Confundir Codegen com ferramenta de IA proibida ou esquecer de desmarcar Record.",
    "section": "s12",
    "origin": "aula",
@@ -1674,7 +1681,7 @@
     "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright/JS",
     "practice": "Escreva uma asserção verificando que um botão está visível e explique como refatorá-la para checar o texto."
    },
-   "taught": "Usada nos dois steps Then de acesso.steps.js, com aviso de refatoração na Aula 09.",
+   "taught": "Usada nos dois steps Then de acesso.steps.js: ao vivo com getByTestId e, na versão final entregue pelo instrutor, com getByRole e o texto vindo da feature.",
    "pitfall": "Receber parâmetros {string} no step e esquecer de usá-los na asserção final.",
    "section": "s12",
    "origin": "aula",
@@ -2028,8 +2035,8 @@
   {
    "id": "a08-q44",
    "concept_id": "playwright-expect-visible",
-   "question": "O que ficou pendente de refatoração nos steps Then de acesso.steps.js para a Aula 09?",
-   "answer": "Usar os parâmetros titulo e nome recebidos da feature dentro das asserções (ex.: toHaveText ou getByRole), pois na Aula 08 validou-se apenas toBeVisible pelo testId.",
+   "question": "O que mudou nos steps Then de acesso.steps.js entre a versão da tela e a versão final entregue pelo instrutor?",
+   "answer": "Ao vivo, os steps recebiam titulo e nome mas só checavam toBeVisible() pelo data-testid. Na versão final, os parâmetros entram no locator: getByRole('heading', { name: titulo }) e getByRole('button', { name: nome }). Assim, se o texto mudar na tela ou na feature, o teste detecta. O import também passou a usar '../support/bdd.js'.",
    "origin": "aula"
   },
   {
@@ -2259,8 +2266,8 @@
     "playwright-codegen-locator",
     "gherkin-feature-pt"
    ],
-   "prompt": "Em steps/acesso.steps.js, os parâmetros titulo e nome foram recebidos mas ainda não usados nas asserções. Proponha como atualizar os dois steps Then para validar que o texto real exibido bate com o que está escrito na feature.",
-   "answer": "No primeiro Then: await expect(page.getByTestId('app-title')).toHaveText(titulo); (ou validar visibilidade + toHaveText).\nNo segundo Then: await expect(page.getByTestId('submit-auth-button')).toHaveText(nome); (ou usar page.getByRole('button', { name: nome })). Assim, se o texto mudar na feature ou na tela, o teste realmente detecta a diferença."
+   "prompt": "Na versão mostrada na tela, os steps Then de steps/acesso.steps.js recebiam titulo e nome mas não usavam esses valores. Reescreva os dois steps para que o texto da feature seja realmente conferido, e depois compare com a versão final entregue pelo instrutor.",
+   "answer": "Versão final do instrutor:\nawait expect(page.getByRole('heading', { name: titulo })).toBeVisible();\nawait expect(page.getByRole('button', { name: nome })).toBeVisible();\nO parâmetro passa a fazer parte do locator: se o texto mudar na feature ou na tela, o elemento não é encontrado e o teste falha. Outra forma válida, mantendo o data-testid, seria .toHaveText(titulo)."
   }
  ],
  "competencies": [
@@ -2313,5 +2320,204 @@
  ],
  "ctfl_status": "official_sections_checked",
  "source_status": "Caderno de estudos organizado a partir da gravação da aula de 17/12/2026, transcrita e revisada fora do repositório, com leitura dos 27 slides, reconstrução integral dos 8 arquivos finais do VS Code e complementos técnicos identificados.",
- "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional ou precisão técnica do caderno; “ISTQB” = conexão indireta com o syllabus CTFL v4.0.1 (inglês), com seção e página conferidas. Síntese com palavras próprias, sem nomes de pessoas ou e-mails reais no repositório. Ferramentas específicas (Playwright, Node.js, playwright-bdd) não integram o CTFL v4.0.1; por isso os conceitos marcam relação “nenhuma” ou “indireta” com honestidade."
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional ou precisão técnica do caderno; “ISTQB” = conexão indireta com o syllabus CTFL v4.0.1 (inglês), com seção e página conferidas. Síntese com palavras próprias, sem nomes de pessoas ou e-mails reais no repositório. Ferramentas específicas (Playwright, Node.js, playwright-bdd) não integram o CTFL v4.0.1; por isso os conceitos marcam relação “nenhuma” ou “indireta” com honestidade.",
+ "prep": {
+  "title": "Instalar o Playwright",
+  "for": "Para a Aula 09 · sex 18/12 · Playwright: seletores, login e Gherkin",
+  "summary": [
+   "Abertura do módulo de automação com Playwright + Cucumber (`playwright-bdd`) em JavaScript.",
+   "Teste manual × automatizado, pirâmide de testes e as três peças da stack.",
+   "Ambiente do zero e JavaScript essencial: `const`/`let`, objetos, funções, `async`/`await` e módulos.",
+   "Projeto configurado (`package.json`, `playwright.config.js`, `support/bdd.js`) e Checkpoint 1.",
+   "Primeira feature em Gherkin, `npx bddgen`, Codegen e primeiro teste verde."
+  ],
+  "intro": "Reserve de **40 a 60 minutos**, internet estável e cerca de **600 MB** em disco. Você precisa de permissão de administrador para instalar. Se já deixou tudo pronto na aula, vá direto ao último passo e confira o Checkpoint 1.",
+  "steps": [
+   {
+    "id": "node",
+    "title": "Instale o Node.js (LTS)",
+    "text": "Baixe a versão **LTS** em nodejs.org. Na aula foi dito que o Playwright exige **Node.js 20 ou superior**; a documentação oficial atual lista 22, 24 ou 26, então prefira a LTS mais recente. Instale primeiro o Node.js, para evitar conflito nas variáveis de ambiente.",
+    "art": {
+     "type": "panel",
+     "title": "Instalador do Node.js",
+     "alt": "Instalador do Node.js: escolher a versão LTS e não marcar o Chocolatey",
+     "rows": [
+      {
+       "label": "Versão",
+       "value": "LTS (20 ou superior)",
+       "mark": "on"
+      },
+      {
+       "label": "Chocolatey",
+       "value": "não marcar",
+       "mark": "off"
+      }
+     ]
+    },
+    "note": "Se o instalador oferecer o **Chocolatey**, deixe desmarcado.",
+    "check": "Você confere o resultado no passo 5, depois de instalar os três programas."
+   },
+   {
+    "id": "vscode",
+    "title": "Instale o Visual Studio Code",
+    "text": "No instalador, marque a opção **Abrir com Code** (menu de contexto). Depois de abrir o editor, ative **File > Auto Save**.",
+    "art": {
+     "type": "panel",
+     "title": "Visual Studio Code",
+     "alt": "Opções do VS Code: marcar Abrir com Code e ativar Auto Save",
+     "rows": [
+      {
+       "label": "Abrir com Code",
+       "value": "marcar",
+       "mark": "on"
+      },
+      {
+       "label": "File > Auto Save",
+       "value": "ativar",
+       "mark": "on"
+      }
+     ]
+    },
+    "note": "O **Auto Save** evita um erro comum da aula: rodar `npm install` ou `npx bddgen` sem ter salvo o arquivo editado.",
+    "check": "No menu **File**, a opção **Auto Save** aparece com um visto."
+   },
+   {
+    "id": "git",
+    "title": "Instale o Git",
+    "text": "Faça a instalação **padrão** (ela traz o Git Bash). O Git só será usado a partir da Aula 10, mas é melhor instalar agora.",
+    "check": "Você confere o resultado no passo 5."
+   },
+   {
+    "id": "ext",
+    "title": "Instale as duas extensões do VS Code",
+    "text": "No VS Code, abra o painel de **Extensões** (`Ctrl+Shift+X`), busque cada identificador abaixo e instale.",
+    "code": "ms-playwright.playwright\nalexkrechik.cucumberautocomplete",
+    "note": "São o **Playwright Test for VSCode** e o **Cucumber (Gherkin) Full Support**. O projeto da aula também as recomenda sozinho pelo `.vscode/extensions.json`.",
+    "check": "As duas aparecem na lista de extensões instaladas."
+   },
+   {
+    "id": "versoes",
+    "title": "Reabra o PowerShell e confira as versões",
+    "text": "**Feche e abra o PowerShell de novo.** Um terminal aberto antes da instalação não enxerga as variáveis de ambiente novas (`PATH`). Depois rode os quatro comandos.",
+    "code": "node -v\nnpm -v\ngit --version\ncode -v",
+    "art": {
+     "type": "terminal",
+     "title": "PowerShell",
+     "alt": "Terminal mostrando as versões do Node, npm, Git e VS Code",
+     "lines": [
+      {
+       "k": "cmd",
+       "t": "node -v"
+      },
+      {
+       "k": "ok",
+       "t": "v20.x.x ou superior"
+      },
+      {
+       "k": "cmd",
+       "t": "npm -v"
+      },
+      {
+       "k": "ok",
+       "t": "número da versão"
+      },
+      {
+       "k": "cmd",
+       "t": "git --version"
+      },
+      {
+       "k": "ok",
+       "t": "git version 2.x.x"
+      },
+      {
+       "k": "cmd",
+       "t": "code -v"
+      },
+      {
+       "k": "ok",
+       "t": "número da versão"
+      }
+     ]
+    },
+    "check": "Cada comando mostra um número de versão, sem mensagem de erro."
+   },
+   {
+    "id": "projeto",
+    "title": "Instale as dependências e o Chromium",
+    "text": "Abra a pasta do projeto no VS Code (**File > Open Folder**, pasta `academia-playwright`) e, no terminal do VS Code, rode os comandos abaixo. Quem não tem o projeto pode baixar o `.zip` na seção 9 do Caderno desta aula.",
+    "code": "npm install\nnpx playwright install chromium\n\n# Plano B (download falhou ou travou):\nnpx playwright install --force chromium",
+    "art": {
+     "type": "terminal",
+     "title": "Terminal do VS Code",
+     "alt": "Terminal do VS Code rodando npm install e instalando o Chromium",
+     "lines": [
+      {
+       "k": "cmd",
+       "t": "npm install"
+      },
+      {
+       "k": "dim",
+       "t": "… aguarde terminar …"
+      },
+      {
+       "k": "cmd",
+       "t": "npx playwright install chromium"
+      },
+      {
+       "k": "dim",
+       "t": "… baixando o navegador …"
+      }
+     ]
+    },
+    "link": {
+     "href": "#academy/qe-aula-08/s09",
+     "text": "Abrir o projeto completo (seção 9 do Caderno)"
+    },
+    "note": "**Plano C:** se mesmo com `--force` o Chromium não baixar, acrescente `channel: 'msedge'` (Windows) ou `channel: 'chrome'` (Mac) dentro de `use`, logo abaixo de `baseURL`, no `playwright.config.js`.",
+    "check": "Os dois comandos terminam sem erro."
+   },
+   {
+    "id": "checkpoint",
+    "title": "Confirme o Checkpoint 1",
+    "text": "Com tudo instalado, confirme a versão do Playwright. Ela deve ser a mesma de toda a turma.",
+    "code": "npx playwright --version",
+    "art": {
+     "type": "terminal",
+     "title": "Terminal do VS Code",
+     "alt": "Terminal mostrando Version 1.66.0",
+     "lines": [
+      {
+       "k": "cmd",
+       "t": "npx playwright --version"
+      },
+      {
+       "k": "ok",
+       "t": "Version 1.66.0"
+      }
+     ]
+    },
+    "check": "Aparece **Version 1.66.0**."
+   }
+  ],
+  "done": "Ambiente pronto para a Aula 09. Se algo falhar, anote a mensagem de erro e leve para a turma.",
+  "help": [
+   {
+    "q": "`node` ou `npm` não é reconhecido",
+    "a": "Feche o PowerShell e abra de novo: um terminal aberto antes da instalação não enxerga o `PATH` novo."
+   },
+   {
+    "q": "O Chromium não baixa ou trava",
+    "a": "Rode `npx playwright install --force chromium`. Se continuar, use o Plano C (`channel: 'msedge'` no Windows ou `'chrome'` no Mac)."
+   },
+   {
+    "q": "Rodei o comando e nada mudou",
+    "a": "Confira se o arquivo está salvo. Ative o **Auto Save** antes de rodar `npm install` ou `npx bddgen`."
+   }
+  ]
+ },
+ "bolso": {
+  "pdf": "resumos/resumo-de-bolso-aula-08.pdf",
+  "capa": "resumos/resumo-de-bolso-aula-08.jpg",
+  "paginas": 3
+ }
 }

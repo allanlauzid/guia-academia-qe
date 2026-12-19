@@ -1,0 +1,295 @@
+{
+ "titulo": "APIs",
+ "ideia": "API é integração: um sistema usa o serviço do outro sem saber como ele foi feito, só o que mandar, o que recebe e como se autentica. Num teste de API, nunca valide só o status code.",
+ "blocos": [
+  {
+   "h": "O que é uma API"
+  },
+  {
+   "b": [
+    "**API (Interface de Programação de Aplicações):** forma de comunicação entre sistemas e serviços.",
+    "**Analogia do garçom:** o cliente faz o pedido, a cozinha prepara e o garçom (a API) leva e traz.",
+    "**API como função:** recebe parâmetros e devolve um resultado; só que a lógica está do outro lado.",
+    "**Contrato:** o que entra, o que sai e qual status volta em cada caso. Fica na documentação."
+   ]
+  },
+  {
+   "t": {
+    "head": [
+     "Aspecto",
+     "Síncrona",
+     "Assíncrona"
+    ],
+    "rows": [
+     [
+      "Espera",
+      "Bloqueia até a resposta",
+      "Não bloqueia"
+     ],
+     [
+      "Uso típico",
+      "Operações rápidas e simples",
+      "Processos demorados ou em segundo plano"
+     ],
+     [
+      "Exemplo da aula",
+      "Ver saldo: a tela espera o valor",
+      "Gerar relatório: \"em processamento\" e aviso depois"
+     ]
+    ],
+    "w": [
+     3.4,
+     6.8,
+     6.8
+    ]
+   }
+  },
+  {
+   "b": [
+    "**Por que importam:** integram sistemas, reaproveitam funções, reduzem a complexidade e formam ecossistemas.",
+    "**API não garante performance:** ela organiza e modulariza."
+   ]
+  },
+  {
+   "h": "Tipos de API"
+  },
+  {
+   "t": {
+    "head": [
+     "Tipo",
+     "Quem acessa"
+    ],
+    "rows": [
+     [
+      "Pública",
+      "Qualquer desenvolvedor (ex.: mapas, clima)"
+     ],
+     [
+      "Privada",
+      "Só a própria organização"
+     ],
+     [
+      "De parceiros",
+      "Parceiros, por acordo e com acesso controlado"
+     ],
+     [
+      "Composta",
+      "Combina várias APIs numa só chamada"
+     ]
+    ],
+    "w": [
+     4.2,
+     12.8
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "Pegadinha do quiz",
+    "x": "Acordo entre empresas com acesso controlado é API de parceiros, não privada."
+   }
+  },
+  {
+   "h": "REST × SOAP"
+  },
+  {
+   "t": {
+    "head": [
+     "REST",
+     "SOAP"
+    ],
+    "rows": [
+     [
+      "Estilo de arquitetura",
+      "Protocolo"
+     ],
+     [
+      "Simples e menos burocrático",
+      "Mais rígido, especificação detalhada"
+     ],
+     [
+      "JSON, XML e outros",
+      "Só XML"
+     ],
+     [
+      "Domina os projetos novos",
+      "Resiste em legados: fisco, ERPs, bancos, mainframe"
+     ]
+    ],
+    "w": [
+     8.5,
+     8.5
+    ]
+   }
+  },
+  {
+   "b": [
+    "**Por que não migrar o SOAP?** Se funciona e é estável, trocar custa caro e a mão de obra é rara."
+   ]
+  },
+  {
+   "h": "Endpoint e métodos"
+  },
+  {
+   "t": {
+    "head": [
+     "Parte",
+     "No exemplo https://api.exemplo.com/api/v2/produtos/123"
+    ],
+    "rows": [
+     [
+      "Protocolo",
+      "https"
+     ],
+     [
+      "Domínio (host)",
+      "api.exemplo.com"
+     ],
+     [
+      "Versão",
+      "api/v2"
+     ],
+     [
+      "Recurso",
+      "produtos"
+     ],
+     [
+      "Identificador",
+      "123"
+     ]
+    ],
+    "w": [
+     4.2,
+     12.8
+    ]
+   }
+  },
+  {
+   "t": {
+    "head": [
+     "Método",
+     "Para que serve"
+    ],
+    "rows": [
+     [
+      "GET",
+      "Consultar (o mais comum)"
+     ],
+     [
+      "POST",
+      "Criar"
+     ],
+     [
+      "PUT",
+      "Atualizar o registro inteiro (pode criar, conforme a API)"
+     ],
+     [
+      "PATCH",
+      "Atualizar parte do registro"
+     ],
+     [
+      "DELETE",
+      "Apagar"
+     ]
+    ],
+    "w": [
+     4.2,
+     12.8
+    ]
+   }
+  },
+  {
+   "b": [
+    "**URI × URL:** a URI identifica o recurso; a URL também diz onde encontrá-lo. Toda URL é uma URI.",
+    "**Mudou a versão (v1 para v2)?** Reaproveite os testes da v1 como regressão."
+   ]
+  },
+  {
+   "h": "Request e response"
+  },
+  {
+   "b": [
+    "**Request:** método, URI, header e body. Body, corpo e payload são a mesma coisa.",
+    "**Headers comuns:** Content-Type (o que vai), Accept (o que se quer receber) e Authorization (a credencial).",
+    "**Response:** header e body; não tem método nem URI. Em erro: errorCode, message e detailedMessage."
+   ]
+  },
+  {
+   "h": "Status e autenticação"
+  },
+  {
+   "t": {
+    "head": [
+     "Código",
+     "Significado"
+    ],
+    "rows": [
+     [
+      "200",
+      "Sucesso (consultas)"
+     ],
+     [
+      "201",
+      "Criado com sucesso (POST)"
+     ],
+     [
+      "400",
+      "Requisição com estrutura inválida"
+     ],
+     [
+      "401",
+      "Sem credencial válida"
+     ],
+     [
+      "403",
+      "Credencial válida, mas sem permissão"
+     ],
+     [
+      "404",
+      "Recurso não encontrado"
+     ],
+     [
+      "429",
+      "Requisições demais em pouco tempo"
+     ],
+     [
+      "500",
+      "Erro interno do servidor"
+     ]
+    ],
+    "w": [
+     2.4,
+     14.6
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "401 × 403",
+    "x": "No 401 a API não sabe quem você é; no 403 ela sabe, mas você não pode acessar aquilo."
+   }
+  },
+  {
+   "b": [
+    "**Segurança:** token é a mais segura, depois API key; Basic manda usuário e senha a cada chamada.",
+    "**Base64 não é criptografia:** credencial nunca vai para print de evidência."
+   ]
+  },
+  {
+   "x": {
+    "t": "Pense como QA",
+    "x": "O status pode dizer sucesso com o corpo errado. Valide status, response body e tempo de resposta."
+   }
+  }
+ ],
+ "revisar": [
+  "API é integração: quem consome só precisa do contrato.",
+  "Síncrona bloqueia; assíncrona processa e avisa depois.",
+  "REST é estilo de arquitetura; SOAP é protocolo e só usa XML.",
+  "Endpoint: protocolo, host, versão, recurso e identificador.",
+  "GET consulta, POST cria, PUT atualiza tudo, PATCH parte, DELETE apaga.",
+  "200 e 201 são sucesso; 401 não sabe quem é, 403 sabe e nega.",
+  "Nunca valide só o status code."
+ ],
+ "frase": "Uma API é um contrato: testar é conferir que cada pedido recebe a resposta, o corpo e o status que o contrato promete."
+}

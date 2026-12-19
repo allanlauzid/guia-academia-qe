@@ -1,0 +1,257 @@
+{
+ "titulo": "Gestão de defeitos, BDD e Gherkin",
+ "ideia": "Bug bom é bug que o dev consegue reproduzir, ligado à história. BDD é a conversa do time sobre o comportamento esperado; o Gherkin é só a linguagem para escrevê-la.",
+ "blocos": [
+  {
+   "h": "Abrindo um bug"
+  },
+  {
+   "t": {
+    "head": [
+     "Campo",
+     "O que colocar"
+    ],
+    "rows": [
+     [
+      "Título",
+      "O que deu errado e onde (ex.: \"Erro 500 ao acessar o extrato\")"
+     ],
+     [
+      "Descrição",
+      "Resumo do que aconteceu e em que momento"
+     ],
+     [
+      "Passos",
+      "O cenário exatamente como foi executado"
+     ],
+     [
+      "Ambiente",
+      "Em qual ambiente de QA ocorreu"
+     ],
+     [
+      "Severidade e prioridade",
+      "Escolhidas na lista da ferramenta"
+     ],
+     [
+      "Evidências",
+      "Prints, vídeo, log e a requisição que falhou"
+     ]
+    ],
+    "w": [
+     4.2,
+     12.8
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "Bug sempre ligado à história",
+    "x": "Vincule o bug à US e ao cenário: é essa ligação que mostra o que cada defeito afeta."
+   }
+  },
+  {
+   "b": [
+    "**Tem acesso aos logs?** Anexe. Teste com o DevTools do navegador (F12) aberto para pegar a requisição que falhou.",
+    "**Bug ou melhoria?** O que não foi pedido nem especificado tende a virar melhoria ou nova história. Cada cliente trata de um jeito."
+   ]
+  },
+  {
+   "h": "Ferramentas de gestão"
+  },
+  {
+   "t": {
+    "head": [
+     "Ferramenta",
+     "Em resumo"
+    ],
+    "rows": [
+     [
+      "Jira",
+      "Scrum e Kanban, histórias e sprints; licenciada"
+     ],
+     [
+      "Azure DevOps",
+      "A mais completa: histórias, casos de teste, bugs, dashboards e esteira"
+     ],
+     [
+      "ALM Octane",
+      "Gestão de ciclo de vida e de testes, comum em grandes empresas"
+     ],
+     [
+      "Trello, ClickUp, Asana",
+      "Simples, com versão gratuita: bons para treinar Kanban"
+     ]
+    ],
+    "w": [
+     4.6,
+     12.4
+    ]
+   }
+  },
+  {
+   "b": [
+    "**Para que serve:** transparência (todos veem o status), rastreabilidade (requisito, teste e defeito ligados) e colaboração.",
+    "**Um bug, vários cenários:** a relação é de muitos para muitos; um defeito que trava 10 cenários vem primeiro.",
+    "**Relatórios:** status report, dashboard e KPI saem da própria ferramenta."
+   ]
+  },
+  {
+   "x": {
+    "t": "Não se preocupe com a ferramenta",
+    "x": "Usar a ferramenta não é difícil e o projeto ensina. Importa o conceito."
+   }
+  },
+  {
+   "h": "BDD"
+  },
+  {
+   "b": [
+    "**BDD (Behavior-Driven Development):** metodologia colaborativa em que dev, QA e PO conversam sobre exemplos do comportamento esperado.",
+    "**Acompanha o projeto todo,** do backlog à entrega; não é só o começo.",
+    "**Automação** é recomendada, mas não obrigatória: dá para fazer BDD sem automatizar.",
+    "**O QA pode apontar erro na história?** Sim, e é comum: critério de aceite confuso ou que contradiz outro."
+   ]
+  },
+  {
+   "t": {
+    "head": [
+     "Fase",
+     "Foco"
+    ],
+    "rows": [
+     [
+      "1. Descoberta",
+      "Entender o problema de negócio, no refinamento"
+     ],
+     [
+      "2. Definição",
+      "Combinar regras, critérios de aceite e exemplos"
+     ],
+     [
+      "3. Formalização",
+      "Escrever de forma que todos entendam (Gherkin)"
+     ],
+     [
+      "4. Entrega",
+      "Software com valor: review, UAT e feedback"
+     ]
+    ],
+    "w": [
+     4.2,
+     12.8
+    ]
+   }
+  },
+  {
+   "b": [
+    "**Benefícios:** conhecimento compartilhado, documentação dinâmica (o cenário pode ser ajustado) e comunicação entre equipes."
+   ]
+  },
+  {
+   "h": "BDD × Gherkin × Cucumber"
+  },
+  {
+   "t": {
+    "head": [
+     "Termo",
+     "Resposta direta"
+    ],
+    "rows": [
+     [
+      "BDD",
+      "A metodologia: foco no comportamento"
+     ],
+     [
+      "Gherkin",
+      "A linguagem para descrever o comportamento"
+     ],
+     [
+      "Cucumber",
+      "Uma ferramenta que executa cenários escritos em Gherkin"
+     ]
+    ],
+    "w": [
+     4.2,
+     12.8
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "Pegadinha",
+    "x": "Automatizar com Cucumber não significa fazer BDD, e não automatizar não tira o BDD. Faz BDD quem segue as fases."
+   }
+  },
+  {
+   "h": "Escrevendo em Gherkin"
+  },
+  {
+   "t": {
+    "head": [
+     "Palavra",
+     "Para que serve"
+    ],
+    "rows": [
+     [
+      "Dado",
+      "Pré-condição: o estado antes da ação"
+     ],
+     [
+      "Quando",
+      "A ação do usuário"
+     ],
+     [
+      "Então",
+      "O resultado esperado"
+     ],
+     [
+      "E / Mas",
+      "Conectores para completar um passo"
+     ]
+    ],
+    "w": [
+     4.2,
+     12.8
+    ]
+   }
+  },
+  {
+   "c": {
+    "t": "Exemplo",
+    "x": "# language: pt\nFuncionalidade: Login\n  Cenário: Login com credenciais válidas\n    Dado que a cliente possui uma conta no sistema\n    E acessa a página de login\n    Quando informa credenciais válidas e confirma\n    Então visualiza a página inicial da conta"
+   }
+  },
+  {
+   "x": {
+    "t": "Regras que mais derrubam iniciante",
+    "x": "Dado, Quando e Então precisam existir e não se repetem no mesmo cenário (use E). Escreva em terceira pessoa."
+   }
+  },
+  {
+   "b": [
+    "**Positivos e negativos:** Gherkin não é só caminho feliz (senha inválida também é cenário).",
+    "**Organize por funcionalidade:** dentro de \"Login\" cabem vários cenários.",
+    "**Quem valida os cenários** é o PO (ou o usuário-chave), antes da execução."
+   ]
+  },
+  {
+   "h": "Prática e desafio"
+  },
+  {
+   "b": [
+    "**Na prática da aula:** cenários de cadastro e de atendimento ao cliente numa loja de roupas online.",
+    "**O que os comentários ensinaram:** não esquecer o Quando, validar a mensagem de sucesso e pensar em caminhos alternativos (usuário já existe?).",
+    "**Desafio da semana:** cenários em Gherkin entregues em PDF; regras e prazo no enunciado oficial."
+   ]
+  }
+ ],
+ "revisar": [
+  "Bug bom tem título claro, passos, ambiente, severidade e evidências, e fica ligado à US.",
+  "Ferramenta de gestão dá transparência, rastreabilidade e colaboração.",
+  "BDD é conversa sobre comportamento, em 4 fases: descoberta, definição, formalização e entrega.",
+  "BDD é metodologia, Gherkin é linguagem, Cucumber é ferramenta.",
+  "Dado, Quando e Então: obrigatórios e sem repetição.",
+  "Automação não é BDD, e BDD não exige automação."
+ ],
+ "frase": "O bug precisa ser reproduzível e o cenário precisa ser entendido por todos: os dois nascem da mesma conversa do time."
+}

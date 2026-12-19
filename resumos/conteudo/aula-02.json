@@ -1,0 +1,303 @@
+{
+ "titulo": "Não funcionais, ciclo de vida, riscos e defeitos",
+ "ideia": "Não funcional avalia como o sistema se comporta. No ágil, a qualidade é do time inteiro, os riscos dizem o que testar primeiro e todo bug percorre um fluxo que o QA abre e fecha.",
+ "blocos": [
+  {
+   "h": "Testes não funcionais"
+  },
+  {
+   "t": {
+    "head": [
+     "Termo",
+     "Resposta direta"
+    ],
+    "rows": [
+     [
+      "Performance",
+      "Mede tempo, capacidade e recursos contra o requisito (é a família)"
+     ],
+     [
+      "Carga",
+      "Aguenta o volume previsto nos requisitos?"
+     ],
+     [
+      "Estresse",
+      "Passa do limite de propósito: onde quebra e como se recupera?"
+     ],
+     [
+      "Segurança",
+      "Procura vulnerabilidades; o pentest fica com especialistas"
+     ],
+     [
+      "Acessibilidade",
+      "Quem tem uma restrição consegue usar o sistema?"
+     ]
+    ],
+    "w": [
+     4,
+     13
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "Carga × estresse",
+    "x": "Carga confere o que foi prometido (ex.: 5 mil usuários simultâneos). Estresse vai além de propósito (o pico de uma promoção) para achar o ponto de ruptura."
+   }
+  },
+  {
+   "b": [
+    "**Restrições de acessibilidade:** permanente (uma deficiência), temporária (dedo quebrado) e situacional (criança no colo).",
+    "**Segurança e qualidade são do time inteiro:** o QA cobre o funcional e chama especialistas quando precisa."
+   ]
+  },
+  {
+   "h": "Exploratório, limpa-trilho e smoke"
+  },
+  {
+   "b": [
+    "**Exploratório:** sem roteiro; o testador aprende enquanto testa e procura o que os casos não previram. Não parte de requisito formal.",
+    "**Quando usar:** sem requisitos, pouco tempo, defeito crítico, sistema instável ou QA recém-chegado.",
+    "**Limpa-trilho:** checagem rápida de que a entrega, mesmo parcial, está minimamente estável.",
+    "**Smoke test:** sequência curta para garantir que o que subiu não quebrou o que já existia."
+   ]
+  },
+  {
+   "x": {
+    "t": "Existe meta de bugs?",
+    "x": "Não. Se não funciona como a história descreve, é bug, e a qualidade vem antes de qualquer disputa entre dev e QA."
+   }
+  },
+  {
+   "h": "Manual e automação"
+  },
+  {
+   "b": [
+    "**Automação deixou de ser diferencial:** faz parte do dia a dia do QA.",
+    "**Mesmo num projeto manual:** dá para automatizar o regressivo, a massa de teste e o status diário.",
+    "**Nem tudo compensa:** dependência humana do outro lado, ambiente instável ou escopo contratado."
+   ]
+  },
+  {
+   "h": "Ciclo de vida: cascata × ágil"
+  },
+  {
+   "t": {
+    "head": [
+     "Aspecto",
+     "Cascata",
+     "Ágil"
+    ],
+    "rows": [
+     [
+      "Ritmo",
+      "Fase por fase: uma só começa quando a anterior termina",
+      "Entregas pequenas e frequentes"
+     ],
+     [
+      "Cliente",
+      "Vê o sistema só no fim",
+      "Vê partes durante o projeto"
+     ],
+     [
+      "Dev e QA",
+      "Times separados",
+      "Juntos em dailies e refinamentos"
+     ],
+     [
+      "Qualidade",
+      "Cada um na sua caixa",
+      "Compromisso do time inteiro"
+     ]
+    ],
+    "w": [
+     3,
+     7,
+     7
+    ]
+   }
+  },
+  {
+   "b": [
+    "**Modelo V:** da mesma família do cascata.",
+    "**Cascata puro** é raro hoje: quase sempre se usa algo do ágil.",
+    "**PO:** prioriza o backlog com o negócio; a equipe auto-organizada estima e move as tarefas."
+   ]
+  },
+  {
+   "h": "O QA no time ágil"
+  },
+  {
+   "b": [
+    "**Teste contínuo:** a qualidade é do time inteiro, e o QA é o evangelizador da qualidade.",
+    "**Desde os requisitos:** aponta critério de aceite confuso e já anota cenários e massa de teste.",
+    "**Habilidades:** pensamento crítico e cético, comunicação, colaboração, organização, resposta rápida a mudanças e relato preciso."
+   ]
+  },
+  {
+   "t": {
+    "head": [
+     "Alocação",
+     "Como funciona"
+    ],
+    "rows": [
+     [
+      "Pontual",
+      "Um ou mais QAs dentro de uma equipe de desenvolvimento"
+     ],
+     [
+      "Sob demanda",
+      "Reforço nos dias finais da sprint"
+     ],
+     [
+      "Equipe ágil de longo prazo",
+      "O QA faz parte do time e acompanha as sprints"
+     ]
+    ],
+    "w": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "b": [
+    "**Manifesto de testes:** testar em todas as etapas, prevenir bugs, testar o entendimento, construir o melhor sistema e time responsável pela qualidade, mais do que testar só no fim, achar bugs, checar funções, quebrar o sistema e deixar a qualidade só com os testadores."
+   ]
+  },
+  {
+   "h": "Riscos de qualidade"
+  },
+  {
+   "b": [
+    "**Produto × projeto:** o risco de produto está no que se entrega; o de projeto, em pessoas, prazo, cliente e infraestrutura.",
+    "**Origens:** produto, processo, equipe, ferramentas e infraestrutura, e cliente.",
+    "**Avaliação contínua:** o risco define a prioridade e a extensão dos testes."
+   ]
+  },
+  {
+   "x": {
+    "t": "Exemplo da aula",
+    "x": "O cenário que mais deu bug na sprint passada é o primeiro a ser testado nesta."
+   }
+  },
+  {
+   "h": "Gerenciamento de testes"
+  },
+  {
+   "t": {
+    "head": [
+     "Fase",
+     "O que acontece"
+    ],
+    "rows": [
+     [
+      "Planejamento",
+      "Estratégia e plano a partir dos requisitos"
+     ],
+     [
+      "Preparação",
+      "Ambiente, pessoas, ferramentas e massa de teste"
+     ],
+     [
+      "Especificação",
+      "Escrever e revisar casos e cenários BDD"
+     ],
+     [
+      "Execução",
+      "Executar e registrar os resultados"
+     ],
+     [
+      "Entrega",
+      "Aceite, documentação e evidências arquivadas"
+     ]
+    ],
+    "w": [
+     4,
+     13
+    ]
+   }
+  },
+  {
+   "b": [
+    "**No ágil,** essas fases se repetem a cada sprint."
+   ]
+  },
+  {
+   "h": "Defeitos"
+  },
+  {
+   "b": [
+    "**Erro > defeito > falha:** a pessoa entende errado, o defeito fica no software e a falha aparece na execução. No dia a dia, tudo vira \"bug\"."
+   ]
+  },
+  {
+   "t": {
+    "head": [
+     "Tipo",
+     "Exemplo"
+    ],
+    "rows": [
+     [
+      "Ambiente",
+      "Sistema fora do ar, erro 500"
+     ],
+     [
+      "Integração",
+      "Contrato de API divergente"
+     ],
+     [
+      "Código",
+      "Erro de codificação"
+     ],
+     [
+      "Configuração",
+      "Parâmetro de tabela ou de ambiente"
+     ],
+     [
+      "Dados",
+      "Massa sem a condição que o cenário pede"
+     ],
+     [
+      "Documentação",
+      "Especificação alterada, nova versão"
+     ],
+     [
+      "Execução",
+      "O próprio QA executou errado"
+     ],
+     [
+      "Performance",
+      "Ação que demora demais"
+     ]
+    ],
+    "w": [
+     4,
+     13
+    ]
+   }
+  },
+  {
+   "b": [
+    "**Bug bem aberto:** passos, passo que falhou, print com data e hora e log.",
+    "**Classificação:** crítico, alto, médio e baixo (severidade, prioridade ou criticidade, conforme o projeto).",
+    "**Fluxo:** Novo > Em análise > Em resolução > Reteste > Fechado ou reaberto. Rejeitado e Cancelado quando o erro foi do QA."
+   ]
+  },
+  {
+   "x": {
+    "t": "QA abre, QA fecha",
+    "x": "O status final é do QA: quem abriu, ou outro QA, confirma o reteste ou o cancelamento."
+   }
+  }
+ ],
+ "revisar": [
+  "Não funcional avalia como o sistema se comporta; performance é a família de carga e estresse.",
+  "O exploratório não segue roteiro e procura o que os casos não previram.",
+  "Automação faz parte do trabalho do QA, mas nem tudo compensa.",
+  "No ágil, a qualidade é do time e o QA entra desde os requisitos.",
+  "Risco orienta a prioridade e a extensão dos testes.",
+  "Erro gera defeito, que gera falha; o QA abre e fecha o bug."
+ ],
+ "frase": "Qualidade é do time inteiro: o risco diz o que testar primeiro, e o bug só termina quando o QA confirma."
+}

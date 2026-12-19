@@ -3043,5 +3043,136 @@
  ],
  "ctfl_status": "official_sections_checked",
  "source_status": "Caderno de estudos organizado a partir da gravação da aula de 09/12/2026, transcrita e revisada fora do repositório, com complementos identificados.",
- "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL (v4.0.1 em inglês e tradução BSTQB v4.0), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório."
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL (v4.0.1 em inglês e tradução BSTQB v4.0), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório.",
+ "quiz": {
+  "intro": "Quiz da Aula 2 (reconstruído pela fala; o vídeo desta aula não tem as telas).",
+  "items": [
+   {
+    "q": "Só é possível realizar o teste de regressão de forma automatizada.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "Dá para fazer regressão de forma manual; a automação ajuda, mas não é obrigatória.",
+    "src": "fala",
+    "id": "q01"
+   },
+   {
+    "q": "São tipos de testes não funcionais:",
+    "opts": [
+     {
+      "t": "Teste de aceitação",
+      "inv": true
+     },
+     {
+      "t": "Teste positivo e teste negativo",
+      "inv": true
+     },
+     {
+      "t": "Teste de carga e teste de estresse",
+      "ok": true
+     },
+     {
+      "t": "Teste de regressão e teste de fumaça",
+      "inv": true
+     }
+    ],
+    "why": "A pegadinha era o teste de aceitação, que é funcional. Carga e estresse são não funcionais.",
+    "src": "fala",
+    "inv": true,
+    "id": "q02"
+   },
+   {
+    "q": "Qual tipo de teste valida que o software está de acordo com os critérios estabelecidos pelo usuário?",
+    "opts": [
+     {
+      "t": "Teste sanitário"
+     },
+     {
+      "t": "Teste mutante"
+     },
+     {
+      "t": "Teste de integração"
+     },
+     {
+      "t": "Teste de aceitação",
+      "ok": true
+     }
+    ],
+    "why": "O de aceitação fica no topo, perto da entrega final.",
+    "src": "fala",
+    "id": "q03"
+   },
+   {
+    "q": "Testes unitários garantem a correta integração e comunicação entre os diferentes componentes, sistemas e módulos.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "Unitário é a base da pirâmide. Quem verifica a comunicação entre módulos é o teste de integração.",
+    "src": "fala",
+    "id": "q04"
+   },
+   {
+    "q": "Verificar conformidade como capacidade, tempo de resposta, processamento e consumo de recursos são características de:",
+    "opts": [
+     {
+      "t": "Teste unitário"
+     },
+     {
+      "t": "Teste exploratório"
+     },
+     {
+      "t": "Teste de integração"
+     },
+     {
+      "t": "Teste de performance",
+      "ok": true
+     }
+    ],
+    "why": "Capacidade, tempo de resposta e consumo de recursos são medidas de performance.",
+    "src": "fala",
+    "id": "q05"
+   },
+   {
+    "q": "Qual é a finalidade do teste exploratório?",
+    "opts": [
+     {
+      "t": "Testar os requisitos do sistema"
+     },
+     {
+      "t": "Explorar o sistema sem depender de um requisito formal",
+      "ok": true
+     },
+     {
+      "t": "Medir o tempo de resposta sob carga",
+      "inv": true
+     },
+     {
+      "t": "Validar a entrega final com o usuário",
+      "inv": true
+     }
+    ],
+    "why": "No exploratório não há requisito formal a seguir: exploramos o sistema para achar o que o requisito não cobre.",
+    "src": "fala",
+    "inv": true,
+    "id": "q06"
+   }
+  ]
+ },
+ "bolso": {
+  "pdf": "resumos/resumo-de-bolso-aula-02.pdf",
+  "capa": "resumos/resumo-de-bolso-aula-02.jpg",
+  "paginas": 4
+ }
 }

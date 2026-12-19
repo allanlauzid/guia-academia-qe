@@ -2639,5 +2639,252 @@
  ],
  "ctfl_status": "official_sections_checked",
  "source_status": "Caderno de estudos organizado a partir da gravação da aula de 10/12/2026, transcrita e revisada fora do repositório, com complementos identificados.",
- "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL v4.0.1 (inglês), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. Os exemplos em Gherkin foram reescritos para estudo."
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL v4.0.1 (inglês), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. Os exemplos em Gherkin foram reescritos para estudo.",
+ "quiz": {
+  "intro": "Os dois Kahoots da Aula 3: papel do QA, risco e gerenciamento de testes.",
+  "items": [
+   {
+    "q": "O analista de QA é o único responsável pela qualidade.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "Qualidade é de todos; o QA dissemina a importância dela.",
+    "src": "gabarito",
+    "id": "q01"
+   },
+   {
+    "q": "O QA deve colaborar ativamente com devs e partes interessadas para esclarecer requisitos.",
+    "opts": [
+     {
+      "t": "Verdadeiro",
+      "ok": true
+     },
+     {
+      "t": "Falso"
+     }
+    ],
+    "why": "Ele garante que o dev entendeu o que vai entregar e como será testado.",
+    "src": "gabarito",
+    "id": "q02"
+   },
+   {
+    "q": "Princípios e Habilidades do QA",
+    "opts": [
+     {
+      "t": "Auto-organização, Melhoria contínua e Reativo"
+     },
+     {
+      "t": "Entregar Valor ao Cliente, Flexível e desorganizado"
+     },
+     {
+      "t": "Auto-organização, Melhoria contínua, interação",
+      "ok": true
+     },
+     {
+      "t": "Prestativo, Corajoso, Flexível e Reativo"
+     }
+    ],
+    "why": "Ser reativo ou desorganizado não combina com o papel.",
+    "src": "tela",
+    "id": "q03"
+   },
+   {
+    "q": "O analista de QA é responsável por encontrar bugs.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "Gerou debate: o QA também acha bugs, mas o papel é garantir a qualidade. Limitar o QA a \"achar bug\" é o erro.",
+    "src": "gabarito",
+    "id": "q04"
+   },
+   {
+    "q": "QA e PO, juntos, são responsáveis por:",
+    "opts": [
+     {
+      "t": "Levantamento de requisitos e Priorização de cenários",
+      "ok": true
+     },
+     {
+      "t": "Definição de Escopo e Automação"
+     },
+     {
+      "t": "Automação e Priorização de cenários"
+     },
+     {
+      "t": "Levantamento de requisitos e Execução de teste"
+     }
+    ],
+    "why": "O PO não automatiza nem executa teste; o QA conhece as regras e ajuda a priorizar.",
+    "src": "tela",
+    "id": "q05"
+   },
+   {
+    "q": "QA e dev são responsáveis por:",
+    "opts": [
+     {
+      "t": "Análise de defeitos"
+     },
+     {
+      "t": "Cultura ágil"
+     },
+     {
+      "t": "Uso de ferramentas de KPI"
+     },
+     {
+      "t": "Todas as opções",
+      "ok": true
+     }
+    ],
+    "why": "Análise de defeitos, cultura ágil e KPIs são trabalho conjunto.",
+    "src": "gabarito",
+    "id": "q06"
+   },
+   {
+    "q": "Em qual momento o risco deve ser avaliado?",
+    "opts": [
+     {
+      "t": "Planejamento e Desenvolvimento"
+     },
+     {
+      "t": "Desenvolvimento e Testes"
+     },
+     {
+      "t": "Testes e Delivery"
+     },
+     {
+      "t": "Todas as etapas",
+      "ok": true
+     }
+    ],
+    "why": "Não existe fase específica: planejamento, desenvolvimento, teste e entrega.",
+    "src": "tela",
+    "id": "q07"
+   },
+   {
+    "q": "Qual atividade não faz parte do gerenciamento de testes?",
+    "opts": [
+     {
+      "t": "Planejamento"
+     },
+     {
+      "t": "Preparação"
+     },
+     {
+      "t": "Execução"
+     },
+     {
+      "t": "Desenvolvimento",
+      "ok": true
+     }
+    ],
+    "why": "Planejar, preparar e executar fazem parte; desenvolver, não.",
+    "src": "gabarito",
+    "id": "q08"
+   },
+   {
+    "q": "Parte fundamental do gerenciamento de testes:",
+    "opts": [
+     {
+      "t": "Documentar e manter o plano de teste (escopo, abordagem, recursos)",
+      "ok": true
+     },
+     {
+      "t": "Definir requisitos de hardware"
+     },
+     {
+      "t": "Desenvolver recursos"
+     },
+     {
+      "t": "Fazer análise de mercado"
+     }
+    ],
+    "why": "O plano de teste documenta escopo, abordagem e recursos.",
+    "src": "gabarito",
+    "id": "q09"
+   },
+   {
+    "q": "Na fase de planejamento são executados os casos de teste.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "A execução vem depois do planejamento.",
+    "src": "gabarito",
+    "id": "q10"
+   },
+   {
+    "q": "São atividades da etapa de Especificação:",
+    "opts": [
+     {
+      "t": "Elaborar/Revisar casos de testes / Revisar BDDs",
+      "ok": true
+     },
+     {
+      "t": "Preparar o Ambiente de Teste"
+     },
+     {
+      "t": "Estratégia de Teste / Plano de Teste"
+     },
+     {
+      "t": "Execução do UAT"
+     }
+    ],
+    "why": "Preparar ambiente é da execução; UAT é o fim do fluxo; estratégia vem antes.",
+    "src": "tela",
+    "id": "q11"
+   },
+   {
+    "q": "Todo defeito será encontrado.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "Teste exaustivo é impossível; sempre pode escapar algo.",
+    "src": "gabarito",
+    "id": "q12"
+   },
+   {
+    "q": "Erro é o impacto visível do defeito com o software em uso.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "Isso é a falha. Erro é a ação humana que introduz o defeito.",
+    "src": "gabarito",
+    "id": "q13"
+   }
+  ]
+ },
+ "bolso": {
+  "pdf": "resumos/resumo-de-bolso-aula-03.pdf",
+  "capa": "resumos/resumo-de-bolso-aula-03.jpg",
+  "paginas": 4
+ }
 }

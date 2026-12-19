@@ -1,7 +1,9 @@
 // Guia Academia QE — shell, roteamento e telas gerais. Local First: todo progresso fica neste navegador.
+import {viewBolso} from './bolso.mjs';
+import {viewLab} from './lab.mjs';
 import {h, md, icon, bar, badge, toast, confirmDialog, reveal, norm, download, fmtDate, reduced, whenMounted, stackTables} from './ui.mjs';
 import {S, bus, init, change, save, rec, isDone, setDone, get, K, lessonStats, nextSection, weakConcepts, syncFromLegacy, legacyDone, reconcile} from './store.mjs';
-import {viewAcademy, viewLesson} from './lesson.mjs';
+import {viewAcademy, viewLesson, viewTutorials} from './lesson.mjs';
 import {mountPractice} from './practice.mjs';
 import {reset, merge} from './study.mjs';
 import {snapshot, bundle, decode, restoreLegacy, replacement, factory} from './compat.mjs';
@@ -20,7 +22,7 @@ const $ = id => document.getElementById(id);
 const main = $('main');
 const NAV = [
   ['home', 'Início', 'home'], ['academy', 'Academia QE', 'academy'], ['acervo', 'Acervo dos alunos', 'library'], ['guia', 'Guia QA', 'guide'],
-  ['review', 'Revisar', 'review'], ['minigames', 'Minigames', 'game'], ['study', 'Meu estudo', 'user'], ['apostila', 'Minha apostila', 'book'], ['help', 'Ajuda', 'help']];
+  ['review', 'Revisar', 'review'], ['minigames', 'Minigames', 'game'], ['study', 'Meu estudo', 'user'], ['apostila', 'Minha apostila', 'book'], ['bolso', 'Resumos de Bolso', 'pocket'], ['help', 'Ajuda', 'help']];
 const MOBILE = {home: 'Início', academy: 'Academia', guia: 'Guia QA', review: 'Revisar'};
 
 /* ---------- Shell ---------- */
@@ -139,9 +141,10 @@ function render() {
   });
   let view;
   try {
-    if (base === 'academy' && a) { const l = S.lessons.find(x => x.lesson_id === a); view = l ? viewLesson(l, b) : notFound(); }
+    if (base === 'academy' && a === 'tutoriais') view = viewTutorials();
+    else if (base === 'academy' && a) { const l = S.lessons.find(x => x.lesson_id === a); view = l ? viewLesson(l, b) : notFound(); }
     else if (base === 'guia' && a) view = viewModule(a);
-    else view = ({home, academy: viewAcademy, acervo, guia: () => viewGuide('modulos'), 'guia-trilhas': () => viewGuide('trilhas'), 'guia-ferramentas': () => viewGuide('ferramentas'), glossario: () => viewGlossary(a), changelog: viewChangelog, apostila: viewApostila, review, adaptive: review, practice: review, minigames: () => lazyMinigames(a), study, help})[base]?.() || notFound();
+    else view = ({home, academy: viewAcademy, acervo, guia: () => viewGuide('modulos'), 'guia-trilhas': () => viewGuide('trilhas'), 'guia-ferramentas': () => viewGuide('ferramentas'), glossario: () => viewGlossary(a), changelog: viewChangelog, apostila: viewApostila, bolso: viewBolso, laboratorio: viewLab, review, adaptive: review, practice: review, minigames: () => lazyMinigames(a), study, help})[base]?.() || notFound();
   } catch (e) { console.error(e); view = h('div', {class: 'page'}, h('h1', {}, 'Algo deu errado'), h('p', {}, e.message)); }
   const sameLesson = base === 'academy' && a && current.split('/')[1] === a;
   const swap = () => { main.replaceChildren(view); stackTables(main); document.title = [view.dataset.part, view.querySelector('h1')?.textContent || 'Início', 'Guia Academia QE'].filter(Boolean).join(' · '); };

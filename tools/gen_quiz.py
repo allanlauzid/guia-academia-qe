@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Grava o campo `quiz` nas aulas 1 a 7 (data/aula-NN.json). Rode: python3 tools/gen_quiz.py
+Origem de cada item: 'tela' (visto no Kahoot), 'fala' (dito em aula), 'gabarito' (tabela do caderno).
+Tudo que eu completei e não apareceu em aula leva `inv: true` (enunciado) ou `inv` na alternativa: o site mostra * vermelho."""
+import json, pathlib
+D = pathlib.Path(__file__).resolve().parent.parent / 'data'
+
+def opts(lst):
+    out = []
+    for s in lst:
+        ok = inv = False
+        while s[:1] in '+*':
+            ok = ok or s[0] == '+'; inv = inv or s[0] == '*'; s = s[1:]
+        o = {'t': s}
+        if ok: o['ok'] = True
+        if inv: o['inv'] = True
+        out.append(o)
+    return out
+
+def mc(q, lst, why, src, inv=False):
+    d = {'q': q, 'opts': opts(lst), 'why': why, 'src': src}
+    if inv: d['inv'] = True
+    return d
+
+def tf(q, ans, why, src, inv=False):
+    return mc(q, ['+Verdadeiro' if ans else 'Verdadeiro', 'Falso' if ans else '+Falso'], why, src, inv)
+
+Q = {}
+
+Q['01'] = ('Kahoot da Aula 1 (10 perguntas, com o texto que apareceu na tela).', [
+ tf('Sobre a definição de testes de software: é a maneira de avaliar a qualidade e eliminar todos os defeitos do sistema.', False, 'Teste mostra a presença de defeitos, mas não elimina todos nem prova que o sistema está livre deles.', 'tela'),
+ tf('O QA é responsável por realizar alterações no documento funcional quando ajustes forem necessários.', False, 'O QA aponta falhas e desvios; quem corrige o documento é o time funcional. O QA ajusta só os próprios artefatos (evidências, caderno de teste, scripts).', 'tela'),
+ mc('Quais são as principais atividades do QA referente aos testes?', ['Planejar, executar e corrigir os defeitos', 'Apenas executar', '+Planejar, executar, reportar e gerenciar os defeitos', 'Executar e gerenciar os defeitos'], 'O QA planeja, executa, reporta e gerencia; quem corrige o defeito é o dev.', 'tela'),
+ tf('Encontrar defeitos é importante para diminuição do custo do projeto.', True, 'Quanto mais tarde o defeito aparece, mais caro é corrigir.', 'tela'),
+ mc('É o artefato que comprova o teste realizado, evidenciando o sucesso ou o erro do teste executado:', ['Caso de teste', '+Evidência de Testes', 'Cenário de Testes', 'Script de Testes'], 'A evidência registra o resultado do teste executado.', 'tela'),
+ mc('Quantos são os princípios de testes?', ['3', '8', '6', '+7'], 'A aula apresentou 7 princípios.', 'tela'),
+ tf('Um dos princípios de testes é garantir que não existem defeitos no sistema.', False, 'Os princípios dizem o contrário: o teste não garante ausência de defeitos.', 'tela'),
+ tf('Testar tudo (todas as combinações de entradas e pré-condições) não é viável.', True, 'Teste exaustivo é impossível; por isso priorizamos por risco.', 'tela'),
+ mc('Encontramos na base da pirâmide de testes:', ['Testes de API', 'Testes de Interface', '+Testes Unitários', 'Testes de Integração'], 'A base da pirâmide são os testes unitários: muitos, rápidos e baratos.', 'tela'),
+ mc('É um caso comum de cobertura de testes de integração:', ['+Comunicação com bancos de dados', 'Gerar massa de dados', 'Validação de tela', 'Abertura de defeitos'], 'Integração verifica a comunicação entre módulos e sistemas, como o banco de dados.', 'tela'),
+])
+
+Q['02'] = ('Quiz da Aula 2 (reconstruído pela fala; o vídeo desta aula não tem as telas).', [
+ tf('Só é possível realizar o teste de regressão de forma automatizada.', False, 'Dá para fazer regressão de forma manual; a automação ajuda, mas não é obrigatória.', 'fala'),
+ mc('São tipos de testes não funcionais:', ['*Teste de aceitação', '*Teste positivo e teste negativo', '+Teste de carga e teste de estresse', '*Teste de regressão e teste de fumaça'], 'A pegadinha era o teste de aceitação, que é funcional. Carga e estresse são não funcionais.', 'fala', True),
+ mc('Qual tipo de teste valida que o software está de acordo com os critérios estabelecidos pelo usuário?', ['Teste sanitário', 'Teste mutante', 'Teste de integração', '+Teste de aceitação'], 'O de aceitação fica no topo, perto da entrega final.', 'fala'),
+ tf('Testes unitários garantem a correta integração e comunicação entre os diferentes componentes, sistemas e módulos.', False, 'Unitário é a base da pirâmide. Quem verifica a comunicação entre módulos é o teste de integração.', 'fala'),
+ mc('Verificar conformidade como capacidade, tempo de resposta, processamento e consumo de recursos são características de:', ['Teste unitário', 'Teste exploratório', 'Teste de integração', '+Teste de performance'], 'Capacidade, tempo de resposta e consumo de recursos são medidas de performance.', 'fala'),
+ mc('Qual é a finalidade do teste exploratório?', ['Testar os requisitos do sistema', '+Explorar o sistema sem depender de um requisito formal', '*Medir o tempo de resposta sob carga', '*Validar a entrega final com o usuário'], 'No exploratório não há requisito formal a seguir: exploramos o sistema para achar o que o requisito não cobre.', 'fala', True),
+])
+
+Q['03'] = ('Os dois Kahoots da Aula 3: papel do QA, risco e gerenciamento de testes.', [
+ tf('O analista de QA é o único responsável pela qualidade.', False, 'Qualidade é de todos; o QA dissemina a importância dela.', 'gabarito'),
+ tf('O QA deve colaborar ativamente com devs e partes interessadas para esclarecer requisitos.', True, 'Ele garante que o dev entendeu o que vai entregar e como será testado.', 'gabarito'),
+ mc('Princípios e Habilidades do QA', ['Auto-organização, Melhoria contínua e Reativo', 'Entregar Valor ao Cliente, Flexível e desorganizado', '+Auto-organização, Melhoria contínua, interação', 'Prestativo, Corajoso, Flexível e Reativo'], 'Ser reativo ou desorganizado não combina com o papel.', 'tela'),
+ tf('O analista de QA é responsável por encontrar bugs.', False, 'Gerou debate: o QA também acha bugs, mas o papel é garantir a qualidade. Limitar o QA a "achar bug" é o erro.', 'gabarito'),
+ mc('QA e PO, juntos, são responsáveis por:', ['+Levantamento de requisitos e Priorização de cenários', 'Definição de Escopo e Automação', 'Automação e Priorização de cenários', 'Levantamento de requisitos e Execução de teste'], 'O PO não automatiza nem executa teste; o QA conhece as regras e ajuda a priorizar.', 'tela'),
+ mc('QA e dev são responsáveis por:', ['Análise de defeitos', 'Cultura ágil', 'Uso de ferramentas de KPI', '+Todas as opções'], 'Análise de defeitos, cultura ágil e KPIs são trabalho conjunto.', 'gabarito'),
+ mc('Em qual momento o risco deve ser avaliado?', ['Planejamento e Desenvolvimento', 'Desenvolvimento e Testes', 'Testes e Delivery', '+Todas as etapas'], 'Não existe fase específica: planejamento, desenvolvimento, teste e entrega.', 'tela'),
+ mc('Qual atividade não faz parte do gerenciamento de testes?', ['Planejamento', 'Preparação', 'Execução', '+Desenvolvimento'], 'Planejar, preparar e executar fazem parte; desenvolver, não.', 'gabarito'),
+ mc('Parte fundamental do gerenciamento de testes:', ['+Documentar e manter o plano de teste (escopo, abordagem, recursos)', 'Definir requisitos de hardware', 'Desenvolver recursos', 'Fazer análise de mercado'], 'O plano de teste documenta escopo, abordagem e recursos.', 'gabarito'),
+ tf('Na fase de planejamento são executados os casos de teste.', False, 'A execução vem depois do planejamento.', 'gabarito'),
+ mc('São atividades da etapa de Especificação:', ['+Elaborar/Revisar casos de testes / Revisar BDDs', 'Preparar o Ambiente de Teste', 'Estratégia de Teste / Plano de Teste', 'Execução do UAT'], 'Preparar ambiente é da execução; UAT é o fim do fluxo; estratégia vem antes.', 'tela'),
+ tf('Todo defeito será encontrado.', False, 'Teste exaustivo é impossível; sempre pode escapar algo.', 'gabarito'),
+ tf('Erro é o impacto visível do defeito com o software em uso.', False, 'Isso é a falha. Erro é a ação humana que introduz o defeito.', 'gabarito'),
+])
+
+Q['04'] = ('Os dois Kahoots da Aula 4: API, REST, HTTP e o que o QA valida.', [
+ mc('Qual a função de uma API?', ['API descreve o front end com seus objetos e layout', '+API é a ponte de comunicação entre dois sistemas, serviços ou base de dados', 'API é uma interface para escrita de regras funcionais', 'É responsável pela geração de ordens em sistemas'], 'A API conecta sistemas; não descreve o front-end, não é interface de regras nem gera ordens.', 'tela'),
+ mc('Assinale a resposta CORRETA em relação ao REST e o SOAP:', ['Ambos são protocolos que definem a comunicação entre sistemas', 'O desempenho da comunicação REST e SOAP é idêntico', 'O REST suporta apenas XML, enquanto o SOAP aceita todos os conteúdos', '+SOAP suporta apenas XML para retornos, enquanto o REST aceita vários tipos'], 'REST é arquitetura (não protocolo) e o desempenho não é igual.', 'tela'),
+ mc('API que funciona por acordo entre empresas, com acesso controlado, é uma API:', ['*Pública', '*Privada', '+De parceiros', '*Composta'], 'A privada não é disponibilizada a ninguém de fora; a de parceiros tem acesso controlado.', 'gabarito', True),
+ tf('API é uma rotina de ações realizadas pelos softwares integrados.', True, 'As ações são processar, limpar e entregar dados a quem consome. A turma sugeriu "serviços" no lugar de "ações".', 'gabarito'),
+ mc('Assinale a resposta CORRETA sobre APIs síncronas:', ['Não bloqueiam o processo e são mais complexas', '+Mais simples, bloqueiam o processo e de operação rápida', 'Executam várias chamadas por request e em serviços como o Kafka', 'São APIs consideradas ágeis, mais complexas, utilizadas em operações longas'], 'Não bloquear e operar em segundo plano é característica da assíncrona.', 'tela'),
+ mc('Ao fazer uma validação de resultado esperado num cenário de API, o que devemos considerar num teste?', ['+O tempo de resposta do servidor, o response body, o Status Code.', 'O tamanho em KB do payload recebido, o HTTP code recebido.', 'O HTTP code recebido, o payload recebido.', 'O payload recebido.'], 'Era a alternativa mais completa; payload e status sozinhos são só parte dela. A turma achou que deveria ser escolha única.', 'tela'),
+ mc('Sobre os códigos HTTP 200 e 201, eles representam qual tipo de retorno?', ['+200 - sucesso; 201 - sucesso na criação de um registro', '200 - sucesso na criação de um registro; 201 - sucesso genérico', '200 - sucesso genérico; 201 - sucesso genérico para métodos PUT', '201 - erro na criação de registro; 200 - sucesso'], '200 é sucesso; 201 é sucesso na criação.', 'tela'),
+ mc('Que parte do endpoint indica o dado manipulado?', ['Protocolo', 'Domínio', 'Versão', '+O recurso com o identificador'], 'Protocolo, domínio e versão não apontam o dado; o recurso com o identificador, sim.', 'gabarito'),
+ mc('Qual código HTTP indica estrutura de requisição inválida?', ['*200', '*401', '+400', '*404'], 'O exemplo foi um endereço com estado no lugar de cidade: 400.', 'gabarito', True),
+ tf('A estrutura de response de uma API é sempre igual à estrutura de request?', False, 'O response não tem método nem URI.', 'tela'),
+ mc('Sobre POST, PUT e PATCH, assinale a correta:', ['*POST remove, PUT cria e PATCH lê', '*PUT apenas lê dados', 'POST é o método padrão de atualização', '+POST cria; PUT atualiza e pode criar se não existir; PATCH atualiza parte'], 'POST cria; PUT atualiza (e cria se não existir); PATCH atualiza só parte do recurso.', 'gabarito', True),
+ mc('Com base no protocolo HTTP, assinale a alternativa CORRETA que corresponde ao retorno 401:', ['Requisição bem-sucedida, recurso criado com sucesso', 'O recurso solicitado não foi encontrado', '+A requisição falhou por falta de autenticação válida', 'O servidor encontrou um erro interno inesperado'], '401 é falta de autenticação válida; recurso não encontrado é 404; erro interno é 500.', 'tela'),
+ tf('É correto validar apenas o código HTTP numa resposta de API.', False, 'O status pode ser 200 com o conteúdo errado.', 'gabarito'),
+])
+
+Q['05'] = ('O Kahoot da Aula 5 (API, parte 3): Bruno e Swagger.', [
+ mc('É possível conectar a collection a um repositório Git no Bruno?', ['Não suporta Git', 'Só se o repositório for local', 'Só funciona com GitHub e GitLab', '+Sim, basta o Git instalado e um repositório válido'], 'Vale qualquer repositório Git. O instrutor corrigiu: só não funciona com SVN.', 'gabarito'),
+ mc('Qual a principal funcionalidade do Swagger?', ['Fazer chamadas diretas', '+Documentar e descrever APIs REST', 'Criar bancos de dados', 'Gerar logs de erro'], 'Ele até executa chamadas, mas o foco é documentar e descrever.', 'gabarito'),
+ mc('O que é um contrato de API no contexto do Swagger?', ['Um termo legal entre duas partes', 'Uma lista de servidores disponíveis para uso', '+Uma especificação que define como a API deve ser usada', 'Um protocolo de segurança exclusivo'], 'O contrato é a especificação de como usar a API.', 'tela'),
+ tf('É possível exportar uma requisição em vários formatos de cURL pelo Bruno.', True, 'Generate Code: curl, httpie, wget e várias linguagens.', 'gabarito'),
+ mc('Para que serve um Environment no Bruno?', ['Para armazenar diferentes versões do código da API', '+Para salvar variáveis que mudam conforme o ambiente (ex: URL, tokens)', 'Para limitar o número de requisições enviadas', 'Para executar requisições apenas no modo offline'], 'Environment guarda variáveis por ambiente, como URL e token.', 'tela'),
+ tf('É impossível executar uma collection com várias requisições no Bruno.', False, 'O Runner executa a collection inteira. A palavra "impossível" derrubou parte da turma.', 'gabarito'),
+])
+
+Q['06'] = ('Atividade da Aula 6: pode ou não pode colar no assistente de IA aprovado?', [
+ mc('US LOJA-142 (material interno do projeto)', ['+Pode', 'Não (LGPD)', 'Não (segredo)'], 'Material interno de trabalho é permitido no assistente aprovado.', 'gabarito'),
+ mc('Log com e-mail e CPF de cliente real', ['Pode', '+Não (LGPD)', 'Não (segredo)'], 'Contém dados pessoais reais protegidos pela LGPD.', 'gabarito'),
+ mc('Token de acesso da API de HML', ['Pode', 'Não (LGPD)', '+Não (segredo)'], 'Segredo dá acesso a sistema, mesmo em homologação.', 'gabarito'),
+ mc('Massa sintética (cliente.qa01@loja-exemplo.test)', ['+Pode', 'Não (LGPD)', 'Não (segredo)'], 'Dado fictício gerado a partir das regras, sem pessoa real.', 'gabarito'),
+ mc('Print da tela de checkout de HML com dados fictícios', ['+Pode', 'Não (LGPD)', 'Não (segredo)'], 'Sem dado real nem segredo exposto, no assistente aprovado.', 'gabarito'),
+ mc('Planilha dos clientes que usaram o cupom', ['Pode', '+Não (LGPD)', 'Não (segredo)'], 'Lista de clientes reais contém dados pessoais.', 'gabarito'),
+ mc('String de conexão do banco de HML', ['Pode', 'Não (LGPD)', '+Não (segredo)'], 'Credencial e endereço sensível de acesso ao banco.', 'gabarito'),
+ mc('Arquivo checkout.spec.ts do projeto', ['+Pode', 'Não (LGPD)', 'Não (segredo)'], 'Script de automação sem segredos pode entrar no assistente aprovado.', 'gabarito'),
+])
+
+PWA = ['+Prompt único', 'Workflow', 'Agente']
+Q['07'] = ('Kahoot da Aula 7 (revisão da Aula 6) e mini-exercício "Prompt, workflow ou agente?".', [
+ mc('O que é alucinação?', ['Resposta cortada pelo máximo de tokens', '+Resposta plausível e confiante, mas falsa', 'Erro de digitação de quem pergunta', 'Resposta que demora para chegar'], 'O modelo responde com segurança algo que não é verdade.', 'tela'),
+ mc('Para que serve um delimitador, como <us>...</us>?', ['Deixar o prompt mais curto', 'Esconder os dados pessoais', '+Separar a instrução do material', 'Aumentar a temperatura'], 'O delimitador separa a instrução do material colado.', 'tela'),
+ mc('Na prática, um LLM funciona como...', ['Um compilador de linguagem natural', 'Um banco de dados com todas as respostas', 'Um buscador que consulta a internet', '+Um autocompletar gigante que prevê o próximo token'], 'O modelo prevê o próximo token, um de cada vez.', 'tela'),
+ mc('O que é um token?', ['+Um pedaço de texto: palavra, parte de palavra, número ou símbolo', 'Sempre uma palavra inteira', 'Uma linha inteira do prompt', 'A senha de acesso à API do modelo'], 'Tokens são os pedaços em que o texto é dividido; o custo e o limite contam em tokens.', 'tela'),
+ mc('Numa conversa nova, a janela de contexto começa...', ['*Com o histórico de todas as conversas anteriores', '+Vazia: o modelo não lembra de outras conversas', '*Com os dados do usuário já carregados', '*Com as instruções da empresa'], 'Conversa nova começa com janela vazia; o modelo só vê o que está nela.', 'fala', True),
+ mc('O que é prompt injection?', ['*Colocar muitos exemplos no prompt', '*Pedir ao modelo para ser mais criativo', '+Instrução escondida num material (PDF, log, página) que tenta mudar o que a IA faz', '*Enviar o prompt por uma API'], 'Texto externo com instruções ocultas pode desviar o modelo: trate o material como dado, não como ordem.', 'fala', True),
+ mc('Resumir em 5 linhas a US que o PO mandou.', ['+Prompt único', 'Workflow', 'Agente'], 'Tarefa pontual, simples, resolvida em uma chamada.', 'gabarito'),
+ mc('Para toda US nova: cenários → Gherkin → checklist, sempre nessa ordem.', ['Prompt único', '+Workflow', 'Agente'], 'Sequência fixa e repetitiva definida previamente.', 'gabarito'),
+ mc('Gerar Gherkin de uma US, conferir se todo critério tem cenário e completar o que faltar.', ['Prompt único', 'Workflow', '+Agente'], 'Envolve laço de conferência e decisão dinâmica conforme o que faltar.', 'gabarito'),
+ mc('Traduzir para português as mensagens de erro da API.', ['+Prompt único', 'Workflow', 'Agente'], 'Transformação direta em uma etapa.', 'gabarito'),
+ mc('Revisar 30 casos de teste antigos e propor quais apagar.', ['Prompt único', 'Workflow', '+Agente, com aprovação humana'], 'Análise dinâmica com ação destrutiva: deletar nunca fica sem aprovação humana.', 'gabarito'),
+ mc('Gerar 50 clientes sintéticos num CSV de colunas fixas.', ['Prompt único', '+Workflow', 'Agente'], 'Etapas previsíveis com estrutura imutável de colunas.', 'gabarito'),
+])
+
+def main():
+    for n, (intro, items) in Q.items():
+        p = D / ('aula-%s.json' % n)
+        d = json.loads(p.read_text(encoding='utf-8'))
+        for i, it in enumerate(items, 1):
+            it['id'] = 'q%02d' % i
+            assert sum(1 for o in it['opts'] if o.get('ok')) == 1, (n, i, it['q'])
+        d['quiz'] = {'intro': intro, 'items': items}
+        p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+        inv = sum(1 for it in items if it.get('inv') or any(o.get('inv') for o in it['opts']))
+        print('aula', n, len(items), 'itens;', inv, 'com asterisco')
+
+if __name__ == '__main__':
+    main()

@@ -23,6 +23,8 @@ data/                 conteúdo: aulas, guia/, glossário, questões, versão (r
 src/                  app.mjs (shell e rotas), lesson.mjs, guide.mjs, export.mjs, about.mjs, pwa.mjs, store.mjs…
 tools/                build.py, smoke.py, contrast.py, sw.template.js, migrate_legacy.py
 docs/                 arquitetura, design system, versionamento, exportação, novos conteúdos, relatório
+laboratorio/          pacote de agentes para download (zip) e seus números (agentes.json)
+RELATORIO.md          README-relatório: aula → o que foi aplicado no site
 ```
 
 ## Antes de publicar
@@ -45,6 +47,9 @@ Nunca edite `sw.js`, `data/build-info.json`, `data/catalog.json` ou `data/change
 - [Como incluir aulas e módulos](docs/novos-conteudos.md)
 - [Acervo dos alunos: contribuições](docs/contribuicoes.md)
 - [Relatório da versão 0.5.0](docs/relatorio-0.5.0.md)
+- [Resumo de Bolso: formato e agente](docs/resumo-de-bolso.md)
+- [README-relatório: o que cada aula ensinou e onde está no site](RELATORIO.md)
+- Laboratório de QA (`#laboratorio`): pacote de agentes do Antigravity para download (`laboratorio/agentes-guia-qe.zip`, gerado por `tools/gen_pacote_agentes.py`)
 - [CHANGELOG](CHANGELOG.md)
 
 ## Regras de conteúdo

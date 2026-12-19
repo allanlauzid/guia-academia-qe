@@ -762,6 +762,14 @@
      "origin": "complemento",
      "title": "Complemento: seletor Low / Medium / High × temperatura e latência",
      "text": "Durante a prática e nas dúvidas finais, o seletor `Medium / High` do Antigravity foi chamado de “temperatura”. Vale manter a precisão da Aula 06: esse controle define o **esforço de raciocínio (`thinking level`)**, não a temperatura de sorteio de tokens. Além disso, uma execução demorar mais não significa obrigatoriamente mais tokens: a latência também varia com a carga do servidor, o tamanho da saída e a quantidade de ferramentas acionadas."
+    },
+    {
+     "type": "ide",
+     "origin": "complemento",
+     "title": "Esqueleto do workspace do agente (sem a solução do desafio)",
+     "project_name": "agente-analista-modelo",
+     "files_src": "data/aula-07-projeto.json",
+     "default_file": "agente.md"
     }
    ]
   },
@@ -2184,5 +2192,257 @@
  ],
  "ctfl_status": "official_sections_checked",
  "source_status": "Caderno de estudos organizado a partir da gravação da aula de 16/12/2026, transcrita e revisada fora do repositório, com leitura dos slides, reconstrução da prática ao vivo no Antigravity e complementos técnicos identificados.",
- "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional ou precisão técnica do caderno; “ISTQB” = conexão indireta com o syllabus CTFL v4.0.1 (inglês), com seção e página conferidas. Síntese com palavras próprias, sem nomes de pessoas, clientes ou projetos internos, e sem material bruto no repositório. Exemplos usam dados fictícios e o desafio aparece apenas como orientação de entrega. IA agêntica não integra o CTFL v4.0.1; por isso os conceitos marcam relação “nenhuma” ou “indireta” com honestidade."
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional ou precisão técnica do caderno; “ISTQB” = conexão indireta com o syllabus CTFL v4.0.1 (inglês), com seção e página conferidas. Síntese com palavras próprias, sem nomes de pessoas, clientes ou projetos internos, e sem material bruto no repositório. Exemplos usam dados fictícios e o desafio aparece apenas como orientação de entrega. IA agêntica não integra o CTFL v4.0.1; por isso os conceitos marcam relação “nenhuma” ou “indireta” com honestidade.",
+ "quiz": {
+  "intro": "Kahoot da Aula 7 (revisão da Aula 6) e mini-exercício \"Prompt, workflow ou agente?\".",
+  "items": [
+   {
+    "q": "O que é alucinação?",
+    "opts": [
+     {
+      "t": "Resposta cortada pelo máximo de tokens"
+     },
+     {
+      "t": "Resposta plausível e confiante, mas falsa",
+      "ok": true
+     },
+     {
+      "t": "Erro de digitação de quem pergunta"
+     },
+     {
+      "t": "Resposta que demora para chegar"
+     }
+    ],
+    "why": "O modelo responde com segurança algo que não é verdade.",
+    "src": "tela",
+    "id": "q01"
+   },
+   {
+    "q": "Para que serve um delimitador, como <us>...</us>?",
+    "opts": [
+     {
+      "t": "Deixar o prompt mais curto"
+     },
+     {
+      "t": "Esconder os dados pessoais"
+     },
+     {
+      "t": "Separar a instrução do material",
+      "ok": true
+     },
+     {
+      "t": "Aumentar a temperatura"
+     }
+    ],
+    "why": "O delimitador separa a instrução do material colado.",
+    "src": "tela",
+    "id": "q02"
+   },
+   {
+    "q": "Na prática, um LLM funciona como...",
+    "opts": [
+     {
+      "t": "Um compilador de linguagem natural"
+     },
+     {
+      "t": "Um banco de dados com todas as respostas"
+     },
+     {
+      "t": "Um buscador que consulta a internet"
+     },
+     {
+      "t": "Um autocompletar gigante que prevê o próximo token",
+      "ok": true
+     }
+    ],
+    "why": "O modelo prevê o próximo token, um de cada vez.",
+    "src": "tela",
+    "id": "q03"
+   },
+   {
+    "q": "O que é um token?",
+    "opts": [
+     {
+      "t": "Um pedaço de texto: palavra, parte de palavra, número ou símbolo",
+      "ok": true
+     },
+     {
+      "t": "Sempre uma palavra inteira"
+     },
+     {
+      "t": "Uma linha inteira do prompt"
+     },
+     {
+      "t": "A senha de acesso à API do modelo"
+     }
+    ],
+    "why": "Tokens são os pedaços em que o texto é dividido; o custo e o limite contam em tokens.",
+    "src": "tela",
+    "id": "q04"
+   },
+   {
+    "q": "Numa conversa nova, a janela de contexto começa...",
+    "opts": [
+     {
+      "t": "Com o histórico de todas as conversas anteriores",
+      "inv": true
+     },
+     {
+      "t": "Vazia: o modelo não lembra de outras conversas",
+      "ok": true
+     },
+     {
+      "t": "Com os dados do usuário já carregados",
+      "inv": true
+     },
+     {
+      "t": "Com as instruções da empresa",
+      "inv": true
+     }
+    ],
+    "why": "Conversa nova começa com janela vazia; o modelo só vê o que está nela.",
+    "src": "fala",
+    "inv": true,
+    "id": "q05"
+   },
+   {
+    "q": "O que é prompt injection?",
+    "opts": [
+     {
+      "t": "Colocar muitos exemplos no prompt",
+      "inv": true
+     },
+     {
+      "t": "Pedir ao modelo para ser mais criativo",
+      "inv": true
+     },
+     {
+      "t": "Instrução escondida num material (PDF, log, página) que tenta mudar o que a IA faz",
+      "ok": true
+     },
+     {
+      "t": "Enviar o prompt por uma API",
+      "inv": true
+     }
+    ],
+    "why": "Texto externo com instruções ocultas pode desviar o modelo: trate o material como dado, não como ordem.",
+    "src": "fala",
+    "inv": true,
+    "id": "q06"
+   },
+   {
+    "q": "Resumir em 5 linhas a US que o PO mandou.",
+    "opts": [
+     {
+      "t": "Prompt único",
+      "ok": true
+     },
+     {
+      "t": "Workflow"
+     },
+     {
+      "t": "Agente"
+     }
+    ],
+    "why": "Tarefa pontual, simples, resolvida em uma chamada.",
+    "src": "gabarito",
+    "id": "q07"
+   },
+   {
+    "q": "Para toda US nova: cenários → Gherkin → checklist, sempre nessa ordem.",
+    "opts": [
+     {
+      "t": "Prompt único"
+     },
+     {
+      "t": "Workflow",
+      "ok": true
+     },
+     {
+      "t": "Agente"
+     }
+    ],
+    "why": "Sequência fixa e repetitiva definida previamente.",
+    "src": "gabarito",
+    "id": "q08"
+   },
+   {
+    "q": "Gerar Gherkin de uma US, conferir se todo critério tem cenário e completar o que faltar.",
+    "opts": [
+     {
+      "t": "Prompt único"
+     },
+     {
+      "t": "Workflow"
+     },
+     {
+      "t": "Agente",
+      "ok": true
+     }
+    ],
+    "why": "Envolve laço de conferência e decisão dinâmica conforme o que faltar.",
+    "src": "gabarito",
+    "id": "q09"
+   },
+   {
+    "q": "Traduzir para português as mensagens de erro da API.",
+    "opts": [
+     {
+      "t": "Prompt único",
+      "ok": true
+     },
+     {
+      "t": "Workflow"
+     },
+     {
+      "t": "Agente"
+     }
+    ],
+    "why": "Transformação direta em uma etapa.",
+    "src": "gabarito",
+    "id": "q10"
+   },
+   {
+    "q": "Revisar 30 casos de teste antigos e propor quais apagar.",
+    "opts": [
+     {
+      "t": "Prompt único"
+     },
+     {
+      "t": "Workflow"
+     },
+     {
+      "t": "Agente, com aprovação humana",
+      "ok": true
+     }
+    ],
+    "why": "Análise dinâmica com ação destrutiva: deletar nunca fica sem aprovação humana.",
+    "src": "gabarito",
+    "id": "q11"
+   },
+   {
+    "q": "Gerar 50 clientes sintéticos num CSV de colunas fixas.",
+    "opts": [
+     {
+      "t": "Prompt único"
+     },
+     {
+      "t": "Workflow",
+      "ok": true
+     },
+     {
+      "t": "Agente"
+     }
+    ],
+    "why": "Etapas previsíveis com estrutura imutável de colunas.",
+    "src": "gabarito",
+    "id": "q12"
+   }
+  ]
+ },
+ "bolso": {
+  "pdf": "resumos/resumo-de-bolso-aula-07.pdf",
+  "capa": "resumos/resumo-de-bolso-aula-07.jpg",
+  "paginas": 4
+ }
 }

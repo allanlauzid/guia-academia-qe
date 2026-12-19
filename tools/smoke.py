@@ -17,6 +17,15 @@ OUT.mkdir(parents=True, exist_ok=True)
 PORT = 8790
 results = []
 
+
+def _nome_local(texto):
+    """True se algum termo da lista privada (fora do repositório) aparece no texto."""
+    import pathlib, re
+    f = pathlib.Path(__file__).resolve().parent.parent.parent / '_local' / 'nomes_proibidos.txt'
+    if not f.exists(): return False
+    nomes = [l.strip() for l in f.read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')]
+    return any(re.search(r'(?<![\wÀ-ÿ])' + re.escape(n) + r'(?![\wÀ-ÿ])', texto) for n in nomes)
+
 def ok(name, cond, info=''):
     results.append((name, bool(cond), info)); print(('PASSOU ' if cond else 'FALHOU ') + name + (f' — {info}' if info else ''))
 
@@ -69,7 +78,7 @@ async def main():
         ok('Módulo 05: definição do CTFL v4.0.1 e tradução BSTQB', 'CTFL v4.0.1' in body and 'conjunto de testes' in body)
         ok('Módulo 05: exemplos de suíte (smoke, regression, API, automated)', all(x in body for x in ['Smoke Test Suite', 'Regression Test Suite', 'API Test Suite', 'Automated Test Suite']))
         ok('Módulo 05: ferramentas (Xray, Zephyr, TestRail, Azure, JUnit, TestNG, Postman)', all(x in body for x in ['Xray', 'Zephyr', 'TestRail', 'Azure Test Plans', 'JUnit', 'TestNG', 'Postman']))
-        ok('Módulo 05: sem atribuição a instrutor', 'Renato' not in body and 'instrutor' not in body.lower())
+        ok('Módulo 05: sem atribuição a instrutor', not _nome_local(body) and 'instrutor' not in body.lower())
         ok('Módulo 05: tradução de Test Suite consistente', 'Test Suite (conjunto de testes)' not in body)
         ok('Módulo 05: índice da página', await pg.locator('.ctx-toc a').count() >= 5)
         await pg.locator('a.gloss-term').first.click(); await pg.wait_for_timeout(300)

@@ -1,0 +1,36 @@
+{
+ "project_name": "agente-analista-modelo",
+ "default_file": "agente.md",
+ "files": [
+  {
+   "path": "LEIA-ME.md",
+   "lang": "markdown",
+   "code": "# Esqueleto de um workspace de agente (modelo)\n\nIsto é só a **estrutura de pastas** que a Aula 7 mostrou ao vivo no Antigravity, com perguntas-guia\nno lugar do conteúdo. Não tem prompt pronto, skill pronta nem plano de testes.\n\nO desafio de IA é seu: as instruções, as skills e o plano de testes precisam ser escritos por você.\nUse os comentários como roteiro do que decidir em cada arquivo.\n\n    agente.md                         ficha do agente\n    instrucoes.md                     como ele deve se comportar\n    skills/gerar-plano-de-testes/     uma skill (instruções sob demanda)\n    skills/revisar-plano-de-testes/   outra skill\n    planos/                           onde os resultados são gravados\n"
+  },
+  {
+   "path": "agente.md",
+   "lang": "markdown",
+   "code": "# Ficha do agente\n\n<!-- Nome do agente: -->\n\n## Objetivo\n<!-- Uma frase: que problema ele resolve e para quem? -->\n\n## Entradas\n<!-- O que ele recebe? (ex.: uma US em texto). Que formato? -->\n\n## Saídas\n<!-- O que ele entrega e onde grava? Em que formato? -->\n\n## Ferramentas que pode usar\n<!-- Liste só o necessário: ler arquivos? gravar em planos/? -->\n\n## O que ele NÃO pode fazer\n<!-- Limites e ações que exigem aprovação humana. -->\n"
+  },
+  {
+   "path": "instrucoes.md",
+   "lang": "markdown",
+   "code": "# Instruções do agente\n\n## Papel\n<!-- Quem ele é e com que mentalidade trabalha? -->\n\n## Regras\n<!-- Passo a passo e prioridades. Use verbos claros. -->\n\n## Formato de saída\n<!-- Estrutura fixa do resultado (tabela? lista? campos obrigatórios?). -->\n\n## Guardrails\n<!-- Dados que nunca entram (segredo, dado pessoal real) e quando pedir aprovação. -->\n\n## Como saber que terminou\n<!-- Checklist que o próprio agente confere antes de entregar. -->\n"
+  },
+  {
+   "path": "skills/gerar-plano-de-testes/SKILL.md",
+   "lang": "markdown",
+   "code": "---\nname: gerar-plano-de-testes\ndescription: <!-- Quando esta skill deve ser usada? Uma frase objetiva. -->\n---\n\n## Passos\n<!-- 1. ...  2. ...  3. ... -->\n\n## Formato esperado\n<!-- Como o resultado deve vir. -->\n"
+  },
+  {
+   "path": "skills/revisar-plano-de-testes/SKILL.md",
+   "lang": "markdown",
+   "code": "---\nname: revisar-plano-de-testes\ndescription: <!-- Quando esta skill deve ser usada? -->\n---\n\n## Checklist de revisão\n<!-- O que conferir? Cada item deve poder ser respondido com sim ou não. -->\n\n## Como reportar\n<!-- Formato do resultado da revisão. -->\n"
+  },
+  {
+   "path": "planos/LEIA-ME.md",
+   "lang": "markdown",
+   "code": "Pasta de saída: os planos gerados pelo agente são gravados aqui.\n"
+  }
+ ]
+}

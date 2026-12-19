@@ -1,0 +1,235 @@
+{
+ "titulo": "IA aplicada a QE: LLMs, prompts e uso responsável",
+ "ideia": "A IA não sabe, ela prevê: calcula o próximo token mais provável e erra com a mesma confiança com que acerta. Por isso toda saída é rascunho, e o QA decide.",
+ "blocos": [
+  {
+   "h": "Como um LLM funciona"
+  },
+  {
+   "b": [
+    "**IA generativa:** cria conteúdo novo (texto, código, imagem) a partir de padrões aprendidos.",
+    "**LLM:** modelo treinado com muito texto para prever o próximo token. Um autocompletar gigante.",
+    "**Treino × uso:** aprende no pré-treino, no ajuste por instrução e no alinhamento; depois, não aprende com a sua conversa.",
+    "**Quatro jeitos de usar o mesmo modelo:** chat, editor de código, API e agente."
+   ]
+  },
+  {
+   "x": {
+    "t": "Para o QA",
+    "x": "O que a IA entrega é um rascunho plausível, não uma consulta a uma fonte de verdade. Fluência não é prova de correção."
+   }
+  },
+  {
+   "h": "Token, contexto e temperatura"
+  },
+  {
+   "t": {
+    "head": [
+     "Termo",
+     "Resposta direta"
+    ],
+    "rows": [
+     [
+      "Token",
+      "Pedaço de texto que o modelo lê e gera; limite, custo e tempo contam em tokens"
+     ],
+     [
+      "Janela de contexto",
+      "Tudo o que o modelo vê numa chamada: instruções, histórico, documentos e pergunta"
+     ],
+     [
+      "Memória",
+      "O modelo não lembra entre chamadas: o chat reenvia o histórico. Conversa nova = janela vazia"
+     ],
+     [
+      "RAG",
+      "O sistema busca trechos num acervo e coloca no contexto"
+     ],
+     [
+      "Temperatura",
+      "Controla o sorteio do próximo token: baixa é estável, alta varia mais"
+     ]
+    ],
+    "w": [
+     4,
+     13
+    ]
+   }
+  },
+  {
+   "b": [
+    "**Pesam mais:** números, IDs, JSON e logs gastam mais tokens que texto comum. Corte o que não importa antes de colar.",
+    "**Contexto demais atrapalha:** a regra no meio do documento se perde. Selecione o que entra.",
+    "**Não determinismo:** o mesmo pedido dá respostas diferentes. Valide por critério (formato, regra, valor), não pelo texto exato."
+   ]
+  },
+  {
+   "h": "Os cinco limites do LLM"
+  },
+  {
+   "t": {
+    "head": [
+     "Limite",
+     "Defesa do QA"
+    ],
+    "rows": [
+     [
+      "Alucinação: resposta plausível, confiante e falsa",
+      "Dar a fonte e pedir \"se não estiver no material, diga que não sabe\""
+     ],
+     [
+      "Data de corte: só sabe o que viu no treino",
+      "Colocar o material do projeto no contexto"
+     ],
+     [
+      "Não determinismo",
+      "Rodar mais de uma vez e comparar por critério"
+     ],
+     [
+      "Limite de contexto",
+      "Selecionar, ordenar e resumir o que entra"
+     ],
+     [
+      "Conta e lógica",
+      "Conferir cálculos à parte"
+     ]
+    ],
+    "w": [
+     7.4,
+     9.6
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "Exemplo da aula",
+    "x": "Sem a US no contexto, o chat inventa o pedido mínimo do cupom QE10. Com a US colada, ele cita a fonte."
+   }
+  },
+  {
+   "h": "Engenharia de prompt"
+  },
+  {
+   "t": {
+    "head": [
+     "Peça",
+     "O que é"
+    ],
+    "rows": [
+     [
+      "Papel",
+      "Quem o modelo deve ser (ex.: QA de e-commerce)"
+     ],
+     [
+      "Contexto",
+      "A US, os critérios de aceite e as regras"
+     ],
+     [
+      "Tarefa",
+      "O que fazer, com verbo claro"
+     ],
+     [
+      "Formato",
+      "Tabela, Gherkin, JSON: como a saída deve vir"
+     ],
+     [
+      "Restrições",
+      "O que não fazer (não inventar regra, só dados fictícios)"
+     ],
+     [
+      "Exemplos",
+      "Um ou mais casos no padrão do time"
+     ]
+    ],
+    "w": [
+     4,
+     13
+    ]
+   }
+  },
+  {
+   "b": [
+    "**Instrução de sistema:** regra fixa que vale para a conversa inteira.",
+    "**Delimitador** (<us>...</us>, ###): separa a instrução do material colado.",
+    "**Zero-shot, one-shot, few-shot:** nenhum, um ou de 2 a 5 exemplos. O modelo copia também os vícios do exemplo.",
+    "**Saída estruturada:** formato fixo (JSON com schema) para conferir automaticamente.",
+    "**Refinamento:** gerar, avaliar por critérios, mudar uma coisa por vez e versionar (v1, v2)."
+   ]
+  },
+  {
+   "h": "Privacidade e segurança"
+  },
+  {
+   "b": [
+    "**Dado pessoal (LGPD):** nome, CPF, e-mail, telefone de pessoa real. Nunca entra no chat, nem em HML.",
+    "**Dado sintético:** fictício, gerado pelas regras. É a massa de teste certa para a IA.",
+    "**Segredo:** senha, token, API key, string de conexão. Nunca cole; se achar um, apague antes.",
+    "**Ferramenta aprovada:** material interno só entra no assistente aprovado pela empresa. VPN não muda a regra."
+   ]
+  },
+  {
+   "t": {
+    "head": [
+     "Item da atividade",
+     "Pode colar?"
+    ],
+    "rows": [
+     [
+      "US interna do projeto",
+      "Pode (no assistente aprovado)"
+     ],
+     [
+      "Log com e-mail e CPF de cliente real",
+      "Não (LGPD)"
+     ],
+     [
+      "Token de acesso da API de HML",
+      "Não (segredo)"
+     ],
+     [
+      "Massa sintética de teste",
+      "Pode"
+     ],
+     [
+      "String de conexão do banco de HML",
+      "Não (segredo)"
+     ],
+     [
+      "Script de automação sem segredos",
+      "Pode"
+     ]
+    ],
+    "w": [
+     10,
+     7
+    ]
+   }
+  },
+  {
+   "h": "Prompt injection e humano no comando"
+  },
+  {
+   "b": [
+    "**Prompt injection:** instrução escondida no material (US, log, página) que tenta mudar o que a IA faz.",
+    "**Defesa:** delimitador, tratar o material como dado e não como ordem, e revisão humana.",
+    "**Humano no comando:** a IA propõe, o QA revisa contra a fonte, corrige e assina.",
+    "**Transparência:** declare no artefato que houve apoio de IA e quem revisou."
+   ]
+  },
+  {
+   "x": {
+    "t": "Quantidade não é qualidade",
+    "x": "Um agente que resumiu demais uma US gerou centenas de cenários ambíguos. Mais saída não é mais cobertura."
+   }
+  }
+ ],
+ "revisar": [
+  "A IA prevê o próximo token; não consulta uma fonte de verdade.",
+  "Contexto é tudo o que o modelo vê numa chamada; conversa nova começa vazia.",
+  "Temperatura e não determinismo: valide por critério, não por texto exato.",
+  "Prompt bom tem papel, contexto, tarefa, formato, restrições e exemplos.",
+  "Dado pessoal real e segredo nunca entram; material interno só no assistente aprovado.",
+  "Toda saída é rascunho: a IA propõe, o QA decide."
+ ],
+ "frase": "Use a IA como um colega rápido que não conhece o projeto: dê o material certo, limite o que ela pode fazer e revise tudo."
+}

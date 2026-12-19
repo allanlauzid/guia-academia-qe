@@ -15,12 +15,12 @@
   {
    "path": "features/acesso.feature",
    "lang": "gherkin",
-   "code": "# language: pt\n\n@acesso\nFuncionalidade: Acesso à plataforma Testa aí QA\n  Como aluno da academia\n  Quero abrir a plataforma\n  Para começar a praticar automação\n\n  Cenário: Abrir a tela de login\n    Dado que acesso a plataforma\n    Então vejo o título \"Testa aí QA - Plataforma de Teste\"\n    E vejo o botão \"Entrar\"\n"
+   "code": "# language: pt\n@acesso\nFuncionalidade: Acesso à plataforma Testa aí QA\n  Como aluno da academia\n  Quero abrir a plataforma\n  Para começar a praticar automação\n\n  Cenário: Abrir a tela de login\n    Dado que acesso a plataforma\n    Então vejo o título \"Testa aí QA - Plataforma de Teste\"\n    E vejo o botão \"Entrar\"\n"
   },
   {
    "path": "steps/acesso.steps.js",
    "lang": "javascript",
-   "code": "import { expect } from \"@playwright/test\";\nimport { Given, Then } from \"../support/bdd\";\n\nGiven('que acesso a plataforma', async ({ page }) => {\n  await page.goto('/');\n})\n\n// Por enquanto só checamos se o título está visível pelo data-testid.\n// O parâmetro \"titulo\" ainda não é usado na asserção: na Aula 09 vamos validar o texto real.\nThen('vejo o título {string}', async ({ page }, titulo) => {\n  await expect(page.getByTestId('app-title')).toBeVisible()\n});\n\nThen('vejo o botão {string}', async ({ page }, nome) => {\n  await expect(page.getByTestId('submit-auth-button')).toBeVisible()\n});\n"
+   "code": "import { expect } from '@playwright/test';\nimport { Given, Then } from '../support/bdd.js';\n\nGiven('que acesso a plataforma', async ({ page }) => {\n  await page.goto('/');\n});\n\nThen('vejo o título {string}', async ({ page }, titulo) => {\n  await expect(page.getByRole('heading', { name: titulo })).toBeVisible();\n});\n\nThen('vejo o botão {string}', async ({ page }, nome) => {\n  await expect(page.getByRole('button', { name: nome })).toBeVisible();\n});\n"
   },
   {
    "path": "support/bdd.js",
@@ -40,7 +40,7 @@
   {
    "path": "playwright.config.js",
    "lang": "javascript",
-   "code": "import { defineConfig } from '@playwright/test';\nimport { defineBddConfig } from 'playwright-bdd';\n// Lê o arquivo .env (se ele existir) e coloca os valores em process.env\ntry {\n  process.loadEnvFile();\n} catch {\n  // Sem .env: tudo bem, os testes que não precisam de login rodam normalmente\n}\n// Onde estão as features (Gherkin) e os steps (JavaScript)\nconst testDir = defineBddConfig({\n  features: 'features/**/*.feature',\n  steps: ['steps/**/*.js', 'support/**/*.js'],\n  language: 'pt',\n});\nexport default defineConfig({\n  testDir,\n  workers: 2,\n  timeout: 60_000,\n  expect: { timeout: 10_000 },\n  // noCopyPrompt: tira do relatório o botão que copia o erro para colar numa IA\n  reporter: [['list'], ['html', { open: 'never', noCopyPrompt: true }]],\n  use: {\n    baseURL: 'https://projeto-front-automacao.vercel.app',\n    actionTimeout: 20_000, // clicar, preencher e chamar a API: espera até 20 s\n    trace: 'retain-on-failure',\n    screenshot: 'only-on-failure',\n  },\n});\n"
+   "code": "import { defineConfig } from '@playwright/test';\nimport { defineBddConfig } from 'playwright-bdd';\n\n// Lê o arquivo .env (se ele existir) e coloca os valores em process.env\ntry {\n  process.loadEnvFile();\n} catch {\n  // Sem .env: tudo bem, os testes que não precisam de login rodam normalmente\n}\n\n// Onde estão as features (Gherkin) e os steps (JavaScript)\nconst testDir = defineBddConfig({\n  features: 'features/**/*.feature',\n  steps: ['steps/**/*.js', 'support/**/*.js'],\n  language: 'pt',\n});\n\nexport default defineConfig({\n  testDir,\n  workers: 2,\n  timeout: 60_000,\n  expect: { timeout: 10_000 },\n  // noCopyPrompt: tira do relatório o botão que copia o erro para colar numa IA\n  reporter: [['list'], ['html', { open: 'never', noCopyPrompt: true }]],\n  use: {\n    baseURL: 'https://projeto-front-automacao.vercel.app',\n    actionTimeout: 20_000, // clicar, preencher e chamar a API: espera até 20 s\n    trace: 'retain-on-failure',\n    screenshot: 'only-on-failure',\n  },\n});\n"
   }
  ]
 }

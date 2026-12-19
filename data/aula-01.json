@@ -2752,5 +2752,195 @@
  ],
  "ctfl_status": "partial_official_verification",
  "source_status": "Caderno de estudos organizado a partir da aula, com complementos identificados.",
- "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno ou prévia de tema da próxima aula; “ISTQB” = referência ao syllabus. As perguntas e respostas resumem a discussão da aula com nossas palavras, sem nomes de pessoas ou de clientes."
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno ou prévia de tema da próxima aula; “ISTQB” = referência ao syllabus. As perguntas e respostas resumem a discussão da aula com nossas palavras, sem nomes de pessoas ou de clientes.",
+ "quiz": {
+  "intro": "Kahoot da Aula 1 (10 perguntas, com o texto que apareceu na tela).",
+  "items": [
+   {
+    "q": "Sobre a definição de testes de software: é a maneira de avaliar a qualidade e eliminar todos os defeitos do sistema.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "Teste mostra a presença de defeitos, mas não elimina todos nem prova que o sistema está livre deles.",
+    "src": "tela",
+    "id": "q01"
+   },
+   {
+    "q": "O QA é responsável por realizar alterações no documento funcional quando ajustes forem necessários.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "O QA aponta falhas e desvios; quem corrige o documento é o time funcional. O QA ajusta só os próprios artefatos (evidências, caderno de teste, scripts).",
+    "src": "tela",
+    "id": "q02"
+   },
+   {
+    "q": "Quais são as principais atividades do QA referente aos testes?",
+    "opts": [
+     {
+      "t": "Planejar, executar e corrigir os defeitos"
+     },
+     {
+      "t": "Apenas executar"
+     },
+     {
+      "t": "Planejar, executar, reportar e gerenciar os defeitos",
+      "ok": true
+     },
+     {
+      "t": "Executar e gerenciar os defeitos"
+     }
+    ],
+    "why": "O QA planeja, executa, reporta e gerencia; quem corrige o defeito é o dev.",
+    "src": "tela",
+    "id": "q03"
+   },
+   {
+    "q": "Encontrar defeitos é importante para diminuição do custo do projeto.",
+    "opts": [
+     {
+      "t": "Verdadeiro",
+      "ok": true
+     },
+     {
+      "t": "Falso"
+     }
+    ],
+    "why": "Quanto mais tarde o defeito aparece, mais caro é corrigir.",
+    "src": "tela",
+    "id": "q04"
+   },
+   {
+    "q": "É o artefato que comprova o teste realizado, evidenciando o sucesso ou o erro do teste executado:",
+    "opts": [
+     {
+      "t": "Caso de teste"
+     },
+     {
+      "t": "Evidência de Testes",
+      "ok": true
+     },
+     {
+      "t": "Cenário de Testes"
+     },
+     {
+      "t": "Script de Testes"
+     }
+    ],
+    "why": "A evidência registra o resultado do teste executado.",
+    "src": "tela",
+    "id": "q05"
+   },
+   {
+    "q": "Quantos são os princípios de testes?",
+    "opts": [
+     {
+      "t": "3"
+     },
+     {
+      "t": "8"
+     },
+     {
+      "t": "6"
+     },
+     {
+      "t": "7",
+      "ok": true
+     }
+    ],
+    "why": "A aula apresentou 7 princípios.",
+    "src": "tela",
+    "id": "q06"
+   },
+   {
+    "q": "Um dos princípios de testes é garantir que não existem defeitos no sistema.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "Os princípios dizem o contrário: o teste não garante ausência de defeitos.",
+    "src": "tela",
+    "id": "q07"
+   },
+   {
+    "q": "Testar tudo (todas as combinações de entradas e pré-condições) não é viável.",
+    "opts": [
+     {
+      "t": "Verdadeiro",
+      "ok": true
+     },
+     {
+      "t": "Falso"
+     }
+    ],
+    "why": "Teste exaustivo é impossível; por isso priorizamos por risco.",
+    "src": "tela",
+    "id": "q08"
+   },
+   {
+    "q": "Encontramos na base da pirâmide de testes:",
+    "opts": [
+     {
+      "t": "Testes de API"
+     },
+     {
+      "t": "Testes de Interface"
+     },
+     {
+      "t": "Testes Unitários",
+      "ok": true
+     },
+     {
+      "t": "Testes de Integração"
+     }
+    ],
+    "why": "A base da pirâmide são os testes unitários: muitos, rápidos e baratos.",
+    "src": "tela",
+    "id": "q09"
+   },
+   {
+    "q": "É um caso comum de cobertura de testes de integração:",
+    "opts": [
+     {
+      "t": "Comunicação com bancos de dados",
+      "ok": true
+     },
+     {
+      "t": "Gerar massa de dados"
+     },
+     {
+      "t": "Validação de tela"
+     },
+     {
+      "t": "Abertura de defeitos"
+     }
+    ],
+    "why": "Integração verifica a comunicação entre módulos e sistemas, como o banco de dados.",
+    "src": "tela",
+    "id": "q10"
+   }
+  ]
+ },
+ "bolso": {
+  "pdf": "resumos/resumo-de-bolso-aula-01.pdf",
+  "capa": "resumos/resumo-de-bolso-aula-01.jpg",
+  "paginas": 5
+ }
 }

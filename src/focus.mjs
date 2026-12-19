@@ -34,8 +34,11 @@ function regions() {
   const r = {}, tb = q('.topbar'), sd = q('.side'), nb = q('#main .notebook');
   if (tb) r.head = {id: 'head', label: 'Cabeçalho', el: tb, kind: 'zoom'};
   if (sd && getComputedStyle(sd).display !== 'none') r.menu = {id: 'menu', label: 'Menu', el: sd, kind: 'zoom'};
+  // topo da página (trilha de navegação + título + descrição): região própria quando existe um cabeçalho de página
+  const hero = q('#main .lesson-hero');
+  if (hero) r.top = {id: 'top', label: 'Título e descrição', el: hero, kind: 'panel'};
   if (nb && nb.children.length >= 2) { r.toc = {id: 'toc', label: 'Índice', el: nb.children[0], kind: 'panel'}; r.main = {id: 'main', label: 'Texto', el: nb.children[1], kind: 'panel'}; }
-  else { const pg = q('#main > .page') || q('#main .page'); if (pg) r.main = {id: 'main', label: 'Conteúdo', el: pg, kind: 'panel'}; }
+  else { const pg = q('#main > .page') || q('#main .page'); const panel = hero && pg?.querySelector('.tab-panel'); if (pg) r.main = {id: 'main', label: 'Conteúdo', el: panel || pg, kind: 'panel'}; }
   return r;
 }
 const topbarBottom = () => q('.topbar')?.getBoundingClientRect().bottom || 0;
@@ -43,16 +46,19 @@ function stuckTabsBottom() { const tw = q('#main .tabs-wrap'); if (!tw) return 0
 function rectOf(id) {
   const R = regions()[id]; if (!R) return null;
   const b = R.el.getBoundingClientRect(), W = innerWidth;
-  if (id === 'head') return {left: -O, top: -O, right: W + O, bottom: Math.max(b.bottom, stuckTabsBottom()) + 10, lim: -O};
+  if (id === 'head') return {left: -O, top: -O, right: W + O, bottom: Math.max(b.bottom, stuckTabsBottom()), lim: -O, m: 6};
   if (id === 'menu') return {left: -O, top: b.top, right: b.right, bottom: b.bottom, lim: topbarBottom()};
+  if (id === 'top') { const c = q('#main .crumbs')?.getBoundingClientRect(); return {left: Math.min(b.left, c?.left ?? b.left), top: Math.min(b.top, c?.top ?? b.top), right: Math.max(b.right, c?.right ?? b.right), bottom: b.bottom, lim: Math.max(topbarBottom(), stuckTabsBottom())}; }
   return {left: b.left, top: b.top, right: b.right, bottom: b.bottom, lim: Math.max(topbarBottom(), stuckTabsBottom())};
 }
-const order = () => { const r = regions(); return ['menu', 'toc', 'main'].filter(k => r[k]); };
+const topVisible = () => { const e = regions().top?.el; if (!e) return false; const b = e.getBoundingClientRect(); return b.bottom > Math.max(topbarBottom(), stuckTabsBottom()) + 24 && b.top < innerHeight; };
+const order = () => { const r = regions(); return ['menu', 'top', 'toc', 'main'].filter(k => r[k] && (k !== 'top' || topVisible())); };
 
 /* ---------- Véu com recorte, margem, cantos e vinheta ---------- */
 function holePath(b) {
   const W = innerWidth, H = innerHeight;
-  let x = b.left - M, y = b.top - M, x2 = b.right + M, y2 = b.bottom + M;
+  const m = b.m ?? M;  // margem ao redor da região (o cabeçalho usa uma menor)
+  let x = b.left - m, y = b.top - m, x2 = b.right + m, y2 = b.bottom + m;
   const tc = y < b.lim, lc = x < -O + 4, rc = x2 > W + O - 4, bc = y2 > H + O - 4;
   if (tc) y = b.lim; if (lc) x = -O + 4; if (rc) x2 = W + O - 4; if (bc) y2 = H + O - 4;
   const w = x2 - x, h = y2 - y, mx = Math.max(Z, Math.min(w, h) / 2), rr = f => f ? Z : Math.min(RAD, mx);
@@ -118,6 +124,7 @@ function announce(id) {
 function pick(x, y) {
   const r = regions(), headB = Math.max(topbarBottom(), stuckTabsBottom());
   if (y < headB) return 'head';
+  if (r.top && topVisible()) { const b = rectOf('top'); if (x >= b.left - 12 && x <= b.right + 12 && y >= b.top - 12 && y <= b.bottom + 12) return 'top'; }
   for (const k of ['menu', 'toc', 'main']) { const e = r[k]?.el; if (!e) continue; const b = e.getBoundingClientRect(); if (x >= b.left - 12 && x <= b.right + 12) return k; }
   return null;
 }
@@ -137,6 +144,7 @@ function regionOfTarget(t) {
   if (t.closest('.topbar')) return 'head';
   if (t.closest('.side')) return 'menu';
   const r = regions();
+  if (r.top && (r.top.el.contains(t) || t.closest('#main .crumbs'))) return 'top';
   if (r.toc && r.toc.el.contains(t)) return 'toc';
   if (r.main && r.main.el.contains(t)) return 'main';
   return null;
@@ -149,7 +157,7 @@ const inWidget = t => t instanceof Element && !!t.closest('[role=tablist],[role=
 function nav(k) {
   const o = order();
   if (cur === 'head') { if (k === 'ArrowDown') setCur(o.includes(prevNonHead) ? prevNonHead : o.at(-1) || 'main', {kbd: true}); return; }
-  if (k === 'ArrowUp') { setCur('head', {kbd: true}); return; }
+  if (k === 'ArrowUp') { setCur(cur !== 'top' && cur !== 'menu' && order().includes('top') ? 'top' : 'head', {kbd: true}); return; }
   if (k === 'ArrowLeft' || k === 'ArrowRight') { const i = o.indexOf(cur), n = Math.max(0, Math.min(o.length - 1, i + (k === 'ArrowRight' ? 1 : -1))); setCur(o[n], {kbd: true}); }
 }
 function focusInto(id) {

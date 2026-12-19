@@ -471,7 +471,7 @@
      "tone": "istqb",
      "origin": "istqb",
      "title": "Conexão com o ISTQB",
-     "text": "Validar se o valor limite (`R$ 100,00`) e a partição do cupom foram respeitados na saída gerada conecta-se indiretamente às técnicas caixa-preta de **particionamento de equivalência** e **análise de valor limite** (4.2.1 e 4.2.2; p. 39–40 da v4.0.1)."
+     "text": "Validar se o valor limite (`R$ 100,00`) e a partição do cupom foram respeitados na saída gerada conecta-se indiretamente às técnicas caixa-preta de **particionamento de equivalência** e **análise de valor limite** (4.2.1 e 4.2.2; p. 40 da v4.0.1)."
     }
    ]
   },
@@ -2566,5 +2566,223 @@
  ],
  "ctfl_status": "official_sections_checked",
  "source_status": "Caderno de estudos organizado a partir da gravação da aula de 15/12/2026, transcrita e revisada fora do repositório, com leitura dos slides em alta resolução e complementos técnicos identificados.",
- "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional ou precisão técnica do caderno; “ISTQB” = conexão indireta com o syllabus CTFL v4.0.1 (inglês), com seção e página conferidas. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos internos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. Prompts e exemplos são próprios e usam dados fictícios. IA generativa não integra o CTFL v4.0.1; por isso a maioria dos conceitos marca relação “nenhuma” ou “indireta” com honestidade."
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional ou precisão técnica do caderno; “ISTQB” = conexão indireta com o syllabus CTFL v4.0.1 (inglês), com seção e página conferidas. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos internos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. Prompts e exemplos são próprios e usam dados fictícios. IA generativa não integra o CTFL v4.0.1; por isso a maioria dos conceitos marca relação “nenhuma” ou “indireta” com honestidade.",
+ "prep": {
+  "title": "Praticar com Gemini e Google AI Studio",
+  "for": "Para a Aula 07 · qua 16/12 · Agentes, skills e desafio de IA",
+  "summary": [
+   "Como LLMs funcionam: tokens, janela de contexto, temperatura, não determinismo e os cinco limites.",
+   "Engenharia de prompt: seis peças, instrução de sistema, delimitadores, few-shot e saída estruturada.",
+   "Uso responsável: LGPD, dado sintético, segredos e ferramenta aprovada.",
+   "Prompt injection, humano no comando e transparência.",
+   "Atividade \"pode ou não pode colar?\" e preparação para o Google AI Studio."
+  ],
+  "intro": "Na Aula 07 vêm agentes, o Kahoot e o **desafio de IA no Google AI Studio**. Chegar com o ambiente já testado poupa tempo.",
+  "steps": [
+   {
+    "id": "studio",
+    "title": "Entre no Google AI Studio",
+    "text": "Entre com a sua **conta Google**. É um laboratório gratuito com Playground, campo de *System instructions*, controle de *Thinking level*, *Structured outputs* e ferramentas.",
+    "art": {
+     "type": "panel",
+     "title": "Google AI Studio",
+     "alt": "Recursos do Google AI Studio que a aula 7 usa",
+     "rows": [
+      {
+       "label": "Playground",
+       "mark": "on"
+      },
+      {
+       "label": "System instructions",
+       "mark": "on"
+      },
+      {
+       "label": "Thinking level",
+       "mark": "on"
+      },
+      {
+       "label": "Structured outputs",
+       "mark": "on"
+      }
+     ]
+    },
+    "check": "Você consegue abrir o Playground e enviar uma mensagem."
+   },
+   {
+    "id": "prompt",
+    "title": "Treine o prompt no Gemini",
+    "text": "Escreva e refine um prompt com as **seis peças**: papel, contexto, tarefa, formato, restrições e exemplos. Hoje a prática é começar de um prompt pronto e refiná-lo com o próprio modelo.",
+    "check": "Você refinou o mesmo prompt pelo menos duas vezes e comparou as respostas."
+   },
+   {
+    "id": "insumo",
+    "title": "Gere seus próprios insumos de teste",
+    "text": "Se faltar material para praticar, peça ao modelo um requisito fictício e um log de execução, por exemplo de um produto de streaming ou de telecomunicação.",
+    "note": "Use só **dado sintético**. Dado de pessoa real e segredo nunca entram na IA, nem em homologação.",
+    "check": "Você tem um requisito e um log fictícios para testar prompts."
+   },
+   {
+    "id": "prazo",
+    "title": "Lembre do prazo do desafio de API",
+    "text": "O desafio de API vence em **17/12**. Entregue-o antes de começar o desafio de IA, para os prazos não virarem uma bola de neve.",
+    "check": "Você sabe em que dia vai entregar o desafio de API."
+   }
+  ],
+  "done": "Pronto para a Aula 07.",
+  "help": []
+ },
+ "quiz": {
+  "intro": "Atividade da Aula 6: pode ou não pode colar no assistente de IA aprovado?",
+  "items": [
+   {
+    "q": "US LOJA-142 (material interno do projeto)",
+    "opts": [
+     {
+      "t": "Pode",
+      "ok": true
+     },
+     {
+      "t": "Não (LGPD)"
+     },
+     {
+      "t": "Não (segredo)"
+     }
+    ],
+    "why": "Material interno de trabalho é permitido no assistente aprovado.",
+    "src": "gabarito",
+    "id": "q01"
+   },
+   {
+    "q": "Log com e-mail e CPF de cliente real",
+    "opts": [
+     {
+      "t": "Pode"
+     },
+     {
+      "t": "Não (LGPD)",
+      "ok": true
+     },
+     {
+      "t": "Não (segredo)"
+     }
+    ],
+    "why": "Contém dados pessoais reais protegidos pela LGPD.",
+    "src": "gabarito",
+    "id": "q02"
+   },
+   {
+    "q": "Token de acesso da API de HML",
+    "opts": [
+     {
+      "t": "Pode"
+     },
+     {
+      "t": "Não (LGPD)"
+     },
+     {
+      "t": "Não (segredo)",
+      "ok": true
+     }
+    ],
+    "why": "Segredo dá acesso a sistema, mesmo em homologação.",
+    "src": "gabarito",
+    "id": "q03"
+   },
+   {
+    "q": "Massa sintética (cliente.qa01@loja-exemplo.test)",
+    "opts": [
+     {
+      "t": "Pode",
+      "ok": true
+     },
+     {
+      "t": "Não (LGPD)"
+     },
+     {
+      "t": "Não (segredo)"
+     }
+    ],
+    "why": "Dado fictício gerado a partir das regras, sem pessoa real.",
+    "src": "gabarito",
+    "id": "q04"
+   },
+   {
+    "q": "Print da tela de checkout de HML com dados fictícios",
+    "opts": [
+     {
+      "t": "Pode",
+      "ok": true
+     },
+     {
+      "t": "Não (LGPD)"
+     },
+     {
+      "t": "Não (segredo)"
+     }
+    ],
+    "why": "Sem dado real nem segredo exposto, no assistente aprovado.",
+    "src": "gabarito",
+    "id": "q05"
+   },
+   {
+    "q": "Planilha dos clientes que usaram o cupom",
+    "opts": [
+     {
+      "t": "Pode"
+     },
+     {
+      "t": "Não (LGPD)",
+      "ok": true
+     },
+     {
+      "t": "Não (segredo)"
+     }
+    ],
+    "why": "Lista de clientes reais contém dados pessoais.",
+    "src": "gabarito",
+    "id": "q06"
+   },
+   {
+    "q": "String de conexão do banco de HML",
+    "opts": [
+     {
+      "t": "Pode"
+     },
+     {
+      "t": "Não (LGPD)"
+     },
+     {
+      "t": "Não (segredo)",
+      "ok": true
+     }
+    ],
+    "why": "Credencial e endereço sensível de acesso ao banco.",
+    "src": "gabarito",
+    "id": "q07"
+   },
+   {
+    "q": "Arquivo checkout.spec.ts do projeto",
+    "opts": [
+     {
+      "t": "Pode",
+      "ok": true
+     },
+     {
+      "t": "Não (LGPD)"
+     },
+     {
+      "t": "Não (segredo)"
+     }
+    ],
+    "why": "Script de automação sem segredos pode entrar no assistente aprovado.",
+    "src": "gabarito",
+    "id": "q08"
+   }
+  ]
+ },
+ "bolso": {
+  "pdf": "resumos/resumo-de-bolso-aula-06.pdf",
+  "capa": "resumos/resumo-de-bolso-aula-06.jpg",
+  "paginas": 3
+ }
 }

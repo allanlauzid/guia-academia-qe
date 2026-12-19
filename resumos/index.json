@@ -1,0 +1,85 @@
+{
+ "itens": [
+  {
+   "aula": 1,
+   "lesson_id": "qe-aula-01",
+   "data": "2026-12-07",
+   "titulo": "Fundamentos de testes",
+   "pdf": "resumos/resumo-de-bolso-aula-01.pdf",
+   "capa": "resumos/resumo-de-bolso-aula-01.jpg",
+   "paginas": 5,
+   "kb": 15
+  },
+  {
+   "aula": 2,
+   "lesson_id": "qe-aula-02",
+   "data": "2026-12-09",
+   "titulo": "Não funcionais, ciclo de vida, riscos e defeitos",
+   "pdf": "resumos/resumo-de-bolso-aula-02.pdf",
+   "capa": "resumos/resumo-de-bolso-aula-02.jpg",
+   "paginas": 4,
+   "kb": 13
+  },
+  {
+   "aula": 3,
+   "lesson_id": "qe-aula-03",
+   "data": "2026-12-10",
+   "titulo": "Gestão de defeitos, BDD e Gherkin",
+   "pdf": "resumos/resumo-de-bolso-aula-03.pdf",
+   "capa": "resumos/resumo-de-bolso-aula-03.jpg",
+   "paginas": 4,
+   "kb": 13
+  },
+  {
+   "aula": 4,
+   "lesson_id": "qe-aula-04",
+   "data": "2026-12-11",
+   "titulo": "APIs",
+   "pdf": "resumos/resumo-de-bolso-aula-04.pdf",
+   "capa": "resumos/resumo-de-bolso-aula-04.jpg",
+   "paginas": 4,
+   "kb": 13
+  },
+  {
+   "aula": 5,
+   "lesson_id": "qe-aula-05",
+   "data": "2026-12-14",
+   "titulo": "Testes de API: Swagger, massa de dados e Bruno",
+   "pdf": "resumos/resumo-de-bolso-aula-05.pdf",
+   "capa": "resumos/resumo-de-bolso-aula-05.jpg",
+   "paginas": 3,
+   "kb": 11
+  },
+  {
+   "aula": 6,
+   "lesson_id": "qe-aula-06",
+   "data": "2026-12-15",
+   "titulo": "IA aplicada a QE: LLMs, prompts e uso responsável",
+   "pdf": "resumos/resumo-de-bolso-aula-06.pdf",
+   "capa": "resumos/resumo-de-bolso-aula-06.jpg",
+   "paginas": 3,
+   "kb": 11
+  },
+  {
+   "aula": 7,
+   "lesson_id": "qe-aula-07",
+   "data": "2026-12-16",
+   "titulo": "Agentes de IA, MCP, skills e engenharia de agentes",
+   "pdf": "resumos/resumo-de-bolso-aula-07.pdf",
+   "capa": "resumos/resumo-de-bolso-aula-07.jpg",
+   "paginas": 4,
+   "kb": 13
+  },
+  {
+   "aula": 8,
+   "lesson_id": "qe-aula-08",
+   "data": "2026-12-17",
+   "titulo": "Playwright, Dia 1: ambiente, JavaScript e primeiro teste",
+   "pdf": "resumos/resumo-de-bolso-aula-08.pdf",
+   "capa": "resumos/resumo-de-bolso-aula-08.jpg",
+   "paginas": 3,
+   "kb": 10
+  }
+ ],
+ "zip": "resumos/resumos-de-bolso.zip"
+}

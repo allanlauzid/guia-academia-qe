@@ -121,3 +121,6 @@ pre.code{position:relative}.cp{position:absolute;top:8px;right:8px;min-height:32
 main{zoom:var(--tz,1)}
 @media (max-width:640px){.tools .tz-val{display:none}.tools{margin-left:6px}}
 }
+/* Celular: o cabeçalho não pode passar da largura da tela (título encolhe com reticências) */
+@media (max-width:640px){.top{gap:8px;padding:0 12px}.top .guia{margin-right:4px}.top .brand{flex:1 1 auto;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tools{margin-left:0;gap:4px}.tools button{min-width:36px;height:36px;padding:0 6px}}
+@media (max-width:380px){.top .brand{display:none}.top .guia{margin-right:auto}}

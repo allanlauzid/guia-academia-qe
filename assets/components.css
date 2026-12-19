@@ -422,3 +422,206 @@ html[data-tz] #main :is(h1,h2,h3,h4):not(:is(p,ul,ol,dl,table,details,nav) *){zo
   .ide-path,.ide-code,.ide-ln{color:#111;background:#fff}
   .ide-code{max-height:none;overflow:visible}
 }
+
+/* ---------- Aba "Preparar para a próxima aula" (src/prep.mjs). Fora de @layer de propósito: precisa vencer .tabs a de app.css. ---------- */
+.tabs a.tab-prep,.tabs a.tab-prep:hover,.tabs a.tab-prep.on{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:13px 10px;background:transparent;color:var(--err)}
+.tabs a.tab-prep .ico{stroke-width:2.1}
+.tabs a.tab-prep:hover .ico{transform:scale(1.12)}
+.tabs a.tab-prep .ico{transition:transform var(--t-fast) var(--ease)}
+.prep-top{margin-bottom:22px}
+.prep-sum{margin:0;padding-left:20px;display:grid;gap:6px}
+.prep-next h2{margin:2px 0 8px}
+.wiz{margin:8px 0 28px;padding:20px;border:1px solid var(--line-2);border-radius:var(--radius);background:var(--surface)}
+.wiz-dots{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.wiz-dot{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink-2);font:600 13.5px/1 inherit;cursor:pointer;transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+.wiz-dot:hover{border-color:var(--primary);color:var(--ink)}
+.wiz-dot.done{border-color:var(--ok);color:var(--ok)}
+.wiz-dot.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.wiz-stage{min-height:200px;overflow:hidden}
+.wiz-card{display:grid;gap:14px}
+.wiz-card.in-next{animation:wizInNext 260ms var(--ease-out) both}
+.wiz-card.in-prev{animation:wizInPrev 260ms var(--ease-out) both}
+@keyframes wizInNext{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes wizInPrev{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.wiz-title{margin:0;font-size:1.25rem;line-height:1.3;outline-offset:4px}
+.wiz-n{display:block;margin-bottom:2px;color:var(--muted);font-size:.8rem;font-weight:650;letter-spacing:.04em;text-transform:uppercase}
+.wiz-card p{margin:0}
+.wiz-check{padding:12px 14px;border-radius:var(--radius-sm);background:var(--ok-bg);color:var(--ink)}
+.callout-lite{padding:12px 14px;border-radius:var(--radius-sm);background:var(--info-bg);color:var(--ink)}
+.callout-lite p{margin:0}
+.wiz-done{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:var(--radius-sm);background:var(--ok-bg);color:var(--ok);font-weight:650}
+.wiz-done p{margin:0;color:var(--ink)}
+.wiz-nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.wiz-nav .flip{display:inline-flex;transform:scaleX(-1)}
+.prep-code .blk-head{display:flex;justify-content:flex-end;margin-bottom:6px}
+.prep-help{margin-bottom:24px}
+.prep-help details{padding:10px 14px;border:1px solid var(--line-2);border-radius:var(--radius-sm);margin-top:8px;background:var(--surface)}
+.prep-help summary{cursor:pointer;font-weight:600}
+.prep-help details p{margin:8px 0 0}
+.mock{border:1px solid var(--line-2);border-radius:var(--radius-sm);overflow:hidden;background:#1B1A26;color:#E6E3F3;font:13px/1.6 var(--mono)}
+.mock-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#2A2938;color:#B8B5CC;font:600 12px/1 var(--mono)}
+.mock-bar i{width:10px;height:10px;border-radius:50%;background:#5A5870}
+.mock-bar i:nth-child(1){background:#E0707C}.mock-bar i:nth-child(2){background:#E6C06A}.mock-bar i:nth-child(3){background:#6FCFA2}
+.mock-bar span{margin-left:8px}
+.mock-body{padding:12px 14px;display:grid;gap:2px}
+.mock-ln.cmd b{color:#6FCFA2;font-weight:600}.mock-ln.cmd{color:#fff}
+.mock-ln.ok{color:#6FCFA2}.mock-ln.err{color:#F2909C}.mock-ln.dim{color:#8E8BA6}
+.mock-row{display:flex;gap:10px;align-items:baseline}
+.mock-mark{width:1.2em;text-align:center}
+.mock-row.on .mock-mark{color:#6FCFA2}.mock-row.off .mock-mark{color:#F2909C}
+.mock-l{flex:1}.mock-v{color:#B8B5CC}
+@media (prefers-reduced-motion:reduce){.wiz-card.in-next,.wiz-card.in-prev{animation:none}.tabs a.tab-prep .ico{transition:none}}
+@media (max-width:640px){.wiz{padding:14px}.wiz-nav .btn{flex:1}}
+@media print{.tab-prep,.wiz-nav,.wiz-dots{display:none!important}}
+
+/* ---------- Academia QE: bolinhas fixas por aula e lista de tutoriais. Fora de @layer, como o bloco da aba Preparar. ---------- */
+.day-nav{position:sticky;top:var(--topbar);z-index:20;margin:0 calc(-1 * clamp(18px,4vw,48px)) 22px;padding:10px clamp(18px,4vw,48px);background:var(--bg);border-bottom:1px solid var(--line-2)}
+.day-dots{display:flex;gap:6px;margin:0;padding:2px 0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.day-dots::-webkit-scrollbar{display:none}
+.day-dots li{flex:none}
+.day-dot{display:grid;justify-items:center;gap:5px;min-width:48px;padding:2px 6px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);font:600 11.5px/1 inherit;cursor:pointer}
+.day-dot b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid var(--primary);background:var(--primary);color:var(--primary-ink);font-size:14px;font-weight:750;transition:box-shadow var(--t-fast),transform var(--t-fast) var(--ease)}
+.day-dot:hover b{transform:scale(1.08)}
+.day-dot.up b{background:var(--bg);border-color:var(--line);color:var(--muted)}
+.day-dot.on{color:var(--ink)}
+.day-dot.on b{box-shadow:0 0 0 4px var(--accent)}
+.tl-item{scroll-margin-top:calc(var(--topbar) + 96px)}
+.tut-list{display:grid;gap:4px}
+@media (prefers-reduced-motion:reduce){.day-dot b{transition:none}.day-dot:hover b{transform:none}}
+@media (max-width:640px){.day-dot{min-width:44px}.day-dot b{width:36px;height:36px}}
+@media print{.day-nav{display:none!important}}
+
+/* Logos dos tutoriais */
+.tut-list .lesson-card{display:flex;align-items:flex-start;gap:16px}
+.tut-logo{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff;border:1px solid var(--line-2)}
+.tut-logo img{width:30px;height:30px;display:block}
+.tut-logo.sm{width:34px;height:34px;border-radius:10px}
+.tut-logo.sm img{width:20px;height:20px}
+.tut-logos{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+
+/* ===== Aba Quiz (v0.10.0): cartões estilo Kahoot. CSS fora de @layer de propósito (ver nota no fim do arquivo). ===== */
+.quiz{max-width:860px}
+.q-star{color:#d6283a;font-weight:800;margin-left:.15em;cursor:help}
+html[data-theme="dark"] .q-star,[data-theme="dark"] .q-star{color:#ff6b78}
+.q-legend{display:flex;gap:.35em;align-items:baseline}
+.q-legend .q-star{margin:0}
+.q-top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:.9rem 0 .6rem}
+.q-bar{flex:1 1 160px;height:8px;border-radius:99px;background:var(--line,#d9dde3);overflow:hidden}
+.q-bar i{display:block;height:100%;background:var(--info,#245C9E);transition:width .25s}
+.q-card{background:var(--surface,#fff);border:1px solid var(--line,#d9dde3);border-radius:16px;padding:1.1rem}
+.q-text{margin:0 0 1rem;font-size:1.2rem;line-height:1.35}
+.q-text:focus{outline:none}
+.q-opts{display:grid;gap:.6rem;grid-template-columns:1fr 1fr}
+.q-opts.n3{grid-template-columns:1fr}
+.q-opts.n2{grid-template-columns:1fr 1fr}
+.q-opt{display:flex;align-items:center;gap:.7rem;text-align:left;min-height:64px;padding:.7rem .9rem;border:0;border-radius:12px;font:inherit;font-weight:600;line-height:1.3;color:#fff;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.28);transition:transform .08s,opacity .15s,filter .15s}
+.q-opt:hover:not(:disabled){filter:brightness(1.08)}
+.q-opt:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.q-opt:focus-visible{outline:3px solid var(--focus,#0b57d0);outline-offset:3px}
+.q-opt:disabled{cursor:default}
+.q-opt.c0{background:#d12a43}.q-opt.c1{background:#1368ce}.q-opt.c2{background:#8a6100}.q-opt.c3{background:#26890c}
+.q-shape{flex:none;font-size:1.25rem;width:1.6rem;text-align:center}
+.q-t{flex:1}
+.q-mark{flex:none;font-size:1.4rem;font-weight:800;min-width:1.4rem;text-align:center}
+.q-opt.is-dim{opacity:.45}
+.q-opt.is-ok{outline:4px solid var(--ok,#1F7A55);outline-offset:2px}
+.q-opt.is-no{outline:4px dashed var(--err,#B42335);outline-offset:2px}
+.q-opt .q-star{color:#ffd0d5;text-shadow:0 0 2px #7a0010,0 0 1px #7a0010}
+.q-fb{margin-top:1rem}
+.q-fb:empty{display:none}
+.q-verdict{margin:0 0 .4rem;padding:.55rem .75rem;border-radius:10px}
+.q-verdict.ok{background:var(--ok-bg,#E3F4EC);color:var(--ok,#1F7A55)}
+.q-verdict.no{background:var(--err-bg,#FBE7EA);color:var(--err,#B42335)}
+.q-src,.q-hint{margin:.8rem 0 0}
+.q-end{padding:1.1rem}
+.q-end h3:focus{outline:none}
+@media (max-width:560px){.q-opts,.q-opts.n2{grid-template-columns:1fr}.q-text{font-size:1.08rem}}
+@media (prefers-reduced-motion:reduce){.q-opt,.q-bar i{transition:none}}
+
+/* ===== Resumo em palavras-chave da Visão geral (v0.10.0) ===== */
+.kw-card{margin-bottom:1.1rem}
+.kw-title{margin:0 0 .2rem}
+.kw-clip{max-height:12.5rem;overflow:hidden;position:relative;margin-top:.6rem}
+.kw-card.is-clipped .kw-clip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3rem;background:linear-gradient(to bottom,transparent,var(--surface,#fff));pointer-events:none}
+.kw-more{margin-top:.5rem}
+.kw-groups{display:grid;gap:.7rem}
+.kw-h{margin:0 0 .3rem;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#5b6472)}
+.kw-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+a.kw{display:inline-block;padding:.35rem .75rem;border-radius:99px;border:1px solid var(--line,#cfd5dd);background:var(--info-bg,#E5EEF9);color:var(--info,#245C9E);font-weight:600;font-size:.92rem;text-decoration:none;line-height:1.25}
+a.kw:hover{border-color:var(--info,#245C9E)}
+a.kw:focus-visible{outline:3px solid var(--focus,#0b57d0);outline-offset:2px}
+.kw-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;padding:1.2rem max(1.2rem,calc((100vw - 980px)/2));box-sizing:border-box;background:var(--bg,#fff);color:var(--ink,#242331)}
+.kw-dialog::backdrop{background:rgba(10,15,25,.6)}
+.kw-dhead{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem;position:sticky;top:0;background:inherit;padding-bottom:.5rem}
+.kw-dhead h2{margin:0}
+.kw-dialog a.kw{font-size:1.02rem;padding:.5rem .9rem}
+
+/* ===== Trilha de seções numerada (topo da aula) e índice do caderno maior (v0.10.0) ===== */
+.track.lg{grid-auto-rows:20px;align-items:end;max-width:560px;overflow:visible}
+.track.lg li{height:20px;border-radius:5px;transition:height 220ms var(--ease-out,ease),box-shadow 220ms}
+.track.lg li:has(a:hover){background:color-mix(in srgb,var(--muted) 20%,transparent)}
+.track.lg li.seen:has(a:hover){background:color-mix(in srgb,var(--muted) 20%,transparent)}
+.track.lg a{display:grid;place-items:end center;padding-bottom:3px;text-decoration:none}
+.trk-n{position:relative;z-index:2;font-size:11px;line-height:1;font-weight:800;color:var(--ink-2,#4A4959);transition:font-size 220ms var(--ease-out,ease),transform 220ms}
+.track.lg li.done .trk-n{color:var(--primary-ink,#fff)}
+.track.lg li:has(a:hover),.track.lg li:has(a:focus-visible),.track.lg li.hot{height:46px;box-shadow:0 6px 14px color-mix(in srgb,var(--primary) 25%,transparent)}
+.track.lg li:has(a:hover) .trk-n,.track.lg li:has(a:focus-visible) .trk-n,.track.lg li.hot .trk-n{font-size:22px;transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){.track.lg li,.trk-n{transition:none}}
+
+@media (min-width:1181px){.notebook{grid-template-columns:300px minmax(0,1fr);gap:40px}}
+.toc a,.mtoc a{font-size:16px;line-height:1.4;align-items:center;gap:12px;padding:8px 10px}
+.toc-t{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.toc-n{width:40px;height:40px;border-radius:10px;font-size:16px;font-weight:800;background:color-mix(in srgb,var(--primary) 12%,var(--surface,#fff));color:var(--primary);border:1px solid color-mix(in srgb,var(--primary) 28%,transparent)}
+.toc a.done .toc-n,.mtoc a.done .toc-n{background:color-mix(in srgb,var(--ok,#1F7A55) 14%,var(--surface,#fff));color:var(--ok,#1F7A55);border-color:color-mix(in srgb,var(--ok,#1F7A55) 35%,transparent)}
+.toc a.active .toc-n,.mtoc a.active .toc-n{background:var(--primary);color:var(--primary-ink,#fff);border-color:var(--primary);box-shadow:0 4px 12px color-mix(in srgb,var(--primary) 35%,transparent)}
+@media (max-width:1180px) and (min-width:1101px){.notebook{grid-template-columns:260px minmax(0,1fr);gap:28px}}
+@media (max-width:640px){.lesson-hero .track.lg a{pointer-events:auto}.track.lg{gap:3px}}
+
+/* ===== Aba Resumo de Bolso (v0.10.0) ===== */
+.bolso{max-width:980px}
+.bolso-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.bolso-pdf{display:block;width:100%;height:min(82vh,1100px);border:1px solid var(--line,#DADCE5);border-radius:12px;background:var(--surface,#fff)}
+.bolso-capa{display:none}
+.bolso-capa img{display:block;width:100%;max-width:420px;height:auto;border:1px solid var(--line,#DADCE5);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+@media (max-width:900px),(hover:none){.bolso-pdf{display:none}.bolso-capa{display:block}}
+
+/* ===== Página Resumos de Bolso (v0.10.0): ícones de aplicativo ===== */
+.bolso-top{display:flex;justify-content:flex-start;margin:0 0 .4rem}
+.bolso-grid{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:1.6rem 1rem}
+.bolso-item{display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.bolso-app{display:flex;flex-direction:column;align-items:center;gap:.55rem;border:0;background:none;padding:.3rem;border-radius:20px;cursor:pointer;font:inherit;color:var(--ink,#242331)}
+.bolso-app:focus-visible{outline:3px solid var(--focus,#0b57d0);outline-offset:3px}
+.bolso-ic{position:relative;width:86px;height:86px;border-radius:22px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 78%,#fff),var(--c));color:#fff;display:grid;place-items:center;align-content:center;gap:0;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .18s ease,box-shadow .18s ease}
+.bolso-ic small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.9;line-height:1}
+.bolso-ic b{font-size:32px;line-height:1.05;font-weight:800}
+.bolso-ic .ico{position:absolute;right:8px;bottom:8px;opacity:.85;stroke:#fff}
+.bolso-app:hover .bolso-ic{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 22px color-mix(in srgb,var(--c) 45%,transparent)}
+.bolso-app:active .bolso-ic{transform:scale(.96)}
+.bolso-nome{min-height:2.6em;font-size:13.5px;font-weight:600;line-height:1.3;text-align:center;max-width:140px;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bolso-dl{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--primary,#6E45C2);background:color-mix(in srgb,var(--primary,#6E45C2) 10%,transparent);text-decoration:none}
+.bolso-dl:hover{background:color-mix(in srgb,var(--primary,#6E45C2) 20%,transparent)}
+.bolso-dl:focus-visible{outline:3px solid var(--focus,#0b57d0);outline-offset:2px}
+.bolso-dlg{width:min(96vw,1000px);height:min(94dvh,1200px);max-width:96vw;max-height:94dvh;border:0;border-radius:16px;padding:1rem;display:flex;flex-direction:column;gap:.7rem;background:var(--surface,#fff);color:var(--ink,#242331);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.bolso-dlg:not([open]){display:none}
+.bolso-dlg::backdrop{background:rgba(15,10,30,.6)}
+.bolso-dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.bolso-dlg-head h2{margin:.1rem 0 0;font-size:1.2rem}
+.bolso-dlg-head p{margin:0}
+.bolso-dlg-acts{display:flex;gap:.5rem}
+.bolso-dlg-pdf{flex:1;width:100%;min-height:0;border:1px solid var(--line,#DADCE5);border-radius:10px}
+.bolso-dlg-capa{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.bolso-dlg-capa img{width:100%;max-width:440px;height:auto;border:1px solid var(--line,#DADCE5);border-radius:10px}
+.bolso-dlg-foot{margin:0;font-size:.9rem}
+@media (max-width:560px){.bolso-grid{grid-template-columns:repeat(3,1fr);gap:1.2rem .5rem}.bolso-ic{width:72px;height:72px;border-radius:18px}.bolso-ic b{font-size:26px}.bolso-nome{font-size:12.5px}.bolso-dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}}
+@media (prefers-reduced-motion:reduce){.bolso-ic{transition:none}}
+
+/* Alvos de toque com pelo menos 24 px (WCAG 2.2, 2.5.8), achados pelo axe */
+.kw-more{min-height:36px;padding:.45rem .9rem}
+@media (max-width:560px){.chips .chip{min-height:30px;display:inline-flex;align-items:center}}
+
+/* Laboratório de QA (#laboratorio) */
+.lab-card h2{margin-top:0}
+.lab-card h3{margin:1.2rem 0 .4rem}
+.lab-acoes{gap:8px;margin:14px 0 6px}
+.lab-passos{padding-left:1.3em;line-height:1.6}
+.lab-grupos dt{font-weight:700}

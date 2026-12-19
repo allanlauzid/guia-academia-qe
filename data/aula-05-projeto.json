@@ -1,0 +1,51 @@
+{
+ "project_name": "gorest-bruno-modelo",
+ "default_file": "usuarios/1 Criar usuario.bru",
+ "files": [
+  {
+   "path": "LEIA-ME.md",
+   "lang": "markdown",
+   "code": "# Modelo de collection do Bruno (GoRest)\n\nEste é um **modelo de estudo** montado a partir do que a Aula 5 mostrou: a collection \"usuarios\" com\ncriar, listar, buscar por id, atualizar parte (PATCH) e apagar, mais um environment com a URL e o token.\n\n- Não é a collection que o instrutor usou e não é a do desafio de API.\n- Os arquivos seguem o formato `.bru` do Bruno, mas **não foram executados contra a API**: confira antes de confiar.\n- O token é o texto `SEU_TOKEN`. Crie o seu em GoRest > Account > My tokens e guarde-o só no seu environment.\n- Para usar: baixe o projeto (.zip), no Bruno use \"Open Collection\" na pasta e escolha o environment \"local\".\n\nOrdem do ciclo: 1 Criar > 2 Buscar (200) > 3 Atualizar parte (200) > 4 Apagar > 5 Buscar de novo (404).\n"
+  },
+  {
+   "path": "bruno.json",
+   "lang": "json",
+   "code": "{\n  \"version\": \"1\",\n  \"name\": \"gorest-usuarios-modelo\",\n  \"type\": \"collection\",\n  \"ignore\": [\"node_modules\", \".git\"]\n}\n"
+  },
+  {
+   "path": "environments/local.bru",
+   "lang": "bru",
+   "code": "vars {\n  baseUrl: https://gorest.co.in/public/v3\n  id_usuario:\n}\n\nvars:secret [\n  token\n]\n"
+  },
+  {
+   "path": "usuarios/1 Criar usuario.bru",
+   "lang": "bru",
+   "code": "meta {\n  name: Criar usuário\n  type: http\n  seq: 1\n}\n\npost {\n  url: {{baseUrl}}/users\n  body: json\n  auth: bearer\n}\n\nauth:bearer {\n  token: {{token}}\n}\n\nbody:json {\n  {\n    \"name\": \"Ana Teste\",\n    \"email\": \"ana.teste.123@example.com\",\n    \"status\": \"active\"\n  }\n}\n\nscript:post-response {\n  // guarda o id do usuário criado para as próximas requisições\n  if (res.body.id) {\n    bru.setEnvVar(\"id_usuario\", res.body.id, { persist: true });\n  } else {\n    console.log(\"Usuário não retornado:\", res.body);\n  }\n}\n\ntests {\n  test(\"criou o usuário\", function () {\n    expect(res.getStatus()).to.be.oneOf([200, 201]);\n    expect(res.body.name).to.equal(\"Ana Teste\");\n  });\n}\n"
+  },
+  {
+   "path": "usuarios/2 Buscar usuario por id.bru",
+   "lang": "bru",
+   "code": "meta {\n  name: Buscar usuário por id\n  type: http\n  seq: 2\n}\n\nget {\n  url: {{baseUrl}}/users/{{id_usuario}}\n  body: none\n  auth: bearer\n}\n\nauth:bearer {\n  token: {{token}}\n}\n\ntests {\n  test(\"encontrou o usuário\", function () {\n    expect(res.getStatus()).to.equal(200);\n    expect(res.body.id).to.equal(bru.getEnvVar(\"id_usuario\"));\n  });\n}\n"
+  },
+  {
+   "path": "usuarios/3 Atualizar usuario parcial.bru",
+   "lang": "bru",
+   "code": "meta {\n  name: Atualizar usuário (parcial)\n  type: http\n  seq: 3\n}\n\npatch {\n  url: {{baseUrl}}/users/{{id_usuario}}\n  body: json\n  auth: bearer\n}\n\nauth:bearer {\n  token: {{token}}\n}\n\nbody:json {\n  {\"name\": \"Ana Teste Atualizada\"}\n}\n\ntests {\n  test(\"mudou só o nome\", function () {\n    expect(res.getStatus()).to.equal(200);\n    expect(res.body.name).to.equal(\"Ana Teste Atualizada\");\n    expect(res.body.email).to.equal(\"ana.teste.123@example.com\");\n  });\n}\n"
+  },
+  {
+   "path": "usuarios/4 Apagar usuario por id.bru",
+   "lang": "bru",
+   "code": "meta {\n  name: Apagar usuário por id\n  type: http\n  seq: 4\n}\n\ndelete {\n  url: {{baseUrl}}/users/{{id_usuario}}\n  body: none\n  auth: bearer\n}\n\nauth:bearer {\n  token: {{token}}\n}\n\ntests {\n  test(\"apagou\", function () {\n    expect(res.getStatus()).to.be.oneOf([200, 204]);\n  });\n}\n"
+  },
+  {
+   "path": "usuarios/5 Confirmar que sumiu.bru",
+   "lang": "bru",
+   "code": "meta {\n  name: Confirmar que sumiu (404)\n  type: http\n  seq: 5\n}\n\nget {\n  url: {{baseUrl}}/users/{{id_usuario}}\n  body: none\n  auth: bearer\n}\n\nauth:bearer {\n  token: {{token}}\n}\n\ntests {\n  test(\"não existe mais\", function () {\n    expect(res.getStatus()).to.equal(404);\n  });\n}\n"
+  },
+  {
+   "path": "usuarios/curls.sh",
+   "lang": "bash",
+   "code": "# Os mesmos pedidos em cURL (troque SEU_TOKEN e o ID). Útil para mandar para um dev.\ncurl -X POST \"https://gorest.co.in/public/v3/users\" \\\n  -H \"Authorization: Bearer SEU_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\":\"Ana Teste\",\"email\":\"ana.teste.123@example.com\",\"status\":\"active\"}'\n\ncurl \"https://gorest.co.in/public/v3/users/ID_DO_USUARIO\" \\\n  -H \"Authorization: Bearer SEU_TOKEN\"\n\ncurl -X PATCH \"https://gorest.co.in/public/v3/users/ID_DO_USUARIO\" \\\n  -H \"Authorization: Bearer SEU_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\":\"Ana Teste Atualizada\"}'\n\ncurl -X DELETE \"https://gorest.co.in/public/v3/users/ID_DO_USUARIO\" \\\n  -H \"Authorization: Bearer SEU_TOKEN\"\n"
+  }
+ ]
+}

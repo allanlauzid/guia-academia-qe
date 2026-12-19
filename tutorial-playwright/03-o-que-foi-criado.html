@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR" data-area="guia" data-tut="tplaywright"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>O que foi criado · Automação web com Playwright</title><script>try{document.documentElement.dataset.theme=localStorage.getItem('guia-qa-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script><link rel="stylesheet" href="../tutorial-bruno/assets/tutorial.css"><script src="../tutorial-bruno/assets/tutorial.js" defer></script></head>
+<body><a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><a class="guia" href="../index.html#academy/tutoriais">← Tutoriais<span class="sr"> da Academia QE</span></a><a class="brand" href="index.html">Automação web com Playwright</a><div class="prog" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><i></i></div></header>
+<div class="layout"><nav class="side" aria-label="Capítulos"><ol><li><a href="00-comece-aqui.html" data-step="00-comece-aqui"><span class="n">0</span><span class="t">Comece aqui</span></a></li><li><a href="01-o-que-e-o-playwright.html" data-step="01-o-que-e-o-playwright"><span class="n">1</span><span class="t">O que é o Playwright</span></a></li><li><a href="02-instalacao.html" data-step="02-instalacao"><span class="n">2</span><span class="t">Instalação</span></a></li><li><a href="03-o-que-foi-criado.html" data-step="03-o-que-foi-criado" aria-current="page"><span class="n">3</span><span class="t">O que foi criado</span></a></li><li><a href="04-rodar-os-testes.html" data-step="04-rodar-os-testes"><span class="n">4</span><span class="t">Rodar os testes</span></a></li><li><a href="05-primeiro-teste.html" data-step="05-primeiro-teste"><span class="n">5</span><span class="t">Seu primeiro teste</span></a></li><li><a href="06-localizadores-e-codegen.html" data-step="06-localizadores-e-codegen"><span class="n">6</span><span class="t">Localizadores e Codegen</span></a></li><li><a href="07-depurar-testes.html" data-step="07-depurar-testes"><span class="n">7</span><span class="t">Depurar testes</span></a></li><li><a href="08-playwright-e-cucumber.html" data-step="08-playwright-e-cucumber"><span class="n">8</span><span class="t">Playwright + Cucumber</span></a></li><li><a href="09-erros-comuns.html" data-step="09-erros-comuns"><span class="n">9</span><span class="t">Erros comuns</span></a></li><li><a href="10-fechamento.html" data-step="10-fechamento"><span class="n">10</span><span class="t">Fechamento</span></a></li></ol></nav>
+<main id="main"><p class="meta">Capítulo 3</p><h1>O que foi criado</h1><p class="lead">Depois da instalação, o projeto tem poucos arquivos. Saber o papel de cada um evita muita confusão.</p>
+<h2>Projeto criado pelo instalador oficial <span class="tag">não executado</span></h2><pre class="code"><code>playwright.config.ts
+package.json
+package-lock.json
+tests/
+  example.spec.ts</code></pre>
+<div class="tw"><table><thead><tr><th>Arquivo</th><th>Para que serve</th></tr></thead><tbody><tr><td><code>playwright.config.ts</code></td><td>Configurações do Playwright: navegadores, tempos limite, relatório.</td></tr><tr><td><code>package.json</code></td><td>A ficha do projeto Node: nome, scripts e dependências.</td></tr><tr><td><code>package-lock.json</code></td><td>Registra as versões exatas instaladas.</td></tr><tr><td><code>tests/example.spec.ts</code></td><td>Um teste de exemplo para você rodar já.</td></tr></tbody></table></div>
+<h2>Projeto da Academia (Aula 08)</h2><pre class="code"><code>academia-playwright/
+  .vscode/
+    extensions.json
+    settings.json
+  features/
+    acesso.feature
+  steps/
+    acesso.steps.js
+  support/
+    bdd.js
+  .gitignore
+  package.json
+  playwright.config.js</code></pre>
+<div class="tw"><table><thead><tr><th>Pasta ou arquivo</th><th>Para que serve</th></tr></thead><tbody><tr><td><code>features/</code></td><td>Os cenários em Gherkin, na <b>raiz</b> do projeto.</td></tr><tr><td><code>steps/</code></td><td>O JavaScript de cada frase da feature.</td></tr><tr><td><code>support/bdd.js</code></td><td>Cria <code>Given</code>, <code>When</code> e <code>Then</code> uma vez só, para todos os steps.</td></tr><tr><td><code>playwright.config.js</code></td><td>É JavaScript (e não JSON) porque executa lógica, como ligar o BDD ao Playwright.</td></tr><tr><td><code>.gitignore</code></td><td>Mantém fora do Git as pastas pesadas ou geradas e os segredos.</td></tr><tr><td><code>.vscode/</code></td><td>Extensões recomendadas e ajustes do editor.</td></tr></tbody></table></div><nav class="pager" aria-label="Navegação entre capítulos"><a class="btn" href="02-instalacao.html" rel="prev">Anterior: Instalação</a><a class="btn primary" href="04-rodar-os-testes.html" rel="next" data-done="03-o-que-foi-criado">Próximo: Rodar os testes</a></nav></main></div></body></html>

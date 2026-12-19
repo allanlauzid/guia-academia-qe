@@ -3,8 +3,17 @@ import {h, md, icon, bar, badge, originBadge, accordion, reveal, norm, toast, fm
 import {S, K, isDone, setDone, get, save, rec, lessonStats, nextSection, weakConcepts} from './store.mjs';
 import {mountPractice} from './practice.mjs';
 import {exportButton} from './export.mjs';
+import {hasPrep, prepTab} from './prep.mjs';
+import {hasQuiz, quizTab} from './quiz.mjs';
 
 const TABS = [['visao', 'Visão geral'], ['caderno', 'Caderno'], ['conceitos', 'Conceitos'], ['perguntas', 'Perguntas'], ['praticar', 'Praticar'], ['exemplos', 'Exemplos']];
+// Aba extra, à esquerda de "Visão geral", só nas aulas com `prep` (o que preparar para a próxima aula). Nunca é a aba padrão.
+const PREP_TAB = ['preparar', 'Preparar para a próxima aula'];
+// Aba "Quiz" (depois de Praticar) só nas aulas com `quiz`.
+const QUIZ_TAB = ['quiz', 'Quiz'];
+// Aba "Resumo de Bolso": sempre a última, só nas aulas que já têm o PDF (campo `bolso`).
+const BOLSO_TAB = ['bolso', 'Resumo de Bolso'];
+const tabsOf = l => { let base = hasQuiz(l) ? [...TABS.slice(0, 5), QUIZ_TAB, ...TABS.slice(5)] : TABS; if (l.bolso?.pdf) base = [...base, BOLSO_TAB]; return hasPrep(l) ? [PREP_TAB, ...base] : base; };
 const SCHEDULE = () => { const today = new Date().toISOString().slice(0, 10); return (S.acervo?.upcoming || []).filter(u => u.date >= today); };
 
 /** Trilha de seções: um segmento por seção, preenchido quando estudada. É o indicador de progresso da Academia. */
@@ -14,8 +23,19 @@ export function sectionTrack(l, {links = true, cls = ''} = {}) {
     l.sections.map((s, i) => {
       const done = isDone(K.section(l, s.id)), seen = !!get('history', K.view(l, s.id));
       const label = `Seção ${i + 1}: ${s.title}${done ? ' (estudada)' : seen ? ' (lida)' : ''}`;
-      return h('li', {class: done ? 'done' : seen ? 'seen' : '', 'data-sec': s.id, style: {'--i': i}},
-        links ? h('a', {href: `#academy/${l.lesson_id}/${s.id}`, title: label, 'aria-label': label}) : h('span', {title: label}));
+      const num = cls.includes('lg') ? h('span', {class: 'trk-n', 'aria-hidden': 'true'}, String(i + 1)) : null;
+      const li = h('li', {class: done ? 'done' : seen ? 'seen' : '', 'data-sec': s.id, style: {'--i': i}},
+        links ? h('a', {href: `#academy/${l.lesson_id}/${s.id}`, title: label, 'aria-label': label}, num) : h('span', {title: label}, num));
+      // celular (sem mouse): o toque mostra a animação, faz uma pausa curta e só então abre a seção
+      const a = li.querySelector('a');
+      if (a && num) a.addEventListener('click', e => {
+        if (matchMedia('(hover: hover)').matches || reduced()) return;
+        e.preventDefault();
+        if (li.classList.contains('hot')) return;
+        li.classList.add('hot');
+        setTimeout(() => { location.hash = a.getAttribute('href'); }, 450);
+      });
+      return li;
     }));
 }
 export function markTrack(l, sid, done) {
@@ -24,21 +44,87 @@ export function markTrack(l, sid, done) {
   document.querySelectorAll(`[data-count="${l.lesson_id}"]`).forEach(n => { n.textContent = lessonStats(l).studied; });
 }
 
+/** Guias práticos da Academia (páginas estáticas, uma pasta tutorial-NOME por guia). Para incluir outro tutorial, é só acrescentar uma linha aqui. */
+export const TUTORIALS = [
+  {id: 'git', logo: 'git', title: 'Git do zero', short: 'Git', desc: 'Do primeiro commit ao envio para o servidor: configurar, commit, branches, merge, remotos e como desfazer.', chips: ['8 capítulos', 'Pro Git'], href: 'tutorial-git/index.html'},
+  {id: 'github', logo: 'github', title: 'GitHub do zero', short: 'GitHub', desc: 'Conta segura, repositório, push e pull request, passo a passo.', chips: ['7 capítulos'], href: 'tutorial-github/index.html'},
+  {id: 'swagger', logo: 'swagger', title: 'Swagger Editor e OpenAPI', short: 'Swagger', desc: 'Entenda o contrato de uma API e escreva o seu no Swagger Editor.', chips: ['6 capítulos', 'OpenAPI'], href: 'tutorial-swagger/index.html'},
+  {id: 'bruno', logo: 'bruno', title: 'Testando APIs com o Bruno', short: 'Bruno', desc: 'Guia prático em 15 capítulos, do zero, com a API pública de treino GoRest.', chips: ['15 capítulos', 'Bruno 4.4'], href: 'tutorial-bruno/index.html'},
+  {id: 'gemini', logo: 'gemini', title: 'Google AI Studio e Gemini', short: 'Gemini', desc: 'Chave de API com segurança, primeiros prompts e como chamar o modelo por código.', chips: ['6 capítulos'], href: 'tutorial-gemini/index.html'},
+  {id: 'agentes', logo: 'agentes', title: 'Agentes de IA', short: 'Agentes', desc: 'Como um agente decide, age e verifica o próprio trabalho, e qual é o seu papel nisso.', chips: ['6 capítulos'], href: 'tutorial-agentes/index.html'},
+  {id: 'antigravity', logo: 'antigravity', title: 'Google Antigravity', short: 'Antigravity', desc: 'A plataforma de agentes do Google: formatos, plano de implementação, revisão e CLI.', chips: ['6 capítulos'], href: 'tutorial-antigravity/index.html'},
+  {id: 'playwright', logo: 'playwright', title: 'Automação web com Playwright', short: 'Playwright', desc: 'Do zero ao primeiro teste, com a documentação oficial: instalação, locators, Codegen, depuração e o projeto Playwright + Cucumber da Aula 08.', chips: ['11 capítulos', 'Playwright 1.66'], href: 'tutorial-playwright/index.html'},
+];
+const logoImg = (t, cls = 'tut-logo') => h('span', {class: cls, 'aria-hidden': 'true'}, h('img', {src: `assets/logos/${t.logo}.svg`, alt: '', width: 28, height: 28, loading: 'lazy'}));
+
+export function viewTutorials() {
+  const root = h('div', {class: 'page'});
+  root.append(h('nav', {class: 'crumbs', 'aria-label': 'Você está em'}, h('ol', {}, h('li', {}, h('a', {href: '#academy'}, 'Academia QE')), h('li', {}, h('span', {'aria-current': 'page'}, 'Tutoriais')))));
+  root.append(h('header', {class: 'page-head', 'data-reveal': ''}, h('h1', {}, 'Tutoriais'), h('p', {class: 'lede'}, 'Guias práticos, passo a passo, para instalar e usar as ferramentas das aulas. Cada um abre em uma página própria, com o progresso salvo neste navegador.')));
+  const list = h('div', {class: 'tut-list'});
+  for (const t of TUTORIALS) list.append(h('a', {class: 'card lesson-card tool-card', href: t.href, 'data-reveal': ''},
+    logoImg(t), h('div', {class: 'lesson-card-main'}, h('h2', {}, t.title), h('p', {class: 'muted'}, t.desc), h('div', {class: 'chips'}, t.chips.map(c => badge(c))))));
+  root.append(list);
+  whenMounted(root, () => reveal(root));
+  return root;
+}
+
+/** Barra de bolinhas (uma por aula). Cada botão rola a página até a aula e marca a aula visível como ativa. */
+let lockDay = false;
+const pad2 = n => String(n).padStart(2, '0');
+const shortDate = d => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
+function dayNav(entries) {
+  const nav = h('nav', {class: 'day-dots-wrap', 'aria-label': 'Ir para o dia da aula'});
+  const list = h('ol', {class: 'day-dots'});
+  entries.forEach((e, i) => {
+    const b = h('button', {type: 'button', class: 'day-dot' + (e.upcoming ? ' up' : ''), 'data-i': i,
+      'aria-label': `Ir para a Aula ${pad2(e.n)}, ${fmtDate(e.date)}${e.upcoming ? ' (o caderno ainda não saiu)' : ''}`, title: `Aula ${pad2(e.n)} · ${e.title}`},
+      h('b', {}, String(e.n)), h('small', {}, shortDate(e.date)));
+    b.onclick = () => { lockDay = true; for (const ev of ['wheel', 'touchmove', 'keydown']) window.addEventListener(ev, () => { lockDay = false; }, {once: true, passive: true}); setActiveDay(list, i); e.el.scrollIntoView({behavior: reduced() ? 'auto' : 'smooth', block: 'start'}); };
+    list.append(h('li', {}, b));
+  });
+  nav.append(list);
+  setActiveDay(list, 0);
+  return nav;
+}
+function setActiveDay(list, i) {
+  const btns = [...list.querySelectorAll('.day-dot')];
+  btns.forEach((b, k) => { b.classList.toggle('on', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  const b = btns[i]; if (b && list.scrollWidth > list.clientWidth) list.scrollLeft = Math.max(0, b.offsetLeft - (list.clientWidth - b.offsetWidth) / 2);
+}
+/** Acompanha a rolagem: a aula que está sob a barra fixa fica marcada. */
+function watchDays(root, host, entries) {
+  const list = host.querySelector('.day-dots'); if (!list || !('IntersectionObserver' in window)) return;
+  const top = Math.round(host.getBoundingClientRect().bottom) + 8, seen = new Set();
+  const io = new IntersectionObserver(recs => {
+    if (lockDay) return;
+    for (const r of recs) { const i = entries.findIndex(e => e.el === r.target); if (r.isIntersecting) seen.add(i); else seen.delete(i); }
+    const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (bottom) setActiveDay(list, entries.length - 1);
+    else if (seen.size) setActiveDay(list, Math.min(...seen));
+  }, {rootMargin: `-${top}px 0px -55% 0px`, threshold: [0, 1]});
+  entries.forEach(e => io.observe(e.el));
+}
+
 export function viewAcademy() {
   const root = h('div', {class: 'page'});
   root.append(h('header', {class: 'page-head', 'data-reveal': ''},
     h('h1', {}, 'Academia QE'),
     h('p', {class: 'lede'}, 'Cadernos de estudo das aulas, na ordem em que os temas foram apresentados, com prática para fixar cada conceito.')));
-  // Complemento prático da Academia: fica no topo, antes das aulas.
-  root.append(h('a', {class: 'card lesson-card tool-card', href: 'tutorial-bruno/index.html', 'data-reveal': ''},
+  // Bolinhas fixas: uma por aula, para pular direto para o dia. Ficam coladas no topo quando a página rola.
+  const entries = [];
+  const dayNavHost = h('div', {class: 'day-nav'});
+  root.append(dayNavHost);
+  // Tutoriais ficam num botão só; dentro dele estão todos os guias práticos.
+  root.append(h('a', {class: 'card lesson-card tool-card', href: '#academy/tutoriais', 'data-reveal': ''},
     h('div', {class: 'lesson-card-main'},
-      h('h2', {}, 'Tutorial do Bruno: testando APIs'),
-      h('p', {class: 'muted'}, 'Guia prático em 15 capítulos, do zero, com a API pública de treino GoRest.'),
-      h('div', {class: 'chips'}, badge('15 capítulos'), badge('Bruno 4.4')))));
+      h('h2', {}, 'Tutoriais'),
+      h('p', {class: 'muted'}, 'Guias práticos, passo a passo, para as ferramentas das aulas.'),
+      h('div', {class: 'tut-logos'}, TUTORIALS.map(t => logoImg(t, 'tut-logo sm'))), h('div', {class: 'chips'}, badge(`${TUTORIALS.length} tutoriais`)))));
   const tl = h('ol', {class: 'timeline'});
   for (const l of S.lessons) {
     const st = lessonStats(l), nx = nextSection(l);
-    tl.append(h('li', {class: 'tl-item', 'data-reveal': ''},
+    const item = h('li', {class: 'tl-item', id: `aula-${l.number}`, 'data-reveal': ''},
       h('div', {class: 'tl-dot done'}, h('span', {}, String(l.number || ''))),
       h('a', {class: 'card lesson-card', href: `#academy/${l.lesson_id}`},
         h('div', {class: 'lesson-card-main'},
@@ -46,22 +132,26 @@ export function viewAcademy() {
           h('p', {class: 'meta'}, `${fmtDate(l.date)} · ${l.duration_label || ''}`),
           h('p', {class: 'muted'}, l.overview),
           h('div', {class: 'chips'}, badge(`${st.sections} seções`), badge(`${st.conceptTotal} conceitos`), badge(`${st.questionTotal} questões`), badge(`${st.exTotal} exercícios`)),
-          h('div', {class: 'lesson-card-progress'}, sectionTrack(l, {links: false}), h('small', {class: 'muted'}, nx ? `${st.studied} de ${st.sections} seções estudadas · próxima: ${nx.title}` : 'Caderno concluído'))))));
+          h('div', {class: 'lesson-card-progress'}, sectionTrack(l, {links: false}), h('small', {class: 'muted'}, nx ? `${st.studied} de ${st.sections} seções estudadas · próxima: ${nx.title}` : 'Caderno concluído')))));
+    tl.append(item); entries.push({n: l.number, date: l.date, title: l.title, el: item, upcoming: false});
   }
   for (const s of SCHEDULE().filter(x => !S.lessons.some(l => l.number === x.n))) {
-    tl.append(h('li', {class: 'tl-item upcoming', 'data-reveal': ''}, h('div', {class: 'tl-dot'}, h('span', {}, String(s.n))),
-      h('div', {class: 'card ghost-card'}, h('h2', {}, `Aula ${String(s.n).padStart(2, '0')} · ${s.title}`), h('p', {class: 'meta'}, fmtDate(s.date)), h('p', {class: 'muted'}, 'O caderno será publicado depois da aula.'))));
+    const item = h('li', {class: 'tl-item upcoming', id: `aula-${s.n}`, 'data-reveal': ''}, h('div', {class: 'tl-dot'}, h('span', {}, String(s.n))),
+      h('div', {class: 'card ghost-card'}, h('h2', {}, `Aula ${String(s.n).padStart(2, '0')} · ${s.title}`), h('p', {class: 'meta'}, fmtDate(s.date)), h('p', {class: 'muted'}, 'O caderno será publicado depois da aula.')));
+    tl.append(item); entries.push({n: s.n, date: s.date, title: s.title, el: item, upcoming: true});
   }
   root.append(tl);
   if (!S.lessons.length) root.append(h('div', {class: 'empty'}, h('h2', {}, 'Nenhuma aula publicada ainda'), h('p', {}, 'Os cadernos aparecem aqui depois de cada aula.')));
-  whenMounted(root, () => reveal(root));
+  if (entries.length > 1) dayNavHost.append(dayNav(entries)); else dayNavHost.remove();
+  whenMounted(root, () => { reveal(root); if (entries.length > 1) watchDays(root, dayNavHost, entries); });
   return root;
 }
 
 export function viewLesson(l, sub) {
+  const T = tabsOf(l);
   const sec = (l.sections || []).find(s => s.id === sub);
-  const concept = !sec && !TABS.some(t => t[0] === sub) ? l.concepts.find(c => c.id === sub) : null;
-  const tab = sec ? 'caderno' : concept ? 'conceitos' : TABS.some(t => t[0] === sub) ? sub : 'visao';
+  const concept = !sec && !T.some(t => t[0] === sub) ? l.concepts.find(c => c.id === sub) : null;
+  const tab = sec ? 'caderno' : concept ? 'conceitos' : T.some(t => t[0] === sub) ? sub : 'visao';
   const st = lessonStats(l);
   const root = h('div', {class: 'page lesson'});
   root.append(h('nav', {class: 'crumbs', 'aria-label': 'Você está em'}, h('ol', {}, h('li', {}, h('a', {href: '#academy'}, 'Academia QE')), h('li', {}, h('span', {'aria-current': 'page'}, `Aula ${String(l.number).padStart(2, '0')} · ${l.title}`)))));
@@ -73,17 +163,18 @@ export function viewLesson(l, sub) {
     h('div', {class: 'hero-progress'}, sectionTrack(l, {cls: 'lg'}),
       h('p', {class: 'meta'}, h('strong', {'data-count': l.lesson_id}, String(st.studied)), ` de ${st.sections} seções estudadas · ${st.concepts} de ${st.conceptTotal} conceitos dominados · ${st.correct} de ${st.questionTotal} questões certas`))));
   const tabs = h('nav', {class: 'tabs', 'aria-label': 'Partes da aula'});
-  for (const [id, label] of TABS) {
-    const a = h('a', {href: `#academy/${l.lesson_id}/${id}`, 'aria-current': id === tab ? 'page' : null, class: id === tab ? 'on' : ''}, label);
+  for (const [id, label] of T) {
+    const prep = id === 'preparar';
+    const a = h('a', {href: `#academy/${l.lesson_id}/${id}`, 'aria-current': id === tab ? 'page' : null, class: (id === tab ? 'on' : '') + (prep ? ' tab-prep' : ''), 'aria-label': prep ? label : null, title: prep ? label : null}, prep ? icon('alert', 20) : label);
     tabs.append(a);
   }
   root.append(h('div', {class: 'tabs-wrap'}, tabs));
-  const panel = h('section', {class: 'tab-panel', 'aria-label': TABS.find(t => t[0] === tab)[1]});
-  root.dataset.part = TABS.find(t => t[0] === tab)[1];
+  const panel = h('section', {class: 'tab-panel', 'aria-label': T.find(t => t[0] === tab)[1]});
+  root.dataset.part = T.find(t => t[0] === tab)[1];
   root.append(panel);
   // "Imprimir / Salvar PDF" também no fim da página; no celular, só lá (no alto ele competia com o começo da aula)
   root.append(h('div', {class: 'page-actions end-print'}, exportButton({kind: 'aula', id: l.lesson_id})));
-  ({visao: overview, caderno: notebook, conceitos: conceptsTab, perguntas: questionsTab, praticar: practiceTab, exemplos: examplesTab})[tab](panel, l, sec, concept);
+  ({preparar: prepTab, visao: overview, caderno: notebook, conceitos: conceptsTab, perguntas: questionsTab, praticar: practiceTab, quiz: quizTab, exemplos: examplesTab, bolso: bolsoTab})[tab](panel, l, sec, concept);
   whenMounted(root, () => {
     reveal(root);
     // aba ativa centralizada só na horizontal (scrollIntoView podia rolar a página) e bordas que indicam mais abas
@@ -96,9 +187,74 @@ export function viewLesson(l, sub) {
   return root;
 }
 
+/* ---------- Resumo de Bolso (PDF por aula) ---------- */
+function bolsoTab(p, l) {
+  const b = l.bolso, n = String(l.number).padStart(2, '0');
+  const file = `resumo-de-bolso-aula-${n}.pdf`;
+  p.append(h('section', {class: 'bolso'},
+    h('p', {class: 'lede'}, `O essencial da Aula ${n} em ${b.paginas} páginas para ler, imprimir ou levar no celular, com quiz e gabarito no fim.`),
+    h('p', {class: 'muted small'}, 'Inspirado no formato dos resumos de MC que a turma aprovou. ', h('span', {class: 'q-star', 'aria-hidden': 'true'}, '*'), ' em vermelho no quiz marca o que foi completado pelo Guia e não apareceu em aula.'),
+    h('div', {class: 'bolso-actions'},
+      h('a', {class: 'btn primary', href: b.pdf, target: '_blank', rel: 'noopener'}, icon('note', 16), 'Abrir o PDF'),
+      h('a', {class: 'btn ghost', href: b.pdf, download: file}, 'Baixar (.pdf)')),
+    h('a', {class: 'bolso-capa', href: b.pdf, target: '_blank', rel: 'noopener', 'aria-label': `Abrir o Resumo de Bolso da Aula ${n} (PDF)`}, h('img', {src: b.capa, alt: `Primeira página do Resumo de Bolso da Aula ${n}`, loading: 'lazy', width: '496', height: '702'})),
+    h('object', {class: 'bolso-pdf', data: b.pdf + '#view=FitH', type: 'application/pdf', 'aria-label': `Resumo de Bolso da Aula ${n}`},
+      h('p', {}, 'Seu navegador não mostra PDF aqui. ', h('a', {href: b.pdf, target: '_blank', rel: 'noopener'}, 'Abrir o PDF')))));
+}
+
+/* ---------- Resumo em palavras-chave (topo da Visão geral) ---------- */
+/** Encurta o nome de um conceito para caber num botão: tira parênteses e corta em " e ", ":" ou " – " quando ainda está longo. */
+function shortKw(t) {
+  let x = String(t || '').replace(/\s*\([^)]*\)/g, '').trim();
+  if (x.length > 26) x = x.split(/\s+[–—-]\s+|:\s+|\s+e\s+|\s+ou\s+|\s+x\s+|\s+×\s+/)[0];
+  if (x.length > 30) { const w = x.split(' '); x = ''; for (const a of w) { if ((x + ' ' + a).trim().length > 28) break; x = (x + ' ' + a).trim(); } }
+  return x;
+}
+/** Início, meio e fim: as seções em três terços; cada seção contribui com até 2 palavras-chave (campo `keywords` da seção manda, se existir). */
+function kwGroups(l) {
+  const byId = new Map(l.concepts.map(c => [c.id, c]));
+  const secs = l.sections.map(s => {
+    let kws = (s.keywords && s.keywords.length) ? s.keywords : (s.concepts || []).slice(0, 2).map(id => shortKw(byId.get(id)?.pt)).filter(Boolean);
+    if (!kws.length) kws = /^abertura/i.test(s.title) ? [] : [shortKw(s.title.split(/:\s|\s[–—]\s/)[0])];
+    return {s, kws: [...new Set(kws)].slice(0, 2)};
+  }).filter(x => x.kws.length);
+  const seen = new Set();  // a mesma palavra não aparece duas vezes no resumo
+  for (const x of secs) x.kws = x.kws.filter(k => { const key = k.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true; });
+  const live = secs.filter(x => x.kws.length);
+  const n = live.length, a = Math.ceil(n / 3), b = Math.ceil((n - a) / 2);
+  return [['Início', live.slice(0, a)], ['Meio', live.slice(a, a + b)], ['Fim', live.slice(a + b)]].filter(g => g[1].length);
+}
+function kwBody(l) {
+  const root = h('div', {class: 'kw-groups'});
+  for (const [label, secs] of kwGroups(l)) {
+    root.append(h('section', {class: 'kw-group', 'aria-label': label},
+      h('h3', {class: 'kw-h'}, label),
+      h('ul', {class: 'kw-list'}, secs.flatMap(({s, kws}) => kws.map(k => h('li', {}, h('a', {class: 'kw', href: `#academy/${l.lesson_id}/${s.id}`, title: `Ir para: ${s.title}`}, k, h('span', {class: 'sr-only'}, ` (seção: ${s.title})`))))))));
+  }
+  return root;
+}
+function kwSummary(l) {
+  const box = h('section', {class: 'card kw-card', 'aria-label': 'Resumo da aula em palavras-chave'});
+  const body = h('div', {class: 'kw-clip'}, kwBody(l));
+  const more = h('button', {type: 'button', class: 'btn ghost sm kw-more', hidden: true}, 'Mostrar tudo em tela cheia');
+  box.append(h('h2', {class: 'kw-title'}, 'A aula em palavras-chave'), h('p', {class: 'muted small'}, 'Do começo ao fim da aula. Toque numa palavra para ir direto à parte que explica o assunto.'), body, more);
+  more.onclick = () => {
+    const dlg = h('dialog', {class: 'kw-dialog', 'aria-label': 'Resumo da aula em tela cheia'});
+    const close = h('button', {type: 'button', class: 'btn primary'}, 'Fechar');
+    close.onclick = () => dlg.close();
+    dlg.append(h('div', {class: 'kw-dhead'}, h('h2', {}, `Aula ${String(l.number).padStart(2, '0')}: palavras-chave`), close), kwBody(l));
+    dlg.addEventListener('close', () => { dlg.remove(); more.focus(); });
+    dlg.addEventListener('click', e => { if (e.target.closest('a.kw')) dlg.close(); });
+    document.body.append(dlg); dlg.showModal();
+  };
+  whenMounted(box, () => { const chk = () => { more.hidden = !(body.scrollHeight > body.clientHeight + 4); box.classList.toggle('is-clipped', !more.hidden); const lim = body.getBoundingClientRect().bottom; for (const a of body.querySelectorAll('a,button')) { if (a.getBoundingClientRect().bottom > lim + 1) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); a.style.visibility = 'hidden'; } else { a.removeAttribute('tabindex'); a.removeAttribute('aria-hidden'); a.style.visibility = ''; } } }; chk(); addEventListener('resize', chk, {passive: true}); document.fonts?.ready?.then(chk); });
+  return box;
+}
+
 /* ---------- Visão geral ---------- */
 function overview(p, l) {
   const st = lessonStats(l), nx = nextSection(l), weak = weakConcepts(l);
+  p.append(kwSummary(l));
   p.append(h('div', {class: 'grid-2'},
     h('div', {class: 'card accent'},
       h('h2', {}, nx ? nx.title : 'Hora de praticar'),
@@ -153,7 +309,7 @@ function notebook(p, l) {
   const body = h('div', {class: 'reader'});
   l.sections.forEach((s, i) => {
     const done = isDone(K.section(l, s.id));
-    list.append(h('li', {}, h('a', {href: `#academy/${l.lesson_id}/${s.id}`, 'data-sec': s.id, class: done ? 'done' : ''}, h('span', {class: 'toc-n'}, done ? icon('check', 12) : String(i + 1)), s.title)));
+    list.append(h('li', {}, h('a', {href: `#academy/${l.lesson_id}/${s.id}`, 'data-sec': s.id, class: done ? 'done' : '', title: s.title}, h('span', {class: 'toc-n'}, done ? icon('check', 18) : String(i + 1)), h('span', {class: 'toc-t'}, s.title))));
     body.append(renderSection(l, s, i));
   });
   toc.append(list);

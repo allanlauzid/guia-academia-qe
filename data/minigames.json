@@ -381,12 +381,12 @@
   {
    "id": "f35",
    "lesson": "qe-aula-02",
-   "palavra": "ÁGIL",
+   "palavra": "ITERATIVO",
    "tema": "Ciclo de vida",
    "dicas": [
-    "Modelo com entregas pequenas, frequentes e adaptáveis.",
-    "O cliente valida protótipos durante o projeto.",
-    "Sinônimo de rápido e leve."
+    "Modelo de desenvolvimento em ciclos curtos que se repetem.",
+    "Oposto do cascata, que segue em sequência única.",
+    "Cada volta entrega um pedaço que pode ser revisto."
    ]
   },
   {
@@ -568,12 +568,12 @@
   {
    "id": "f52",
    "lesson": "qe-aula-02",
-   "palavra": "LOG",
+   "palavra": "MENSAGEM DE ERRO",
    "tema": "Defeitos",
    "dicas": [
-    "Registro técnico do que o sistema fez em cada momento.",
-    "Anexar o do horário da falha ajuda o dev.",
-    "Diário de bordo do sistema, em inglês."
+    "Texto que o sistema mostra quando algo dá errado; vale anexar ao bug.",
+    "Copiada exatamente como apareceu, ajuda o dev a achar a causa.",
+    "Aparece na tela ou no console do F12."
    ]
   },
   {
@@ -1151,12 +1151,12 @@
   {
    "id": "f105",
    "lesson": "qe-aula-01",
-   "palavra": "SDET",
+   "palavra": "TESTADOR",
    "tema": "Papéis",
    "dicas": [
-    "Profissional de teste que também desenvolve ferramentas e automação.",
-    "Sigla em inglês: Software Development Engineer in Test.",
-    "Parente do QA e do QE."
+    "Quem planeja e executa testes e registra o que encontrou.",
+    "Com o tempo, esse profissional evolui para um papel de QA.",
+    "Papel citado ao lado de QA, QE e SDET."
    ]
   },
   {
@@ -1349,12 +1349,12 @@
   {
    "id": "f123",
    "lesson": "qe-aula-01",
-   "palavra": "BDD",
+   "palavra": "DADO QUANDO ENTAO",
    "tema": "BDD",
    "dicas": [
-    "Desenvolvimento guiado por comportamento.",
-    "Usa cenários escritos em Gherkin.",
-    "Sigla de Behavior-Driven Development."
+    "As três palavras-chave principais de um cenário em Gherkin, na ordem.",
+    "Pré-condição, ação e resultado esperado.",
+    "Em inglês: Given, When, Then."
    ]
   },
   {
@@ -1525,12 +1525,12 @@
   {
    "id": "f139",
    "lesson": "qe-aula-02",
-   "palavra": "ERRO",
+   "palavra": "ENGANO",
    "tema": "Defeitos",
    "dicas": [
-    "Ação humana que gera um defeito.",
-    "Na cadeia que termina em falha, é o primeiro elo.",
-    "Todo mundo comete."
+    "Na cadeia do CTFL, é a ação humana que dá origem ao defeito.",
+    "Vem da pessoa, não do sistema.",
+    "Começa a sequência que termina numa falha."
    ]
   },
   {
@@ -1646,12 +1646,12 @@
   {
    "id": "f150",
    "lesson": "qe-aula-03",
-   "palavra": "KPI",
+   "palavra": "CURVA S",
    "tema": "Gestão",
    "dicas": [
-    "Indicador-chave de desempenho.",
-    "Aparece nos dashboards.",
-    "Sigla de três letras em inglês."
+    "Gráfico do status report que compara planejado e realizado.",
+    "O nome vem do formato da linha ao longo do tempo.",
+    "Começa devagar, acelera e estabiliza no fim."
    ]
   },
   {
@@ -1690,12 +1690,12 @@
   {
    "id": "f154",
    "lesson": "qe-aula-03",
-   "palavra": "DADO",
+   "palavra": "PASSO",
    "tema": "Gherkin",
    "dicas": [
-    "Palavra-chave do Gherkin para o contexto inicial.",
-    "Given, em inglês.",
-    "Também é o cubo de jogar."
+    "Cada linha de um cenário em Gherkin, começando por uma palavra-chave.",
+    "Na automação, cada um vira uma definição em código.",
+    "Dado, Quando e Então abrem cada um deles."
    ]
   },
   {
@@ -1778,12 +1778,12 @@
   {
    "id": "f162",
    "lesson": "qe-aula-03",
-   "palavra": "JIRA",
+   "palavra": "TRELLO",
    "tema": "Ferramentas",
    "dicas": [
-    "Ferramenta de gestão de projetos e bugs muito usada.",
-    "Tem quadros, histórias e bugs.",
-    "Quatro letras, da Atlassian."
+    "Ferramenta de quadros com versão gratuita, citada na aula.",
+    "Organiza tarefas em cartões que passam por colunas.",
+    "Mais simples que o Azure DevOps para gestão de testes."
    ]
   },
   {
@@ -2064,45 +2064,45 @@
   {
    "id": "f188",
    "lesson": "qe-aula-04",
-   "palavra": "REST",
+   "palavra": "CACHE",
    "tema": "REST e SOAP",
    "dicas": [
-    "Estilo de API sobre HTTP, comum com JSON.",
-    "Rival do SOAP.",
-    "Descanso, em inglês."
+    "Recurso que o REST permite: guarda respostas para reaproveitar.",
+    "Evita buscar de novo o mesmo dado no servidor.",
+    "Navegadores também usam para carregar páginas mais rápido."
    ]
   },
   {
    "id": "f189",
    "lesson": "qe-aula-04",
-   "palavra": "SOAP",
+   "palavra": "MAINFRAME",
    "tema": "REST e SOAP",
    "dicas": [
-    "Protocolo de API baseado em XML.",
-    "Mais antigo e rígido que o REST.",
-    "Sabão, em inglês."
+    "Sistemas antigos de grande porte, criados antes de o REST existir.",
+    "Ainda sustenta bancos e órgãos públicos.",
+    "Costuma conversar por SOAP."
    ]
   },
   {
    "id": "f190",
    "lesson": "qe-aula-04",
-   "palavra": "JSON",
+   "palavra": "CHAVE VALOR",
    "tema": "REST e SOAP",
    "dicas": [
-    "Formato de dados com chaves e colchetes.",
-    "O mais usado em APIs REST.",
-    "JavaScript Object Notation."
+    "Forma de organizar os dados do JSON, em pares.",
+    "Exemplo: \"nome\": \"Ana\".",
+    "O primeiro elemento do par diz o que é; o segundo, o conteúdo."
    ]
   },
   {
    "id": "f191",
    "lesson": "qe-aula-04",
-   "palavra": "XML",
+   "palavra": "MARCACAO",
    "tema": "REST e SOAP",
    "dicas": [
-    "Formato de dados com tags, usado no SOAP.",
-    "Parece HTML.",
-    "Três letras."
+    "O XML é uma linguagem desse tipo, com aberturas e fechamentos.",
+    "O HTML também é desse tipo.",
+    "Usa os sinais de menor e maior para delimitar cada elemento."
    ]
   },
   {
@@ -2141,34 +2141,34 @@
   {
    "id": "f195",
    "lesson": "qe-aula-04",
-   "palavra": "GET",
+   "palavra": "CONSULTA",
    "tema": "Métodos HTTP",
    "dicas": [
-    "Método HTTP para consultar.",
-    "Não deve alterar dados.",
-    "Pegar, em inglês."
+    "O que o GET faz: busca dados sem alterá-los.",
+    "Operação mais comum numa API, segundo a aula.",
+    "Ler um registro pelo identificador é um exemplo."
    ]
   },
   {
    "id": "f196",
    "lesson": "qe-aula-04",
-   "palavra": "POST",
+   "palavra": "CRIACAO",
    "tema": "Métodos HTTP",
    "dicas": [
-    "Método HTTP para criar.",
-    "Leva os dados no body.",
-    "Também é publicação em rede social."
+    "O que o POST faz no CRUD.",
+    "Costuma devolver 201 quando dá certo.",
+    "É a letra C do CRUD."
    ]
   },
   {
    "id": "f197",
    "lesson": "qe-aula-04",
-   "palavra": "PUT",
+   "palavra": "ATUALIZACAO",
    "tema": "Métodos HTTP",
    "dicas": [
-    "Método HTTP que substitui o recurso inteiro.",
-    "Diferente do PATCH.",
-    "Colocar, em inglês."
+    "O que PUT e PATCH fazem, cada um do seu jeito.",
+    "É a letra U do CRUD, de update.",
+    "PATCH faz a parcial; PUT, a ampla."
    ]
   },
   {
@@ -2196,12 +2196,12 @@
   {
    "id": "f200",
    "lesson": "qe-aula-04",
-   "palavra": "BODY",
+   "palavra": "CORPO",
    "tema": "Request e response",
    "dicas": [
-    "Corpo da requisição ou da resposta.",
-    "Onde vai o JSON do POST.",
-    "Corpo, em inglês."
+    "Parte do request que leva os dados, quase sempre em JSON.",
+    "Também chamado de payload.",
+    "Em inglês, body."
    ]
   },
   {
@@ -4192,7 +4192,7 @@
    "dicas": [
     "Método usado na aula para localizar app-title e submit-auth-button",
     "Busca elementos marcados com atributo dedicado de teste no HTML",
-    "Será comparado a getByRole na refatoração da próxima aula"
+    "Trocado por getByRole na versão final dos steps"
    ]
   },
   {

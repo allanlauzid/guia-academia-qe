@@ -1136,7 +1136,7 @@
      "tone": "istqb",
      "origin": "istqb",
      "title": "Conexão com o ISTQB",
-     "text": "Ler a documentação antes de testar é revisar uma especificação, uma forma de teste estático (3.1.1; p. 33 da v4.0.1). O CTFL trata as ferramentas de apoio por categoria (6.1; p. 59) e lembra que a automação traz benefícios e riscos (6.2; p. 58–59)."
+     "text": "Ler a documentação antes de testar é revisar uma especificação, uma forma de teste estático (3.1.1; p. 33 da v4.0.1). O CTFL trata as ferramentas de apoio por categoria (6.1; p. 59) e lembra que a automação traz benefícios e riscos (6.2; p. 59)."
     }
    ]
   }
@@ -2754,5 +2754,345 @@
  ],
  "ctfl_status": "official_sections_checked",
  "source_status": "Caderno de estudos organizado a partir da gravação da aula de 11/12/2026, transcrita e revisada fora do repositório, com complementos identificados.",
- "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL v4.0.1 (inglês), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. O CTFL não usa a palavra API; as conexões são feitas pelas interfaces, níveis e tipos de teste. Credenciais de exemplo dos slides foram omitidas."
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL v4.0.1 (inglês), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. O CTFL não usa a palavra API; as conexões são feitas pelas interfaces, níveis e tipos de teste. Credenciais de exemplo dos slides foram omitidas.",
+ "prep": {
+  "title": "Chegar pronto para a Aula 05",
+  "for": "Para a Aula 05 · seg 14/12 · Swagger, Bruno e GoRest",
+  "summary": [
+   "Primeira aula do módulo de API: o que é uma API, síncronas × assíncronas e os tipos de API.",
+   "REST × SOAP e onde a API fica na arquitetura.",
+   "Partes do endpoint, métodos HTTP, request e response.",
+   "Códigos de status e tipos de autenticação.",
+   "Dois quizzes de revisão e o que o QA valida numa API."
+  ],
+  "intro": "Na segunda-feira a aula é prática, no **Bruno**, com a API do **GoRest**. Faça estes passos antes, para não perder tempo com instalação.",
+  "steps": [
+   {
+    "id": "bruno",
+    "title": "Instale e configure o Bruno",
+    "text": "Siga o **tutorial enviado no grupo da turma** para instalar e configurar o Bruno.",
+    "art": {
+     "type": "panel",
+     "title": "Bruno",
+     "alt": "Checklist do Bruno: instalar e abrir a ferramenta",
+     "rows": [
+      {
+       "label": "Instalar o Bruno",
+       "value": "tutorial do grupo",
+       "mark": "on"
+      },
+      {
+       "label": "Abrir e criar uma collection",
+       "value": "para testar",
+       "mark": "on"
+      }
+     ]
+    },
+    "note": "Depois de instalar, só aparecem as pastas de collections e de workspace. É normal: a pasta de **environments** é criada quando você cria o primeiro environment.",
+    "check": "O Bruno abre no seu computador."
+   },
+   {
+    "id": "estudar",
+    "title": "Estude os verbos HTTP e o Swagger",
+    "text": "Revise os **métodos HTTP** (os verbos) e leia sobre o **Swagger**, a documentação de API que a aula vai usar.",
+    "check": "Você sabe dizer para que servem GET, POST, PUT e DELETE."
+   },
+   {
+    "id": "publica",
+    "title": "Faça alguns requests numa API pública",
+    "text": "Use o Bruno para chamar uma API pública, só para se acostumar com a ferramenta.",
+    "note": "Opcional: a loja de prática **Automation Exercise**, do desafio de BDD, também tem uma parte de API. O site tem bugs de propósito, então alguns status podem vir errados, o que também ensina.",
+    "check": "Você enviou um request e viu o status e a resposta."
+   },
+   {
+    "id": "gorest",
+    "title": "Crie sua conta no GoRest",
+    "text": "Crie a conta em **gorest.co.in**, a API que será usada na prática de segunda. Ela pede configuração de **token**, que a aula mostra.",
+    "check": "Você consegue entrar no site do GoRest com a sua conta."
+   }
+  ],
+  "done": "Tudo pronto para a Aula 05. Pode chegar na segunda só para praticar.",
+  "help": [
+   {
+    "q": "Só vejo as pastas de collections e workspace no Bruno",
+    "a": "É normal. A pasta de **environments** é criada quando você cria o primeiro environment, e ele pode ser exportado depois."
+   }
+  ]
+ },
+ "quiz": {
+  "intro": "Os dois Kahoots da Aula 4: API, REST, HTTP e o que o QA valida.",
+  "items": [
+   {
+    "q": "Qual a função de uma API?",
+    "opts": [
+     {
+      "t": "API descreve o front end com seus objetos e layout"
+     },
+     {
+      "t": "API é a ponte de comunicação entre dois sistemas, serviços ou base de dados",
+      "ok": true
+     },
+     {
+      "t": "API é uma interface para escrita de regras funcionais"
+     },
+     {
+      "t": "É responsável pela geração de ordens em sistemas"
+     }
+    ],
+    "why": "A API conecta sistemas; não descreve o front-end, não é interface de regras nem gera ordens.",
+    "src": "tela",
+    "id": "q01"
+   },
+   {
+    "q": "Assinale a resposta CORRETA em relação ao REST e o SOAP:",
+    "opts": [
+     {
+      "t": "Ambos são protocolos que definem a comunicação entre sistemas"
+     },
+     {
+      "t": "O desempenho da comunicação REST e SOAP é idêntico"
+     },
+     {
+      "t": "O REST suporta apenas XML, enquanto o SOAP aceita todos os conteúdos"
+     },
+     {
+      "t": "SOAP suporta apenas XML para retornos, enquanto o REST aceita vários tipos",
+      "ok": true
+     }
+    ],
+    "why": "REST é arquitetura (não protocolo) e o desempenho não é igual.",
+    "src": "tela",
+    "id": "q02"
+   },
+   {
+    "q": "API que funciona por acordo entre empresas, com acesso controlado, é uma API:",
+    "opts": [
+     {
+      "t": "Pública",
+      "inv": true
+     },
+     {
+      "t": "Privada",
+      "inv": true
+     },
+     {
+      "t": "De parceiros",
+      "ok": true
+     },
+     {
+      "t": "Composta",
+      "inv": true
+     }
+    ],
+    "why": "A privada não é disponibilizada a ninguém de fora; a de parceiros tem acesso controlado.",
+    "src": "gabarito",
+    "inv": true,
+    "id": "q03"
+   },
+   {
+    "q": "API é uma rotina de ações realizadas pelos softwares integrados.",
+    "opts": [
+     {
+      "t": "Verdadeiro",
+      "ok": true
+     },
+     {
+      "t": "Falso"
+     }
+    ],
+    "why": "As ações são processar, limpar e entregar dados a quem consome. A turma sugeriu \"serviços\" no lugar de \"ações\".",
+    "src": "gabarito",
+    "id": "q04"
+   },
+   {
+    "q": "Assinale a resposta CORRETA sobre APIs síncronas:",
+    "opts": [
+     {
+      "t": "Não bloqueiam o processo e são mais complexas"
+     },
+     {
+      "t": "Mais simples, bloqueiam o processo e de operação rápida",
+      "ok": true
+     },
+     {
+      "t": "Executam várias chamadas por request e em serviços como o Kafka"
+     },
+     {
+      "t": "São APIs consideradas ágeis, mais complexas, utilizadas em operações longas"
+     }
+    ],
+    "why": "Não bloquear e operar em segundo plano é característica da assíncrona.",
+    "src": "tela",
+    "id": "q05"
+   },
+   {
+    "q": "Ao fazer uma validação de resultado esperado num cenário de API, o que devemos considerar num teste?",
+    "opts": [
+     {
+      "t": "O tempo de resposta do servidor, o response body, o Status Code.",
+      "ok": true
+     },
+     {
+      "t": "O tamanho em KB do payload recebido, o HTTP code recebido."
+     },
+     {
+      "t": "O HTTP code recebido, o payload recebido."
+     },
+     {
+      "t": "O payload recebido."
+     }
+    ],
+    "why": "Era a alternativa mais completa; payload e status sozinhos são só parte dela. A turma achou que deveria ser escolha única.",
+    "src": "tela",
+    "id": "q06"
+   },
+   {
+    "q": "Sobre os códigos HTTP 200 e 201, eles representam qual tipo de retorno?",
+    "opts": [
+     {
+      "t": "200 - sucesso; 201 - sucesso na criação de um registro",
+      "ok": true
+     },
+     {
+      "t": "200 - sucesso na criação de um registro; 201 - sucesso genérico"
+     },
+     {
+      "t": "200 - sucesso genérico; 201 - sucesso genérico para métodos PUT"
+     },
+     {
+      "t": "201 - erro na criação de registro; 200 - sucesso"
+     }
+    ],
+    "why": "200 é sucesso; 201 é sucesso na criação.",
+    "src": "tela",
+    "id": "q07"
+   },
+   {
+    "q": "Que parte do endpoint indica o dado manipulado?",
+    "opts": [
+     {
+      "t": "Protocolo"
+     },
+     {
+      "t": "Domínio"
+     },
+     {
+      "t": "Versão"
+     },
+     {
+      "t": "O recurso com o identificador",
+      "ok": true
+     }
+    ],
+    "why": "Protocolo, domínio e versão não apontam o dado; o recurso com o identificador, sim.",
+    "src": "gabarito",
+    "id": "q08"
+   },
+   {
+    "q": "Qual código HTTP indica estrutura de requisição inválida?",
+    "opts": [
+     {
+      "t": "200",
+      "inv": true
+     },
+     {
+      "t": "401",
+      "inv": true
+     },
+     {
+      "t": "400",
+      "ok": true
+     },
+     {
+      "t": "404",
+      "inv": true
+     }
+    ],
+    "why": "O exemplo foi um endereço com estado no lugar de cidade: 400.",
+    "src": "gabarito",
+    "inv": true,
+    "id": "q09"
+   },
+   {
+    "q": "A estrutura de response de uma API é sempre igual à estrutura de request?",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "O response não tem método nem URI.",
+    "src": "tela",
+    "id": "q10"
+   },
+   {
+    "q": "Sobre POST, PUT e PATCH, assinale a correta:",
+    "opts": [
+     {
+      "t": "POST remove, PUT cria e PATCH lê",
+      "inv": true
+     },
+     {
+      "t": "PUT apenas lê dados",
+      "inv": true
+     },
+     {
+      "t": "POST é o método padrão de atualização"
+     },
+     {
+      "t": "POST cria; PUT atualiza e pode criar se não existir; PATCH atualiza parte",
+      "ok": true
+     }
+    ],
+    "why": "POST cria; PUT atualiza (e cria se não existir); PATCH atualiza só parte do recurso.",
+    "src": "gabarito",
+    "inv": true,
+    "id": "q11"
+   },
+   {
+    "q": "Com base no protocolo HTTP, assinale a alternativa CORRETA que corresponde ao retorno 401:",
+    "opts": [
+     {
+      "t": "Requisição bem-sucedida, recurso criado com sucesso"
+     },
+     {
+      "t": "O recurso solicitado não foi encontrado"
+     },
+     {
+      "t": "A requisição falhou por falta de autenticação válida",
+      "ok": true
+     },
+     {
+      "t": "O servidor encontrou um erro interno inesperado"
+     }
+    ],
+    "why": "401 é falta de autenticação válida; recurso não encontrado é 404; erro interno é 500.",
+    "src": "tela",
+    "id": "q12"
+   },
+   {
+    "q": "É correto validar apenas o código HTTP numa resposta de API.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "O status pode ser 200 com o conteúdo errado.",
+    "src": "gabarito",
+    "id": "q13"
+   }
+  ]
+ },
+ "bolso": {
+  "pdf": "resumos/resumo-de-bolso-aula-04.pdf",
+  "capa": "resumos/resumo-de-bolso-aula-04.jpg",
+  "paginas": 4
+ }
 }

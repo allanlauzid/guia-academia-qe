@@ -1,0 +1,38 @@
+<!doctype html><html lang="pt-BR" data-area="guia" data-tut="tplaywright"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Playwright + Cucumber · Automação web com Playwright</title><script>try{document.documentElement.dataset.theme=localStorage.getItem('guia-qa-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script><link rel="stylesheet" href="../tutorial-bruno/assets/tutorial.css"><script src="../tutorial-bruno/assets/tutorial.js" defer></script></head>
+<body><a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><a class="guia" href="../index.html#academy/tutoriais">← Tutoriais<span class="sr"> da Academia QE</span></a><a class="brand" href="index.html">Automação web com Playwright</a><div class="prog" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><i></i></div></header>
+<div class="layout"><nav class="side" aria-label="Capítulos"><ol><li><a href="00-comece-aqui.html" data-step="00-comece-aqui"><span class="n">0</span><span class="t">Comece aqui</span></a></li><li><a href="01-o-que-e-o-playwright.html" data-step="01-o-que-e-o-playwright"><span class="n">1</span><span class="t">O que é o Playwright</span></a></li><li><a href="02-instalacao.html" data-step="02-instalacao"><span class="n">2</span><span class="t">Instalação</span></a></li><li><a href="03-o-que-foi-criado.html" data-step="03-o-que-foi-criado"><span class="n">3</span><span class="t">O que foi criado</span></a></li><li><a href="04-rodar-os-testes.html" data-step="04-rodar-os-testes"><span class="n">4</span><span class="t">Rodar os testes</span></a></li><li><a href="05-primeiro-teste.html" data-step="05-primeiro-teste"><span class="n">5</span><span class="t">Seu primeiro teste</span></a></li><li><a href="06-localizadores-e-codegen.html" data-step="06-localizadores-e-codegen"><span class="n">6</span><span class="t">Localizadores e Codegen</span></a></li><li><a href="07-depurar-testes.html" data-step="07-depurar-testes"><span class="n">7</span><span class="t">Depurar testes</span></a></li><li><a href="08-playwright-e-cucumber.html" data-step="08-playwright-e-cucumber" aria-current="page"><span class="n">8</span><span class="t">Playwright + Cucumber</span></a></li><li><a href="09-erros-comuns.html" data-step="09-erros-comuns"><span class="n">9</span><span class="t">Erros comuns</span></a></li><li><a href="10-fechamento.html" data-step="10-fechamento"><span class="n">10</span><span class="t">Fechamento</span></a></li></ol></nav>
+<main id="main"><p class="meta">Capítulo 8</p><h1>Playwright + Cucumber</h1><p class="lead">Na Academia, o cenário é escrito em Gherkin e ligado ao Playwright pelo <b>playwright-bdd</b>. Este capítulo resume o que a Aula 08 construiu.</p>
+<h2>1. A feature</h2><p>O arquivo fica em <code>features/</code>, na raiz do projeto, e usa português com <code># language: pt</code>.</p><pre class="code"><code># language: pt
+
+@acesso
+Funcionalidade: Acesso à plataforma
+  Como aluno da academia
+  Quero abrir a plataforma
+  Para começar a praticar automação
+
+  Cenário: Abrir a tela de login
+    Dado que acesso a plataforma
+    Então vejo o botão &quot;Entrar&quot;</code></pre>
+<ul class="clean"><li><code># language: pt</code> precisa de <code>#</code>, um espaço e os dois-pontos.</li><li><code>@acesso</code> é uma tag, para rodar só esta funcionalidade quando o projeto crescer.</li><li>As palavras-chave diferenciam maiúsculas e acentos: <code>Cenário</code>, não <code>Cenario</code>.</li></ul>
+<h2>2. O bddgen</h2><pre class="code"><code>npx bddgen</code></pre><p>Antes de criar os steps, o resultado esperado é <code>Missing step definitions</code> com o esqueleto do código. <b>Isso não é erro de instalação</b>: significa que o Gherkin foi lido e só faltam os steps.</p>
+<h2>3. Os steps</h2><pre class="code"><code>import { expect } from &quot;@playwright/test&quot;;
+import { Given, Then } from &quot;../support/bdd.js&quot;;
+
+Given(&#x27;que acesso a plataforma&#x27;, async ({ page }) =&gt; {
+  await page.goto(&#x27;/&#x27;);
+});
+
+Then(&#x27;vejo o título {string}&#x27;, async ({ page }, titulo) =&gt; {
+  await expect(page.getByRole(&#x27;heading&#x27;, { name: titulo })).toBeVisible();
+});
+
+Then(&#x27;vejo o botão {string}&#x27;, async ({ page }, nome) =&gt; {
+  await expect(page.getByRole(&#x27;button&#x27;, { name: nome })).toBeVisible();
+});</code></pre>
+<p>Cada frase da feature precisa ter um step com o <b>mesmo texto</b>. O <code>{ page }</code> é a fixture da página, a mesma do Playwright puro. O <code>page.goto('/')</code> usa o <code>baseURL</code> do <code>playwright.config.js</code>.</p>
+<div class="note info"><p class="nt">Igual à versão final da Aula 08</p><p>Ao vivo, a primeira versão usou <code>getByTestId</code>, que o Pick Locator mostrou. O projeto final entregue pelo instrutor usa <code>getByRole</code> com o texto vindo da feature, que é também o locator que a documentação recomenda primeiro.</p></div>
+<h2>4. Rodar</h2><pre class="code"><code>npm test</code></pre><p>O script roda <code>bddgen &amp;&amp; playwright test</code>. Quando tudo dá certo, o terminal termina com <code>1 passed</code>.</p>
+<p>Os testes gerados ficam em <code>.features-gen/</code>, uma pasta que o <code>.gitignore</code> deixa fora do Git.</p>
+<h2>Pratique</h2><ol class="steps"><li><label><input type="checkbox"><span>Escrevi a feature em <code>features/</code> e salvei.</span></label></li><li><label><input type="checkbox"><span>Rodei <code>npx bddgen</code> e vi o <code>Missing step definitions</code>.</span></label></li><li><label><input type="checkbox"><span>Criei os steps e rodei <code>npm test</code> até ver <code>1 passed</code>.</span></label></li></ol><nav class="pager" aria-label="Navegação entre capítulos"><a class="btn" href="07-depurar-testes.html" rel="prev">Anterior: Depurar testes</a><a class="btn primary" href="09-erros-comuns.html" rel="next" data-done="08-playwright-e-cucumber">Próximo: Erros comuns</a></nav></main></div></body></html>

@@ -1,0 +1,252 @@
+{
+ "titulo": "Agentes de IA, MCP, skills e engenharia de agentes",
+ "ideia": "Um chat responde; um agente age. É o mesmo LLM com instruções, ferramentas e um laço que persegue um objetivo. Por isso ele se projeta, se limita e se testa como qualquer software.",
+ "blocos": [
+  {
+   "h": "O que é um agente"
+  },
+  {
+   "b": [
+    "**Agente de IA:** o mesmo LLM, com instruções, ferramentas e um laço, perseguindo um objetivo em vários passos.",
+    "**Não é um modelo mais esperto:** sem limites e revisão, ele erra mais rápido."
+   ]
+  },
+  {
+   "t": {
+    "head": [
+     "Peça",
+     "O que é"
+    ],
+    "rows": [
+     [
+      "Modelo",
+      "O cérebro: entende, decide e escreve"
+     ],
+     [
+      "Instruções",
+      "O manual geral: papel, passos, regras e formato"
+     ],
+     [
+      "Skills",
+      "Manuais de tarefa, carregados só quando o pedido combina"
+     ],
+     [
+      "Ferramentas",
+      "As mãos: ler, buscar, salvar"
+     ],
+     [
+      "Memória",
+      "O que ele sabe agora (contexto) e o que busca fora"
+     ]
+    ],
+    "w": [
+     4,
+     13
+    ]
+   }
+  },
+  {
+   "b": [
+    "**O laço:** pensar, agir, observar e parar, ao cumprir o objetivo ou chegar a um limite de passos."
+   ]
+  },
+  {
+   "x": {
+    "t": "Quando o agente erra",
+    "x": "Pergunte qual peça falhou: faltou instrução, skill, documento, ferramenta ou critério de parada?"
+   }
+  },
+  {
+   "h": "Ferramentas, MCP e skills"
+  },
+  {
+   "t": {
+    "head": [
+     "Termo",
+     "Resposta direta"
+    ],
+    "rows": [
+     [
+      "Ferramenta",
+      "Ação que o agente pede e o sistema executa. Sem ferramenta, sem ação"
+     ],
+     [
+      "Ler × escrever",
+      "Ler é seguro; escrever ou apagar pede aprovação"
+     ],
+     [
+      "MCP",
+      "Padrão aberto, uma \"tomada\", para ligar agentes a ferramentas e dados"
+     ],
+     [
+      "Memória externa",
+      "Base consultada sob demanda; se estiver desatualizada, contamina a resposta"
+     ],
+     [
+      "Skill",
+      "Pacote de instruções para uma tarefa: ferramenta é o quê, skill é como fazer bem"
+     ]
+    ],
+    "w": [
+     4,
+     13
+    ]
+   }
+  },
+  {
+   "b": [
+    "**Documento colado no chat não é skill:** ele só alimenta o contexto."
+   ]
+  },
+  {
+   "h": "Prompt, workflow ou agente?"
+  },
+  {
+   "t": {
+    "head": [
+     "Use",
+     "Quando"
+    ],
+    "rows": [
+     [
+      "Prompt único",
+      "Tarefa simples, de uma vez"
+     ],
+     [
+      "Workflow",
+      "Caminho fixo e repetido, escrito por você"
+     ],
+     [
+      "Agente",
+      "O próximo passo depende do que aparece"
+     ],
+     [
+      "Agente + aprovação",
+      "Há ação destrutiva, como apagar casos"
+     ]
+    ],
+    "w": [
+     4.4,
+     12.6
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "Regra de ouro",
+    "x": "Comece com o menos autônomo que resolve e aumente a autonomia só com evidência."
+   }
+  },
+  {
+   "b": [
+    "**Analogia da turma:** workflow é a receita do bolo; o agente confere os ingredientes e decide o próximo passo.",
+    "**Gabarito do exercício:** a) prompt, b) workflow, c) agente, d) prompt, e) agente com aprovação, f) workflow."
+   ]
+  },
+  {
+   "h": "Engenharia de agentes"
+  },
+  {
+   "t": {
+    "head": [
+     "Item",
+     "Para o QA"
+    ],
+    "rows": [
+     [
+      "Ficha",
+      "Objetivo, entrada, instrução, saída, limites, humano e avaliação"
+     ],
+     [
+      "Instruções (.md)",
+      "Passos claros e o que fazer se faltar dado: perguntar, não inventar"
+     ],
+     [
+      "Contexto certo",
+      "O documento-fonte completo e nada além"
+     ],
+     [
+      "Formato de saída",
+      "Padrão, idioma, seções e rastreabilidade a cada critério de aceite"
+     ],
+     [
+      "Guardrails",
+      "Freio de mão: não inventar regra, só dado fictício, respeitar o escopo"
+     ],
+     [
+      "Humano no circuito",
+      "O QA revisa contra a US, corrige e aprova"
+     ]
+    ],
+    "w": [
+     4,
+     13
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "Antes de culpar o modelo",
+    "x": "Regra inventada quase sempre é documento faltando. Confira o que o agente recebeu."
+   }
+  },
+  {
+   "h": "Avaliação e boas práticas"
+  },
+  {
+   "b": [
+    "**Checklist fixo, rodado mais de uma vez:** é a regressão do agente. O que variou entre as execuções vira regra nova na v2.",
+    "**Exemplo de item:** todo critério de aceite tem cenário? Os limites exatos (99,99 e 100,00) foram mantidos?"
+   ]
+  },
+  {
+   "t": {
+    "head": [
+     "Faça",
+     "Evite"
+    ],
+    "rows": [
+     [
+      "Um agente, uma tarefa",
+      "Pedido vago (\"gere testes\")"
+     ],
+     [
+      "Pedir dúvidas em vez de suposições",
+      "Colar dado real, senha ou material de cliente"
+     ],
+     [
+      "Rodar mais de uma vez e conferir",
+      "Usar a saída sem revisar contra a US"
+     ],
+     [
+      "Versionar a instrução (v1, v2)",
+      "Mudar várias coisas de uma vez"
+     ]
+    ],
+    "w": [
+     8.5,
+     8.5
+    ]
+   }
+  },
+  {
+   "h": "Prática e desafio de IA"
+  },
+  {
+   "b": [
+    "**Na prática ao vivo:** um workspace no Antigravity com ficha, instruções com guardrails e duas skills (gerar e revisar plano de testes), a partir de uma US fictícia.",
+    "**Desafio:** um agente analista de testes no Antigravity, entregue com a pasta compactada e um vídeo curto. Regras e prazo no enunciado oficial.",
+    "**Próximo módulo:** automação web com Playwright."
+   ]
+  }
+ ],
+ "revisar": [
+  "Um chat responde; um agente age, num laço pensar, agir, observar e parar.",
+  "Cinco peças: modelo, instruções, skills, ferramentas e memória.",
+  "Ferramenta é o que fazer; skill é como fazer bem; MCP é a tomada padrão.",
+  "Comece pelo menos autônomo que resolve.",
+  "Agente é software: ficha, instrução, contexto, formato, guardrails e humano.",
+  "Avalie com checklist fixo, mais de uma vez."
+ ],
+ "frase": "Projete o agente como um colega novo: manual claro, ferramentas certas, limites definidos e alguém que revisa antes de assinar."
+}

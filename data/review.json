@@ -876,7 +876,7 @@
     "Permanente",
     "Temporária",
     "Situacional",
-    "Funcional"
+    "Funcional, ligada ao sistema"
    ],
    "correct_index": 2,
    "explanation": "Situacional: depende do contexto do momento. Temporária seria um dedo quebrado, que dura um período; permanente, uma deficiência.",
@@ -1020,7 +1020,7 @@
     "Planejamento",
     "Preparação",
     "Especificação",
-    "Entrega"
+    "Entrega e encerramento"
    ],
    "correct_index": 2,
    "explanation": "Especificação é a escrita dos testes. Preparação cuida de ambiente, massa e ferramentas, por isso é a resposta mais tentadora.",
@@ -1253,7 +1253,7 @@
    "options": [
     "Baixa",
     "Média",
-    "Alta",
+    "Alta (urgente, mas contornável)",
     "Crítica (showstopper)"
    ],
    "correct_index": 3,
@@ -1341,7 +1341,7 @@
    "options": [
     "Testes se desgastam (paradoxo do pesticida)",
     "Agrupamento de defeitos",
-    "Teste exaustivo é impossível",
+    "Teste exaustivo é impossível em qualquer sistema real",
     "Dependência de contexto"
    ],
    "correct_index": 0,
@@ -1377,7 +1377,7 @@
    "options": [
     "Regressão e reteste",
     "Reteste e smoke test",
-    "Smoke test e regressão",
+    "Smoke test e regressão completa do sistema inteiro",
     "Reteste (confirmação) e regressão"
    ],
    "correct_index": 3,
@@ -1393,7 +1393,7 @@
    "concept_id": "pyramid",
    "question": "Um time tem 400 testes ponta a ponta e 30 unitários; a esteira leva horas e falha por motivos aleatórios. Qual ajuste segue a pirâmide de testes?",
    "options": [
-    "Aumentar os testes ponta a ponta",
+    "Aumentar os testes ponta a ponta para cobrir todos os detalhes",
     "Eliminar todos os testes unitários",
     "Levar verificações para níveis mais baixos e reduzir o topo",
     "Manter tudo e rodar só à noite"
@@ -1430,7 +1430,7 @@
    "question": "Uma correção pontual em produção altera um componente usado por três telas. Qual estratégia de teste é a mais adequada?",
    "options": [
     "Testar só a correção",
-    "Regressão completa de todo o sistema, sempre",
+    "Regressão completa de todo o sistema, sempre, a cada correção, por menor que seja",
     "Testar a correção e fazer regressão seletiva nas telas que usam o componente",
     "Não testar, porque a correção é pequena"
    ],
@@ -1447,7 +1447,7 @@
    "concept_id": "stress",
    "question": "O sistema foi especificado para 2 mil usuários. No teste, caiu com 6 mil e voltou em 4 minutos. O que se pode concluir?",
    "options": [
-    "Falhou no teste de carga",
+    "Falhou no teste de carga, porque não atendeu ao volume de usuários previsto no requisito original",
     "O sistema não atende ao requisito",
     "O teste de estresse cumpriu o objetivo: revelou o ponto de ruptura e o tempo de recuperação",
     "O teste foi inválido, porque o sistema caiu"
@@ -1468,7 +1468,7 @@
     "Atraso do fornecedor que entrega a API de pagamento",
     "Cálculo de imposto incorreto",
     "Tempo de resposta acima do aceitável",
-    "Vulnerabilidade de segurança no login"
+    "Vulnerabilidade de segurança no login, que expõe dados dos clientes"
    ],
    "correct_index": 0,
    "explanation": "Problemas de fornecedor afetam a condução do projeto. Os demais são características de qualidade do produto.",
@@ -1484,7 +1484,7 @@
    "question": "Com prazo cortado, qual combinação deve orientar a ordem dos cenários de teste?",
    "options": [
     "Ordem alfabética das funcionalidades",
-    "Quantidade de passos de cada caso",
+    "Quantidade de passos de cada caso, do maior para o menor",
     "Preferência pessoal do testador",
     "Valor para o cliente e nível de risco"
    ],
@@ -1502,7 +1502,7 @@
    "question": "No CTFL, como se determina o nível de risco?",
    "options": [
     "Pela quantidade de casos de teste",
-    "Pelo número de bugs abertos",
+    "Pelo número de bugs abertos no sistema até aquele momento",
     "Pela combinação de probabilidade e impacto",
     "Pela duração da sprint"
    ],
@@ -1519,7 +1519,7 @@
    "concept_id": "exploratory",
    "question": "Segundo o CTFL, o que caracteriza o teste exploratório baseado em sessão?",
    "options": [
-    "Seguir um roteiro detalhado aprovado pelo cliente",
+    "Seguir um roteiro detalhado, passo a passo, aprovado pelo cliente antes de começar a sessão",
     "Executar apenas testes automatizados",
     "Tempo definido, um test charter com objetivos e uma conversa final com os interessados",
     "Testar sem anotar nada"
@@ -1557,7 +1557,7 @@
    "options": [
     "Startups com times pequenos",
     "Sistemas críticos de segurança, que pedem alta independência de teste",
-    "Projetos com automação extensa",
+    "Projetos com automação extensa, em que quase todos os testes rodam na esteira",
     "Times que usam Gherkin"
    ],
    "correct_index": 1,
@@ -1576,7 +1576,7 @@
     "Na condição maior ou igual a 60 no código",
     "Na interpretação do desenvolvedor",
     "No resultado exibido no teste",
-    "Na regra de negócio original"
+    "Na regra de negócio original, que estava escrita de forma correta"
    ],
    "correct_index": 0,
    "explanation": "O defeito é a imperfeição no produto: a condição no código. A interpretação foi o erro; o desconto indevido foi a falha.",
@@ -1593,7 +1593,7 @@
    "options": [
     "Os dois têm a mesma severidade e a mesma prioridade",
     "O primeiro tem severidade maior; o segundo pode ter prioridade maior",
-    "O segundo tem severidade maior; o primeiro, prioridade maior",
+    "O segundo tem severidade maior; o primeiro, prioridade maior, em qualquer projeto",
     "Severidade e prioridade não se aplicam a esses casos"
    ],
    "correct_index": 1,
@@ -1611,7 +1611,7 @@
    "options": [
     "Integração (contrato divergente)",
     "Ambiente",
-    "Dados de teste",
+    "Dados de teste preparados de forma incorreta",
     "Execução do teste"
    ],
    "correct_index": 0,
@@ -1666,7 +1666,7 @@
     "O fluxo depende de aprovação manual de um parceiro externo",
     "O teste roda a cada entrega",
     "O ambiente é estável",
-    "O teste verifica um fluxo crítico repetido"
+    "O teste verifica um fluxo crítico que se repete a cada entrega do time"
    ],
    "correct_index": 0,
    "explanation": "Com etapa humana no meio, a execução não roda sozinha. Repetição e estabilidade, ao contrário, favorecem a automação.",
@@ -1681,7 +1681,7 @@
    "concept_id": "performance",
    "question": "Um requisito exige resposta em até 2 segundos com 500 usuários. O teste rodou no ambiente de QA, com um décimo da capacidade de produção, e deu 6 segundos. Qual a melhor conclusão?",
    "options": [
-    "O sistema reprovou e não deve subir",
+    "O sistema reprovou no teste de performance e não deve subir para produção até ser otimizado",
     "Basta dividir o tempo por 10",
     "O requisito está errado",
     "O resultado não representa produção; é preciso medir num ambiente controlado e comparável"
@@ -3185,13 +3185,13 @@
   {
    "id": "vf094",
    "concept_id": "performance",
-   "question": "Carga e estresse são tipos de teste de performance.",
+   "question": "Carga e estresse são tipos de teste funcional, porque verificam regras de negócio.",
    "options": [
     "Verdadeiro",
     "Falso"
    ],
-   "correct_index": 0,
-   "explanation": "Verdadeiro. Performance é a família; carga e estresse são tipos dela.",
+   "correct_index": 1,
+   "explanation": "Falso. Carga e estresse são tipos de teste de performance, um teste não funcional.",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "nonfunctional",
    "lesson": "qe-aula-02",
@@ -3281,13 +3281,13 @@
   {
    "id": "vf100",
    "concept_id": "load",
-   "question": "O teste de carga aplica o volume previsto nos requisitos, como 5 mil usuários simultâneos.",
+   "question": "O teste de carga aplica um volume bem acima do previsto, até o sistema cair.",
    "options": [
     "Verdadeiro",
     "Falso"
    ],
-   "correct_index": 0,
-   "explanation": "Verdadeiro. Ele confere se o sistema aguenta o que foi prometido.",
+   "correct_index": 1,
+   "explanation": "Falso. Isso é o teste de estresse; o de carga aplica o volume previsto nos requisitos.",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "nonfunctional",
    "lesson": "qe-aula-02",
@@ -3361,13 +3361,13 @@
   {
    "id": "vf105",
    "concept_id": "stress",
-   "question": "O teste de estresse leva o sistema além do limite previsto.",
+   "question": "O teste de estresse mantém o sistema sempre dentro do limite previsto.",
    "options": [
     "Verdadeiro",
     "Falso"
    ],
-   "correct_index": 0,
-   "explanation": "Verdadeiro. O objetivo é ver onde quebra e como se recupera.",
+   "correct_index": 1,
+   "explanation": "Falso. O estresse leva o sistema além do limite, para achar o ponto de ruptura.",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "nonfunctional",
    "lesson": "qe-aula-02",
@@ -3585,13 +3585,13 @@
   {
    "id": "vf119",
    "concept_id": "pentest",
-   "question": "No pentest, um especialista tenta de fato invadir o sistema.",
+   "question": "No pentest, o especialista só lê o código, sem tentar invadir o sistema.",
    "options": [
     "Verdadeiro",
     "Falso"
    ],
-   "correct_index": 0,
-   "explanation": "Verdadeiro. É o teste de invasão.",
+   "correct_index": 1,
+   "explanation": "Falso. No pentest, um especialista tenta de fato invadir o sistema, com autorização.",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "nonfunctional",
    "lesson": "qe-aula-02",
@@ -3777,13 +3777,13 @@
   {
    "id": "vf131",
    "concept_id": "unit",
-   "question": "Teste unitário não garante que os componentes se comunicam corretamente.",
+   "question": "Se todos os testes unitários passam, os componentes certamente se comunicam bem.",
    "options": [
     "Verdadeiro",
     "Falso"
    ],
-   "correct_index": 0,
-   "explanation": "Verdadeiro. Isso é papel do teste de integração.",
+   "correct_index": 1,
+   "explanation": "Falso. O unitário testa cada unidade isolada; a comunicação entre elas é do teste de integração.",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "lifecycle",
    "lesson": "qe-aula-02",
@@ -4129,13 +4129,13 @@
   {
    "id": "vf153",
    "concept_id": "smoke",
-   "question": "O smoke test verifica rapidamente se o que subiu não quebrou o que já existia.",
+   "question": "O smoke test é uma regressão completa, que executa todos os casos do sistema.",
    "options": [
     "Verdadeiro",
     "Falso"
    ],
-   "correct_index": 0,
-   "explanation": "Verdadeiro. É uma checagem curta e rápida.",
+   "correct_index": 1,
+   "explanation": "Falso. O smoke test é rápido: verifica se o que subiu não quebrou o essencial.",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "lifecycle",
    "lesson": "qe-aula-02",
@@ -4513,13 +4513,13 @@
   {
    "id": "vf177",
    "concept_id": "waterfall",
-   "question": "No modelo cascata, uma fase só começa quando a anterior termina.",
+   "question": "No modelo cascata, várias fases acontecem ao mesmo tempo e se repetem a cada sprint.",
    "options": [
     "Verdadeiro",
     "Falso"
    ],
-   "correct_index": 0,
-   "explanation": "Verdadeiro. É um modelo sequencial.",
+   "correct_index": 1,
+   "explanation": "Falso. No cascata, uma fase só começa quando a anterior termina; ciclos curtos são do ágil.",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "lifecycle",
    "lesson": "qe-aula-02",
@@ -4625,13 +4625,13 @@
   {
    "id": "vf184",
    "concept_id": "v-model",
-   "question": "No modelo V, cada fase de desenvolvimento tem um nível de teste correspondente.",
+   "question": "No modelo V, os testes só são pensados depois que todo o código está pronto.",
    "options": [
     "Verdadeiro",
     "Falso"
    ],
-   "correct_index": 0,
-   "explanation": "Verdadeiro. Requisitos se ligam à aceitação; código, ao unitário.",
+   "correct_index": 1,
+   "explanation": "Falso. No modelo V, cada fase de desenvolvimento tem um nível de teste correspondente, planejado desde o começo.",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "lifecycle",
    "lesson": "qe-aula-02",
@@ -4913,13 +4913,13 @@
   {
    "id": "vf202",
    "concept_id": "whole-team",
-   "question": "Na abordagem de equipe completa, todos são responsáveis pela qualidade.",
+   "question": "Na abordagem de equipe completa, a qualidade é responsabilidade só do QA.",
    "options": [
     "Verdadeiro",
     "Falso"
    ],
-   "correct_index": 0,
-   "explanation": "Verdadeiro. A qualidade é do time, não só do QA.",
+   "correct_index": 1,
+   "explanation": "Falso. Na equipe completa, todos são responsáveis pela qualidade.",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "agile",
    "lesson": "qe-aula-02",
@@ -5409,13 +5409,13 @@
   {
    "id": "vf233",
    "concept_id": "testing-manifesto",
-   "question": "O manifesto de testes valoriza mais prevenir bugs do que encontrar bugs.",
+   "question": "O manifesto de testes valoriza mais encontrar bugs do que preveni-los.",
    "options": [
     "Verdadeiro",
     "Falso"
    ],
-   "correct_index": 0,
-   "explanation": "Verdadeiro. Prevenir é mais barato.",
+   "correct_index": 1,
+   "explanation": "Falso. O manifesto valoriza mais prevenir bugs do que encontrá-los.",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "agile",
    "lesson": "qe-aula-02",
@@ -5585,13 +5585,13 @@
   {
    "id": "vf244",
    "concept_id": "error-defect-failure",
-   "question": "Uma pessoa comete um erro, que gera um defeito, que pode causar uma falha.",
+   "question": "Uma falha gera um defeito, que depois leva a pessoa a cometer um erro.",
    "options": [
     "Verdadeiro",
     "Falso"
    ],
-   "correct_index": 0,
-   "explanation": "Verdadeiro. Essa é a sequência.",
+   "correct_index": 1,
+   "explanation": "Falso. A ordem é erro (da pessoa), defeito (no produto) e falha (na execução).",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "fund",
    "lesson": "qe-aula-02",
@@ -6033,13 +6033,13 @@
   {
    "id": "vf272",
    "concept_id": "severity-priority",
-   "question": "Severidade indica o impacto do defeito; prioridade, a urgência da correção.",
+   "question": "Severidade indica a urgência da correção; prioridade, o impacto do defeito.",
    "options": [
     "Verdadeiro",
     "Falso"
    ],
-   "correct_index": 0,
-   "explanation": "Verdadeiro. São campos distintos no CTFL.",
+   "correct_index": 1,
+   "explanation": "Falso. É o contrário: severidade é o impacto; prioridade é a urgência.",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "bugs",
    "lesson": "qe-aula-02",
@@ -6145,13 +6145,13 @@
   {
    "id": "vf279",
    "concept_id": "defect-lifecycle",
-   "question": "Depois de corrigido, o bug passa por reteste antes de ser fechado.",
+   "question": "Depois de corrigido, o bug pode ser fechado direto, sem reteste.",
    "options": [
     "Verdadeiro",
     "Falso"
    ],
-   "correct_index": 0,
-   "explanation": "Verdadeiro. O QA confirma a correção.",
+   "correct_index": 1,
+   "explanation": "Falso. O bug corrigido passa por reteste antes de ser fechado.",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "bugs",
    "lesson": "qe-aula-02",
@@ -8951,7 +8951,7 @@
     "Falso"
    ],
    "correct_index": 0,
-   "explanation": "Verdadeiro, desde que o bug seja conhecido.",
+   "explanation": "Verdadeiro. Desde que o bug seja conhecido e esteja registrado.",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "management",
    "lesson": "qe-aula-03",
@@ -20299,15 +20299,15 @@
   {
    "id": "aq300",
    "concept_id": "playwright-expect-visible",
-   "question": "Em steps/acesso.steps.js, o step Then('vejo o título {string}', async ({ page }, titulo) => ...) só executou toBeVisible() no testId. Qual lacuna ficou para refatorar na Aula 09?",
+   "question": "Na tela da Aula 08, o step Then('vejo o título {string}', async ({ page }, titulo) => ...) só executou toBeVisible() no testId. O que a versão final entregue pelo instrutor mudou?",
    "options": [
-    "Não validou o texto recebido em titulo.",
-    "Faltou importar createBdd dentro de cada linha do método toBeVisible().",
-    "O Playwright não permite receber parâmetros {string} em arquivos .steps.js.",
-    "Faltou adicionar um sleep fixo de 10 segundos antes de encerrar o step."
+    "Passou a usar o parâmetro no locator: getByRole('heading', { name: titulo }).",
+    "Passou a importar createBdd dentro de cada linha do método toBeVisible().",
+    "Removeu o parâmetro {string}, que não é permitido dentro de arquivos .steps.js do projeto.",
+    "Adicionou um sleep fixo de 10 segundos antes de encerrar o step."
    ],
    "correct_index": 0,
-   "explanation": "O parâmetro titulo foi recebido mas não usado; se o texto mudar na tela e o testId continuar visível, o teste ainda passaria até validar com toHaveText(titulo).",
+   "explanation": "Com o parâmetro dentro do locator, o texto escrito na feature passa a ser conferido. Se o título mudar na tela, o teste falha, como deve.",
    "source": "banco da aula (síntese)",
    "module": "automation",
    "lesson": "qe-aula-08",
@@ -22165,13 +22165,13 @@
   {
    "id": "vf1051",
    "concept_id": "playwright-expect-visible",
-   "question": "Na versão final da Aula 08, steps/acesso.steps.js já validou o texto exato do título e do botão usando as variáveis titulo e nome com toHaveText.",
+   "question": "Na versão final da Aula 08, entregue pelo instrutor, os steps Then usam as variáveis titulo e nome dentro do locator getByRole.",
    "options": [
     "Verdadeiro",
     "Falso"
    ],
-   "correct_index": 1,
-   "explanation": "Falso. O instrutor avisou explicitamente que na Aula 08 usou-se apenas toBeVisible() sem usar titulo/nome, deixando a refatoração para a Aula 09.",
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A versão final usa getByRole('heading', { name: titulo }) e getByRole('button', { name: nome }). Ao vivo, a primeira versão usava só getByTestId com toBeVisible().",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "automation",
    "lesson": "qe-aula-08",
@@ -22187,7 +22187,7 @@
     "Falso"
    ],
    "correct_index": 0,
-   "explanation": "Verdadeiro. Por isso a refatoração na Aula 09 usará os parâmetros reais na validação.",
+   "explanation": "Verdadeiro. Por isso a versão final dos steps coloca o parâmetro no locator (getByRole com name), e o teste passa a conferir o texto.",
    "source": "banco de verdadeiro ou falso (síntese da aula)",
    "module": "automation",
    "lesson": "qe-aula-08",
@@ -22304,6 +22304,1378 @@
    "module": "management",
    "lesson": "qe-aula-08",
    "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "aq301",
+   "concept_id": "security",
+   "question": "Na Aula 01, segurança apareceu entre os tipos de teste citados. O que um teste de segurança procura?",
+   "options": [
+    "Vulnerabilidades que permitam acesso ou uso indevido do sistema",
+    "Se o sistema responde rápido com muitos usuários simultâneos ao mesmo tempo",
+    "Se a interface segue o manual de identidade visual",
+    "Se o código foi revisado por outro desenvolvedor"
+   ],
+   "correct_index": 0,
+   "explanation": "Segurança é um teste não funcional que procura brechas de acesso, vazamento ou uso indevido.",
+   "source": "banco da aula (síntese)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq302",
+   "concept_id": "p1",
+   "question": "Depois de uma bateria de testes sem nenhum defeito encontrado, o gerente diz que o sistema está livre de defeitos. Que princípio contradiz essa conclusão?",
+   "options": [
+    "Teste exaustivo é impossível",
+    "Testes mostram a presença, não a ausência, de defeitos",
+    "Dependência de contexto em projetos ágeis e tradicionais",
+    "Agrupamento de defeitos"
+   ],
+   "correct_index": 1,
+   "explanation": "Não achar defeitos reduz o risco, mas não prova que eles não existem.",
+   "source": "banco da aula (síntese)",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq303",
+   "concept_id": "p7",
+   "question": "O sistema passou em todos os testes, mas os usuários não conseguem concluir o que precisam. Que princípio explica isso?",
+   "options": [
+    "Testes se desgastam com o tempo",
+    "Teste antecipado economiza",
+    "Falácia da ausência de defeitos",
+    "Agrupamento de defeitos em poucos módulos do sistema"
+   ],
+   "correct_index": 2,
+   "explanation": "Um sistema sem defeitos conhecidos ainda pode não atender à necessidade de quem usa.",
+   "source": "banco da aula (síntese)",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq304",
+   "concept_id": "p4",
+   "question": "A maioria dos defeitos das últimas sprints apareceu no módulo de pagamento. Como usar isso no planejamento?",
+   "options": [
+    "Reforçar os testes no módulo de pagamento",
+    "Parar de testar os outros módulos do sistema",
+    "Distribuir o esforço igualmente entre todos os módulos, sempre",
+    "Esperar os usuários reportarem"
+   ],
+   "correct_index": 0,
+   "explanation": "Agrupamento de defeitos: onde já houve muitos, costuma haver mais. O esforço acompanha o risco.",
+   "source": "banco da aula (síntese)",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq305",
+   "concept_id": "p5",
+   "question": "Os mesmos 50 casos de regressão rodam há meses e não encontram mais nada, mas aparecem bugs em produção. O que fazer?",
+   "options": [
+    "Rodar os mesmos casos com mais frequência",
+    "Revisar e variar os casos e os dados de teste",
+    "Desligar a regressão, que já não serve para nada",
+    "Aumentar o tempo de cada execução"
+   ],
+   "correct_index": 1,
+   "explanation": "Paradoxo do pesticida: testes repetidos perdem força; é preciso renovar casos e dados.",
+   "source": "banco da aula (síntese)",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq306",
+   "concept_id": "p6",
+   "question": "Por que o teste de um app bancário é diferente do de um site institucional?",
+   "options": [
+    "Porque apps bancários não fazem testes manuais",
+    "Porque o ISTQB proíbe usar a mesma técnica",
+    "Porque sites institucionais não precisam de nenhum tipo de teste",
+    "Porque o teste depende do contexto, como risco e regras"
+   ],
+   "correct_index": 3,
+   "explanation": "Dependência de contexto: risco, regras e tipo de sistema mudam o jeito de testar.",
+   "source": "banco da aula (síntese)",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq307",
+   "concept_id": "shift-left",
+   "question": "Quando o QA deve começar a atuar numa história, segundo a ideia de shift left?",
+   "options": [
+    "Só depois que o código estiver em homologação",
+    "Desde o refinamento, analisando requisitos e critérios",
+    "Apenas quando o cliente reportar um problema em produção",
+    "No fim da sprint"
+   ],
+   "correct_index": 1,
+   "explanation": "Shift left leva o teste para o começo: defeito achado no requisito custa menos.",
+   "source": "banco da aula (síntese)",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq308",
+   "concept_id": "uat",
+   "question": "Quem normalmente executa o teste de aceitação do usuário (UAT)?",
+   "options": [
+    "O próprio usuário ou cliente, validando se atende ao negócio",
+    "O desenvolvedor, logo depois de escrever o código e antes do merge",
+    "Somente a equipe de infraestrutura",
+    "Uma ferramenta de automação"
+   ],
+   "correct_index": 0,
+   "explanation": "No UAT, quem usa confirma se o sistema resolve a necessidade do negócio.",
+   "source": "banco da aula (síntese)",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq309",
+   "concept_id": "confirmation",
+   "question": "Um bug foi corrigido. Qual teste confirma que a correção funcionou?",
+   "options": [
+    "Teste de carga com milhares de usuários simultâneos no sistema",
+    "Teste de confirmação (reteste) do cenário que falhou",
+    "Teste exploratório livre",
+    "Teste de usabilidade"
+   ],
+   "correct_index": 1,
+   "explanation": "O reteste repete o cenário que falhou; a regressão confere o que estava ao redor.",
+   "source": "banco da aula (síntese)",
+   "module": "bugs",
+   "lesson": "qe-aula-01",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq310",
+   "concept_id": "evidence",
+   "question": "Para que serve a evidência de teste?",
+   "options": [
+    "Comprovar o que foi executado e o resultado obtido",
+    "Substituir o relatório de bug quando o defeito é pequeno e simples",
+    "Enfeitar o relatório",
+    "Dispensar o reteste"
+   ],
+   "correct_index": 0,
+   "explanation": "A evidência mostra o que foi feito e o que aconteceu, para quem não estava lá.",
+   "source": "banco da aula (síntese)",
+   "module": "artifacts",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq311",
+   "concept_id": "pyramid",
+   "question": "Uma suíte tem 300 testes de interface e 20 unitários, e demora horas. Pela pirâmide, qual é o problema?",
+   "options": [
+    "Não há problema: quanto mais testes de interface, melhor",
+    "A pirâmide manda ter mais testes de interface do que unitários em qualquer projeto",
+    "A base está estreita: deveria haver muito mais testes unitários",
+    "O problema é só a velocidade da máquina"
+   ],
+   "correct_index": 2,
+   "explanation": "A pirâmide pede muitos testes rápidos na base e poucos de interface no topo.",
+   "source": "banco da aula (síntese)",
+   "module": "management",
+   "lesson": "qe-aula-01",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq312",
+   "concept_id": "exploratory",
+   "question": "Em que situação o teste exploratório é mais útil?",
+   "options": [
+    "Quando existe um roteiro detalhado aprovado e nada pode variar na execução",
+    "Quando há pouca documentação e é preciso aprender o sistema",
+    "Quando o objetivo é medir carga",
+    "Quando o teste precisa ser idêntico sempre"
+   ],
+   "correct_index": 1,
+   "explanation": "O exploratório aprende e testa ao mesmo tempo; brilha quando falta documentação ou tempo.",
+   "source": "banco da aula (síntese)",
+   "module": "techniques",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq313",
+   "concept_id": "negative",
+   "question": "Tentar cadastrar um usuário com e-mail inválido é um exemplo de:",
+   "options": [
+    "Teste positivo",
+    "Teste de regressão completa do sistema",
+    "Teste negativo",
+    "Teste de carga"
+   ],
+   "correct_index": 2,
+   "explanation": "Teste negativo confere se o sistema rejeita entradas inválidas do jeito certo.",
+   "source": "banco da aula (síntese)",
+   "module": "techniques",
+   "lesson": "qe-aula-01",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq314",
+   "concept_id": "freeze",
+   "question": "Faltando dois dias para a entrega, o time congela o código. O que isso permite ao QA?",
+   "options": [
+    "Aceitar qualquer mudança urgente sem reteste",
+    "Apagar os casos de teste antigos",
+    "Parar de testar, porque o código não muda mais até a próxima versão",
+    "Testar uma versão estável, sem mudanças novas no meio"
+   ],
+   "correct_index": 3,
+   "explanation": "O congelamento dá uma versão estável para a rodada final de testes.",
+   "source": "banco da aula (síntese)",
+   "module": "automation",
+   "lesson": "qe-aula-01",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1060",
+   "concept_id": "testing",
+   "question": "Testar também inclui atividades sem executar o software, como revisar requisitos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Revisar requisitos e histórias é teste estático: acha defeitos antes do código.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1061",
+   "concept_id": "p2",
+   "question": "Como testar tudo é impossível, a análise de risco ajuda a escolher onde concentrar os testes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Sem poder testar tudo, o risco orienta onde investir o esforço.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1062",
+   "concept_id": "p3",
+   "question": "Encontrar um defeito no requisito costuma custar menos do que encontrá-lo em produção.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Quanto mais cedo o defeito aparece, menos retrabalho ele causa.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1063",
+   "concept_id": "regression",
+   "question": "Uma regressão seletiva pode bastar quando a mudança afeta uma área bem conhecida.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Conhecendo o impacto, a regressão se concentra no que a mudança pode afetar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1064",
+   "concept_id": "pyramid",
+   "question": "Na pirâmide de testes, os testes da base são mais rápidos e mais baratos de manter.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Unitários ficam na base: são rápidos, baratos e numerosos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-01",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1065",
+   "concept_id": "p5",
+   "question": "Variar dados e caminhos dos testes ajuda a combater o paradoxo do pesticida.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Testes repetidos perdem força; renovar casos e dados devolve o poder de achar defeitos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1066",
+   "concept_id": "uat",
+   "question": "O UAT verifica se o sistema atende à necessidade do negócio, não só à especificação técnica.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A aceitação olha o valor para quem usa.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1067",
+   "concept_id": "evidence",
+   "question": "Uma evidência útil mostra o resultado obtido e o contexto em que o teste rodou.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Sem contexto (ambiente, dados, versão), a evidência perde valor.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-01",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1068",
+   "concept_id": "e2e",
+   "question": "Testes ponta a ponta cobrem fluxos completos, mas costumam ser mais lentos e frágeis.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por isso ficam no topo da pirâmide, em menor quantidade.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "lifecycle",
+   "lesson": "qe-aula-01",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1069",
+   "concept_id": "p6",
+   "question": "O mesmo conjunto de técnicas pode ser adequado para um projeto e inadequado para outro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Dependência de contexto: risco, domínio e prazo mudam a estratégia.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-01",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "xq38",
+   "concept_id": "stress",
+   "question": "No teste de estresse, o sistema caiu com 8 mil usuários e voltou em 12 minutos. O requisito pedia aguentar 5 mil. O que reportar?",
+   "options": [
+    "Que o teste foi inválido",
+    "Nada, porque estresse não gera relatório",
+    "Que o sistema reprovou porque caiu durante o teste de estresse realizado",
+    "Que aguenta o previsto, o ponto de ruptura e o tempo de recuperação"
+   ],
+   "correct_index": 3,
+   "explanation": "O estresse busca o limite: cair acima do previsto é informação, não reprovação.",
+   "source": "banco da aula (síntese)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-02",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "xq39",
+   "concept_id": "risk-prioritization",
+   "question": "Faltam dois dias e não dá para executar todos os 200 casos. Como decidir o que testar?",
+   "options": [
+    "Escolher os casos mais rápidos",
+    "Pedir para adiar sem critério",
+    "Executar os casos na ordem em que foram escritos até acabar o tempo disponível",
+    "Priorizar pelo risco: probabilidade de falhar e impacto no negócio"
+   ],
+   "correct_index": 3,
+   "explanation": "Com pouco tempo, o risco decide o que vem primeiro.",
+   "source": "banco da aula (síntese)",
+   "module": "management",
+   "lesson": "qe-aula-02",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "xq40",
+   "concept_id": "severity-priority",
+   "question": "Um erro de digitação no nome do banco aparece na tela inicial do app no dia do lançamento. Como classificar?",
+   "options": [
+    "Severidade alta e prioridade baixa",
+    "Não é defeito, é melhoria",
+    "Severidade e prioridade críticas, porque toda falha visível é crítica",
+    "Severidade baixa e prioridade alta"
+   ],
+   "correct_index": 3,
+   "explanation": "O impacto técnico é pequeno, mas a exposição exige correção urgente.",
+   "source": "banco da aula (síntese)",
+   "module": "bugs",
+   "lesson": "qe-aula-02",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "xq41",
+   "concept_id": "defect-types",
+   "question": "O teste falhou porque a massa usada não tinha um cliente com cartão vencido, que o cenário exigia. Que tipo de defeito é?",
+   "options": [
+    "Defeito de ambiente",
+    "Defeito de integração",
+    "Defeito de código no módulo de pagamento do sistema",
+    "Defeito de dados de teste"
+   ],
+   "correct_index": 3,
+   "explanation": "A falha veio da massa preparada, não do código.",
+   "source": "banco da aula (síntese)",
+   "module": "bugs",
+   "lesson": "qe-aula-02",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1070",
+   "concept_id": "bdd",
+   "question": "BDD é sinônimo de automatizar testes com Cucumber.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. BDD é uma forma de trabalho baseada em conversa e entendimento compartilhado; Cucumber é só uma ferramenta.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1071",
+   "concept_id": "gherkin-keywords",
+   "question": "Em Gherkin, “Quando” descreve o resultado esperado do cenário.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. “Quando” é a ação; o resultado esperado fica no “Então”.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1072",
+   "concept_id": "gherkin-structure",
+   "question": "Num mesmo arquivo, pode-se misturar palavras-chave em português e em inglês.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Todas as palavras-chave de um arquivo ficam no mesmo idioma, definido por # language.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1073",
+   "concept_id": "bdd-discovery",
+   "question": "A descoberta do BDD acontece depois que a história já foi desenvolvida.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A descoberta vem antes, no refinamento, quando o PO apresenta a visão de negócio.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1074",
+   "concept_id": "scenario-approval",
+   "question": "Os cenários podem ser executados antes de o PO aprová-los, sem risco.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O PO aprova os cenários antes da execução, para garantir que refletem o negócio.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1075",
+   "concept_id": "bug-report",
+   "question": "Um bom título de bug deve ser genérico, como “Erro no sistema”.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O título precisa dizer o que falhou e onde.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1076",
+   "concept_id": "bug-vs-improvement",
+   "question": "Todo comportamento que o QA acha estranho deve ser aberto como bug.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O que não foi pedido nem especificado tende a virar melhoria, não bug.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1077",
+   "concept_id": "traceability",
+   "question": "Rastreabilidade serve só para medir a produtividade do QA.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Rastreabilidade liga requisitos, testes e defeitos e mostra o que foi coberto.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1078",
+   "concept_id": "status-report",
+   "question": "A curva S mostra apenas os bugs abertos por dia.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A curva S compara o planejado com o realizado ao longo do período.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1079",
+   "concept_id": "known-defect-release",
+   "question": "Para não atrasar, o time pode subir um bug conhecido sem avisar o cliente.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Só se sobe com bug conhecido quando o cliente assume o risco e o bug está registrado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1080",
+   "concept_id": "test-closure",
+   "question": "O teste pode ser encerrado com bugs esquecidos abertos na ferramenta.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. No encerramento, os cenários têm evidência e nenhum bug fica esquecido aberto.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1081",
+   "concept_id": "kanban",
+   "question": "No Kanban, os cartões ficam sempre na mesma coluna até o fim do projeto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Os cartões avançam pelas colunas do fluxo: a fazer, em andamento e concluído.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1082",
+   "concept_id": "living-doc",
+   "question": "Documentação dinâmica é escrita uma única vez e nunca mais revista.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ela é construída ao longo do BDD e revista quando surge algo novo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1083",
+   "concept_id": "bdd-vs-cucumber",
+   "question": "Gherkin é uma ferramenta que executa testes automatizados.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Gherkin é a linguagem; quem executa os cenários é uma ferramenta como o Cucumber.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1084",
+   "concept_id": "scenario-detail",
+   "question": "Um bom cenário depende de alguém do time explicar os passos para ser executado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O bom cenário permite que alguém de fora o execute sozinho.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1085",
+   "concept_id": "gherkin-negative",
+   "question": "Gherkin só deve descrever cenários em que tudo dá certo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Gherkin também descreve cenários negativos, como login com senha inválida.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "techniques",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1086",
+   "concept_id": "ai-scenarios",
+   "question": "Cenários gerados por IA podem ir direto para execução, sem revisão do QA.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O QA revisa os cenários gerados por IA contra a história e as regras.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1087",
+   "concept_id": "dashboard-kpi",
+   "question": "KPI é qualquer número exibido num dashboard, mesmo sem objetivo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. KPI é um indicador-chave de desempenho, ligado a um objetivo que se quer acompanhar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1088",
+   "concept_id": "bdd-sprint",
+   "question": "No BDD, descoberta e definição precisam caber na mesma sprint do desenvolvimento.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Descoberta e definição costumam vir antes, numa esteira paralela à sprint.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1089",
+   "concept_id": "quality-shared",
+   "question": "No BDD, a qualidade é responsabilidade exclusiva do QA.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A qualidade é de todos: PO, desenvolvimento e QA.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-03",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "aq315",
+   "concept_id": "traceability",
+   "question": "O cliente pergunta quais critérios de aceite da história de pagamento já foram testados. O que permite responder rápido?",
+   "options": [
+    "A rastreabilidade entre história, cenários e resultados",
+    "Um print da tela inicial anexado ao relatório final do projeto inteiro",
+    "A contagem de bugs abertos",
+    "A memória do QA"
+   ],
+   "correct_index": 0,
+   "explanation": "Com a história ligada aos cenários e aos resultados, a cobertura aparece na hora.",
+   "source": "banco da aula (síntese)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq316",
+   "concept_id": "spec-defects",
+   "question": "No refinamento, dois critérios de aceite se contradizem. Qual a melhor conduta do QA?",
+   "options": [
+    "Esperar o código para ver qual vale",
+    "Apontar a contradição ao PO e atualizar o critério na história",
+    "Escolher um dos critérios por conta própria e seguir com os testes normalmente",
+    "Abrir um bug em produção"
+   ],
+   "correct_index": 1,
+   "explanation": "Defeito na especificação se resolve com o PO, antes do código.",
+   "source": "banco da aula (síntese)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq317",
+   "concept_id": "known-defect-release",
+   "question": "Um bug de baixa criticidade foi achado na véspera de uma promoção, e o cliente aceita subir assim. O que é indispensável?",
+   "options": [
+    "Não contar ao cliente",
+    "Apagar o bug da ferramenta para o dashboard ficar limpo na apresentação",
+    "Registrar o bug e o aceite do risco pelo cliente",
+    "Reabrir todos os cenários"
+   ],
+   "correct_index": 2,
+   "explanation": "Subir com bug conhecido só com registro e risco assumido pelo cliente.",
+   "source": "banco da aula (síntese)",
+   "module": "management",
+   "lesson": "qe-aula-03",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq318",
+   "concept_id": "gherkin-keywords",
+   "question": "Num cenário, o passo “Então o usuário clica em Salvar” aparece no fim. O que está errado?",
+   "options": [
+    "Faltou um Mas",
+    "Faltou a linha # language",
+    "Nada: o Então pode descrever qualquer coisa que aconteça no final do cenário",
+    "Clicar é ação: deveria estar num Quando"
+   ],
+   "correct_index": 3,
+   "explanation": "Então descreve o resultado esperado; ações ficam no Quando.",
+   "source": "banco da aula (síntese)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq319",
+   "concept_id": "coverage-mindset",
+   "question": "Você recebeu uma história de cadastro com 3 critérios de aceite. Como pensar a cobertura?",
+   "options": [
+    "Cobrir cada critério com cenários positivos e negativos",
+    "Escrever um único cenário longo que passe por todos os critérios de uma vez só",
+    "Testar só o caminho feliz",
+    "Esperar o PO escrever os cenários"
+   ],
+   "correct_index": 0,
+   "explanation": "Cada critério merece cenários que provem o certo e o errado.",
+   "source": "banco da aula (síntese)",
+   "module": "techniques",
+   "lesson": "qe-aula-03",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq320",
+   "concept_id": "bdd-delivery",
+   "question": "Na entrega do BDD, o PO não aprovou a história na review porque um cenário não reflete o negócio. E agora?",
+   "options": [
+    "Apagar o cenário",
+    "Voltar à definição, ajustar critério e cenário e retestar",
+    "Subir para produção mesmo assim e corrigir depois, se algum usuário reclamar",
+    "Ignorar o PO"
+   ],
+   "correct_index": 1,
+   "explanation": "A review existe para isso: ajusta-se o entendimento e testa-se de novo.",
+   "source": "banco da aula (síntese)",
+   "module": "agile",
+   "lesson": "qe-aula-03",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1090",
+   "concept_id": "api",
+   "question": "API é a tela que o usuário final usa para navegar no sistema.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. API é a interface de comunicação entre sistemas; a tela é a interface com o usuário.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1091",
+   "concept_id": "sync-api",
+   "question": "Numa API síncrona, quem chama segue trabalhando e recebe a resposta depois, por notificação.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Isso é assíncrono; a síncrona bloqueia quem chama até a resposta.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1092",
+   "concept_id": "async-api",
+   "question": "APIs assíncronas são indicadas para consultas simples que precisam de resposta imediata.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Assíncronas são indicadas para processos demorados ou em segundo plano.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1093",
+   "concept_id": "api-not-performance",
+   "question": "Criar uma API para um módulo garante, por si só, que ele fique mais rápido.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. API organiza a comunicação; desempenho é requisito não funcional e precisa ser testado à parte.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1094",
+   "concept_id": "private-api",
+   "question": "Uma API privada fica aberta a qualquer desenvolvedor na internet.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. API privada é usada só dentro da organização; aberta a qualquer um é a pública.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1095",
+   "concept_id": "rest",
+   "question": "REST é um protocolo rígido que só aceita XML.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. REST é um estilo de arquitetura sobre HTTP e aceita vários formatos, sobretudo JSON.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1096",
+   "concept_id": "soap",
+   "question": "SOAP aceita JSON e XML com a mesma facilidade.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. SOAP trabalha só com XML.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1097",
+   "concept_id": "json-xml",
+   "question": "Em JSON, os dados ficam entre tags de abertura e de fechamento.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Tags são do XML; o JSON usa pares chave-valor entre chaves.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1098",
+   "concept_id": "endpoint",
+   "question": "No path …/api/v2/produtos/123, o “123” indica a versão da API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A versão é o “v2”; o “123” é o identificador do recurso.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1099",
+   "concept_id": "http-methods",
+   "question": "POST é o método usado para consultar dados sem alterá-los.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Consulta é GET; POST cria um registro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1100",
+   "concept_id": "put-vs-patch",
+   "question": "PATCH substitui o registro inteiro, mesmo que só um campo tenha sido enviado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. PATCH atualiza só os campos enviados; a atualização ampla é do PUT.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1101",
+   "concept_id": "http-methods",
+   "question": "DELETE atualiza parcialmente um registro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. DELETE apaga; a atualização parcial é o PATCH.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1102",
+   "concept_id": "headers",
+   "question": "Accept informa o formato do conteúdo enviado no corpo da requisição.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Isso é o Content-Type; o Accept indica o formato que se quer receber.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1103",
+   "concept_id": "response",
+   "question": "O response tem método e URI, igual ao request.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O response traz status, cabeçalho e corpo; método e URI são do request.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1104",
+   "concept_id": "status-codes",
+   "question": "O código 201 indica erro na criação do registro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. 201 indica sucesso na criação.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1105",
+   "concept_id": "auth-401-403",
+   "question": "O código 403 indica que o token está vencido.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Token vencido é 401; 403 é credencial válida sem permissão.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1106",
+   "concept_id": "server-error",
+   "question": "O código 500 indica que o cliente mandou um campo errado no corpo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Campo errado do cliente gera 400; o 500 é erro do servidor ao processar um pedido correto.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1107",
+   "concept_id": "rate-limit",
+   "question": "O código 429 indica que o recurso não foi encontrado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Recurso não encontrado é 404; 429 é limite de requisições excedido.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1108",
+   "concept_id": "basic-auth",
+   "question": "No Basic Authentication, usuário e senha são enviados só uma vez e depois trocados por token.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. No Basic, usuário e senha vão em cada requisição; a troca por token é outra forma de autenticação.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1109",
+   "concept_id": "api-test-checks",
+   "question": "Se a API devolveu 200, o teste pode ser aprovado sem olhar o corpo da resposta.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Um 200 pode vir com conteúdo errado: valide status, corpo e tempo de resposta.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1110",
+   "concept_id": "uuid",
+   "question": "UUID é um número sequencial curto, fácil de adivinhar.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. UUID é longo e alfanumérico e não revela sequência.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1111",
+   "concept_id": "environments",
+   "question": "Homologação pode ser bem diferente de produção, sem impacto nos testes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Homologação deve ser o mais próxima possível de produção para os testes valerem.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "aq321",
+   "concept_id": "auth-401-403",
+   "question": "O teste chama um endpoint com o token de um usuário comum e recebe 403. O token é válido. O que o teste mostrou?",
+   "options": [
+    "Que a API está fora do ar",
+    "Que o token expirou e precisa ser gerado de novo antes de repetir a chamada",
+    "Que a API bloqueia quem não tem permissão, como esperado",
+    "Que o body estava mal formatado"
+   ],
+   "correct_index": 2,
+   "explanation": "403 é credencial válida sem permissão: se era o esperado, o controle de acesso funciona.",
+   "source": "banco da aula (síntese)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq322",
+   "concept_id": "bad-request",
+   "question": "A API espera “cidade” e o teste manda “estado”. Qual retorno esperar e o que conferir a mais?",
+   "options": [
+    "201, sem validar mais nada",
+    "429, por excesso de pedidos",
+    "500, porque qualquer campo errado derruba o servidor e precisa ser investigado",
+    "400, conferindo se a mensagem diz qual campo está errado"
+   ],
+   "correct_index": 3,
+   "explanation": "Campo errado é erro de quem pede (400); uma boa API diz qual campo falhou.",
+   "source": "banco da aula (síntese)",
+   "module": "techniques",
+   "lesson": "qe-aula-04",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq323",
+   "concept_id": "put-vs-patch",
+   "question": "O cliente só precisa corrigir o telefone. O time usa PUT mandando só o telefone, e os outros campos somem. O que aconteceu?",
+   "options": [
+    "O GET falhou antes",
+    "O banco de dados apagou os campos por erro de infraestrutura no ambiente de teste",
+    "PUT atualiza amplo; para um campo só, o indicado é PATCH",
+    "O token estava vencido"
+   ],
+   "correct_index": 2,
+   "explanation": "PUT trata o registro como um todo; PATCH muda só o que foi enviado.",
+   "source": "banco da aula (síntese)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq324",
+   "concept_id": "api-versioning",
+   "question": "A API passou da v1 para a v2. O que o QA deve fazer?",
+   "options": [
+    "Nada, porque versão nova não muda testes",
+    "Trocar de ferramenta de teste",
+    "Testar só a v2 e descartar a v1, que deixa de existir automaticamente no dia seguinte",
+    "Ler no card o que mudou e rodar regressão na v1, se ela continua"
+   ],
+   "correct_index": 3,
+   "explanation": "Nova versão pede conferir as mudanças e garantir que a anterior segue funcionando.",
+   "source": "banco da aula (síntese)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq325",
+   "concept_id": "async-api",
+   "question": "Num pedido de relatório pesado, a API devolve “em processamento” e avisa depois. Que teste faz sentido?",
+   "options": [
+    "Validar a resposta imediata e, depois, a notificação com o resultado",
+    "Esperar a resposta final na mesma chamada, como numa API síncrona, sem tempo limite definido",
+    "Validar só o código 200",
+    "Desistir do teste"
+   ],
+   "correct_index": 0,
+   "explanation": "Na assíncrona, testa-se o aceite do pedido e a entrega posterior.",
+   "source": "banco da aula (síntese)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq326",
+   "concept_id": "api-test-checks",
+   "question": "Uma busca devolve 200 em 9 segundos, mas o requisito pede até 2. Como fica o teste?",
+   "options": [
+    "Aprovado, porque o status 200 já prova que a busca funcionou do jeito certo",
+    "Reprovado: tempo de resposta também é validado",
+    "Aprovado com ressalva no status",
+    "Inválido, porque tempo não se mede"
+   ],
+   "correct_index": 1,
+   "explanation": "Status certo não basta: corpo e tempo de resposta também contam.",
+   "source": "banco da aula (síntese)",
+   "module": "api",
+   "lesson": "qe-aula-04",
+   "kind": "situacional",
    "difficulty": 3
   }
  ],
@@ -22785,7 +24157,7 @@
   {
    "id": "a02-f-stress-vs-carga",
    "concept_id": "stress",
-   "front": "Carga × estresse",
+   "front": "Qual a diferença entre teste de carga e teste de estresse?",
    "back": "Carga: volume prometido, pergunta “aguenta?”. Estresse: acima do prometido, pergunta “onde quebra e como volta?”.",
    "example": "Carga com 5 mil; estresse subindo até cair.",
    "term": "Teste de estresse · Stress testing",
@@ -22845,7 +24217,7 @@
   {
    "id": "a02-f-unit",
    "concept_id": "unit",
-   "front": "Unitário × integração",
+   "front": "Qual a diferença entre teste unitário e teste de integração?",
    "back": "Unitário testa uma unidade isolada (função, método). Integração testa as unidades conversando entre si e com banco, APIs e outros sistemas.",
    "example": "Função de cálculo isolada × cálculo chamando o serviço de impostos.",
    "term": "Teste unitário · Unit testing",
@@ -23035,7 +24407,7 @@
   {
    "id": "a02-f-qa-skills",
    "concept_id": "qa-skills",
-   "front": "Cite quatro habilidades esperadas do QA.",
+   "front": "Quais quatro habilidades se esperam do QA?",
    "back": "Pensamento crítico e cético, comunicação e colaboração, organização do próprio trabalho e relato preciso de resultados.",
    "example": "Reportar: “se este bug sair primeiro, destrava o fluxo crítico”.",
    "term": "Habilidades do testador · Tester skills",
@@ -23045,7 +24417,7 @@
   {
    "id": "a02-f-tester-vs-qa",
    "concept_id": "tester-vs-qa",
-   "front": "Testador × QA",
+   "front": "O que diferencia o testador do QA?",
    "back": "O testador executa o planejado; o QA pensa em garantir a qualidade da entrega como um todo.",
    "example": "Além do caderno, apontar um risco que ninguém pediu para testar.",
    "term": "Mentalidade de QA · QA mindset",
@@ -23075,7 +24447,7 @@
   {
    "id": "a02-f-product-project-risk",
    "concept_id": "product-project-risk",
-   "front": "Risco de produto × risco de projeto",
+   "front": "Qual a diferença entre risco de produto e risco de projeto?",
    "back": "Produto: o que será entregue (requisitos, performance). Projeto: a condução (pessoas, prazos, cliente, ferramentas).",
    "example": "Cálculo errado é de produto; prazo cortado é de projeto.",
    "term": "Risco de produto · Product risk",
@@ -23095,7 +24467,7 @@
   {
    "id": "a02-f-testing-manifesto",
    "concept_id": "testing-manifesto",
-   "front": "Cite duas preferências do manifesto de testes.",
+   "front": "Quais são duas preferências do manifesto de testes?",
    "back": "Testar em todas as etapas mais do que só no fim; prevenir bugs mais do que encontrar bugs.",
    "example": "QA revisando a história antes do desenvolvimento.",
    "term": "Manifesto de testes · Testing Manifesto",
@@ -23125,7 +24497,7 @@
   {
    "id": "a02-f-error-defect-failure",
    "concept_id": "error-defect-failure",
-   "front": "Erro → defeito → falha: explique a sequência.",
+   "front": "Como se encadeiam erro, defeito e falha?",
    "back": "Uma pessoa erra; o erro gera um defeito no produto; executado, o defeito pode causar falha.",
    "example": "Pediu B, o dev entendeu A, o teste falhou.",
    "term": "Erro, defeito e falha · Error, defect, failure",
@@ -23165,7 +24537,7 @@
   {
    "id": "a02-f-severity-priority",
    "concept_id": "severity-priority",
-   "front": "Severidade × prioridade",
+   "front": "Qual a diferença entre severidade e prioridade?",
    "back": "Severidade é o grau de impacto; prioridade é a urgência da correção.",
    "example": "Erro grave numa tela rara pode ter prioridade menor que um erro médio no fluxo principal.",
    "term": "Severidade e prioridade · Severity and priority",
@@ -23185,7 +24557,7 @@
   {
    "id": "a02-f-bug-closure",
    "concept_id": "bug-closure",
-   "front": "Cancelado × fechado",
+   "front": "Qual a diferença entre bug cancelado e bug fechado?",
    "back": "Cancelado: o erro foi do QA. Fechado: houve correção. O status final é do QA.",
    "example": "Massa errada → cancelado; código corrigido → fechado.",
    "term": "Encerramento do defeito · Defect closure",
@@ -23195,7 +24567,7 @@
   {
    "id": "a03-f-bug-report",
    "concept_id": "bug-report",
-   "front": "Cinco campos básicos de um bug",
+   "front": "Quais são os cinco campos básicos de um bug?",
    "back": "Título descritivo, passos para reproduzir, ambiente, severidade e prioridade, evidências.",
    "example": "“Erro 500 ao acessar o extrato” + passos do cenário + print e log.",
    "term": "Relatório de defeito · Defect report",
@@ -23215,7 +24587,7 @@
   {
    "id": "a03-f-devtools-evidence",
    "concept_id": "devtools-evidence",
-   "front": "DevTools no teste",
+   "front": "Como o DevTools ajuda a evidenciar um bug?",
    "back": "Testar com o F12 aberto para copiar a requisição que falhou.",
    "example": "Anexar a request com erro e a resposta ao bug.",
    "term": "Evidência técnica · Dev tools",
@@ -23225,7 +24597,7 @@
   {
    "id": "a03-f-bug-vs-improvement",
    "concept_id": "bug-vs-improvement",
-   "front": "Bug × melhoria",
+   "front": "Como diferenciar bug de melhoria?",
    "back": "O que não foi pedido nem especificado tende a ser melhoria e virar nova história.",
    "example": "Filtro que ninguém pediu → nova história.",
    "term": "Solicitação de mudança · Change request",
@@ -23235,7 +24607,7 @@
   {
    "id": "a03-f-test-mgmt-tools",
    "concept_id": "test-mgmt-tools",
-   "front": "Ferramentas licenciadas × gratuitas",
+   "front": "Quais ferramentas de gestão são licenciadas e quais têm versão gratuita?",
    "back": "Licenciadas: Jira, Azure DevOps, ALM Octane. Com versão gratuita: Trello, ClickUp, Asana.",
    "example": "Treine Kanban no Trello; o projeto ensina a ferramenta dele.",
    "term": "Ferramentas de gestão · Test management tools",
@@ -23245,7 +24617,7 @@
   {
    "id": "a03-f-kanban",
    "concept_id": "kanban",
-   "front": "Quadro Kanban",
+   "front": "Como funciona um quadro Kanban?",
    "back": "Colunas de fluxo (a fazer, em andamento, concluído) com cartões que avançam.",
    "example": "Um cartão por cenário em teste.",
    "term": "Kanban board",
@@ -23265,7 +24637,7 @@
   {
    "id": "a03-f-test-closure",
    "concept_id": "test-closure",
-   "front": "Encerrar os testes",
+   "front": "O que é preciso para encerrar os testes?",
    "back": "Cenários fechados com evidência e nenhum bug esquecido aberto.",
    "example": "Bug retestado e ok → fechado.",
    "term": "Conclusão do teste · Test completion",
@@ -23275,7 +24647,7 @@
   {
    "id": "a03-f-traceability",
    "concept_id": "traceability",
-   "front": "Três motivos da gestão",
+   "front": "Quais são os três motivos para usar uma ferramenta de gestão?",
    "back": "Transparência, rastreabilidade e colaboração.",
    "example": "Todos veem o andamento sem precisar perguntar.",
    "term": "Gestão no agile testing",
@@ -23285,7 +24657,7 @@
   {
    "id": "a03-f-status-report",
    "concept_id": "status-report",
-   "front": "Curva S",
+   "front": "O que a curva S mostra?",
    "back": "Compara planejado e realizado ao longo do período.",
    "example": "Realizado abaixo do planejado = teste atrasado.",
    "term": "Relatório de progresso · Progress report",
@@ -23295,7 +24667,7 @@
   {
    "id": "a03-f-dashboard-kpi",
    "concept_id": "dashboard-kpi",
-   "front": "KPI",
+   "front": "O que é KPI?",
    "back": "Indicador-chave de desempenho, a métrica que o dashboard destaca.",
    "example": "Casos passados, falhos e bloqueados por funcionalidade.",
    "term": "Key Performance Indicator",
@@ -23315,7 +24687,7 @@
   {
    "id": "a03-f-bdd-discovery",
    "concept_id": "bdd-discovery",
-   "front": "Quatro fases do BDD",
+   "front": "Quais são as quatro fases do BDD?",
    "back": "Descoberta, definição, formalização e entrega.",
    "example": "Refinamento → regras → Gherkin → review.",
    "term": "Processo do BDD",
@@ -23325,7 +24697,7 @@
   {
    "id": "a03-f-bdd-definition",
    "concept_id": "bdd-definition",
-   "front": "QA na definição",
+   "front": "O que o QA faz na fase de definição do BDD?",
    "back": "Começa cenários macro e levanta massas e ambiente.",
    "example": "Pedir a massa a outro time antes da sprint.",
    "term": "Definição · Definition",
@@ -23335,7 +24707,7 @@
   {
    "id": "a03-f-bdd-formalization",
    "concept_id": "bdd-formalization",
-   "front": "Formalização",
+   "front": "O que acontece na formalização do BDD?",
    "back": "Critérios e cenários escritos para todos entenderem; Gherkin recomendado; protótipos valem.",
    "example": "Bater o martelo nas histórias e nos critérios.",
    "term": "Formalização · Formulation",
@@ -23345,7 +24717,7 @@
   {
    "id": "a03-f-bdd-delivery",
    "concept_id": "bdd-delivery",
-   "front": "Entrega",
+   "front": "O que acontece na entrega do BDD?",
    "back": "Review com o PO, produção e monitoramento do uso.",
    "example": "O PO aprova com as evidências.",
    "term": "Entrega · Delivery",
@@ -23355,7 +24727,7 @@
   {
    "id": "a03-f-bdd-sprint",
    "concept_id": "bdd-sprint",
-   "front": "BDD e sprint",
+   "front": "Como o BDD se encaixa na sprint?",
    "back": "A sprint cobre desenvolvimento, teste e review; descoberta e definição costumam vir antes ou em paralelo.",
    "example": "PO e funcional refinam enquanto o time entrega.",
    "term": "Ciclo ágil",
@@ -23365,7 +24737,7 @@
   {
    "id": "a03-f-known-defect-release",
    "concept_id": "known-defect-release",
-   "front": "Subir com bug conhecido",
+   "front": "Quando é aceitável subir com um bug conhecido?",
    "back": "Só se o cliente assumir o risco, com o bug registrado. Esconder, nunca.",
    "example": "Bug baixo + promoção com data marcada.",
    "term": "Risco aceito · Accepted risk",
@@ -23375,7 +24747,7 @@
   {
    "id": "a03-f-living-doc",
    "concept_id": "living-doc",
-   "front": "Documentação dinâmica",
+   "front": "O que é documentação dinâmica?",
    "back": "Construída ao longo do BDD e revista quando surge algo novo.",
    "example": "Faltou validar uma regra → atualizar o cenário e avisar.",
    "term": "Living documentation",
@@ -23385,7 +24757,7 @@
   {
    "id": "a03-f-bdd-vs-cucumber",
    "concept_id": "bdd-vs-cucumber",
-   "front": "BDD × Gherkin × Cucumber",
+   "front": "Qual a diferença entre BDD, Gherkin e Cucumber?",
    "back": "Metodologia × linguagem × ferramenta.",
    "example": "Automatizar com Cucumber não é, por si, fazer BDD.",
    "term": "BDD, Gherkin, Cucumber",
@@ -23405,7 +24777,7 @@
   {
    "id": "a03-f-gherkin-keywords",
    "concept_id": "gherkin-keywords",
-   "front": "Dado / Quando / Então",
+   "front": "O que indicam Dado, Quando e Então?",
    "back": "Pré-condição / ação / resultado esperado. E e Mas são conectores.",
    "example": "Dado que tem conta / Quando entra / Então vê a home.",
    "term": "Given / When / Then",
@@ -23415,7 +24787,7 @@
   {
    "id": "a03-f-gherkin-keywords-2",
    "concept_id": "gherkin-keywords",
-   "front": "Regra das palavras reservadas",
+   "front": "Qual é a regra das palavras reservadas Dado, Quando e Então?",
    "back": "Dado, Quando e Então não se repetem e não podem faltar.",
    "example": "Dois Então → troque o segundo por E.",
    "term": "Palavras-chave do Gherkin · Keywords",
@@ -23425,7 +24797,7 @@
   {
    "id": "a03-f-gherkin-structure",
    "concept_id": "gherkin-structure",
-   "front": "# language: pt",
+   "front": "Para que serve a linha # language: pt?",
    "back": "Define o idioma das palavras-chave; tudo no mesmo idioma.",
    "example": "Não misture Given com Então.",
    "term": "Estrutura do arquivo · Feature file",
@@ -23445,7 +24817,7 @@
   {
    "id": "a03-f-scenario-detail",
    "concept_id": "scenario-detail",
-   "front": "Nível de detalhe",
+   "front": "Qual nível de detalhe um cenário deve ter?",
    "back": "Alguém de fora deve conseguir executar; terceira pessoa; massa à parte.",
    "example": "“Dado que o cliente está logado”, não “Dado que eu…”.",
    "term": "Cenário de teste · Test scenario",
@@ -23465,7 +24837,7 @@
   {
    "id": "a03-f-story-vs-feature",
    "concept_id": "story-vs-feature",
-   "front": "História macro × funcionalidade",
+   "front": "Qual a diferença entre história macro e funcionalidade?",
    "back": "A história dá contexto; o cenário trata a funcionalidade em teste.",
    "example": "“Comprar roupas online” → cenários de cadastro.",
    "term": "User story · Feature",
@@ -23485,7 +24857,7 @@
   {
    "id": "a03-f-exploratory-coverage",
    "concept_id": "exploratory-coverage",
-   "front": "Antes do desafio",
+   "front": "Por que explorar o site antes de escrever os cenários?",
    "back": "Explore o site para entender o que cobrir, não para caçar bug.",
    "example": "Montar e esvaziar o carrinho antes de escrever.",
    "term": "Exploratório · Exploratory testing",
@@ -23515,7 +24887,7 @@
   {
    "id": "a04-f-api-as-function",
    "concept_id": "api-as-function",
-   "front": "API como função",
+   "front": "Por que se diz que a API funciona como uma função?",
    "back": "Recebe parâmetros, processa e sempre devolve um response, mesmo vazio.",
    "example": "Parâmetros no corpo, no header e no endpoint.",
    "term": "API como uma função · API as a function call",
@@ -23525,7 +24897,7 @@
   {
    "id": "a04-f-sync-api",
    "concept_id": "sync-api",
-   "front": "API síncrona",
+   "front": "O que caracteriza uma API síncrona?",
    "back": "Bloqueia quem chama até a resposta; simples e rápida.",
    "example": "Ver saldo no banco.",
    "term": "API síncrona · Synchronous API",
@@ -23535,7 +24907,7 @@
   {
    "id": "a04-f-async-api",
    "concept_id": "async-api",
-   "front": "API assíncrona",
+   "front": "O que caracteriza uma API assíncrona?",
    "back": "Não bloqueia; processa em segundo plano e avisa depois.",
    "example": "Relatório “em processamento” com notificação.",
    "term": "API assíncrona · Asynchronous API",
@@ -23555,7 +24927,7 @@
   {
    "id": "a04-f-api-ecosystem",
    "concept_id": "api-ecosystem",
-   "front": "Ecossistema de aplicações",
+   "front": "O que é um ecossistema de aplicações?",
    "back": "Aplicações que conversam por APIs, internas ou externas.",
    "example": "Story compartilhado entre redes do mesmo grupo.",
    "term": "Ecossistema de aplicações · Application ecosystem",
@@ -23575,7 +24947,7 @@
   {
    "id": "a04-f-public-api",
    "concept_id": "public-api",
-   "front": "API pública",
+   "front": "O que é uma API pública?",
    "back": "Aberta a qualquer desenvolvedor, muitas vezes gratuita e limitada.",
    "example": "Mapas, consulta de CEP.",
    "term": "API pública · Public API",
@@ -23585,7 +24957,7 @@
   {
    "id": "a04-f-private-api",
    "concept_id": "private-api",
-   "front": "API privada",
+   "front": "O que é uma API privada?",
    "back": "Só dentro da organização; não exposta ao público.",
    "example": "Integração entre sistemas internos.",
    "term": "API privada · Private API",
@@ -23595,7 +24967,7 @@
   {
    "id": "a04-f-partner-api",
    "concept_id": "partner-api",
-   "front": "API de parceiros",
+   "front": "O que é uma API de parceiros?",
    "back": "Compartilhada por acordo de uso e segurança, com acesso controlado.",
    "example": "Banco usando a API de uma empresa de cartões.",
    "term": "API de parceiros · Partner API",
@@ -23605,7 +24977,7 @@
   {
    "id": "a04-f-composite-api",
    "concept_id": "composite-api",
-   "front": "API composta",
+   "front": "O que é uma API composta?",
    "back": "Combina várias APIs numa funcionalidade agregada.",
    "example": "Uma chamada que junta dados de vários serviços.",
    "term": "API composta · Composite API",
@@ -23615,7 +24987,7 @@
   {
    "id": "a04-f-rest",
    "concept_id": "rest",
-   "front": "REST",
+   "front": "O que é REST?",
    "back": "Estilo de arquitetura sobre HTTP, métodos uniformes, vários formatos (sobretudo JSON).",
    "example": "GET /produtos/123.",
    "term": "REST · Representational State Transfer",
@@ -23625,7 +24997,7 @@
   {
    "id": "a04-f-soap",
    "concept_id": "soap",
-   "front": "SOAP",
+   "front": "O que é SOAP?",
    "back": "Protocolo rígido, só XML, chamadas por RPC; comum em legados.",
    "example": "Envio de XML ao fisco.",
    "term": "SOAP · Simple Object Access Protocol",
@@ -23635,7 +25007,7 @@
   {
    "id": "a04-f-json-xml",
    "concept_id": "json-xml",
-   "front": "JSON × XML",
+   "front": "Qual a diferença entre JSON e XML?",
    "back": "JSON: chave-valor com chaves; XML: tags de abertura e fechamento.",
    "example": "{\"id\": 123} × <id>123</id>",
    "term": "JSON e XML · JSON and XML",
@@ -23645,7 +25017,7 @@
   {
    "id": "a04-f-endpoint",
    "concept_id": "endpoint",
-   "front": "Partes do endpoint",
+   "front": "Quais são as partes de um endpoint?",
    "back": "Protocolo, domínio e path (versão, recurso, identificador).",
    "example": "https · api.exemplo.com · api/v2 · produtos · 123",
    "term": "Endpoint · Endpoint",
@@ -23655,7 +25027,7 @@
   {
    "id": "a04-f-resource-id",
    "concept_id": "resource-id",
-   "front": "Recurso e identificador",
+   "front": "O que indicam o recurso e o identificador no endpoint?",
    "back": "Dizem qual dado é manipulado.",
    "example": "produtos/123 = produto 123.",
    "term": "Recurso e identificador · Resource and identifier",
@@ -23665,7 +25037,7 @@
   {
    "id": "a04-f-uuid",
    "concept_id": "uuid",
-   "front": "UUID",
+   "front": "O que é um UUID?",
    "back": "Identificador longo e alfanumérico que não revela sequência.",
    "example": "Usado no lugar de 1, 2, 3.",
    "term": "UUID · Universally Unique Identifier",
@@ -23675,7 +25047,7 @@
   {
    "id": "a04-f-api-versioning",
    "concept_id": "api-versioning",
-   "front": "Mudou a versão da API",
+   "front": "O que fazer quando a versão da API muda?",
    "back": "Conferir no card o que mudou e rodar regressão na versão anterior.",
    "example": "v2 → v3.",
    "term": "Versão da API · API versioning",
@@ -23685,7 +25057,7 @@
   {
    "id": "a04-f-http-methods",
    "concept_id": "http-methods",
-   "front": "Métodos HTTP",
+   "front": "O que faz cada método HTTP?",
    "back": "GET consulta, POST cria, PUT atualiza, PATCH atualiza parte, DELETE apaga.",
    "example": "CRUD.",
    "term": "Métodos HTTP · HTTP methods",
@@ -23695,7 +25067,7 @@
   {
    "id": "a04-f-put-vs-patch",
    "concept_id": "put-vs-patch",
-   "front": "PUT × PATCH",
+   "front": "Qual a diferença entre PUT e PATCH?",
    "back": "PATCH só os campos enviados; PUT atualiza amplo e pode criar.",
    "example": "Corrigir só a data de nascimento: PATCH.",
    "term": "PUT × PATCH · PUT vs PATCH",
@@ -23705,7 +25077,7 @@
   {
    "id": "a04-f-request",
    "concept_id": "request",
-   "front": "Caixa do request",
+   "front": "O que compõe a caixa do request?",
    "back": "Método, URI, cabeçalho e corpo.",
    "example": "POST /usuarios + headers + JSON.",
    "term": "Request · HTTP request",
@@ -23715,7 +25087,7 @@
   {
    "id": "a04-f-headers",
    "concept_id": "headers",
-   "front": "Content-Type × Accept",
+   "front": "Qual a diferença entre Content-Type e Accept?",
    "back": "Content-Type: formato enviado. Accept: formato desejado.",
    "example": "application/json nos dois.",
    "term": "Headers · HTTP headers",
@@ -23725,7 +25097,7 @@
   {
    "id": "a04-f-response",
    "concept_id": "response",
-   "front": "Response",
+   "front": "O que compõe o response?",
    "back": "Cabeçalho e corpo, com o status; sem método nem URI.",
    "example": "apiVersion, transactionId, HTTP code, body.",
    "term": "Response · HTTP response",
@@ -23735,7 +25107,7 @@
   {
    "id": "a04-f-status-codes",
    "concept_id": "status-codes",
-   "front": "200 × 201",
+   "front": "Qual a diferença entre os códigos 200 e 201?",
    "back": "200 sucesso; 201 sucesso na criação.",
    "example": "GET → 200; POST → 201.",
    "term": "Código de status HTTP · HTTP status code",
@@ -23745,7 +25117,7 @@
   {
    "id": "a04-f-bad-request",
    "concept_id": "bad-request",
-   "front": "400 Bad Request",
+   "front": "O que significa o código 400 (Bad Request)?",
    "back": "Estrutura da requisição inválida.",
    "example": "Estado no lugar de cidade.",
    "term": "400 Bad Request · Bad Request",
@@ -23755,7 +25127,7 @@
   {
    "id": "a04-f-auth-401-403",
    "concept_id": "auth-401-403",
-   "front": "401 × 403",
+   "front": "Qual a diferença entre os códigos 401 e 403?",
    "back": "401: credencial inválida ou vencida. 403: válida, sem permissão.",
    "example": "Token vencido → 401.",
    "term": "401 × 403 · Unauthorized vs Forbidden",
@@ -23765,7 +25137,7 @@
   {
    "id": "a04-f-rate-limit",
    "concept_id": "rate-limit",
-   "front": "429",
+   "front": "O que significa o código 429?",
    "back": "Limite de requisições excedido.",
    "example": "Automação disparando sem parar.",
    "term": "429 Too Many Requests · Rate limiting",
@@ -23775,7 +25147,7 @@
   {
    "id": "a04-f-token-auth",
    "concept_id": "token-auth",
-   "front": "Autenticação mais segura",
+   "front": "Qual é a forma de autenticação mais segura vista na aula, e por quê?",
    "back": "Token: emitido após autenticar, enviado nas chamadas seguintes, com validade.",
    "example": "Basic < API key < token.",
    "term": "Autenticação por token · Token-based authentication",
@@ -23785,7 +25157,7 @@
   {
    "id": "a04-f-api-test-checks",
    "concept_id": "api-test-checks",
-   "front": "O que validar num teste de API",
+   "front": "O que validar num teste de API?",
    "back": "Status, corpo e tempo de resposta. Nunca só o status.",
    "example": "200 com produto errado = teste falhou.",
    "term": "O que validar num teste de API · API test checks",

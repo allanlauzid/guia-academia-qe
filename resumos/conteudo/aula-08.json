@@ -1,0 +1,282 @@
+{
+ "titulo": "Playwright, Dia 1: ambiente, JavaScript e primeiro teste",
+ "ideia": "Meta do dia: ambiente instalado e um teste verde. O caminho é sempre o mesmo: feature em Gherkin, bddgen, steps em JavaScript, Playwright no navegador e relatório.",
+ "blocos": [
+  {
+   "h": "Regras do módulo e manual × automatizado"
+  },
+  {
+   "b": [
+    "**IA no código:** proibido pedir para a IA escrever ou corrigir o seu código, nas aulas e no desafio. Ler a documentação oficial é o caminho.",
+    "**Manual primeiro:** funcionalidade nova começa no teste manual; o que estabilizou vai para a automação.",
+    "**Vale automatizar:** o que é repetitivo, crítico e de regressão.",
+    "**Testes caducam:** quando a tela muda, o script precisa ser ajustado."
+   ]
+  },
+  {
+   "h": "Pirâmide e as três peças"
+  },
+  {
+   "b": [
+    "**Pirâmide:** unidade na base (dos devs), API no meio e E2E no topo. O curso trabalha API e E2E."
+   ]
+  },
+  {
+   "t": {
+    "head": [
+     "Peça",
+     "Papel"
+    ],
+    "rows": [
+     [
+      "Playwright",
+      "O robô que controla o navegador: abre, clica, preenche e confere"
+     ],
+     [
+      "Cucumber (Gherkin)",
+      "O roteiro: cenários em texto legível"
+     ],
+     [
+      "playwright-bdd",
+      "A ponte: lê a feature e gera os testes que o Playwright entende"
+     ]
+    ],
+    "w": [
+     4.2,
+     12.8
+    ]
+   }
+  },
+  {
+   "t": {
+    "head": [
+     "#",
+     "Etapa",
+     "Onde você mexe"
+    ],
+    "rows": [
+     [
+      "1",
+      "Feature: o cenário em Gherkin",
+      "features/*.feature"
+     ],
+     [
+      "2",
+      "bddgen: gera os testes",
+      "Não mexe (gerado)"
+     ],
+     [
+      "3",
+      "Steps: o código de cada frase",
+      "steps/*.steps.js"
+     ],
+     [
+      "4",
+      "playwright test: executa no navegador",
+      "Comando no terminal"
+     ],
+     [
+      "5",
+      "Relatório: verde ou vermelho, com trace e print",
+      "npm run report"
+     ]
+    ],
+    "w": [
+     0.7,
+     9.3,
+     7
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "Para o \"quebra e conserta\"",
+    "x": "Erro de frase (feature e step não batem) fica entre as etapas 1 e 3. Erro no navegador (elemento não achado) fica no código do step."
+   }
+  },
+  {
+   "h": "Ambiente"
+  },
+  {
+   "b": [
+    "**Ordem de instalação:** Node.js LTS, VS Code, Git e as extensões Playwright Test e Cucumber.",
+    "**Feche e reabra o terminal** depois de instalar: o terminal antigo não enxerga o PATH novo.",
+    "**Ative o Auto Save** no VS Code: arquivo não salvo foi o erro mais comum da aula."
+   ]
+  },
+  {
+   "c": {
+    "t": "Conferir as versões e o projeto",
+    "x": "node -v\nnpm -v\ngit --version\nnpm install\nnpx playwright install chromium\nnpx playwright --version   # Version 1.66.0"
+   }
+  },
+  {
+   "b": [
+    "**Chromium não baixou?** Plano B: npx playwright install --force chromium. Plano C: usar o navegador da máquina com channel no config."
+   ]
+  },
+  {
+   "h": "JavaScript essencial"
+  },
+  {
+   "t": {
+    "head": [
+     "Conceito",
+     "Resposta direta"
+    ],
+    "rows": [
+     [
+      "const / let",
+      "const não muda de valor (o padrão do curso); let pode mudar"
+     ],
+     [
+      "Template string",
+      "Crases com ${variavel} para montar texto"
+     ],
+     [
+      "Objeto",
+      "Vários dados juntos, cada um com um nome"
+     ],
+     [
+      "Arrow function",
+      "Outra forma de escrever função: async ({ page }) => { ... }"
+     ],
+     [
+      "async / await",
+      "await espera a ação terminar antes da próxima linha"
+     ],
+     [
+      "import / export",
+      "Um arquivo oferece (export) e o outro usa (import)"
+     ]
+    ],
+    "w": [
+     4,
+     13
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "Erro típico",
+    "x": "Esquecer o await: os passos correm fora de ordem e o erro aparece confuso ou o teste termina cedo demais."
+   }
+  },
+  {
+   "h": "Os arquivos do projeto"
+  },
+  {
+   "t": {
+    "head": [
+     "Arquivo",
+     "Para que serve"
+    ],
+    "rows": [
+     [
+      "package.json",
+      "A ficha do projeto: módulos ES, scripts (npm test) e versões fixas"
+     ],
+     [
+      "playwright.config.js",
+      "Liga o BDD ao Playwright: workers, timeouts, baseURL, relatório, trace e print na falha"
+     ],
+     [
+      "support/bdd.js",
+      "Cria Given, When e Then uma vez só"
+     ],
+     [
+      ".gitignore",
+      "Deixa fora do Git node_modules, .env, relatórios e o que é gerado"
+     ],
+     [
+      ".vscode/",
+      "Sugere as extensões e desliga a IA no editor"
+     ]
+    ],
+    "w": [
+     4.6,
+     12.4
+    ]
+   }
+  },
+  {
+   "b": [
+    "**baseURL:** por isso page.goto('/') abre a página inicial do site de treino.",
+    "**noCopyPrompt: true:** tira do relatório o botão que copia o erro para uma IA."
+   ]
+  },
+  {
+   "h": "Primeiro teste verde"
+  },
+  {
+   "c": {
+    "t": "features/acesso.feature",
+    "x": "# language: pt\n@acesso\nFuncionalidade: Acesso à plataforma Testa aí QA\n  Cenário: Abrir a tela de login\n    Dado que acesso a plataforma\n    Então vejo o título \"Testa aí QA - Plataforma de Teste\"\n    E vejo o botão \"Entrar\""
+   }
+  },
+  {
+   "b": [
+    "**npx bddgen antes dos steps:** \"Missing step definitions: 3\" não é erro de instalação; é o esqueleto dos steps que faltam.",
+    "**Codegen não é IA:** com Pick Locator, ele mostra como achar o elemento na tela."
+   ]
+  },
+  {
+   "c": {
+    "t": "steps/acesso.steps.js (versão final do material do instrutor)",
+    "x": "import { expect } from '@playwright/test';\nimport { Given, Then } from '../support/bdd.js';\n\nGiven('que acesso a plataforma', async ({ page }) => {\n  await page.goto('/');\n});\n\nThen('vejo o título {string}', async ({ page }, titulo) => {\n  await expect(page.getByRole('heading', { name: titulo })).toBeVisible();\n});"
+   }
+  },
+  {
+   "t": {
+    "head": [
+     "Sintoma",
+     "Causa provável"
+    ],
+    "rows": [
+     [
+      "npx bddgen não imprime nada",
+      "Arquivo .feature não salvo"
+     ],
+     [
+      "Arquivo não encontrado",
+      "Pasta features/ fora da raiz ou \"suport\" escrito errado"
+     ],
+     [
+      "Erro de sintaxe na feature",
+      "\"# language: pt\" errado ou espaço antes dos dois-pontos"
+     ],
+     [
+      "Palavras-chave sem cor",
+      "Falta maiúscula ou acento (Cenário)"
+     ],
+     [
+      "Requires Node.js 20+",
+      "Node antigo: atualize e reabra o terminal"
+     ]
+    ],
+    "w": [
+     6.4,
+     10.6
+    ]
+   }
+  },
+  {
+   "h": "Desafio e próximos encontros"
+  },
+  {
+   "b": [
+    "**Desafio individual de automação, sem IA:** cenários no sistema do desafio, com vídeo explicando o código e o histórico do Git como prova de autoria. Regras e prazo no enunciado oficial.",
+    "**Próximos encontros:** seletores e login, cadastro com asserções e Git, e testes de API com Playwright."
+   ]
+  }
+ ],
+ "revisar": [
+  "IA não escreve o seu código: leia a documentação oficial.",
+  "Fluxo: feature, bddgen, steps, playwright test e relatório.",
+  "Instalar Node LTS, VS Code, Git e extensões; reabrir o terminal; ativar o Auto Save.",
+  "Quase toda ação no navegador leva await.",
+  "package.json é a ficha; playwright.config.js liga tudo; support/bdd.js cria Given e Then.",
+  "\"Missing step definitions\" não é erro: é a lista do que falta escrever."
+ ],
+ "frase": "Dia 1 é ambiente pronto e um teste verde: entender cada peça do caminho é o que permite consertar sozinho quando quebrar."
+}

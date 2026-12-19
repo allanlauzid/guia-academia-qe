@@ -1,0 +1,31 @@
+<!doctype html><html lang="pt-BR" data-area="guia" data-tut="tswagger"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Escrever uma API · Swagger Editor e OpenAPI</title><script>try{document.documentElement.dataset.theme=localStorage.getItem('guia-qa-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script><link rel="stylesheet" href="../tutorial-bruno/assets/tutorial.css"><script src="../tutorial-bruno/assets/tutorial.js" defer></script></head>
+<body><a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><a class="guia" href="../index.html#academy/tutoriais">← Tutoriais<span class="sr"> da Academia QE</span></a><a class="brand" href="index.html">Swagger Editor e OpenAPI</a><div class="prog" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i></i></div></header>
+<div class="layout"><nav class="side" aria-label="Capítulos"><ol><li><a href="00-comece-aqui.html" data-step="00-comece-aqui"><span class="n">0</span><span class="t">Comece aqui</span></a></li><li><a href="01-openapi-em-cinco-minutos.html" data-step="01-openapi-em-cinco-minutos"><span class="n">1</span><span class="t">OpenAPI em cinco minutos</span></a></li><li><a href="02-abrir-o-editor.html" data-step="02-abrir-o-editor"><span class="n">2</span><span class="t">Abrir o editor</span></a></li><li><a href="03-escrever-uma-api.html" data-step="03-escrever-uma-api" aria-current="page"><span class="n">3</span><span class="t">Escrever uma API</span></a></li><li><a href="04-visualizar-e-importar.html" data-step="04-visualizar-e-importar"><span class="n">4</span><span class="t">Visualizar e importar</span></a></li><li><a href="05-fechamento.html" data-step="05-fechamento"><span class="n">5</span><span class="t">Fechamento</span></a></li></ol></nav>
+<main id="main"><p class="meta">Capítulo 3</p><h1>Escrever uma API</h1><p class="lead">Veja um exemplo mínimo. Cole no editor e observe a pré-visualização ao lado.</p><pre class="code"><code>openapi: 3.0.3
+info:
+  title: API de treino
+  version: 1.0.0
+paths:
+  /livros:
+    get:
+      summary: Lista os livros
+      responses:
+        &quot;200&quot;:
+          description: Lista de livros
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: &quot;#/components/schemas/Livro&quot;
+components:
+  schemas:
+    Livro:
+      type: object
+      properties:
+        id:
+          type: integer
+        titulo:
+          type: string</code></pre><p>Observe a <b>indentação</b>: no YAML, dois espaços fazem parte da estrutura. <span class="tag">não executado</span></p><ol class="steps"><li><label><input type="checkbox"><span>Colei o exemplo e vi a pré-visualização.</span></label></li><li><label><input type="checkbox"><span>Acrescentei um método <code>post</code> em <code>/livros</code>.</span></label></li><li><label><input type="checkbox"><span>Criei um segundo modelo em <code>components</code> e o referenciei com <code>$ref</code>.</span></label></li></ol><nav class="pager" aria-label="Navegação entre capítulos"><a class="btn" href="02-abrir-o-editor.html" rel="prev">Anterior: Abrir o editor</a><a class="btn primary" href="04-visualizar-e-importar.html" rel="next" data-done="03-escrever-uma-api">Próximo: Visualizar e importar</a></nav></main></div></body></html>

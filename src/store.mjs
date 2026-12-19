@@ -57,6 +57,7 @@ export const K = {
   section: (l, s) => `${l.lesson_id}:sec:${s}`,
   comp: (l, c) => `${l.lesson_id}:comp:${c}`,
   view: (l, s) => `${l.lesson_id}:view:${s}`,
+  prep: (l, s) => `${l.lesson_id}:prep:${s}`,
 };
 
 export function lessonStats(l) {

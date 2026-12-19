@@ -1,0 +1,242 @@
+{
+ "titulo": "Testes de API: Swagger, massa de dados e Bruno",
+ "ideia": "A documentação é o contrato da API; o QA testa se a API cumpre esse contrato, no sucesso e nos erros. No Bruno, variáveis, scripts e o Runner transformam requisições soltas num teste organizado.",
+ "blocos": [
+  {
+   "h": "Documentação e Swagger"
+  },
+  {
+   "b": [
+    "**Swagger:** conjunto de ferramentas para documentar e testar APIs; a documentação evolui no mesmo ritmo da API.",
+    "**Swagger Editor:** onde a documentação é escrita e testada (o exemplo da aula foi a PetStore).",
+    "**Por que o QA lê primeiro:** o documento traz o sucesso e muitos casos de erro esperados."
+   ]
+  },
+  {
+   "t": {
+    "head": [
+     "O Swagger contém",
+     "O Swagger não contém"
+    ],
+    "rows": [
+     [
+      "URLs e recursos",
+      "Regras de negócio"
+     ],
+     [
+      "Métodos",
+      "Critérios de aceite da história"
+     ],
+     [
+      "Corpos de requisição e de resposta",
+      "Garantia de que a API segue o documento"
+     ],
+     [
+      "Códigos de sucesso e de erro",
+      ""
+     ]
+    ],
+    "w": [
+     8.5,
+     8.5
+    ]
+   }
+  },
+  {
+   "h": "O que testar em uma API"
+  },
+  {
+   "t": {
+    "head": [
+     "Frente",
+     "O que verifica"
+    ],
+    "rows": [
+     [
+      "Contrato",
+      "Se uma mudança quebrou quem consome a API"
+     ],
+     [
+      "Funcionalidade",
+      "Se a API faz o que o requisito pede"
+     ],
+     [
+      "Integração",
+      "Se verbo, ordem e parâmetros estão certos ao falar com outros sistemas"
+     ],
+     [
+      "Segurança",
+      "Vulnerabilidades e token com validade"
+     ],
+     [
+      "Performance",
+      "Tempo de resposta e capacidade"
+     ]
+    ],
+    "w": [
+     4,
+     13
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "Sucesso com dado errado também é defeito",
+    "x": "Um 200 ou 201 não basta: campo trocado ou chave a mais na resposta também é bug."
+   }
+  },
+  {
+   "b": [
+    "**Contrato × integrado:** o contrato garante a API inteira depois de uma mudança; o integrado é rápido e confere front e back juntos."
+   ]
+  },
+  {
+   "h": "Pré-requisitos e massa de dados"
+  },
+  {
+   "b": [
+    "**Antes de abrir o Bruno:** URL da API, credenciais, estrutura da requisição (do Swagger), comportamento esperado, casos de teste e massa.",
+    "**Massa de dados:** tudo o que o teste precisa para rodar. Pode ser um registro só.",
+    "**Massa válida:** a que atende às pré-condições daquele teste; **massa para erro** é feita para quebrar a regra de propósito.",
+    "**Quem cria a massa:** normalmente o próprio QA."
+   ]
+  },
+  {
+   "x": {
+    "t": "Exemplo da aula",
+    "x": "Para testar o bloqueio de linha por falta de pagamento, a massa é uma linha ativa com fatura vencida."
+   }
+  },
+  {
+   "h": "O Bruno por dentro"
+  },
+  {
+   "t": {
+    "head": [
+     "Termo",
+     "Resposta direta"
+    ],
+    "rows": [
+     [
+      "Collection",
+      "Agrupa as requisições em pastas por recurso"
+     ],
+     [
+      "Environment",
+      "Variáveis que mudam por ambiente (URL, token)"
+     ],
+     [
+      "Variável",
+      "Evita repetir valor: troca num lugar só"
+     ],
+     [
+      "Script pós-resposta",
+      "Guarda um valor da resposta (ex.: o id) para as próximas"
+     ],
+     [
+      "Generate Code",
+      "Exporta a requisição em cURL"
+     ],
+     [
+      "Runner",
+      "Executa a collection inteira em sequência"
+     ],
+     [
+      "Git",
+      "A collection pode ir para qualquer repositório Git"
+     ]
+    ],
+    "w": [
+     4.2,
+     12.8
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "Verificações em toda resposta",
+    "x": "Regras de negócio, tipagem do Swagger, o que cada método faz, estrutura da resposta e códigos de status."
+   }
+  },
+  {
+   "b": [
+    "**Token que vence no meio dos testes:** gerar o token vira o primeiro teste, e ele fica guardado numa variável.",
+    "**Bearer:** \"Authorization: Bearer <token>\" diz que quem porta o token tem acesso.",
+    "**CPF vai como texto:** como número, perde os zeros à esquerda."
+   ]
+  },
+  {
+   "h": "Prática no GoRest"
+  },
+  {
+   "t": {
+    "head": [
+     "Situação",
+     "Status"
+    ],
+    "rows": [
+     [
+      "Criar usuário com dados novos",
+      "201 Created"
+     ],
+     [
+      "Criar de novo com o mesmo e-mail",
+      "409 Conflict"
+     ],
+     [
+      "Token errado ou ausente",
+      "401 Unauthorized"
+     ],
+     [
+      "Atualizar parte (PATCH)",
+      "200 OK"
+     ],
+     [
+      "Buscar depois de apagar",
+      "404 Not Found"
+     ]
+    ],
+    "w": [
+     11,
+     6
+    ]
+   }
+  },
+  {
+   "c": {
+    "t": "Script pós-resposta que guarda o id (dados fictícios)",
+    "x": "if (res.body.id) {\n  bru.setEnvVar(\"id_usuario\", res.body.id, { persist: true });\n}"
+   }
+  },
+  {
+   "b": [
+    "**A API mudou de versão:** na v3, o id do usuário virou UUID e as buscas antigas pararam de funcionar.",
+    "**A ordem importa:** criar, atualizar, consultar, apagar e consultar de novo esperando 404."
+   ]
+  },
+  {
+   "h": "Desafio de API: o que entregar"
+  },
+  {
+   "b": [
+    "**Entrega:** a collection exportada, o environment (se usar) e o link de um vídeo narrado da execução. Regras e prazo no enunciado oficial.",
+    "**Dicas da aula:** gerar o token primeiro, organizar em pastas por funcionalidade e gravar rodando pelo Runner."
+   ]
+  },
+  {
+   "x": {
+    "t": "Antes de gravar e exportar",
+    "x": "Confira se o token não aparece no vídeo nem vai junto no arquivo exportado."
+   }
+  }
+ ],
+ "revisar": [
+  "O Swagger é o contrato: URLs, métodos, corpos e códigos; não traz regra de negócio.",
+  "Teste de API: contrato, funcionalidade, integração, segurança e performance.",
+  "Status de sucesso não basta: confira o corpo e a tipagem.",
+  "Massa válida é a que atende às pré-condições daquele teste.",
+  "Environment troca valores por ambiente; o Runner roda a collection inteira.",
+  "Leia a negação nas provas: \"é impossível...\" costuma ser falso."
+ ],
+ "frase": "Testar API é conferir, requisição por requisição, que a resposta bate com o contrato, inclusive nos erros."
+}

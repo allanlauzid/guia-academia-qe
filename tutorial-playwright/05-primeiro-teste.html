@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-BR" data-area="guia" data-tut="tplaywright"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seu primeiro teste · Automação web com Playwright</title><script>try{document.documentElement.dataset.theme=localStorage.getItem('guia-qa-theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script><link rel="stylesheet" href="../tutorial-bruno/assets/tutorial.css"><script src="../tutorial-bruno/assets/tutorial.js" defer></script></head>
+<body><a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="top"><a class="guia" href="../index.html#academy/tutoriais">← Tutoriais<span class="sr"> da Academia QE</span></a><a class="brand" href="index.html">Automação web com Playwright</a><div class="prog" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><i></i></div></header>
+<div class="layout"><nav class="side" aria-label="Capítulos"><ol><li><a href="00-comece-aqui.html" data-step="00-comece-aqui"><span class="n">0</span><span class="t">Comece aqui</span></a></li><li><a href="01-o-que-e-o-playwright.html" data-step="01-o-que-e-o-playwright"><span class="n">1</span><span class="t">O que é o Playwright</span></a></li><li><a href="02-instalacao.html" data-step="02-instalacao"><span class="n">2</span><span class="t">Instalação</span></a></li><li><a href="03-o-que-foi-criado.html" data-step="03-o-que-foi-criado"><span class="n">3</span><span class="t">O que foi criado</span></a></li><li><a href="04-rodar-os-testes.html" data-step="04-rodar-os-testes"><span class="n">4</span><span class="t">Rodar os testes</span></a></li><li><a href="05-primeiro-teste.html" data-step="05-primeiro-teste" aria-current="page"><span class="n">5</span><span class="t">Seu primeiro teste</span></a></li><li><a href="06-localizadores-e-codegen.html" data-step="06-localizadores-e-codegen"><span class="n">6</span><span class="t">Localizadores e Codegen</span></a></li><li><a href="07-depurar-testes.html" data-step="07-depurar-testes"><span class="n">7</span><span class="t">Depurar testes</span></a></li><li><a href="08-playwright-e-cucumber.html" data-step="08-playwright-e-cucumber"><span class="n">8</span><span class="t">Playwright + Cucumber</span></a></li><li><a href="09-erros-comuns.html" data-step="09-erros-comuns"><span class="n">9</span><span class="t">Erros comuns</span></a></li><li><a href="10-fechamento.html" data-step="10-fechamento"><span class="n">10</span><span class="t">Fechamento</span></a></li></ol></nav>
+<main id="main"><p class="meta">Capítulo 5</p><h1>Seu primeiro teste</h1><p class="lead">Um teste cabe em poucas linhas. Aqui está um exemplo baseado na documentação. <span class="tag">não executado</span></p>
+<pre class="code"><code>import { test, expect } from &#x27;@playwright/test&#x27;;
+
+test(&#x27;abre a página de instalação&#x27;, async ({ page }) =&gt; {
+  await page.goto(&#x27;https://playwright.dev/&#x27;);
+  await page.getByRole(&#x27;link&#x27;, { name: &#x27;Get started&#x27; }).click();
+  await expect(page.getByRole(&#x27;heading&#x27;, { name: &#x27;Installation&#x27; })).toBeVisible();
+});</code></pre>
+<h2>Linha por linha</h2><ul class="clean"><li><code>test(...)</code> define o caso de teste.</li><li><code>page.goto()</code> abre a URL.</li><li><code>getByRole()</code> encontra um elemento pelo papel e pelo nome, como um link.</li><li><code>click()</code> faz a ação no elemento.</li><li><code>expect()</code> faz a asserção final.</li></ul>
+<h2>Esperas automáticas</h2><p>Antes de cada ação, o Playwright espera o elemento estar pronto. Asserções como <code>toBeVisible</code>, <code>toHaveText</code> e <code>toHaveTitle</code> também esperam a condição acontecer. Por isso, quase nunca é preciso escrever uma espera manual, e os testes ficam mais estáveis.</p>
+<h2>Cada teste é isolado</h2><p>O <code>page</code> chega ao teste como uma <i>fixture</i>. Cada teste ganha um contexto de navegador novo, como um perfil limpo: o que um teste faz não afeta o seguinte.</p>
+<h2>Agrupar e preparar</h2><pre class="code"><code>import { test, expect } from &#x27;@playwright/test&#x27;;
+
+test.describe(&#x27;página inicial&#x27;, () =&gt; {
+  test.beforeEach(async ({ page }) =&gt; {
+    await page.goto(&#x27;https://playwright.dev/&#x27;);
+  });
+
+  test(&#x27;tem o título esperado&#x27;, async ({ page }) =&gt; {
+    await expect(page).toHaveTitle(/Playwright/);
+  });
+});</code></pre>
+<div class="tw"><table><thead><tr><th>Recurso</th><th>Quando roda</th></tr></thead><tbody><tr><td><code>test.describe</code></td><td>Agrupa testes relacionados.</td></tr><tr><td><code>test.beforeEach</code> e <code>test.afterEach</code></td><td>Antes e depois de cada teste do grupo.</td></tr><tr><td><code>test.beforeAll</code> e <code>test.afterAll</code></td><td>Uma vez por <i>worker</i>, antes e depois de todos os testes.</td></tr></tbody></table></div>
+<h2>Pratique</h2><ol class="steps"><li><label><input type="checkbox"><span>Criei um arquivo <code>.spec</code> com o primeiro teste e rodei.</span></label></li><li><label><input type="checkbox"><span>Troquei a asserção por <code>toHaveTitle</code> e rodei de novo.</span></label></li><li><label><input type="checkbox"><span>Movi o <code>page.goto</code> para um <code>beforeEach</code>.</span></label></li></ol><nav class="pager" aria-label="Navegação entre capítulos"><a class="btn" href="04-rodar-os-testes.html" rel="prev">Anterior: Rodar os testes</a><a class="btn primary" href="06-localizadores-e-codegen.html" rel="next" data-done="05-primeiro-teste">Próximo: Localizadores e Codegen</a></nav></main></div></body></html>

@@ -9,19 +9,19 @@ const tz=()=>{const v=+ls.g("guia-qa-text-zoom");return v>=80&&v<=200?v:100};
 const setz=v=>{v=Math.max(80,Math.min(200,v));ls.s("guia-qa-text-zoom",String(v));R.style.setProperty("--tz",String(v/100));out.textContent=v+"%";dn.disabled=v<=80;up.disabled=v>=200};
 const dn=mk("A−","Diminuir o texto",()=>setz(tz()-10)),up=mk("A+","Aumentar o texto",()=>setz(tz()+10));
 box.append(th,dn,out,up);top.append(box);paint();setz(tz())})();
-(()=>{const K="tbruno:done";let d=[];try{d=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
+(()=>{const T=document.documentElement.dataset.tut||"tbruno",K=T+":done";let d=[];try{d=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};
 document.querySelectorAll("[data-done]").forEach(a=>a.addEventListener("click",()=>{const s=a.dataset.done;if(!d.includes(s)){d.push(s);save()}}));
 document.querySelectorAll("[data-step]").forEach(a=>{if(d.includes(a.dataset.step))a.classList.add("done")});
 const total=document.querySelectorAll(".side a").length||document.querySelectorAll(".chapters a").length;
 const bar=document.querySelector(".prog");if(bar){const p=total?d.length/total:0;bar.style.setProperty("--p",Math.min(1,p));bar.setAttribute("aria-valuenow",d.length)}
-const page=location.pathname.split("/").pop();let boxes=[...document.querySelectorAll(".steps input")];const SK="tbruno:chk:"+page;let c=[];try{c=JSON.parse(localStorage.getItem(SK)||"[]")}catch(e){}
+const page=location.pathname.split("/").pop();let boxes=[...document.querySelectorAll(".steps input")];const SK=T+":chk:"+page;let c=[];try{c=JSON.parse(localStorage.getItem(SK)||"[]")}catch(e){}
 boxes.forEach((b,i)=>{b.checked=!!c[i];b.addEventListener("change",()=>{c=boxes.map(x=>x.checked);try{localStorage.setItem(SK,JSON.stringify(c))}catch(e){}})});
 const lb=document.createElement("div");lb.className="lb";lb.hidden=true;lb.innerHTML="<img alt=''>";document.body.appendChild(lb);
 document.querySelectorAll("a.zoom").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();lb.firstChild.src=a.href;lb.hidden=false}));
 document.querySelectorAll('pre.code').forEach(p=>{const b=document.createElement('button');b.type='button';b.className='cp';b.textContent='Copiar';b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(p.innerText.replace(/^Copiar\n?/,'')).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)})};p.appendChild(b)});
 
-const qd=document.getElementById("qdata");if(qd){const qs=JSON.parse(qd.textContent),box=document.querySelector(".review"),wrap=box.querySelector(".qs"),st=box.querySelector(".rvs"),nx=document.querySelector("[data-gate]"),sk=document.querySelector("[data-skip]"),QK="tbruno:q:"+page;let ok=[];try{ok=JSON.parse(localStorage.getItem(QK)||"[]")}catch(e){}
+const qd=document.getElementById("qdata");if(qd){const qs=JSON.parse(qd.textContent),box=document.querySelector(".review"),wrap=box.querySelector(".qs"),st=box.querySelector(".rvs"),nx=document.querySelector("[data-gate]"),sk=document.querySelector("[data-skip]"),QK=T+":q:"+page;let ok=[];try{ok=JSON.parse(localStorage.getItem(QK)||"[]")}catch(e){}
 const unlock=()=>{nx&&nx.removeAttribute("aria-disabled");sk&&(sk.hidden=true)};
 const upd=()=>{const n=ok.filter(Boolean).length;st.textContent=n===qs.length?"Revisão concluída. Pode continuar.":"Acertos: "+n+" de "+qs.length;if(n===qs.length)unlock()};
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};

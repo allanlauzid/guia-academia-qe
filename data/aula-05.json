@@ -1077,6 +1077,14 @@
      "origin": "istqb",
      "title": "Conexão com o ISTQB",
      "text": "Um teste que depende do resultado de outro precisa de ordem de execução definida; o CTFL fala em organizar os casos em procedimentos e suítes, considerando dependências (1.4.1; p. 18–19 da v4.0.1)."
+    },
+    {
+     "type": "ide",
+     "origin": "complemento",
+     "title": "Modelo de collection do Bruno: criar, buscar, atualizar, apagar (GoRest)",
+     "project_name": "gorest-bruno-modelo",
+     "files_src": "data/aula-05-projeto.json",
+     "default_file": "usuarios/1 Criar usuario.bru"
     }
    ]
   },
@@ -2672,5 +2680,170 @@
  ],
  "ctfl_status": "official_sections_checked",
  "source_status": "Caderno de estudos organizado a partir da gravação da aula de 14/12/2026, transcrita e revisada fora do repositório, com as telas da prática no Bruno reconstruídas e complementos identificados.",
- "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL v4.0.1 (inglês), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. Tokens, e-mails e identificadores dos exemplos são fictícios. O desafio final aparece só como orientação de entrega: a resolução não está no caderno. O CTFL não usa a palavra API; as conexões são feitas pelas interfaces, níveis, tipos de teste e técnicas."
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL v4.0.1 (inglês), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. Tokens, e-mails e identificadores dos exemplos são fictícios. O desafio final aparece só como orientação de entrega: a resolução não está no caderno. O CTFL não usa a palavra API; as conexões são feitas pelas interfaces, níveis, tipos de teste e técnicas.",
+ "prep": {
+  "title": "Conta Google para as aulas de IA",
+  "for": "Para a Aula 06 · ter 15/12 · IA aplicada a QE",
+  "summary": [
+   "Documentação com Swagger e o que testar numa API: contrato, funcionalidade, integração, segurança e performance.",
+   "Massa de dados e token que expira durante a execução.",
+   "O Bruno por dentro: collection, variáveis, environment, cURL, Runner e Git.",
+   "Prática no GoRest, de criar um usuário ao 404 depois de apagá-lo.",
+   "Orientações do desafio final de API (prazo 17/12, às 23h59)."
+  ],
+  "intro": "As aulas de IA só pedem uma coisa antes: **uma conta Google**. O resto você faz durante a aula.",
+  "steps": [
+   {
+    "id": "google",
+    "title": "Tenha uma conta Google",
+    "text": "Para as aulas de IA basta ter uma conta Google. Ela será usada no **Gemini** e no **Google AI Studio**.",
+    "art": {
+     "type": "panel",
+     "title": "Conta Google",
+     "alt": "Conta Google para o Gemini e o Google AI Studio",
+     "rows": [
+      {
+       "label": "Conta Google",
+       "value": "ter e saber a senha",
+       "mark": "on"
+      }
+     ]
+    },
+    "check": "Você consegue entrar na sua conta Google."
+   },
+   {
+    "id": "prazo",
+    "title": "Não deixe o desafio de API acumular",
+    "text": "O desafio de API vence em **17/12, às 23h59**. Logo depois vêm as aulas de IA (com nova atividade) e de Playwright, então não deixe para a última hora.",
+    "note": "Antes de gravar e exportar, confira se o token não aparece no vídeo nem no arquivo exportado.",
+    "check": "Você já sabe o que falta no desafio e em que dia vai fazer."
+   }
+  ],
+  "done": "Pronto para a Aula 06.",
+  "help": []
+ },
+ "quiz": {
+  "intro": "O Kahoot da Aula 5 (API, parte 3): Bruno e Swagger.",
+  "items": [
+   {
+    "q": "É possível conectar a collection a um repositório Git no Bruno?",
+    "opts": [
+     {
+      "t": "Não suporta Git"
+     },
+     {
+      "t": "Só se o repositório for local"
+     },
+     {
+      "t": "Só funciona com GitHub e GitLab"
+     },
+     {
+      "t": "Sim, basta o Git instalado e um repositório válido",
+      "ok": true
+     }
+    ],
+    "why": "Vale qualquer repositório Git. O instrutor corrigiu: só não funciona com SVN.",
+    "src": "gabarito",
+    "id": "q01"
+   },
+   {
+    "q": "Qual a principal funcionalidade do Swagger?",
+    "opts": [
+     {
+      "t": "Fazer chamadas diretas"
+     },
+     {
+      "t": "Documentar e descrever APIs REST",
+      "ok": true
+     },
+     {
+      "t": "Criar bancos de dados"
+     },
+     {
+      "t": "Gerar logs de erro"
+     }
+    ],
+    "why": "Ele até executa chamadas, mas o foco é documentar e descrever.",
+    "src": "gabarito",
+    "id": "q02"
+   },
+   {
+    "q": "O que é um contrato de API no contexto do Swagger?",
+    "opts": [
+     {
+      "t": "Um termo legal entre duas partes"
+     },
+     {
+      "t": "Uma lista de servidores disponíveis para uso"
+     },
+     {
+      "t": "Uma especificação que define como a API deve ser usada",
+      "ok": true
+     },
+     {
+      "t": "Um protocolo de segurança exclusivo"
+     }
+    ],
+    "why": "O contrato é a especificação de como usar a API.",
+    "src": "tela",
+    "id": "q03"
+   },
+   {
+    "q": "É possível exportar uma requisição em vários formatos de cURL pelo Bruno.",
+    "opts": [
+     {
+      "t": "Verdadeiro",
+      "ok": true
+     },
+     {
+      "t": "Falso"
+     }
+    ],
+    "why": "Generate Code: curl, httpie, wget e várias linguagens.",
+    "src": "gabarito",
+    "id": "q04"
+   },
+   {
+    "q": "Para que serve um Environment no Bruno?",
+    "opts": [
+     {
+      "t": "Para armazenar diferentes versões do código da API"
+     },
+     {
+      "t": "Para salvar variáveis que mudam conforme o ambiente (ex: URL, tokens)",
+      "ok": true
+     },
+     {
+      "t": "Para limitar o número de requisições enviadas"
+     },
+     {
+      "t": "Para executar requisições apenas no modo offline"
+     }
+    ],
+    "why": "Environment guarda variáveis por ambiente, como URL e token.",
+    "src": "tela",
+    "id": "q05"
+   },
+   {
+    "q": "É impossível executar uma collection com várias requisições no Bruno.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "O Runner executa a collection inteira. A palavra \"impossível\" derrubou parte da turma.",
+    "src": "gabarito",
+    "id": "q06"
+   }
+  ]
+ },
+ "bolso": {
+  "pdf": "resumos/resumo-de-bolso-aula-05.pdf",
+  "capa": "resumos/resumo-de-bolso-aula-05.jpg",
+  "paginas": 3
+ }
 }

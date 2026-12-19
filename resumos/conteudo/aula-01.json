@@ -1,0 +1,265 @@
+{
+ "titulo": "Fundamentos de testes",
+ "ideia": "Testar não é só executar: o QA planeja, executa, reporta e gerencia defeitos, do requisito até a produção. Quanto mais cedo o erro aparece, mais barato ele sai.",
+ "blocos": [
+  {
+   "h": "O que é teste"
+  },
+  {
+   "b": [
+    "**Teste:** parte do desenvolvimento que avalia a qualidade e reduz o risco de falha em produção.",
+    "**Não é só executar:** o QA planeja, executa, reporta e gerencia os defeitos ao longo de todo o ciclo.",
+    "**Exemplos do dia a dia usados na aula:** forçar o suporte antes de pendurar a TV; provar o sal antes de servir.",
+    "**Por que testar:** mais qualidade e confiabilidade, critérios de aceite atendidos, menos prejuízo financeiro e de reputação."
+   ]
+  },
+  {
+   "t": {
+    "head": [
+     "Nome",
+     "O que faz"
+    ],
+    "rows": [
+     [
+      "QA (Quality Assurance)",
+      "Cuida do processo de qualidade em toda a esteira"
+     ],
+     [
+      "QE (Quality Engineer)",
+      "Perfil mais técnico, perto da automação e das esteiras"
+     ],
+     [
+      "SDET",
+      "Dedicado quase só à automação"
+     ]
+    ],
+    "w": [
+     5,
+     12
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "Na prática",
+    "x": "O cargo não define a função: quem é QE pode fazer teste funcional e quem é QA pode automatizar. Depende do projeto."
+   }
+  },
+  {
+   "h": "O QA no ciclo inteiro (shift left)"
+  },
+  {
+   "b": [
+    "**Shift left:** o QA entra desde os requisitos e o refinamento, e não só na execução.",
+    "**Custo do defeito:** quanto mais tarde o erro é encontrado, mais caro fica corrigir."
+   ]
+  },
+  {
+   "f": "bars:s03",
+   "cap": "Figura: custo relativo de um erro por fase (números ilustrativos, mostram uma tendência)"
+  },
+  {
+   "b": [
+    "**Na sprint:** análise das histórias, estimativa, Gherkin, preparação, execução, report de defeitos, regressão e UAT. Três dessas etapas acontecem antes de existir código."
+   ]
+  },
+  {
+   "h": "Os artefatos da execução"
+  },
+  {
+   "t": {
+    "head": [
+     "Termo",
+     "Resposta direta"
+    ],
+    "rows": [
+     [
+      "Suíte de teste",
+      "Agrupa os cenários de um requisito"
+     ],
+     [
+      "Cenário",
+      "O macro: o que se quer validar (ex.: o login)"
+     ],
+     [
+      "Caso de teste",
+      "O detalhe: entradas, passos e resultado esperado de uma variação"
+     ],
+     [
+      "Roteiro (script)",
+      "O passo a passo para executar o caso"
+     ],
+     [
+      "Evidência",
+      "A prova do resultado: print, vídeo ou log"
+     ]
+    ],
+    "w": [
+     4.2,
+     12.8
+    ]
+   }
+  },
+  {
+   "c": {
+    "t": "Exemplo em Gherkin (BDD)",
+    "x": "Funcionalidade: Login\n  Cenário: Login com senha incorreta\n    Dado que estou na página de login\n    E preencho uma senha incorreta\n    Quando aciono a opção de entrar\n    Então vejo uma mensagem de aviso de senha incorreta"
+   }
+  },
+  {
+   "x": {
+    "t": "Evidência é o porto seguro do QA",
+    "x": "Se o bug aparece em produção, a primeira pergunta é \"cadê a evidência?\". E evidência nunca se forja, nem sob pressão."
+   }
+  },
+  {
+   "b": [
+    "**Quem altera o documento funcional?** Não é o QA: ele aponta o desvio. O QA só ajusta os próprios artefatos (evidências, caderno, scripts)."
+   ]
+  },
+  {
+   "h": "Os sete princípios do teste"
+  },
+  {
+   "t": {
+    "head": [
+     "#",
+     "Princípio",
+     "Em uma frase"
+    ],
+    "rows": [
+     [
+      "1",
+      "Teste mostra a presença de defeitos",
+      "Reduz o risco, mas não prova que não há defeito"
+     ],
+     [
+      "2",
+      "Teste exaustivo é impossível",
+      "Testar tudo não cabe: priorize por risco"
+     ],
+     [
+      "3",
+      "Teste antecipado",
+      "Começar cedo economiza tempo e dinheiro"
+     ],
+     [
+      "4",
+      "Agrupamento de defeitos",
+      "Poucos módulos concentram a maioria dos bugs"
+     ],
+     [
+      "5",
+      "Paradoxo do pesticida",
+      "Os mesmos testes param de achar bugs novos: renove"
+     ],
+     [
+      "6",
+      "Teste depende do contexto",
+      "Um banco não se testa como uma loja virtual"
+     ],
+     [
+      "7",
+      "Ilusão da ausência de erros",
+      "Sem bugs não basta se não atende ao usuário"
+     ]
+    ],
+    "w": [
+     0.7,
+     5.6,
+     10.7
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "O mais debatido",
+    "x": "Princípio 2: nem com automação e IA se chega a 100%. Por isso existem critérios de saída, como caderno aprovado e percentual mínimo de aprovação."
+   }
+  },
+  {
+   "h": "Pirâmide de testes"
+  },
+  {
+   "f": "pyramid",
+   "cap": "Figura: pirâmide de testes (ilustração do Guia)"
+  },
+  {
+   "b": [
+    "**Base, unitários:** muitos, rápidos e baratos; feitos pelo dev (a função soma A com B e devolve D em vez de C).",
+    "**Meio, integração e API:** módulos conversando entre si e com banco e serviços.",
+    "**Topo, E2E (interface):** poucos, lentos e caros; a jornada inteira, da venda até a fatura.",
+    "**Acima:** testes manuais e exploratórios."
+   ]
+  },
+  {
+   "x": {
+    "t": "Atenção",
+    "x": "A pirâmide orienta a quantidade de testes em cada nível. Não é uma proporção obrigatória."
+   }
+  },
+  {
+   "h": "Tipos de teste funcional"
+  },
+  {
+   "t": {
+    "head": [
+     "Tipo",
+     "O que verifica"
+    ],
+    "rows": [
+     [
+      "Positivo",
+      "O caminho feliz, como a especificação prevê"
+     ],
+     [
+      "Negativo (exceção)",
+      "O caminho infeliz: força o erro (ex.: usuário que não existe)"
+     ],
+     [
+      "Sistema (integrado)",
+      "Os requisitos de ponta a ponta, com todos os módulos juntos"
+     ],
+     [
+      "Aceitação (UAT)",
+      "Se atende aos critérios de aceite do usuário e do negócio"
+     ],
+     [
+      "Regressão",
+      "Se o que funcionava continua funcionando depois do pacote novo"
+     ]
+    ],
+    "w": [
+     4.2,
+     12.8
+    ]
+   }
+  },
+  {
+   "b": [
+    "**Mensagem de erro no teste negativo:** valide só a mensagem que a especificação pede.",
+    "**Invadir o sistema** não é teste negativo: é teste de segurança."
+   ]
+  },
+  {
+   "h": "Regressão na prática"
+  },
+  {
+   "b": [
+    "**Antes do release:** a homologação é congelada (code freeze) e a regressão roda.",
+    "**Testes menores:** smoke, sanity e health check nas trocas de esteira e migrações.",
+    "**Contra o desgaste:** incluir o pacote novo, manter quando a tela muda e revisar o que estabilizou.",
+    "**Critério de saída:** é do projeto. Num exemplo da aula, 85% de aprovação; não é regra do ISTQB."
+   ]
+  }
+ ],
+ "revisar": [
+  "Teste reduz risco; não prova que não há defeitos.",
+  "O QA planeja, executa, reporta e gerencia defeitos, desde os requisitos.",
+  "Quanto mais tarde o erro aparece, mais caro ele sai.",
+  "Suíte, cenário, caso, roteiro e evidência: cada um tem seu papel.",
+  "Teste exaustivo é impossível: priorize por risco.",
+  "Pirâmide: muitos unitários na base, poucos E2E no topo."
+ ],
+ "frase": "Testar é avaliar a qualidade o tempo todo, cedo e com evidência, sabendo que nunca dá para testar tudo."
+}
