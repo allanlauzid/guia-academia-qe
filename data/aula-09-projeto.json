@@ -1,0 +1,76 @@
+{
+ "project_name": "academia-playwright",
+ "default_file": "pages/LoginPage.js",
+ "files": [
+  {
+   "path": ".vscode/extensions.json",
+   "lang": "json",
+   "code": "{\n  \"recommendations\": [\n    \"ms-playwright.playwright\",\n    \"alexkrechik.cucumberautocomplete\"\n  ]\n}\n"
+  },
+  {
+   "path": ".vscode/settings.json",
+   "lang": "json",
+   "code": "{\n  // Liga cada frase da .feature ao step correspondente (Ctrl+clique)\n  \"cucumberautocomplete.steps\": [\"steps/**/*.js\"],\n  \"cucumberautocomplete.strictGherkinCompletion\": false,\n  \"cucumberautocomplete.strictGherkinValidation\": false,\n\n  // Academia: recursos de IA do VS Code desligados (IA é proibida no desafio)\n  \"chat.disableAIFeatures\": true\n}\n"
+  },
+  {
+   "path": "features/acesso.feature",
+   "lang": "gherkin",
+   "code": "# language: pt\n@acesso\nFuncionalidade: Acesso à plataforma Testa aí QA\n  Como aluno da academia\n  Quero abrir a plataforma\n  Para começar a praticar automação\n\n  Cenário: Abrir a tela de login\n    Dado que acesso a plataforma\n    Então vejo o título \"Testa aí QA - Plataforma de Teste\"\n    E vejo o botão \"Entrar\"\n"
+  },
+  {
+   "path": "features/login.feature",
+   "lang": "gherkin",
+   "code": "# language: pt\n@login\nFuncionalidade: Login na plataforma Testa aí QA\n  Como aluno da academia\n  Quero entrar na plataforma com o meu usuário\n  Para praticar automação de testes\n\n  Contexto:\n    Dado que acesso a plataforma\n\n  Cenário: Login com sucesso\n    Quando faço login com o meu usuário do arquivo .env\n    Então vejo a página inicial da plataforma\n\n  Esquema do Cenário: Login inválido: <situacao>\n    Quando faço login com o e-mail \"<email>\" e a senha \"<senha>\"\n    Então vejo a mensagem \"<mensagem>\"\n\n    Exemplos:\n      | situacao     | email                      | senha     | mensagem                    |\n      | senha errada | academia.aluno@example.com | Errada123 | Usuário ou senha inválidos. |\n      | e-mail vazio |                            | Senha123  | E-mail é obrigatório.       |\n      | senha vazia  | academia.aluno@example.com |           | Senha é obrigatório.        |\n"
+  },
+  {
+   "path": "pages/HomePage.js",
+   "lang": "javascript",
+   "code": "export class HomePage {\n  constructor(page) {\n    this.page = page;\n    this.titulo = page.getByRole('heading', { name: 'Bem-vindo ao Testa aí QA' });\n  }\n}\n"
+  },
+  {
+   "path": "pages/LoginPage.js",
+   "lang": "javascript",
+   "code": "export class LoginPage {\n  constructor(page) {\n    this.page = page;\n    this.campoEmail = page.getByLabel('E-mail');\n    this.campoSenha = page.getByLabel('Senha');\n    this.botaoEntrar = page.getByRole('button', { name: 'Entrar' });\n  }\n\n  async acessar() {\n    await this.page.goto('/');\n  }\n\n  async fazerLogin(email, senha) {\n    await this.campoEmail.fill(email);\n    await this.campoSenha.fill(senha);\n    await this.botaoEntrar.click();\n  }\n}\n"
+  },
+  {
+   "path": "steps/acesso.steps.js",
+   "lang": "javascript",
+   "code": "import { expect } from '@playwright/test';\nimport { Given, Then } from '../support/bdd.js';\nimport { LoginPage } from '../pages/LoginPage.js';\n\nGiven('que acesso a plataforma', async ({ page }) => {\n  const loginPage = new LoginPage(page);\n  await loginPage.acessar();\n});\n\nThen('vejo o título {string}', async ({ page }, titulo) => {\n  await expect(page.getByRole('heading', { name: titulo })).toBeVisible();\n});\n\nThen('vejo o botão {string}', async ({ page }, nome) => {\n  await expect(page.getByRole('button', { name: nome })).toBeVisible();\n});\n"
+  },
+  {
+   "path": "steps/comum.steps.js",
+   "lang": "javascript",
+   "code": "import { expect } from '@playwright/test';\nimport { Then } from '../support/bdd.js';\n\n// Steps que servem para várias features\n\nThen('vejo a mensagem {string}', async ({ page }, mensagem) => {\n  await expect(page.getByText(mensagem)).toBeVisible();\n});\n"
+  },
+  {
+   "path": "steps/login.steps.js",
+   "lang": "javascript",
+   "code": "import { expect } from '@playwright/test';\nimport { When, Then } from '../support/bdd.js';\nimport { LoginPage } from '../pages/LoginPage.js';\nimport { HomePage } from '../pages/HomePage.js';\n\nWhen('faço login com o meu usuário do arquivo .env', async ({ page }) => {\n  const loginPage = new LoginPage(page);\n  await loginPage.fazerLogin(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);\n});\n\nWhen('faço login com o e-mail {string} e a senha {string}', async ({ page }, email, senha) => {\n  const loginPage = new LoginPage(page);\n  await loginPage.fazerLogin(email, senha);\n});\n\nThen('vejo a página inicial da plataforma', async ({ page }) => {\n  const homePage = new HomePage(page);\n  await expect(homePage.titulo).toBeVisible();\n});\n"
+  },
+  {
+   "path": "support/bdd.js",
+   "lang": "javascript",
+   "code": "import { createBdd } from 'playwright-bdd';\n\n// Cria as palavras Given, When e Then que usamos nos arquivos de steps\nexport const { Given, When, Then } = createBdd();\n"
+  },
+  {
+   "path": ".env.example",
+   "lang": "text",
+   "code": "# Copie este arquivo para \".env\" e coloque o SEU usuário do site\nUSUARIO_EMAIL=seu.email@example.com\nUSUARIO_SENHA=sua_senha\n"
+  },
+  {
+   "path": ".gitignore",
+   "lang": "text",
+   "code": "node_modules/\n.env\n.features-gen/\ntest-results/\nplaywright-report/\n"
+  },
+  {
+   "path": "package.json",
+   "lang": "json",
+   "code": "{\n  \"name\": \"academia-playwright\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Projeto da Academia de Automação: Playwright + Cucumber\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"bddgen && playwright test\",\n    \"test:headed\": \"bddgen && playwright test --headed\",\n    \"test:ui\": \"bddgen && playwright test --ui\",\n    \"report\": \"playwright show-report\"\n  },\n  \"devDependencies\": {\n    \"@playwright/test\": \"1.66.0\",\n    \"playwright-bdd\": \"9.2.1\"\n  }\n}\n"
+  },
+  {
+   "path": "playwright.config.js",
+   "lang": "javascript",
+   "code": "import { defineConfig } from '@playwright/test';\nimport { defineBddConfig } from 'playwright-bdd';\n\n// Lê o arquivo .env (se ele existir) e coloca os valores em process.env\ntry {\n  process.loadEnvFile();\n} catch {\n  // Sem .env: tudo bem, os testes que não precisam de login rodam normalmente\n}\n\n// Onde estão as features (Gherkin) e os steps (JavaScript)\nconst testDir = defineBddConfig({\n  features: 'features/**/*.feature',\n  steps: ['steps/**/*.js', 'support/**/*.js'],\n  language: 'pt',\n});\n\nexport default defineConfig({\n  testDir,\n  workers: 2,\n  timeout: 60_000,\n  expect: { timeout: 10_000 },\n  // noCopyPrompt: tira do relatório o botão que copia o erro para colar numa IA\n  reporter: [['list'], ['html', { open: 'never', noCopyPrompt: true }]],\n  use: {\n    baseURL: 'https://projeto-front-automacao.vercel.app',\n    actionTimeout: 20_000, // clicar, preencher e chamar a API: espera até 20 s\n    trace: 'retain-on-failure',\n    screenshot: 'only-on-failure',\n  },\n});\n"
+  }
+ ]
+}

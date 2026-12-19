@@ -1212,6 +1212,62 @@
    "pt": "Worker de execução paralela",
    "definition": "Processo paralelo usado pelo Playwright para rodar múltiplos testes simultaneamente, limitado pela capacidade de CPU e memória da máquina.",
    "example": "Definir workers: 2 em playwright.config.js para rodar dois testes por vez com estabilidade."
+  },
+  {
+   "id": 173,
+   "term": "Page Object Model (POM)",
+   "pt": "Modelo de Objeto de Página",
+   "definition": "Padrão de arquitetura de automação que representa cada tela como uma classe contendo seus locators no constructor e suas ações em métodos, centralizando a manutenção.",
+   "example": "No projeto da Aula 09, pages/LoginPage.js e pages/HomePage.js isolam os seletores dos arquivos de steps."
+  },
+  {
+   "id": 174,
+   "term": "Strict mode (Playwright)",
+   "pt": "Modo estrito de locators",
+   "definition": "Comportamento padrão do Playwright que exige que um locator corresponda a exatamente um elemento na tela, falhando intencionalmente se houver dois ou mais para evitar ambiguidade.",
+   "example": "page.getByRole('button') falha se houver 3 botões; refina-se com { name: 'Entrar' }."
+  },
+  {
+   "id": 175,
+   "term": "Contexto (Background)",
+   "pt": "Contexto no Gherkin",
+   "definition": "Bloco opcional no topo de uma .feature que agrupa passos repetidos para rodar automaticamente antes de cada cenário e de cada linha do Esquema do Cenário.",
+   "example": "Contexto: Dado que acesso a plataforma em features/login.feature."
+  },
+  {
+   "id": 176,
+   "term": "Esquema do Cenário (Scenario Outline)",
+   "pt": "Cenário parametrizado por tabela",
+   "definition": "Estrutura do Gherkin que combina um cenário parametrizado com marcadores <coluna> e uma tabela Exemplos:, gerando um teste independente para cada linha de dados.",
+   "example": "Esquema do Cenário: Login inválido: <situacao> rodando 3 casos a partir de uma única tabela."
+  },
+  {
+   "id": 177,
+   "term": "Arquivo .env e .env.example",
+   "pt": "Variáveis de ambiente locais",
+   "definition": "Padrão que separa .env.example (modelo seguro versionado no Git) de .env (arquivo local com credenciais listado no .gitignore e carregado por process.loadEnvFile()).",
+   "example": "USUARIO_EMAIL e USUARIO_SENHA ficam no .env local fora do repositório."
+  },
+  {
+   "id": 178,
+   "term": "Headless vs Headed",
+   "pt": "Execução sem janela vs com janela",
+   "definition": "Modos de execução de testes de navegador: headless roda em segundo plano sem abrir janela (padrão rápido); headed exibe o navegador visível na tela.",
+   "example": "npm test roda headless; npm run test:headed abre a janela do Chromium."
+  },
+  {
+   "id": 179,
+   "term": "getByRole / getByLabel / getByText",
+   "pt": "Locators centrados no usuário",
+   "definition": "Principais métodos de localização do Playwright que buscam elementos pelo papel de acessibilidade, rótulo <label> ou texto visível, aproximando o teste da experiência real do usuário.",
+   "example": "page.getByLabel('E-mail') e page.getByRole('button', { name: 'Entrar' })."
+  },
+  {
+   "id": 180,
+   "term": "HTTP 429 (Too Many Requests)",
+   "pt": "Limite de taxa (Rate limit)",
+   "definition": "Código de status HTTP retornado quando um cliente ultrapassa o limite de requisições permitidas em determinado intervalo de tempo, comum em proteções de endpoints de login.",
+   "example": "Disparar mais de ~8 logins em menos de 1 minuto pode retornar 429 temporariamente."
   }
  ]
 }

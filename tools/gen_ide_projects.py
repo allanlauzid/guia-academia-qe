@@ -284,9 +284,217 @@ Pasta de saída: os planos gerados pelo agente são gravados aqui.
 ''', 'markdown'),
 ]
 
+A9 = [
+F('.vscode/extensions.json', '''
+{
+  "recommendations": [
+    "ms-playwright.playwright",
+    "alexkrechik.cucumberautocomplete"
+  ]
+}
+''', 'json'),
+F('.vscode/settings.json', '''
+{
+  // Liga cada frase da .feature ao step correspondente (Ctrl+clique)
+  "cucumberautocomplete.steps": ["steps/**/*.js"],
+  "cucumberautocomplete.strictGherkinCompletion": false,
+  "cucumberautocomplete.strictGherkinValidation": false,
+
+  // Academia: recursos de IA do VS Code desligados (IA é proibida no desafio)
+  "chat.disableAIFeatures": true
+}
+''', 'json'),
+F('features/acesso.feature', '''
+# language: pt
+@acesso
+Funcionalidade: Acesso à plataforma Testa aí QA
+  Como aluno da academia
+  Quero abrir a plataforma
+  Para começar a praticar automação
+
+  Cenário: Abrir a tela de login
+    Dado que acesso a plataforma
+    Então vejo o título "Testa aí QA - Plataforma de Teste"
+    E vejo o botão "Entrar"
+''', 'gherkin'),
+F('features/login.feature', '''
+# language: pt
+@login
+Funcionalidade: Login na plataforma Testa aí QA
+  Como aluno da academia
+  Quero entrar na plataforma com o meu usuário
+  Para praticar automação de testes
+
+  Contexto:
+    Dado que acesso a plataforma
+
+  Cenário: Login com sucesso
+    Quando faço login com o meu usuário do arquivo .env
+    Então vejo a página inicial da plataforma
+
+  Esquema do Cenário: Login inválido: <situacao>
+    Quando faço login com o e-mail "<email>" e a senha "<senha>"
+    Então vejo a mensagem "<mensagem>"
+
+    Exemplos:
+      | situacao     | email                      | senha     | mensagem                    |
+      | senha errada | academia.aluno@example.com | Errada123 | Usuário ou senha inválidos. |
+      | e-mail vazio |                            | Senha123  | E-mail é obrigatório.       |
+      | senha vazia  | academia.aluno@example.com |           | Senha é obrigatório.        |
+''', 'gherkin'),
+F('pages/HomePage.js', '''
+export class HomePage {
+  constructor(page) {
+    this.page = page;
+    this.titulo = page.getByRole('heading', { name: 'Bem-vindo ao Testa aí QA' });
+  }
+}
+''', 'javascript'),
+F('pages/LoginPage.js', '''
+export class LoginPage {
+  constructor(page) {
+    this.page = page;
+    this.campoEmail = page.getByLabel('E-mail');
+    this.campoSenha = page.getByLabel('Senha');
+    this.botaoEntrar = page.getByRole('button', { name: 'Entrar' });
+  }
+
+  async acessar() {
+    await this.page.goto('/');
+  }
+
+  async fazerLogin(email, senha) {
+    await this.campoEmail.fill(email);
+    await this.campoSenha.fill(senha);
+    await this.botaoEntrar.click();
+  }
+}
+''', 'javascript'),
+F('steps/acesso.steps.js', '''
+import { expect } from '@playwright/test';
+import { Given, Then } from '../support/bdd.js';
+import { LoginPage } from '../pages/LoginPage.js';
+
+Given('que acesso a plataforma', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.acessar();
+});
+
+Then('vejo o título {string}', async ({ page }, titulo) => {
+  await expect(page.getByRole('heading', { name: titulo })).toBeVisible();
+});
+
+Then('vejo o botão {string}', async ({ page }, nome) => {
+  await expect(page.getByRole('button', { name: nome })).toBeVisible();
+});
+''', 'javascript'),
+F('steps/comum.steps.js', '''
+import { expect } from '@playwright/test';
+import { Then } from '../support/bdd.js';
+
+// Steps que servem para várias features
+
+Then('vejo a mensagem {string}', async ({ page }, mensagem) => {
+  await expect(page.getByText(mensagem)).toBeVisible();
+});
+''', 'javascript'),
+F('steps/login.steps.js', '''
+import { expect } from '@playwright/test';
+import { When, Then } from '../support/bdd.js';
+import { LoginPage } from '../pages/LoginPage.js';
+import { HomePage } from '../pages/HomePage.js';
+
+When('faço login com o meu usuário do arquivo .env', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.fazerLogin(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);
+});
+
+When('faço login com o e-mail {string} e a senha {string}', async ({ page }, email, senha) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.fazerLogin(email, senha);
+});
+
+Then('vejo a página inicial da plataforma', async ({ page }) => {
+  const homePage = new HomePage(page);
+  await expect(homePage.titulo).toBeVisible();
+});
+''', 'javascript'),
+F('support/bdd.js', '''
+import { createBdd } from 'playwright-bdd';
+
+// Cria as palavras Given, When e Then que usamos nos arquivos de steps
+export const { Given, When, Then } = createBdd();
+''', 'javascript'),
+F('.env.example', '''
+# Copie este arquivo para ".env" e coloque o SEU usuário do site
+USUARIO_EMAIL=seu.email@example.com
+USUARIO_SENHA=sua_senha
+''', 'text'),
+F('.gitignore', '''
+node_modules/
+.env
+.features-gen/
+test-results/
+playwright-report/
+''', 'text'),
+F('package.json', '''
+{
+  "name": "academia-playwright",
+  "version": "1.0.0",
+  "description": "Projeto da Academia de Automação: Playwright + Cucumber",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bddgen && playwright test",
+    "test:headed": "bddgen && playwright test --headed",
+    "test:ui": "bddgen && playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "playwright-bdd": "9.2.1"
+  }
+}
+''', 'json'),
+F('playwright.config.js', '''
+import { defineConfig } from '@playwright/test';
+import { defineBddConfig } from 'playwright-bdd';
+
+// Lê o arquivo .env (se ele existir) e coloca os valores em process.env
+try {
+  process.loadEnvFile();
+} catch {
+  // Sem .env: tudo bem, os testes que não precisam de login rodam normalmente
+}
+
+// Onde estão as features (Gherkin) e os steps (JavaScript)
+const testDir = defineBddConfig({
+  features: 'features/**/*.feature',
+  steps: ['steps/**/*.js', 'support/**/*.js'],
+  language: 'pt',
+});
+
+export default defineConfig({
+  testDir,
+  workers: 2,
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
+  // noCopyPrompt: tira do relatório o botão que copia o erro para colar numa IA
+  reporter: [['list'], ['html', { open: 'never', noCopyPrompt: true }]],
+  use: {
+    baseURL: 'https://projeto-front-automacao.vercel.app',
+    actionTimeout: 20_000, // clicar, preencher e chamar a API: espera até 20 s
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+  },
+});
+''', 'javascript'),
+]
+
 PROJ = [
  ('05', 's13', 'aula-05-projeto.json', 'gorest-bruno-modelo', '1 Criar usuario.bru', A5, 'Modelo de collection do Bruno: criar, buscar, atualizar, apagar (GoRest)'),
  ('07', 's12', 'aula-07-projeto.json', 'agente-analista-modelo', 'agente.md', A7, 'Esqueleto do workspace do agente (sem a solução do desafio)'),
+ ('09', 's10', 'aula-09-projeto.json', 'academia-playwright', 'pages/LoginPage.js', A9, 'Projeto completo da Aula 09 — academia-playwright (dia2-fim)'),
 ]
 def dump(p, d): p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 
@@ -297,6 +505,6 @@ for n, sid, fname, proj, default, files, title in PROJ:
     d = json.loads(p.read_text(encoding='utf-8'))
     s = next(x for x in d['sections'] if x['id'] == sid)
     s['blocks'] = [b for b in s['blocks'] if not (b.get('type') == 'ide')]
-    s['blocks'].append({'type': 'ide', 'origin': 'complemento', 'title': title, 'project_name': proj, 'files_src': 'data/' + fname, 'default_file': default})
+    s['blocks'].append({'type': 'ide', 'origin': 'aula' if n == '09' else 'complemento', 'title': title, 'project_name': proj, 'files_src': 'data/' + fname, 'default_file': default})
     dump(p, d)
     print(n, sid, fname, len(files), 'arquivos')

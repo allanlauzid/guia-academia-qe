@@ -27,10 +27,13 @@ def rd(p): return (ROOT / p).read_text(encoding='utf-8')
 def js(p): return json.loads(rd(p))
 def wr(p, text):
     path = ROOT / p
-    old = path.read_text(encoding='utf-8') if path.exists() else None
-    if old != text:
-        if CHECK: errors.append(f'{p} está desatualizado: rode python3 tools/build.py')
-        else: path.write_text(text, encoding='utf-8')
+    # Compara em bytes e grava sempre com LF: no Windows, write_text() sem newline='\n' gera CRLF
+    # e a leitura em modo texto escondia a diferença (causa do erro de CRLF em changelog.json e sw.js).
+    data = text.replace('\r\n', '\n').encode('utf-8')
+    old = path.read_bytes() if path.exists() else None
+    if old != data:
+        if CHECK: errors.append(f'{p} está desatualizado (ou com CRLF): rode python3 tools/build.py')
+        else: path.write_bytes(data)
 def git(*a):
     try: return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     except Exception: return ''
@@ -110,6 +113,20 @@ for _f in list(content_files):
     if _bo is None: continue
     for _k in ('pdf', 'capa'):
         if not _bo.get(_k) or not (ROOT / _bo[_k]).exists(): errors.append(f'{_f}: bolso.{_k} ausente ou sem arquivo')
+# aba "Prática" (Wizard): passos com id único, painéis copy/view, e passos extra só no fim
+for _f in list(content_files):
+    if not re.fullmatch(r'data/aula-[0-9]+\.json', _f): continue
+    _pr = js(_f).get('pratica')
+    if _pr is None: continue
+    _ps = _pr.get('steps') or []
+    if not _pr.get('title') or not _pr.get('intro') or not _ps: errors.append(f'{_f}: pratica precisa de title, intro e steps'); continue
+    if len({x.get('id') for x in _ps}) != len(_ps): errors.append(f'{_f}: pratica com id de passo repetido')
+    _ex = False
+    for x in _ps:
+        if not (x.get('t') and x.get('do') and x.get('res') and x.get('panels')): errors.append(f'{_f}: pratica {x.get("id")} incompleto')
+        if any(q.get('k') not in ('copy', 'view') or not q.get('label') or not q.get('text') for q in x.get('panels', [])): errors.append(f'{_f}: pratica {x.get("id")} com painel inválido')
+        if x.get('extra'): _ex = True
+        elif _ex: errors.append(f'{_f}: pratica {x.get("id")} vem depois de um passo extra')
 content_files += ['data/review.json', 'data/glossary.json', 'data/content-index.json']
 
 # pré-carga das aulas no index.html (bloco gerado entre os marcadores): o navegador baixa as aulas junto com o HTML
@@ -132,6 +149,15 @@ for f in sorted((ROOT / 'src').glob('*.mjs')):
     for ref in re.findall(r"from '\./([^']+)'|import\('\./([^']+)'\)", f.read_text(encoding='utf-8')):
         r = ref[0] or ref[1]
         if not (ROOT / 'src' / r).exists(): errors.append(f'{f.name} importa arquivo inexistente: {r}')
+
+# Painel de conceitos (data/concept-map.json, gerado pelo agente nº 31): estrutura válida e arquivos do site existentes
+if (ROOT / 'data/concept-map.json').exists():
+    _cm = js('data/concept-map.json')
+    for _i in _cm.get('itens', []):
+        if _i.get('status') not in ('aplica', 'parcial', 'planejado') or not _i.get('agentes') or not _i.get('arquivos') or not _i.get('trechos'):
+            errors.append(f'concept-map.json: item {_i.get("id")} incompleto (status, agentes, arquivos e trechos são obrigatórios)')
+        for _a in _i.get('arquivos', []):
+            if not _a.startswith('agentes-guia-qe/') and not _a.endswith('/') and not (ROOT / _a).exists(): errors.append(f'concept-map.json: {_i.get("id")} aponta para arquivo inexistente: {_a}')
 
 # modulepreload do index.html deve listar exatamente os módulos importados de forma estática a partir de src/app.mjs
 def _static_graph(start='src/app.mjs'):

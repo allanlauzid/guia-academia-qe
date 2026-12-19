@@ -1,0 +1,734 @@
+#!/usr/bin/env python3
+"""Gera o campo `pratica` (aba "Prática": Wizard em tela cheia) nas aulas 03, 05, 07, 08 e 09.
+
+Editar este script e rodar `python3 tools/gen_pratica.py` (ele regrava o campo nos JSONs, como gen_quiz.py).
+Regras (iguais às do resto do Guia): só dados fictícios, sem nomes de pessoas, sem token/senha,
+nada do desafio avaliado. O Wizard vai até onde foi visto em aula; passos com extra=True ficam
+depois do aviso "a partir daqui não foi visto em aula" (fundo de outra cor).
+Painéis: k="copy" (botão copiar) ou k="view" (só leitura). Mais de um painel = abas dentro do terminal.
+"""
+import json
+from pathlib import Path
+
+D = Path(__file__).resolve().parent.parent / 'data'
+
+
+def C(label, text):
+    return {'k': 'copy', 'label': label, 'text': text.strip('\n')}
+
+
+def V(label, text):
+    return {'k': 'view', 'label': label, 'text': text.strip('\n')}
+
+
+def S(id, ic, t, do, res, panels, tip=None, extra=False):
+    s = {'id': id, 'ic': ic, 't': t, 'do': do, 'res': res, 'panels': panels}
+    if tip:
+        s['tip'] = tip
+    if extra:
+        s['extra'] = True
+    return s
+
+
+P = {}
+
+# ---------------------------------------------------------------- Aula 03: Gherkin (escrita, sem executar)
+P['03'] = {
+    'title': 'Prática da aula 3: escrever cenários em Gherkin',
+    'intro': 'Você vai escrever, à mão, os cenários da prática guiada da aula: criar uma conta e falar com o atendimento. Nada é executado; o foco é a estrutura. Tente escrever antes de abrir cada modelo.',
+    'steps': [
+        S('p1', '📝', 'Abrir um arquivo para escrever',
+          ['Abra um editor de texto (Bloco de Notas ou VS Code).', 'Crie o arquivo cadastro.feature.', 'Cole a primeira linha, que define o idioma.', 'Salve. Todas as palavras do Gherkin ficam em português.'],
+          'Um arquivo cadastro.feature com a linha de idioma.',
+          [C('cadastro.feature', '# language: pt\nFuncionalidade: Criação de conta na loja online\n')],
+          tip='Sem a linha # language: pt, o Gherkin espera as palavras em inglês.'),
+        S('p2', '🧭', 'Entender a história e a funcionalidade do momento',
+          ['Leia a história macro: "Como usuário, quero comprar roupas online para ter mais tempo para outras atividades".', 'A funcionalidade do momento é criar uma conta, para poder comprar.', 'Você escreve cenários só para essa parte, não para a jornada inteira.'],
+          'Você sabe o que vai cobrir: o cadastro.',
+          [V('o que cobrir agora', 'História macro (dá o contexto):\n  comprar roupas online\n\nFuncionalidade do momento (é o que você testa):\n  criar uma conta\n\nDepois vem outra:\n  registrar uma mensagem no atendimento')],
+          tip='Na vida real você recebe a história completa e escreve cenários para a parte que está em teste.'),
+        S('p3', '😀', 'Escrever o caminho feliz',
+          ['Copie o esqueleto do terminal e cole abaixo da Funcionalidade.', 'Troque cada ... por uma frase sua.', 'Use um Dado, um Quando e um Então. Para mais passos, use E.', 'Escreva em terceira pessoa: a visitante, o cliente.'],
+          'Um cenário feliz completo, com a mensagem de sucesso e o redirecionamento.',
+          [C('esqueleto do cenário feliz', '  Cenário: Criar conta com dados válidos\n    Dado que ...\n    Quando ...\n    E ...\n    Então ...\n    E ...\n')],
+          tip='Valide a mensagem de sucesso quando o site mostra uma. Depois, o redirecionamento.'),
+        S('p4', '✅', 'Conferir as regras que mais derrubam iniciante',
+          ['Passe cada item da lista no seu cenário.', 'Corrija o que faltar.'],
+          'O cenário tem Dado, Quando e Então, sem repetição.',
+          [V('lista de conferência', '[ ] Tem Dado, Quando e Então (as três)\n[ ] Dado, Quando e Então não se repetem: use E\n[ ] Só existe um Então principal\n[ ] Terceira pessoa (não "eu estou na página")\n[ ] Detalhe suficiente para quem não conhece o sistema\n[ ] Todas as palavras no mesmo idioma\n[ ] Nenhum "e" dentro da frase que pareça um novo passo')],
+          tip='Um cenário só com Dado e Então ficou sem a ação. Falta o Quando.'),
+        S('p5', '🔀', 'Escrever um caminho alternativo',
+          ['Pense: e se o nome de usuário já existir?', 'Copie o esqueleto e complete.', 'Não esqueça o que o sistema deve mostrar e onde o usuário fica.'],
+          'Um segundo cenário, negativo.',
+          [C('esqueleto do caminho alternativo', '  Cenário: Tentar criar conta com nome de usuário já existente\n    Dado que ...\n    E ...\n    Quando ...\n    E ...\n    Então ...\n    E ...\n')],
+          tip='Gherkin não é só caminho feliz. O cenário negativo é tão válido quanto o de sucesso.'),
+        S('p6', '🔎', 'Comparar com o modelo do cadastro',
+          ['Só agora abra o modelo.', 'Compare a estrutura, não as palavras. Não precisa ficar igual.', 'Anote o que você deixou de fora.'],
+          'Você comparou o seu cadastro com o modelo.',
+          [C('modelo: cadastro', '# language: pt\nFuncionalidade: Criação de conta na loja online\n\n  Cenário: Criar conta com dados válidos\n    Dado que a visitante está na página de criação de conta\n    Quando preenche o formulário com nome de usuário, senha e e-mail válidos\n    E aciona a opção "Criar conta"\n    Então deve ver uma mensagem de conta criada com sucesso\n    E deve ser direcionada para a página de confirmação da conta\n\n  Cenário: Tentar criar conta com nome de usuário já existente\n    Dado que já existe uma conta com o nome de usuário informado\n    E a visitante está na página de criação de conta\n    Quando preenche o formulário com esse nome de usuário e os demais dados válidos\n    E aciona a opção "Criar conta"\n    Então deve permanecer na página de criação de conta\n    E deve ver uma mensagem informando que o nome de usuário já está em uso')],
+          tip='Redirecionar para outra página ou mostrar um pop-up são formas corretas. Depende de como o site se comporta.'),
+        S('p7', '💬', 'Escrever o atendimento ao cliente',
+          ['Crie o arquivo atendimento.feature, com a linha de idioma.', 'Escreva dois cenários: enviar a mensagem com sucesso e enviar sem a descrição.', 'Lembre do campo opcional que carrega informação importante: o anexo com a foto do produto.'],
+          'Dois cenários do atendimento, um feliz e um com campo obrigatório em branco.',
+          [C('esqueleto do atendimento', '# language: pt\nFuncionalidade: Atendimento ao cliente\n\n  Cenário: Enviar mensagem com sucesso\n    Dado que ...\n    Quando ...\n    E ...\n    Então ...\n\n  Cenário: Enviar mensagem sem preencher a descrição\n    Dado que ...\n    Quando ...\n    Então ...\n    E ...\n')],
+          tip='Na dúvida, prefira pecar pelo excesso a deixar passar algo para produção. Teste exaustivo é impossível, então escolha pelo risco.'),
+        S('p8', '🔎', 'Comparar com o modelo do atendimento',
+          ['Abra o modelo e compare.', 'Procure: o Quando está presente? A confirmação traz o protocolo? O aviso de campo obrigatório aparece?'],
+          'Você comparou o atendimento com o modelo.',
+          [C('modelo: atendimento', '# language: pt\nFuncionalidade: Atendimento ao cliente\n\n  Cenário: Enviar mensagem com sucesso\n    Dado que o cliente está na página de atendimento\n    Quando preenche os campos obrigatórios com a descrição da dúvida\n    E anexa uma foto do produto\n    E aciona a opção "Enviar"\n    Então deve ver a confirmação de envio com o número do protocolo\n\n  Cenário: Enviar mensagem sem preencher a descrição\n    Dado que o cliente está na página de atendimento\n    Quando aciona a opção "Enviar" com a descrição em branco\n    Então a mensagem não deve ser enviada\n    E deve ver um aviso de que a descrição é obrigatória')]),
+        S('p9', '🏁', 'Fechar: quem valida os cenários',
+          ['Antes de executar, os cenários passam pela aprovação do PO (ou do usuário-chave).', 'Depois ele aprova de novo, com as evidências.', 'Hoje uma IA pode gerar os cenários. O seu trabalho vira revisar se estão certos e cobrem a demanda.'],
+          'Você escreveu e revisou cenários nos dois formatos: feliz e negativo.',
+          [V('o que você praticou', '[x] arquivo .feature com # language: pt\n[x] Funcionalidade e Cenário\n[x] Dado, Quando, Então, E\n[x] terceira pessoa\n[x] caminho feliz e caminho negativo\n[x] revisão contra a lista de erros comuns\n\nO desafio da semana usa a mesma estrutura.\nA solução é sua: aqui não tem gabarito dele.')],
+          tip='O desafio da semana é avaliado. Este Wizard guia só a prática feita em aula.'),
+        S('p10', '🧪', 'Extra: o mesmo Gherkin vira teste automático',
+          ['Os cenários que você escreveu podem ser ligados a código, passo a passo.', 'Nas aulas 8 e 9 você vai ver exatamente isso, com o Playwright.', 'Por isso a estrutura importa: cada frase vira uma função.'],
+          'Você sabe para onde o Gherkin vai.',
+          [V('Gherkin hoje, automação depois', 'Gherkin (aula 3)        Playwright (aulas 8 e 9)\n-------------------    ------------------------------\nDado que acesso ...     Given(\'que acesso ...\', fn)\nQuando faço login ...   When(\'faço login ...\', fn)\nEntão vejo ...          Then(\'vejo ...\', fn)')],
+          extra=True),
+    ],
+}
+
+# ---------------------------------------------------------------- Aula 05: Bruno + GoRest
+P['05'] = {
+    'title': 'Prática da aula 5: Bruno e GoRest, o ciclo criar, buscar, atualizar e apagar',
+    'intro': 'Você vai montar no Bruno a collection de usuários do GoRest, na ordem da aula: criar, buscar, atualizar, apagar e confirmar o 404. O modelo de apoio foi montado a partir da aula e não foi executado contra a API: confira cada resposta com a documentação do GoRest.',
+    'steps': [
+        S('p1', '📦', 'Criar a collection no Bruno',
+          ['Abra o Bruno.', 'Crie uma collection nova chamada gorest-usuarios, numa pasta sua.', 'Dentro dela, crie uma pasta (folder) chamada usuarios.'],
+          'Collection vazia, com a pasta usuarios.',
+          [V('como deve ficar', 'gorest-usuarios/\n  usuarios/\n    (vazia)')],
+          tip='Não use a collection do desafio de API. Esta é só de estudo.'),
+        S('p2', '🔑', 'Criar o token no GoRest',
+          ['Entre no GoRest (dá para usar a conta Google): Account, My tokens, New token.', 'Dê um nome (label), só para lembrar para que serve.', 'Deixe o limite em 300 chamadas por minuto (padrão) e a validade curta.', 'Marque leitura e escrita só nos recursos que vai usar.', 'Copie o token: ele aparece uma vez só.'],
+          'Um token guardado só com você.',
+          [V('regras do token', 'Trate como senha.\nNunca cole em chat, print ou vídeo.\nNunca escreva dentro de um arquivo da collection.\nGuarde só no environment do Bruno, como secret.')],
+          tip='A própria tela recomenda deixar desligados os recursos que mexem na conta (gerenciar tokens e resetar dados).'),
+        S('p3', '🌐', 'Criar o environment "local"',
+          ['No Bruno, abra Environments e crie um chamado local.', 'Crie as variáveis da tabela do terminal.', 'Marque token como Secret e cole o seu token só aí.', 'Selecione o environment local no canto superior.'],
+          'baseUrl preenchida, token secret e id_usuario vazio.',
+          [C('baseUrl (valor)', 'https://gorest.co.in/public/v3'),
+           V('variáveis do environment', 'baseUrl      = https://gorest.co.in/public/v3\ntoken        = (secret) o seu token\nid_usuario   = (vazio por enquanto)')],
+          tip='A API passou da v2 para a v3: o id do usuário virou UUID. Quando a API muda, a documentação manda.'),
+        S('p4', '🛡️', 'Configurar a autenticação',
+          ['Abra as configurações da collection e a aba Auth.', 'Escolha Bearer Token.', 'No campo do token, escreva a variável do terminal.'],
+          'Todas as requisições passam a mandar Authorization: Bearer com o seu token.',
+          [C('campo Token', '{{token}}')],
+          tip='Bearer significa que quem porta o token tem acesso. Prefira a aba Auth ao header: errar a digitação no header foi a causa do 401 que não ia embora.'),
+        S('p5', '➕', 'Criar o usuário (POST)',
+          ['Na pasta usuarios, crie uma requisição POST chamada Criar usuário.', 'Cole a URL e o body (aba Body, tipo JSON).', 'Troque o e-mail por um só seu: e-mail repetido dá 409.', 'Envie. Esperado: 201 Created, com o id no corpo.'],
+          'Usuário criado, com status 201 e um id em formato UUID.',
+          [C('URL', '{{baseUrl}}/users'),
+           C('Body (JSON)', '{\n  "name": "Ana Teste",\n  "email": "ana.teste.123@example.com",\n  "status": "active"\n}'),
+           V('o que conferir na resposta', '1. As regras de negócio foram atendidas?\n2. A tipagem segue o Swagger?\n3. O método fez o que deveria?\n4. A estrutura da resposta segue o Swagger?\n5. O código de status está certo?')],
+          tip='Dados sempre fictícios. Cada aluno usa um e-mail diferente, senão o 409 aparece.'),
+        S('p6', '📌', 'Guardar o id do usuário',
+          ['Na requisição Criar usuário, abra Script e a parte Post Response.', 'Cole o código e envie de novo (com outro e-mail).', 'Veja o environment: id_usuario deve ter ficado preenchido.'],
+          'id_usuario preenchido sozinho depois de cada criação.',
+          [C('Script, Post Response', '// guarda o id do usuário criado para as próximas requisições\nif (res.body.id) {\n  bru.setEnvVar("id_usuario", res.body.id, { persist: true });\n} else {\n  console.log("Usuário não retornado:", res.body);\n}')],
+          tip='Na tela da aula o script testava um campo que a resposta não tem e caía sempre no else. Confira o nome do campo na resposta real. O id vem em res.body.id.'),
+        S('p7', '🔍', 'Buscar o usuário por id (GET)',
+          ['Crie uma requisição GET chamada Buscar usuário por id.', 'Cole a URL.', 'Envie. Esperado: 200 OK, com o mesmo id e e-mail.'],
+          '200 OK com os dados do usuário criado.',
+          [C('URL', '{{baseUrl}}/users/{{id_usuario}}')],
+          tip='Buscar na v2 um id da v3 dá 404. Id em formato errado dá 400: precisa ser UUID.'),
+        S('p8', '✏️', 'Atualizar só o nome (PATCH)',
+          ['Crie uma requisição PATCH chamada Atualizar usuário (parcial).', 'Use a mesma URL do GET e o body com só um campo.', 'Envie. Esperado: 200, nome novo e e-mail igual.'],
+          '200 OK; só o nome mudou e o updated_at foi atualizado.',
+          [C('URL', '{{baseUrl}}/users/{{id_usuario}}'),
+           C('Body (JSON)', '{"name": "Ana Teste Atualizada"}')],
+          tip='O PATCH manda só o que muda. Um PUT, nas APIs que seguem o padrão, substitui o recurso inteiro. Confira na documentação qual a API aceita.'),
+        S('p9', '🗑️', 'Apagar o usuário (DELETE)',
+          ['Crie uma requisição DELETE chamada Apagar usuário por id.', 'Opcional: cole um cURL de "apagar usuário" da documentação (Import) e troque o id pelo seu.', 'Envie. A documentação prevê 204, sem corpo.'],
+          'Usuário apagado, sem corpo na resposta.',
+          [C('URL', '{{baseUrl}}/users/{{id_usuario}}'),
+           C('cURL (troque SEU_TOKEN e ID)', 'curl -X DELETE "https://gorest.co.in/public/v3/users/ID_DO_USUARIO" \\\n  -H "Authorization: Bearer SEU_TOKEN"')],
+          tip='Nunca cole o seu token real num lugar que não seja o environment do Bruno.'),
+        S('p10', '🎯', 'Confirmar que sumiu: o 404',
+          ['Envie de novo o GET Buscar usuário por id.', 'Esperado: 404 Not Found.', 'Esse 404 é a prova de que o DELETE funcionou.'],
+          'O GET depois do DELETE devolve 404.',
+          [V('a ordem importa', 'criar  ->  atualizar  ->  consultar  ->  apagar  ->  consultar (404)\n\nO id criado no primeiro passo alimenta todos os outros,\npor variável preenchida em script pós-resposta.')]),
+        S('p11', '💥', 'Provocar erros de propósito',
+          ['Teste um erro de cada vez.', 'Para o 401, tire um caractere do token do environment e envie qualquer requisição. Depois desfaça.', 'Para o 409, crie de novo com o mesmo e-mail.', 'Anote o que cada erro significa.'],
+          'Você viu 401, 409, 404 e 400 e sabe lê-los.',
+          [V('respostas que apareceram em aula', 'Criar com dados novos ........ 201 Created\nCriar com o mesmo e-mail ........ 409 Conflict\nToken alterado .................. 401 Unauthorized\nBuscar com id de outra versão ... 404 Not Found\nBuscar com id em formato errado . 400 Bad Request')],
+          tip='Se der 401 com o token certo: compare o header Authorization no Network, procure espaço a mais, veja se há dois headers de autorização e se o token não venceu.'),
+        S('p12', '🏃', 'Rodar tudo no Runner',
+          ['Clique com o botão direito na collection ou na pasta usuarios e escolha Run.', 'Confira que a ordem é: criar, buscar, atualizar, apagar, buscar.', 'Veja o resultado de cada requisição.'],
+          'O ciclo inteiro rodou na ordem certa.',
+          [V('ordem do Runner', '1 Criar usuário         201\n2 Buscar por id         200\n3 Atualizar (parcial)   200\n4 Apagar por id         204\n5 Confirmar que sumiu   404')],
+          tip='A ordem do Runner é a ordem das requisições. Se mudar a ordem, o ciclo quebra.'),
+        S('p13', '✅', 'Extra: testes automáticos na própria requisição',
+          ['Na requisição Criar usuário, abra a aba Tests.', 'Cole o teste e envie.', 'Veja o resultado do teste ao lado da resposta.'],
+          'A resposta passa a ser conferida sozinha.',
+          [C('Tests, Criar usuário', 'test("criou o usuário", function () {\n  expect(res.getStatus()).to.be.oneOf([200, 201]);\n  expect(res.body.name).to.equal("Ana Teste");\n});')],
+          tip='Este passo foi acrescentado para fechar o raciocínio. Não foi mostrado em aula.', extra=True),
+        S('p14', '⏱️', 'Extra: e se o token expirar no meio?',
+          ['Imagine 40 cenários em sequência e um token que dura 10 minutos.', 'A solução comum: tratar a geração do token como um teste à parte, executado antes.', 'Um script pós-resposta no login guarda o token em variável de runtime.'],
+          'Você sabe por que um token que expira pode quebrar a regressão.',
+          [C('Script, Post Response do login (ideia)', '// o nome do campo depende da API: confira na documentação\nif (res.status === 200 && res.body.token) {\n  bru.setVar("token", res.body.token);\n}')],
+          tip='Aula: a pergunta foi feita; este script é um complemento e não foi mostrado ao vivo.', extra=True),
+    ],
+}
+
+# ---------------------------------------------------------------- Aula 07: agente no Antigravity
+US = '''ID: CLUBE-310
+Título: Redefinir senha por e-mail
+
+Como sócio do Clube de Leitura,
+quero redefinir minha senha por e-mail,
+para voltar a acessar minha conta quando eu a esquecer.
+
+Critérios de aceite
+CA1. A tela de login tem o link "Esqueci minha senha".
+CA2. Ao informar um e-mail cadastrado, o sistema envia um link de redefinição e mostra a mensagem neutra "Se o e-mail existir, enviaremos as instruções.".
+CA3. Ao informar um e-mail não cadastrado, o sistema mostra a mesma mensagem neutra e não envia nada.
+CA4. O link abre a tela de nova senha, com os campos "Nova senha" e "Confirmar senha".
+CA5. O link vale por 20 minutos.
+CA6. Depois de usado com sucesso, o link não pode ser usado de novo.
+
+Regras de negócio
+RN1. Pedir um novo link invalida o link anterior.
+RN2. No máximo 4 pedidos de link por hora para o mesmo e-mail.
+RN3. A nova senha precisa ter 10 ou mais caracteres, com letra e número, e não pode ser igual às 3 últimas senhas.
+
+Dados de teste: use apenas e-mails fictícios, como socio.teste@exemplo.test.'''
+
+P1 = '''Vamos criar o agente.md de um agente sênior de testes (QE/QA), com a capacidade de gerar planos de testes a partir de User Stories (US).
+
+Defina o papel, o objetivo, os passos, as regras e a forma de saída.
+
+Crie estes arquivos:
+1. agente.md
+2. instrucoes.md - com regras inegociáveis (guardrails), por exemplo: zero invenção silenciosa (nunca assumir; registrar como dúvida) e rastreabilidade total (todo cenário aponta para o critério ou a regra que cobre).
+3. skills/gerar-plano-de-testes/SKILL.md
+4. skills/revisar-plano-de-testes/SKILL.md - para revisar o plano gerado.
+
+Crie só a estrutura. Ainda não gere nenhum plano.'''
+
+P['07'] = {
+    'title': 'Prática da aula 7: seu agente de testes no Antigravity',
+    'intro': 'Você vai refazer a prática ao vivo da aula: pedir a estrutura de um agente, revisar, dar uma US fictícia, achar uma falha real, corrigir a skill e ler o plano e a revisão. Use sempre dados fictícios.',
+    'steps': [
+        S('p1', '📁', 'Preparar o workspace',
+          ['Abra o Antigravity.', 'Crie uma pasta nova, por exemplo meu-agente-qa (na aula foi academia-qe-agent).', 'Abra essa pasta como workspace.', 'Comece uma conversa nova.'],
+          'Uma pasta vazia aberta no Antigravity, com conversa nova.',
+          [V('como deve estar', 'meu-agente-qa/     <- workspace aberto\n  (vazia)')],
+          tip='Trabalhe só com dados fictícios. Nada de dados reais de trabalho.'),
+        S('p2', '✍️', 'Pedir o agente em um prompt só',
+          ['Copie o prompt do terminal e cole na conversa.', 'Envie e acompanhe o checklist do agente (criar agente, instruções, duas skills).', 'Não peça nenhum plano ainda. Primeiro, só a estrutura.'],
+          'O agente cria 4 arquivos: agente.md, instrucoes.md e 2 skills.',
+          [C('prompt 1: cole na conversa do Antigravity', P1)],
+          tip='Na aula, o instrutor avisou: um primeiro pedido nunca sai perfeito. Por isso o próximo passo é revisar.'),
+        S('p3', '🔍', 'Revisar o que foi criado',
+          ['Abra o painel de arquivos (Files) para ver o workspace.', 'agente.md: tem papel, objetivo, passos, regras e formato de saída?', 'instrucoes.md: tem os guardrails (zero invenção silenciosa, nunca assumir, rastreabilidade total)?', 'Cada SKILL.md: tem os passos e um checklist de validação?'],
+          'Você leu cada arquivo e achou o papel, os guardrails e os passos.',
+          [V('estrutura esperada', 'meu-agente-qa/\n  agente.md\n  instrucoes.md\n  skills/\n    gerar-plano-de-testes/\n      SKILL.md\n    revisar-plano-de-testes/\n      SKILL.md')],
+          tip='Nomes e pastas podem variar um pouco no seu. O que importa é ter as 4 peças.'),
+        S('p4', '📄', 'Dar a entrada: a US fictícia',
+          ['Crie o arquivo US-CLUBE-310.md na pasta do workspace.', 'Copie o texto do terminal e cole dentro dele.', 'Salve. É a entrada controlada do agente.'],
+          'O arquivo US-CLUBE-310.md salvo na raiz da pasta.',
+          [C('US-CLUBE-310.md: cole dentro do arquivo', US)],
+          tip='É uma US inventada para estudo. Use sempre e-mails @exemplo.test.'),
+        S('p5', '🎚️', 'Escolher o modelo e o esforço',
+          ['Na caixa da conversa, abra o seletor de modelo.', 'Deixe o esforço em Medium.', 'Lembre: Low, Medium e High são esforço de raciocínio, não temperatura.'],
+          'Seletor em Medium, para não gastar a cota do plano gratuito.',
+          [V('o que conferir', 'Modelo ........ o que sua conta oferecer\nEsforço ....... Medium\n\nMais esforço = raciocina mais.\nNão é temperatura (sorteio de palavras).\nDemorar mais nem sempre significa mais tokens.')]),
+        S('p6', '▶️', 'Primeira execução',
+          ['Copie o prompt e cole na conversa. O @ chama o arquivo.', 'Leia a resposta: destaques, dúvidas e cobertura.', 'Confira a pasta: existe um .md dentro de planos/?'],
+          'O agente responde no chat, mas talvez não salve o plano em arquivo.',
+          [C('prompt 2: conversa do Antigravity', '@US-CLUBE-310.md gerar o plano de testes')],
+          tip='Na aula, NÃO existia: o agente disse que gerou, mas não gravou. Se no seu já gravou, pule para o passo 8.'),
+        S('p7', '🔧', 'Corrigir a skill',
+          ['Copie o prompt e cole na conversa.', 'Abra skills/gerar-plano-de-testes/SKILL.md e ache o novo passo de gravação do arquivo.', 'Lição: o agente erra de forma ambígua. Só revisando você percebe.'],
+          'A skill de gerar plano passa a exigir gravação em planos/.',
+          [C('prompt 3: conversa do Antigravity', 'Ajuste a skill gerar-plano-de-testes: o plano deve ser gerado em arquivo .md dentro da pasta planos/, com o nome <ID-da-US>-plano-de-testes.md. Depois de gravar, informe o caminho do arquivo. A tarefa só termina quando o arquivo existir.')]),
+        S('p8', '🔁', 'Segunda execução',
+          ['Copie o prompt e cole na conversa.', 'Aguarde. Na aula levou cerca de 1 minuto.', 'Abra planos/ e ache os dois arquivos: o plano e a revisão.'],
+          'A pasta planos/ com o plano e o relatório de revisão.',
+          [C('prompt 4: conversa do Antigravity', '@US-CLUBE-310.md gerar o plano e revisar o plano')]),
+        S('p9', '📋', 'Ler o plano',
+          ['Abra o arquivo do plano em planos/.', 'Veja as partes: objetivo, escopo, pré-requisitos, massa de dados.', 'Na matriz de rastreabilidade, marque cada item da lista ao lado.', 'Olhe os cenários: felizes, alternativos e negativos, com prioridade e tipo.'],
+          'Você conferiu se cada critério e regra tem cenário.',
+          [V('todo item abaixo tem cenário?', '[ ] CA1  link Esqueci minha senha\n[ ] CA2  e-mail cadastrado + mensagem neutra\n[ ] CA3  e-mail não cadastrado\n[ ] CA4  tela de nova senha\n[ ] CA5  link vale 20 minutos\n[ ] CA6  link não reutilizável\n[ ] RN1  novo link invalida o anterior\n[ ] RN2  máximo de 4 pedidos por hora\n[ ] RN3  regras da nova senha')],
+          tip='O número de cenários muda a cada execução. Compare com a US, não com o de ninguém.'),
+        S('p10', '🧐', 'Ler a revisão',
+          ['Abra o relatório de revisão em planos/.', 'Veja o parecer (na aula: aprovado com ressalvas).', 'Leia os achados: lacunas na US que o plano já corrigiu.', 'A decisão final é sua. O agente não aprova nada por você.'],
+          'Você entendeu o parecer e os achados, e decidiu o que vale.',
+          [V('tipos de achado vistos em aula', '1. Burlar o limite de pedidos trocando\n   maiúsculas e minúsculas no e-mail.\n\n2. Link que expira entre abrir a tela e\n   enviar o formulário. Na aula: 29 e 31 min.\n   Na sua US o link vale 20 minutos.\n\n3. Duplo clique no botão de envio gastando\n   a cota de pedidos por hora.\n\nOs seus achados podem ser outros.')]),
+        S('p11', '🏁', 'Fechar a aula',
+          ['É uma versão zero: sem ferramentas, scripts nem MCP.', 'Sem pedir Gherkin, o formato veio passo a passo.', 'Agora o QA revisa tudo e decide: executar na mão, automatizar ou pedir ajuste.'],
+          'Uma versão zero de agente, que você sabe revisar.',
+          [V('o que você montou', '[x] agente.md (papel, objetivo, passos, saída)\n[x] instrucoes.md (guardrails)\n[x] skill: gerar plano de testes\n[x] skill: revisar plano de testes\n[x] entrada fictícia: US-CLUBE-310\n[x] 1 erro real achado e corrigido\n[x] plano + revisão salvos em planos/\n\nNão é um agente pronto para o projeto.\nÉ a anatomia de um agente.')]),
+        S('p12', '🧪', 'Extra 1: por que veio sem Gherkin?',
+          ['O agente usou passo a passo porque o prompt não pediu formato.', 'Copie o prompt e cole na conversa para pedir Gherkin.', 'Compare os dois arquivos: o conteúdo é o mesmo, muda a escrita.'],
+          'Você viu que o formato sai como você pedir.',
+          [C('prompt 5: conversa do Antigravity', '@US-CLUBE-310.md gerar o plano de testes com os cenários em Gherkin (Dado, Quando, Então) e salvar em planos/CLUBE-310-gherkin.md')],
+          tip='Este passo foi acrescentado para fechar o raciocínio. Não foi feito em aula.', extra=True),
+        S('p13', '🧭', 'Extra 2: e depois?',
+          ['Guardrail: teste de verdade. Peça algo proibido, por exemplo inventar um critério, e veja se ele recusa.', 'Repita a execução mais de uma vez e compare com um checklist.', 'Ferramentas e MCP: o instrutor deixou para uma etapa avançada.', 'Mantenha sempre a revisão humana contra a US.'],
+          'Você sabe o que faltaria para confiar no agente.',
+          [V('próximos passos (não vistos em aula)', '1. Forçar um pedido proibido.\n2. Rodar de novo e comparar.\n3. Conferir contra a US, sempre.\n4. Só depois pensar em ferramentas e MCP.')],
+          tip='Também não foi visto na prática da aula. A teoria sim.', extra=True),
+    ],
+}
+
+# ---------------------------------------------------------------- Playwright: arquivos do projeto (Dia 1 e Dia 2)
+BDD_JS = '''import { createBdd } from 'playwright-bdd';
+
+// Cria as palavras Given, When e Then que usamos nos arquivos de steps
+export const { Given, When, Then } = createBdd();'''
+
+GITIGNORE = '''node_modules/
+.env
+.features-gen/
+test-results/
+playwright-report/'''
+
+EXT_JSON = '''{
+  "recommendations": [
+    "ms-playwright.playwright",
+    "alexkrechik.cucumberautocomplete"
+  ]
+}'''
+
+SETTINGS_JSON = '''{
+  // Liga cada frase da .feature ao step correspondente (Ctrl+clique)
+  "cucumberautocomplete.steps": ["steps/**/*.js"],
+  "cucumberautocomplete.strictGherkinCompletion": false,
+  "cucumberautocomplete.strictGherkinValidation": false,
+
+  // Academia: recursos de IA do VS Code desligados (IA é proibida no desafio)
+  "chat.disableAIFeatures": true
+}'''
+
+PACKAGE_JSON = '''{
+  "name": "academia-playwright",
+  "version": "1.0.0",
+  "description": "Projeto da Academia de Automação: Playwright + Cucumber",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bddgen && playwright test",
+    "test:headed": "bddgen && playwright test --headed",
+    "test:ui": "bddgen && playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "playwright-bdd": "9.2.1"
+  }
+}'''
+
+CONFIG_JS = '''import { defineConfig } from '@playwright/test';
+import { defineBddConfig } from 'playwright-bdd';
+
+// Lê o arquivo .env (se ele existir) e coloca os valores em process.env
+try {
+  process.loadEnvFile();
+} catch {
+  // Sem .env: tudo bem, os testes que não precisam de login rodam normalmente
+}
+
+// Onde estão as features (Gherkin) e os steps (JavaScript)
+const testDir = defineBddConfig({
+  features: 'features/**/*.feature',
+  steps: ['steps/**/*.js', 'support/**/*.js'],
+  language: 'pt',
+});
+
+export default defineConfig({
+  testDir,
+  workers: 2,
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
+  // noCopyPrompt: tira do relatório o botão que copia o erro para colar numa IA
+  reporter: [['list'], ['html', { open: 'never', noCopyPrompt: true }]],
+  use: {
+    baseURL: 'https://projeto-front-automacao.vercel.app',
+    actionTimeout: 20_000, // clicar, preencher e chamar a API: espera até 20 s
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+  },
+});'''
+
+ACESSO_FEATURE = '''# language: pt
+@acesso
+Funcionalidade: Acesso à plataforma Testa aí QA
+  Como aluno da academia
+  Quero abrir a plataforma
+  Para começar a praticar automação
+
+  Cenário: Abrir a tela de login
+    Dado que acesso a plataforma
+    Então vejo o título "Testa aí QA - Plataforma de Teste"
+    E vejo o botão "Entrar"'''
+
+ACESSO_STEPS_D1 = '''import { expect } from '@playwright/test';
+import { Given, Then } from '../support/bdd.js';
+
+Given('que acesso a plataforma', async ({ page }) => {
+  await page.goto('/');
+});
+
+Then('vejo o título {string}', async ({ page }, titulo) => {
+  await expect(page.getByRole('heading', { name: titulo })).toBeVisible();
+});
+
+Then('vejo o botão {string}', async ({ page }, nome) => {
+  await expect(page.getByRole('button', { name: nome })).toBeVisible();
+});'''
+
+CODEGEN = 'npx playwright codegen https://projeto-front-automacao.vercel.app'
+
+P['08'] = {
+    'title': 'Prática da aula 8: Playwright, ambiente e primeiro teste BDD',
+    'intro': 'Você vai montar do zero o projeto academia-playwright e rodar o primeiro teste verde, na ordem da aula. Digite ou cole você mesmo: sem IA para gerar código nesta prática. Reserve de 40 a 60 minutos e cerca de 600 MB de disco.',
+    'steps': [
+        S('p1', '🧰', 'Instalar o básico',
+          ['Instale o Node.js (a versão LTS mais recente) pelo site oficial. Não marque o Chocolatey.', 'Instale o Visual Studio Code. No instalador, marque "Abrir com Code".', 'Instale o Git com a instalação padrão.', 'Feche e reabra o PowerShell e rode os comandos do terminal.'],
+          'Os quatro comandos mostram uma versão, sem erro.',
+          [C('PowerShell', 'node -v\nnpm -v\ngit --version\ncode -v')],
+          tip='A aula disse Node 20 ou superior. A documentação do Playwright de 18/12/2026 lista Node 22, 24 ou 26. Na dúvida, use o LTS mais novo.'),
+        S('p2', '📁', 'Criar a pasta do projeto',
+          ['Crie a pasta academia-playwright.', 'No VS Code: File, Open Folder, e escolha essa pasta.', 'Ligue File, Auto Save. Evita rodar comandos em arquivo não salvo.', 'Abra o terminal do VS Code (Terminal, New Terminal).'],
+          'Pasta vazia aberta no VS Code, com Auto Save ligado.',
+          [V('como deve estar', 'academia-playwright/     <- aberta no VS Code\n  (vazia)')],
+          tip='Rodar npm install ou npx bddgen sem salvar o arquivo foi um dos erros mais comuns da turma.'),
+        S('p3', '📦', 'Criar o package.json',
+          ['Crie o arquivo package.json na raiz.', 'Cole o conteúdo do terminal e salve.', 'Repare no type module, nos scripts e nas versões fixas, sem ^ nem ~.'],
+          'package.json salvo na raiz.',
+          [C('package.json', PACKAGE_JSON)],
+          tip='Versões fixas fazem a turma toda rodar exatamente a mesma coisa.'),
+        S('p4', '⬇️', 'Instalar as dependências e o navegador',
+          ['No terminal do VS Code, rode os comandos.', 'Espere terminar: o download do navegador pode demorar.', 'Apareceram a pasta node_modules e o arquivo package-lock.json.'],
+          'Dependências e Chromium instalados.',
+          [C('terminal do VS Code', 'npm install\nnpx playwright install chromium\n\n# Plano B (se o download do Chromium travar):\nnpx playwright install --force chromium')],
+          tip='npm instala o que está no package.json. npx executa um programa direto, sem instalar no computador inteiro.'),
+        S('p5', '⚙️', 'Configurar o Playwright',
+          ['Crie playwright.config.js na raiz. É .js, não .json: ele precisa executar lógica.', 'Cole, salve e leia os comentários.', 'Entenda os tempos: 60 s por teste, 10 s por verificação e 20 s por ação.'],
+          'playwright.config.js salvo.',
+          [C('playwright.config.js', CONFIG_JS)],
+          tip='Plano C: se o Chromium nunca baixar, acrescente channel: \'msedge\' dentro de use, logo abaixo de baseURL (no Mac, channel: \'chrome\').'),
+        S('p6', '🧱', 'Criar os arquivos de apoio',
+          ['Crie support/bdd.js: ele cria Given, When e Then uma vez só.', 'Crie .gitignore na raiz.', 'Crie a pasta .vscode com extensions.json e settings.json.', 'Use as abas do terminal para copiar cada arquivo.'],
+          'Quatro arquivos de apoio criados.',
+          [C('support/bdd.js', BDD_JS), C('.gitignore', GITIGNORE), C('.vscode/extensions.json', EXT_JSON), C('.vscode/settings.json', SETTINGS_JSON)],
+          tip='Em settings.json, chat.disableAIFeatures precisa ser true. A turma achou um false copiado errado ao vivo.'),
+        S('p7', '🚦', 'Checkpoint 1: confirmar a instalação',
+          ['Rode o comando no terminal do VS Code.', 'Compare com a saída esperada.'],
+          'Version 1.66.0 no terminal.',
+          [C('terminal do VS Code', 'npx playwright --version\n# Saída esperada: Version 1.66.0')],
+          tip='Se aparecer "Playwright requires Node.js 20+", atualize o Node e reabra o terminal.'),
+        S('p8', '🥒', 'Escrever a primeira feature',
+          ['Crie a pasta features na raiz do projeto (não dentro de .vscode).', 'Crie features/acesso.feature e cole o texto.', 'Confira a primeira linha: # language: pt, com # e espaço.', 'Salve.'],
+          'Feature salva em features/.',
+          [C('features/acesso.feature', ACESSO_FEATURE)],
+          tip='O Gherkin diferencia maiúsculas e acentos: Funcionalidade e Cenário, não funcionalidade e Cenario.'),
+        S('p9', '🔄', 'Rodar o bddgen',
+          ['Rode o comando.', 'Leia a saída: Missing step definitions: 3.', 'Isso não é erro de instalação. O Gherkin foi lido e faltam os steps.', 'Se não apareceu nada, salve o arquivo e rode de novo.'],
+          'O bddgen lista 3 steps que faltam e mostra o esqueleto.',
+          [C('terminal do VS Code', 'npx bddgen\n# Saída esperada: Missing step definitions: 3')]),
+        S('p10', '🧩', 'Escrever o primeiro step',
+          ['Crie a pasta steps e o arquivo steps/acesso.steps.js.', 'Cole o código. Cada frase da feature vira uma função.', 'A frase tem que ser idêntica à da feature, até o acento.', 'O texto entre aspas vira o parâmetro {string}.'],
+          'Os 3 steps escritos.',
+          [C('steps/acesso.steps.js', ACESSO_STEPS_D1)],
+          tip='Na tela da aula, os steps usaram getByTestId. A versão final do instrutor usa getByRole com os parâmetros, que é esta.'),
+        S('p11', '🔦', 'Descobrir os elementos com o Codegen',
+          ['Rode o comando. Abre o navegador e o Playwright Inspector.', 'Desligue o botão Record.', 'Clique em Pick Locator e aponte para o título e para o botão Entrar.', 'Veja o locator que o Playwright sugere e feche o navegador.'],
+          'Você viu como o Playwright identifica os elementos da tela.',
+          [C('terminal do VS Code', CODEGEN)],
+          tip='O Codegen não é IA. É uma ferramenta do Playwright que lê o HTML da página.'),
+        S('p12', '🩺', 'Quando der erro: os 7 erros da turma',
+          ['Leia esta lista só se algo falhar.', 'Salve todos os arquivos antes de rodar de novo.', 'Reabra o terminal depois de instalar qualquer programa.'],
+          'Você sabe onde olhar antes de pedir ajuda.',
+          [V('sintoma, causa e correção', 'bddgen não imprime nada\n  -> arquivo não salvo. Salve e ligue o Auto Save.\n\nbdd is not defined\n  -> o nome do arquivo foi colado na linha 1. Comece no import.\n\nErro de sintaxe ou extensão\n  -> arquivo salvo com extensão errada. Confira package.json,\n     settings.json e playwright.config.js.\n\nArquivo não encontrado na raiz\n  -> features/ dentro de .vscode, ou "suport" com 1 p.\n\nErro na feature\n  -> falta # ou espaço em "# language: pt", ou espaço antes de ":".\n\nPalavras sem cor\n  -> minúscula em Funcionalidade ou falta de acento em Cenário.\n\nPlaywright requires Node.js 20+\n  -> Node antigo. Atualize para o LTS e reabra o terminal.')]),
+        S('p13', '🟢', 'Primeiro teste verde',
+          ['Rode o comando.', 'Ele roda o bddgen e depois o playwright test.', 'Espere a linha 1 passed.'],
+          '1 passed no terminal.',
+          [C('terminal do VS Code', 'npm test\n# Saída esperada: 1 passed')],
+          tip='Fim do Dia 1: ambiente, projeto, uma feature, um arquivo de steps e um teste verde.'),
+        S('p14', '🔁', 'Extra 1: o ciclo que você acabou de fazer',
+          ['Olhe os 4 passos que você repetiu.', 'Esse mesmo ciclo vale para qualquer teste novo.'],
+          'Você sabe o ciclo de memória.',
+          [V('o ciclo do BDD com Playwright', '1. Feature    escreva o cenário em Gherkin\n2. bddgen     converte e mostra os steps que faltam\n3. Steps      cada frase vira uma função JavaScript\n4. npm test   roda tudo e gera o relatório')],
+          tip='Este passo foi acrescentado para fechar o raciocínio. O ciclo foi retomado na aula seguinte.', extra=True),
+        S('p15', '👀', 'Extra 2: ver o teste acontecendo',
+          ['Rode a versão com o navegador visível.', 'Depois, o modo visual, que deixa andar passo a passo.', 'Por fim, abra o relatório HTML.'],
+          'Você viu o teste rodar e abriu o relatório.',
+          [C('terminal do VS Code', 'npm run test:headed\nnpm run test:ui\nnpm run report')],
+          tip='Estes scripts já existem no seu package.json, mas não foram usados na prática da aula.', extra=True),
+    ],
+}
+
+# ---------------------------------------------------------------- Aula 09
+ENV_EXAMPLE = '''# Copie este arquivo para ".env" e coloque o SEU usuário do site
+USUARIO_EMAIL=seu.email@example.com
+USUARIO_SENHA=sua_senha'''
+
+LOGIN_FEATURE_MEIO = '''# language: pt
+@login
+Funcionalidade: Login na plataforma Testa aí QA
+  Como aluno da academia
+  Quero entrar na plataforma com o meu usuário
+  Para praticar automação de testes
+
+  Cenário: Login com sucesso
+    Dado que acesso a plataforma
+    Quando faço login com o meu usuário do arquivo .env
+    Então vejo a página inicial da plataforma'''
+
+LOGIN_STEPS_MEIO = '''import { expect } from '@playwright/test';
+import { When, Then } from '../support/bdd.js';
+
+When('faço login com o meu usuário do arquivo .env', async ({ page }) => {
+  await page.getByLabel('E-mail').fill(process.env.USUARIO_EMAIL);
+  await page.getByLabel('Senha').fill(process.env.USUARIO_SENHA);
+  await page.getByRole('button', { name: 'Entrar' }).click();
+});
+
+Then('vejo a página inicial da plataforma', async ({ page }) => {
+  await expect(page.getByRole('heading', { name: 'Bem-vindo ao Testa aí QA' })).toBeVisible();
+});'''
+
+LOGIN_FEATURE_FIM = '''# language: pt
+@login
+Funcionalidade: Login na plataforma Testa aí QA
+  Como aluno da academia
+  Quero entrar na plataforma com o meu usuário
+  Para praticar automação de testes
+
+  Contexto:
+    Dado que acesso a plataforma
+
+  Cenário: Login com sucesso
+    Quando faço login com o meu usuário do arquivo .env
+    Então vejo a página inicial da plataforma
+
+  Esquema do Cenário: Login inválido: <situacao>
+    Quando faço login com o e-mail "<email>" e a senha "<senha>"
+    Então vejo a mensagem "<mensagem>"
+
+    Exemplos:
+      | situacao     | email                      | senha     | mensagem                    |
+      | senha errada | academia.aluno@example.com | Errada123 | Usuário ou senha inválidos. |
+      | e-mail vazio |                            | Senha123  | E-mail é obrigatório.       |
+      | senha vazia  | academia.aluno@example.com |           | Senha é obrigatório.        |'''
+
+# Versão de transição (antes do POM): derivada da versão final, trocando as chamadas à LoginPage pelos locators diretos.
+LOGIN_STEPS_ESQUEMA = '''import { expect } from '@playwright/test';
+import { When, Then } from '../support/bdd.js';
+
+When('faço login com o meu usuário do arquivo .env', async ({ page }) => {
+  await page.getByLabel('E-mail').fill(process.env.USUARIO_EMAIL);
+  await page.getByLabel('Senha').fill(process.env.USUARIO_SENHA);
+  await page.getByRole('button', { name: 'Entrar' }).click();
+});
+
+When('faço login com o e-mail {string} e a senha {string}', async ({ page }, email, senha) => {
+  await page.getByLabel('E-mail').fill(email);
+  await page.getByLabel('Senha').fill(senha);
+  await page.getByRole('button', { name: 'Entrar' }).click();
+});
+
+Then('vejo a página inicial da plataforma', async ({ page }) => {
+  await expect(page.getByRole('heading', { name: 'Bem-vindo ao Testa aí QA' })).toBeVisible();
+});'''
+
+COMUM_STEPS = '''import { expect } from '@playwright/test';
+import { Then } from '../support/bdd.js';
+
+// Steps que servem para várias features
+
+Then('vejo a mensagem {string}', async ({ page }, mensagem) => {
+  await expect(page.getByText(mensagem)).toBeVisible();
+});'''
+
+LOGIN_PAGE = '''export class LoginPage {
+  constructor(page) {
+    this.page = page;
+    this.campoEmail = page.getByLabel('E-mail');
+    this.campoSenha = page.getByLabel('Senha');
+    this.botaoEntrar = page.getByRole('button', { name: 'Entrar' });
+  }
+
+  async acessar() {
+    await this.page.goto('/');
+  }
+
+  async fazerLogin(email, senha) {
+    await this.campoEmail.fill(email);
+    await this.campoSenha.fill(senha);
+    await this.botaoEntrar.click();
+  }
+}'''
+
+HOME_PAGE = '''export class HomePage {
+  constructor(page) {
+    this.page = page;
+    this.titulo = page.getByRole('heading', { name: 'Bem-vindo ao Testa aí QA' });
+  }
+}'''
+
+ACESSO_STEPS_D2 = '''import { expect } from '@playwright/test';
+import { Given, Then } from '../support/bdd.js';
+import { LoginPage } from '../pages/LoginPage.js';
+
+Given('que acesso a plataforma', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.acessar();
+});
+
+Then('vejo o título {string}', async ({ page }, titulo) => {
+  await expect(page.getByRole('heading', { name: titulo })).toBeVisible();
+});
+
+Then('vejo o botão {string}', async ({ page }, nome) => {
+  await expect(page.getByRole('button', { name: nome })).toBeVisible();
+});'''
+
+LOGIN_STEPS_FIM = '''import { expect } from '@playwright/test';
+import { When, Then } from '../support/bdd.js';
+import { LoginPage } from '../pages/LoginPage.js';
+import { HomePage } from '../pages/HomePage.js';
+
+When('faço login com o meu usuário do arquivo .env', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.fazerLogin(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);
+});
+
+When('faço login com o e-mail {string} e a senha {string}', async ({ page }, email, senha) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.fazerLogin(email, senha);
+});
+
+Then('vejo a página inicial da plataforma', async ({ page }) => {
+  const homePage = new HomePage(page);
+  await expect(homePage.titulo).toBeVisible();
+});'''
+
+CLASSE_PESSOA = '''class Pessoa {
+  constructor(nome) {
+    this.nome = nome;
+  }
+
+  apresentar() {
+    console.log('Oi, eu sou ' + this.nome);
+  }
+}
+
+const ana = new Pessoa('Ana');
+const bia = new Pessoa('Bia');
+ana.apresentar(); // Oi, eu sou Ana'''
+
+P['09'] = {
+    'title': 'Prática da aula 9: Playwright, login com .env, Gherkin e Page Object Model',
+    'intro': 'Você parte do projeto academia-playwright do Dia 1 e chega aos 5 testes verdes com Page Object Model, na ordem da aula. Sem IA para gerar código. Se vier de um .zip, rode npm install e npx playwright install chromium, e recrie o .env.',
+    'steps': [
+        S('p1', '🏁', 'Conferir o ponto de partida',
+          ['Abra o projeto academia-playwright do Dia 1.', 'Abra steps/acesso.steps.js.', 'Confirme que os textos vêm dos parâmetros titulo e nome, e não estão escritos fixos.', 'Rode npm test: o teste do Dia 1 passa.'],
+          'O teste de acesso passa (1 passed).',
+          [C('steps/acesso.steps.js', ACESSO_STEPS_D1), C('terminal do VS Code', 'npm test')],
+          tip='Quem passa o valor é a feature, tudo que vai entre aspas. O mesmo step vale para Entrar, Login ou Cadastro, sem JavaScript novo.'),
+        S('p2', '🐞', 'Rodar uma tag em modo debug',
+          ['Rode o comando só para a tag @acesso, com o debug ligado.', 'No Inspector, ande passo a passo.', 'Se o terminal travar, aperte Ctrl+C ou feche o navegador.'],
+          'Você viu o teste andar um passo de cada vez.',
+          [C('terminal do VS Code', 'npm test -- -g "@acesso" --debug')],
+          tip='Digite na aba Terminal, não na aba Problemas. E um acento diferente entre feature e step (titulo × título) quebra o teste.'),
+        S('p3', '🔬', 'Inspecionar a página no DevTools',
+          ['Abra a plataforma no navegador e aperte F12.', 'Clique na seta do DevTools e aponte para o campo E-mail e para o botão Entrar.', 'Leia as tags e os atributos: label, input, placeholder, name e data-testid.', 'Na aba Accessibility, veja o role do botão: button.'],
+          'Você sabe achar o papel e o texto de um elemento.',
+          [V('ordem de preferência dos locators', '1  getByRole    page.getByRole(\'button\', { name: \'Entrar\' })\n2  getByLabel   page.getByLabel(\'E-mail\')\n3  getByText    page.getByText(mensagem)\n4  getByTestId  page.getByTestId(\'header-user-name\')\n5  locator      page.locator(\'#id\')   (último recurso)\n\nQuanto mais parecido com o que o usuário vê, melhor.\nStrict mode: se achar 3 botões, o teste falha de propósito.')],
+          tip='Um bom locator identifica exatamente um elemento e não depende de detalhes frágeis, como estilo.'),
+        S('p4', '🔦', 'Testar locators no Codegen',
+          ['Rode o comando para abrir o Codegen.', 'Desligue o Record: ele grava cliques demais.', 'Digite cada locator na caixa Locator e veja o elemento piscar.', 'Anote as duas ações do login: fill() digita e click() clica.'],
+          'Você confirmou que cada locator acha um elemento só.',
+          [C('terminal do VS Code', CODEGEN), C('locators para testar', "getByLabel('E-mail')\ngetByLabel('Senha')\ngetByRole('button', { name: 'Entrar' })")],
+          tip='O Codegen é a lupa. O código final quem escreve é você.'),
+        S('p5', '🪪', 'Criar a conta de treino (dados fictícios)',
+          ['Na plataforma, abra a aba Cadastro.', 'Invente tudo: e-mail @example.com, CPF de 11 dígitos inventado e senha simples só de treino.', 'Guarde e-mail e senha para o próximo passo.', 'Nunca use dado real: o banco é compartilhado pela turma.'],
+          'Uma conta de treino criada.',
+          [V('regra dos dados', 'e-mail ..... nome.academia@example.com (inventado)\nCPF ........ 11 dígitos inventados\nsenha ...... só de treino, que você não usa em mais lugar nenhum\n\nBanco compartilhado = tudo fictício. LGPD vale no treino também.')]),
+        S('p6', '🔐', 'Criar o .env.example e o .env',
+          ['Crie .env.example na raiz, só com valores de exemplo.', 'Copie para .env, com esse nome exato. Cuidado: o Windows pode criar .env.txt.', 'Troque pelos dados da sua conta de treino.', 'Confira se .env está no .gitignore.'],
+          '.env com a sua conta de treino e .gitignore protegendo.',
+          [C('.env.example', ENV_EXAMPLE), C('.gitignore (conferir)', GITIGNORE)],
+          tip='Se aparecer erro 429, espere 1 minuto. A API limita cerca de 8 tentativas de login em menos de 1 minuto.'),
+        S('p7', '🥒', 'Escrever o primeiro cenário de login',
+          ['Primeiro a feature, depois os steps.', 'Crie features/login.feature e cole.', 'Rode o bddgen: aparecem só 2 steps novos. O "Dado que acesso a plataforma" já existe e é reaproveitado.'],
+          'bddgen mostra 2 steps faltando.',
+          [C('features/login.feature', LOGIN_FEATURE_MEIO), C('terminal do VS Code', 'npx bddgen')]),
+        S('p8', '🧩', 'Escrever os steps do login e o Checkpoint 1',
+          ['Crie steps/login.steps.js e cole.', 'Os valores vêm de process.env. Os nomes das variáveis precisam ser idênticos aos do .env.', 'Rode npm test: Abrir a tela de login e Login com sucesso passam.'],
+          '2 passed no terminal. É o Checkpoint 1 (dia2-meio).',
+          [C('steps/login.steps.js', LOGIN_STEPS_MEIO), C('terminal do VS Code', 'npm test\n# Saída esperada: 2 passed')],
+          tip='Erro "expected string, got undefined": o .env não está na raiz, virou .env.txt ou tem nome de variável diferente.'),
+        S('p9', '🗂️', 'Contexto e Esquema do Cenário',
+          ['Troque o conteúdo de features/login.feature pela versão final.', 'Contexto: roda o Dado antes de cada cenário, inclusive de cada linha dos Exemplos.', 'Esquema do Cenário: uma estrutura mais uma tabela vira vários testes.', 'A coluna situacao só dá nome ao teste no terminal e no relatório.', 'Rode npx bddgen: faltam 2 steps novos.'],
+          'Feature final salva; o bddgen pede os steps do login inválido.',
+          [C('features/login.feature (versão final)', LOGIN_FEATURE_FIM), C('terminal do VS Code', 'npx bddgen')],
+          tip='# comenta; @tag permite filtrar: npm test -- -g "@login".'),
+        S('p10', '♻️', 'Steps do esquema e step compartilhado',
+          ['Atualize steps/login.steps.js com o novo step de e-mail e senha.', 'Crie steps/comum.steps.js: a mensagem na tela serve para várias features.', 'Se aparecer "Multiple step definitions", apague a definição duplicada.', 'Rode npm test: 5 testes, e os 3 negativos passam verdes.'],
+          '5 passed, com os testes negativos verdes.',
+          [C('steps/login.steps.js', LOGIN_STEPS_ESQUEMA), C('steps/comum.steps.js', COMUM_STEPS), C('terminal do VS Code', 'npm test')],
+          tip='Teste negativo passa quando o sistema bloqueia e mostra a mensagem certa. A versão do login.steps.js deste passo foi montada a partir da final, com os locators diretos, como antes do Page Object.'),
+        S('p11', '🏗️', 'Entender classes e o Page Object Model',
+          ['Leia o exemplo da classe Pessoa: molde e objetos.', 'O problema: os mesmos locators repetidos em vários steps. Se o rótulo mudar, é preciso corrigir em todos.', 'A solução: cada página vira uma classe, com locators e ações.', 'Locator não leva await no constructor: é uma receita, a busca só acontece na ação.'],
+          'Você entendeu por que cada página vira uma classe.',
+          [C('classe de exemplo', CLASSE_PESSOA), V('três camadas', 'features/   o que testar, em Gherkin\nsteps/      liga cada frase aos métodos das páginas\npages/      locators e ações de cada tela')]),
+        S('p12', '📄', 'Criar a LoginPage e a HomePage',
+          ['Crie a pasta pages na raiz.', 'Crie pages/LoginPage.js e pages/HomePage.js.', 'Dentro dos métodos use sempre this.page, this.campoEmail e this.botaoEntrar.'],
+          'Duas páginas criadas, ainda sem uso.',
+          [C('pages/LoginPage.js', LOGIN_PAGE), C('pages/HomePage.js', HOME_PAGE)],
+          tip='Esquecer o this. dá "ReferenceError: page is not defined".'),
+        S('p13', '🔧', 'Refatorar os steps para usar as páginas',
+          ['Atualize steps/acesso.steps.js e steps/login.steps.js.', 'Os steps passam a chamar os métodos das páginas, sem locators.', 'Nenhuma funcionalidade nova: é só reorganizar. comum.steps.js continua igual.'],
+          'Steps delegando às páginas.',
+          [C('steps/acesso.steps.js', ACESSO_STEPS_D2), C('steps/login.steps.js', LOGIN_STEPS_FIM)]),
+        S('p14', '🟢', 'Rodar tudo: Checkpoint 2',
+          ['Rode npm test sem filtro.', 'Conte os testes: 1 de acesso, 1 de login com sucesso e 3 do esquema.', 'Se algo quebrar, volte um arquivo por vez.'],
+          '5 passed. É o Checkpoint 2 (dia2-fim).',
+          [C('terminal do VS Code', 'npm test\n# Saída esperada: 5 passed')],
+          tip='Refatorar é mudar a organização mantendo todos os testes verdes.'),
+        S('p15', '📝', 'Exercícios opcionais do fim de semana',
+          ['Exercício 1: crie uma feature com a tag @exercicio-dia2, Contexto e Esquema do Cenário, testando dois casos novos.', 'Exercício 2: sem código, responda em comentários # na própria feature.', 'Antes da próxima aula, crie uma conta gratuita no GitHub.'],
+          'Você sabe o que praticar sozinho.',
+          [V('exercícios opcionais', 'Exercício 1: mais casos\n  tag @exercicio-dia2, Contexto e Esquema do Cenário\n  caso 1: e-mail e senha vazios\n  caso 2: usuário que não existe\n  Nenhum step novo é necessário.\n  Pronto quando: npm test -- --grep "@exercicio-dia2" mostrar 2 passed\n\nExercício 2: pense e responda (sem código)\n  Onde mora o step "vejo a mensagem {string}"?\n  O que muda no projeto com POM se o botão Entrar mudar de nome?')],
+          tip='Sem IA para gerar código nas práticas e no desafio final.'),
+        S('p16', '🧪', 'Extra: o que o POM te deu',
+          ['Em pages/LoginPage.js, troque o nome do botão por "Entrar2" e rode npm test.', 'Veja os testes de login falharem.', 'Volte para "Entrar" em um lugar só e rode de novo: tudo verde.'],
+          'Você sentiu o ganho: uma mudança, um arquivo.',
+          [V('o experimento', 'Antes do POM:  trocar o rótulo = mexer em vários steps\nCom o POM:     trocar o rótulo = mexer em pages/LoginPage.js\n\nDesfaça no fim: o nome certo é "Entrar".')],
+          tip='Este experimento foi acrescentado para fechar o raciocínio. Não foi feito em aula.', extra=True),
+    ],
+}
+
+
+def check():
+    for n, p in P.items():
+        ids = [s['id'] for s in p['steps']]
+        assert len(set(ids)) == len(ids), n
+        seen_extra = False
+        for s in p['steps']:
+            assert s['t'] and s['do'] and s['res'] and s['panels'], (n, s['id'])
+            assert all(x['k'] in ('copy', 'view') and x['label'] and x['text'] for x in s['panels']), (n, s['id'])
+            if s.get('extra'):
+                seen_extra = True
+            else:
+                assert not seen_extra, (n, s['id'], 'passo normal depois de extra')
+
+
+def main():
+    check()
+    for n, p in sorted(P.items()):
+        f = D / ('aula-%s.json' % n)
+        d = json.loads(f.read_text(encoding='utf-8'))
+        d['pratica'] = p
+        f.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+        ex = sum(1 for s in p['steps'] if s.get('extra'))
+        print('aula', n, len(p['steps']) - ex, 'passos +', ex, 'extras')
+
+
+if __name__ == '__main__':
+    main()

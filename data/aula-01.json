@@ -486,7 +486,7 @@
   {
    "id": "s07",
    "title": "Os sete princípios do teste",
-   "minutes": 35,
+   "minutes": 34,
    "summary": "Os sete princípios, como foram nomeados na aula e como aparecem no syllabus ISTQB CTFL 4.0.",
    "concepts": [
     "principles",
@@ -2790,7 +2790,7 @@
     "q": "Quais são as principais atividades do QA referente aos testes?",
     "opts": [
      {
-      "t": "Planejar, executar e corrigir os defeitos"
+      "t": "Planejar, executar, reportar e corrigir os defeitos encontrados"
      },
      {
       "t": "Apenas executar"
@@ -2836,7 +2836,7 @@
       "t": "Cenário de Testes"
      },
      {
-      "t": "Script de Testes"
+      "t": "Plano de Testes do projeto"
      }
     ],
     "why": "A evidência registra o resultado do teste executado.",

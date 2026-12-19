@@ -1873,7 +1873,7 @@
   {
    "id": "vf012",
    "concept_id": "shift-left",
-   "question": "Os multiplicadores de custo por fase (1×, 5×, 95×) valem exatamente para qualquer projeto.",
+   "question": "Os multiplicadores de custo por fase (1×, 5×, 95×) são valores exatos, idênticos em cada projeto.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -1953,7 +1953,7 @@
   {
    "id": "vf017",
    "concept_id": "agile-flow",
-   "question": "Numa sprint ágil, o QA só começa a trabalhar depois que todo o código está pronto.",
+   "question": "Numa sprint ágil, o QA começa a trabalhar depois que o código está pronto, e não antes.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -2033,7 +2033,7 @@
   {
    "id": "vf022",
    "concept_id": "regression",
-   "question": "Regressão só pode ser feita com automação.",
+   "question": "Regressão exige automação; não é possível fazê-la manualmente.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -2113,7 +2113,7 @@
   {
    "id": "vf027",
    "concept_id": "hybrid",
-   "question": "Todo projeto real segue um modelo puro, seja ágil, seja cascata.",
+   "question": "Os projetos reais seguem um modelo puro, ágil ou cascata, sem misturar práticas.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -2177,7 +2177,7 @@
   {
    "id": "vf031",
    "concept_id": "suite",
-   "question": "Uma suíte de testes só pode conter testes automatizados.",
+   "question": "Uma suíte de testes é formada por testes automatizados; testes manuais não entram nela.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -2369,7 +2369,7 @@
   {
    "id": "vf043",
    "concept_id": "p1",
-   "question": "Se todos os testes passaram, o sistema está livre de defeitos.",
+   "question": "Se os testes executados passaram, o sistema está livre de defeitos.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -2385,7 +2385,7 @@
   {
    "id": "vf044",
    "concept_id": "p2",
-   "question": "Com automação suficiente, é possível testar todas as combinações de qualquer sistema.",
+   "question": "Com automação suficiente, o teste exaustivo é viável em sistemas reais.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -2433,7 +2433,7 @@
   {
    "id": "vf047",
    "concept_id": "p4",
-   "question": "Os defeitos se distribuem igualmente por todos os módulos do sistema.",
+   "question": "Os defeitos se distribuem de forma uniforme pelos módulos do sistema.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -2465,7 +2465,7 @@
   {
    "id": "vf049",
    "concept_id": "p5",
-   "question": "Uma regressão que nunca falha há meses prova que está ótima e não precisa de revisão.",
+   "question": "Uma regressão que passa há meses prova que está ótima e não precisa de revisão.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -2497,7 +2497,7 @@
   {
    "id": "vf051",
    "concept_id": "p6",
-   "question": "Existe uma estratégia de teste única que serve para qualquer tipo de sistema.",
+   "question": "Existe uma estratégia de teste única que atende a sistemas de contextos diferentes.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -3137,7 +3137,7 @@
   {
    "id": "vf091",
    "concept_id": "nf-testing",
-   "question": "Defeitos não funcionais só aparecem em produção, então não vale testá-los antes.",
+   "question": "Defeitos não funcionais costumam aparecer em produção, por isso não vale testá-los antes.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -3201,7 +3201,7 @@
   {
    "id": "vf095",
    "concept_id": "performance",
-   "question": "Teste de performance só pode ser feito com ferramenta automatizada.",
+   "question": "Teste de performance exige ferramenta automatizada; não existe forma manual de fazê-lo.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -3233,7 +3233,7 @@
   {
    "id": "vf097",
    "concept_id": "performance",
-   "question": "O ambiente comum de QA é sempre o melhor lugar para medir performance.",
+   "question": "O ambiente comum de QA é o melhor lugar para medir performance.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -3361,7 +3361,7 @@
   {
    "id": "vf105",
    "concept_id": "stress",
-   "question": "O teste de estresse mantém o sistema sempre dentro do limite previsto.",
+   "question": "O teste de estresse mantém o sistema dentro do limite previsto.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -3393,7 +3393,7 @@
   {
    "id": "vf107",
    "concept_id": "stress",
-   "question": "O teste de estresse só mede o tempo de resposta com poucos usuários.",
+   "question": "O teste de estresse mede o tempo de resposta com poucos usuários, sem ultrapassar a carga esperada.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -3585,7 +3585,7 @@
   {
    "id": "vf119",
    "concept_id": "pentest",
-   "question": "No pentest, o especialista só lê o código, sem tentar invadir o sistema.",
+   "question": "No pentest, o especialista lê o código-fonte, sem tentar invadir o sistema.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -3601,7 +3601,7 @@
   {
    "id": "vf120",
    "concept_id": "pentest",
-   "question": "Pentest é uma verificação rápida que todo QA faz em qualquer teste funcional.",
+   "question": "Pentest é uma verificação rápida que o QA faz durante o teste funcional comum.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -3713,7 +3713,7 @@
   {
    "id": "vf127",
    "concept_id": "accessibility",
-   "question": "Acessibilidade é sempre opcional e nunca aparece como critério de aceite.",
+   "question": "Acessibilidade é opcional e não aparece como critério de aceite.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -3953,7 +3953,7 @@
   {
    "id": "vf142",
    "concept_id": "exploratory",
-   "question": "Teste exploratório é testar de qualquer jeito, sem objetivo.",
+   "question": "Teste exploratório é testar de forma aleatória, sem objetivo.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -4017,7 +4017,7 @@
   {
    "id": "vf146",
    "concept_id": "exploratory",
-   "question": "O teste exploratório rende o mesmo com qualquer testador, experiente ou não.",
+   "question": "O teste exploratório rende o mesmo com testadores experientes ou não.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -4033,7 +4033,7 @@
   {
    "id": "vf147",
    "concept_id": "exploratory",
-   "question": "O teste exploratório só pode ser feito depois que todo o sistema está pronto.",
+   "question": "O teste exploratório é feito depois que o sistema está pronto, não durante as entregas parciais.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -4289,7 +4289,7 @@
   {
    "id": "vf163",
    "concept_id": "bug-metrics",
-   "question": "O melhor QA é sempre o que abre mais bugs.",
+   "question": "O melhor QA é o que abre mais bugs.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -4337,7 +4337,7 @@
   {
    "id": "vf166",
    "concept_id": "automation-role",
-   "question": "O QA só pode automatizar se o cliente contratar formalmente a automação.",
+   "question": "O QA precisa que o cliente contrate formalmente a automação para poder automatizar.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -4401,7 +4401,7 @@
   {
    "id": "vf170",
    "concept_id": "automation-limits",
-   "question": "Todo teste deve ser automatizado, sem exceção.",
+   "question": "Deve-se automatizar cada teste, sem exceção.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -4433,7 +4433,7 @@
   {
    "id": "vf172",
    "concept_id": "automation-limits",
-   "question": "Automatizar sempre reduz custo, mesmo para um teste executado uma única vez.",
+   "question": "Automatizar reduz o custo mesmo para um teste executado uma única vez.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -4609,7 +4609,7 @@
   {
    "id": "vf183",
    "concept_id": "waterfall",
-   "question": "No cascata não existe nenhuma atividade de teste antes do fim.",
+   "question": "No cascata não existe atividade de teste antes do fim.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -4625,7 +4625,7 @@
   {
    "id": "vf184",
    "concept_id": "v-model",
-   "question": "No modelo V, os testes só são pensados depois que todo o código está pronto.",
+   "question": "No modelo V, os testes são pensados depois que o código está pronto.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -4689,7 +4689,7 @@
   {
    "id": "vf188",
    "concept_id": "agile",
-   "question": "No ágil, o cliente só vê o sistema depois de um ano de projeto.",
+   "question": "No ágil, o cliente vê o sistema depois de um ano de projeto.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -7969,7 +7969,7 @@
   {
    "id": "vf355",
    "concept_id": "bug-report",
-   "question": "Todo projeto usa exatamente os mesmos campos de bug.",
+   "question": "Os projetos usam exatamente os mesmos campos de bug.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -8257,7 +8257,7 @@
   {
    "id": "vf373",
    "concept_id": "kanban",
-   "question": "Um quadro Kanban só serve para desenvolvedores.",
+   "question": "Um quadro Kanban serve para desenvolvedores; times de teste não o utilizam.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -8593,7 +8593,7 @@
   {
    "id": "vf394",
    "concept_id": "bdd",
-   "question": "O BDD só se aplica no início do projeto.",
+   "question": "O BDD se aplica no início do projeto e é abandonado depois.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -19779,7 +19779,7 @@
    "concept_id": "playwright-module-scope",
    "question": "Além de automatizar telas no navegador (E2E), que outro tipo de teste o Playwright executa diretamente?",
    "options": [
-    "Testes de carga distribuída em mil servidores substituindo ferramentas como JMeter.",
+    "Testes de carga em mil servidores.",
     "Compilação de aplicativos nativos iOS e Android em código de máquina binário.",
     "Testes de API sem abrir navegador.",
     "Análise estática de vulnerabilidades em bancos de dados relacionais de produção."
@@ -19799,7 +19799,7 @@
    "options": [
     "Sem IA escrevendo código; no desafio, zero IA.",
     "Usar Copilot nas aulas e no desafio desde que o aluno apenas rode npm test no fim.",
-    "Proibir inclusive a leitura da documentação oficial do Playwright durante o desafio.",
+    "Proibir a leitura da documentação oficial.",
     "Permitir que a IA escreva todos os steps enquanto o aluno digita somente o package.json."
    ],
    "correct_index": 0,
@@ -19817,7 +19817,7 @@
    "options": [
     "Copiar scripts prontos de repositórios desconhecidos sem testar nem ler os erros.",
     "Pedir para extensões de autocompletar gerarem cada linha de teste automaticamente.",
-    "Evitar qualquer consulta externa e tentar adivinhar a sintaxe de memória.",
+    "Adivinhar a sintaxe de memória.",
     "A documentação oficial das ferramentas."
    ],
    "correct_index": 3,
@@ -19835,7 +19835,7 @@
    "options": [
     "Porque o Playwright não consegue abrir telas novas antes de elas irem para produção.",
     "Porque ainda sofre muitos ajustes e descobertas.",
-    "Porque testes manuais são sempre mais rápidos do que rodar uma suíte automatizada.",
+    "Porque testes manuais são mais rápidos.",
     "Porque o teste automatizado substitui completamente a validação exploratória inicial."
    ],
    "correct_index": 1,
@@ -19852,7 +19852,7 @@
    "question": "Quais três critérios do slide indicam que um teste vale a pena ser automatizado?",
    "options": [
     "Tela experimental recém-desenhada, uso único e validação subjetiva de cores.",
-    "Fluxo que muda toda manhã, depende de CAPTCHA ativo e nunca se repete.",
+    "Fluxo instável e de uso único.",
     "Repetitivo, crítico e de regressão.",
     "Teste exploratório livre sem critérios de aceite nem resultado esperado definido."
    ],
@@ -19872,7 +19872,7 @@
     "Confirmar se é bug ou mudança intencional.",
     "Alterar imediatamente o teste para 'Entrar' sem perguntar ao time para voltar ao verde.",
     "Apagar o cenário de login da suíte porque testes automatizados não devem ser mantidos.",
-    "Desabilitar a asserção do botão no step para evitar falhas em entregas futuras."
+    "Desabilitar a asserção do botão no step."
    ],
    "correct_index": 0,
    "explanation": "Atualizar o teste sem checar pode mascarar e validar um bug real; primeiro confirma-se se a mudança foi solicitada.",
@@ -19888,7 +19888,7 @@
    "question": "Uma tela de login em homologação possui CAPTCHA 'não sou um robô'. Qual é a abordagem correta para automatizar esse fluxo?",
    "options": [
     "Escrever um script para reconhecer imagens borradas e burlar o CAPTCHA em produção.",
-    "Trocar o Playwright por macros de coordenadas fixas de mouse na resolução da tela.",
+    "Usar macros de coordenadas fixas de mouse.",
     "Desligar o CAPTCHA também em produção para que a automação rode no ambiente real.",
     "Desligar o CAPTCHA em homologação via toggle."
    ],
@@ -19906,9 +19906,9 @@
    "question": "Na pirâmide de testes apresentada na aula, em quais camadas o módulo de Playwright atua?",
    "options": [
     "Apenas em testes de unidade escritos em JUnit dentro do código-fonte do back-end.",
-    "E2E e API.",
+    "Nos testes E2E e nos testes de API.",
     "Exclusivamente em testes manuais exploratórios sem execução de scripts automatizados.",
-    "Somente em testes de infraestrutura e balanceamento de carga em nuvem."
+    "Só em testes de infraestrutura."
    ],
    "correct_index": 1,
    "explanation": "A base de unidade fica com os desenvolvedores; o módulo foca nas camadas de API e E2E.",
@@ -19924,7 +19924,7 @@
    "question": "Qual é o papel da biblioteca playwright-bdd na arquitetura apresentada na aula?",
    "options": [
     "Substituir o navegador Chromium por um emulador próprio escrito em linguagem Python.",
-    "Traduzir código Java do Selenium automaticamente para relatórios em PDF.",
+    "Traduzir código Java do Selenium para PDF.",
     "Fazer a ponte entre Cucumber e Playwright.",
     "Gerenciar repositórios Git remotos dispensando a instalação do Git na máquina."
    ],
@@ -19944,7 +19944,7 @@
     "bddgen lê a feature e gera os testes.",
     "O relatório HTML é aberto automaticamente antes mesmo de criar os arquivos de steps.",
     "O Git envia o arquivo diretamente para produção sem precisar executar o Playwright.",
-    "O npm install apaga a pasta node_modules e baixa novamente o Node.js LTS."
+    "O npm install apaga o node_modules."
    ],
    "correct_index": 0,
    "explanation": "O fluxo segue: 1. Feature → 2. bddgen → 3. Steps → 4. playwright test → 5. Relatório.",
@@ -19960,7 +19960,7 @@
    "question": "Durante a instalação do Node.js LTS no Windows, qual orientação prática foi dada sobre o Chocolatey?",
    "options": [
     "Marcar obrigatoriamente o Chocolatey porque sem ele o npm install não funciona.",
-    "Instalar o Node.js 14 antigo para economizar espaço em disco no projeto.",
+    "Instalar o Node.js 14 antigo.",
     "Pular a instalação do Node.js pois o VS Code já executa JavaScript sozinho.",
     "Não marcar a opção do Chocolatey."
    ],
@@ -19980,7 +19980,7 @@
     "O Node.js não funciona no PowerShell e só pode ser executado pelo navegador Chrome.",
     "PATH não carregou; fechar e reabrir o terminal.",
     "É obrigatório formatar a pasta do projeto e instalar o Git antes de abrir o terminal.",
-    "O comando correto no Windows é node --install em vez de node -v ou --version."
+    "O comando correto é node --install."
    ],
    "correct_index": 1,
    "explanation": "Terminais abertos antes da instalação não enxergam as novas variáveis de ambiente; basta fechar e reabrir o PowerShell.",
@@ -19995,7 +19995,7 @@
    "concept_id": "js-const-let-template",
    "question": "Em JavaScript, qual recurso permite interpolar variáveis com ${nome} diretamente dentro de um texto?",
    "options": [
-    "Aspas simples comuns combinadas com ponto e vírgula dentro do texto.",
+    "Aspas simples comuns no texto.",
     "Declaração de variáveis com var no topo de todos os arquivos JSON.",
     "Template strings usando crases.",
     "Uso de colchetes quadrados em volta do texto no lugar das aspas."
@@ -20015,7 +20015,7 @@
    "options": [
     "Tenta preencher antes de a página carregar.",
     "O Playwright bloqueia automaticamente a execução e recusa rodar sem await.",
-    "O navegador espera 60 segundos fixos em cada linha mesmo sem o uso de await.",
+    "O navegador espera 60 segundos fixos.",
     "O comando fill converte automaticamente a função síncrona em código Gherkin."
    ],
    "correct_index": 0,
@@ -20031,7 +20031,7 @@
    "concept_id": "js-async-await",
    "question": "Por que usar await nas ações e asserções do Playwright é superior a colocar um sleep fixo de 3 segundos?",
    "options": [
-    "Porque o await desativa todos os timeouts do Playwright para rodar sem limite.",
+    "Porque o await desativa os timeouts.",
     "Porque o sleep fixo não existe em JavaScript e gera erro de compilação imediato.",
     "Porque o await executa todas as linhas simultaneamente fora de ordem para ir rápido.",
     "Avança assim que a condição fica pronta."
@@ -20051,7 +20051,7 @@
    "options": [
     "Baixar automaticamente o navegador Chromium durante o npm install.",
     "Habilitar o uso de import e export.",
-    "Desativar o GitHub Copilot e os recursos de IA dentro do VS Code.",
+    "Desativar o Copilot no VS Code.",
     "Definir o idioma português para as palavras-chave dos arquivos .feature."
    ],
    "correct_index": 1,
@@ -20067,7 +20067,7 @@
    "concept_id": "npm-vs-npx",
    "question": "Qual é a diferença prática entre usar npm e npx no projeto da aula?",
    "options": [
-    "npm funciona apenas no Windows enquanto npx funciona exclusivamente no macOS.",
+    "npm só roda no Windows; npx só no macOS.",
     "npm executa apenas testes em Gherkin enquanto npx escreve arquivos JSON.",
     "npm gerencia pacotes; npx executa binários.",
     "npm instala somente navegadores enquanto npx cria repositórios no GitHub."
@@ -20104,7 +20104,7 @@
    "question": "Por que a configuração do Playwright usa extensão .js (playwright.config.js) em vez de .json?",
    "options": [
     "Porque arquivos .json não podem ficar na raiz de um projeto Node.js moderno.",
-    "Porque o VS Code não consegue abrir nem salvar arquivos com extensão .json.",
+    "Porque o VS Code não abre arquivos .json.",
     "Porque o formato .js é o único que o arquivo .gitignore consegue reconhecer.",
     "Permite import, funções e leitura de .env."
    ],
@@ -20123,7 +20123,7 @@
    "options": [
     "Limitar o tempo total de toda a suíte de 50 testes a no máximo 10 segundos.",
     "Aguardar até 10 s antes de falhar asserções.",
-    "Pausar obrigatoriamente o navegador por 10 segundos após cada clique realizado.",
+    "Pausar o navegador 10 s após cada clique.",
     "Executar 10 mil workers simultâneos em paralelo na máquina do aluno."
    ],
    "correct_index": 1,
@@ -20139,7 +20139,7 @@
    "concept_id": "playwright-trace-screenshot",
    "question": "Por que o reporter HTML foi configurado com noCopyPrompt: true no playwright.config.js?",
    "options": [
-    "Impede que o Playwright salve capturas de tela quando um teste falha.",
+    "Impede o Playwright de salvar capturas.",
     "Bloqueia a abertura do relatório HTML no navegador após rodar npm run report.",
     "Tira o botão de copiar erro para colar em IA.",
     "Remove todas as mensagens de erro do terminal deixando o log em branco."
@@ -20160,7 +20160,7 @@
     "channel: 'msedge',",
     "browser: 'internet-explorer-11',",
     "download: 'skip-all-browsers',",
-    "language: 'pt-edge',"
+    "lang: 'pt',"
    ],
    "correct_index": 0,
    "explanation": "No Windows usa-se channel: 'msedge' (já instalado no sistema); no Mac, channel: 'chrome'.",
@@ -20176,7 +20176,7 @@
    "question": "Para que serve o arquivo support/bdd.js no projeto?",
    "options": [
     "Guardar as senhas reais de acesso ao banco de dados de produção.",
-    "Armazenar os relatórios HTML gerados ao final de cada execução.",
+    "Armazenar os relatórios HTML.",
     "Substituir o package.json na instalação das dependências do Node.",
     "Exportar Given, When e Then de createBdd()."
    ],
@@ -20196,7 +20196,7 @@
     "features/acesso.feature, steps/acesso.steps.js e support/bdd.js.",
     "node_modules/, .env e .features-gen/.",
     "package.json, playwright.config.js e .vscode/extensions.json.",
-    "Apenas arquivos com extensão .md que documentam o projeto."
+    "Só arquivos .md da documentação."
    ],
    "correct_index": 1,
    "explanation": "Pastas pesadas ou geradas (node_modules, .features-gen, test-results, playwright-report) e segredos (.env) ficam no .gitignore.",
@@ -20212,8 +20212,8 @@
    "question": "Na prática ao vivo, a turma encontrou \"chat.disableAIFeatures\": false em .vscode/settings.json. Qual é a correção necessária?",
    "options": [
     "Renomear o arquivo settings.json para settings.js na raiz do projeto.",
-    "Remover as extensões Playwright e Cucumber do arquivo extensions.json.",
-    "Alterar o valor para true.",
+    "Remover as extensões do projeto.",
+    "Alterar o valor para true no settings.json.",
     "Mover a pasta .vscode para dentro da pasta node_modules do projeto."
    ],
    "correct_index": 2,
@@ -20232,7 +20232,7 @@
     "# language: pt",
     "// idioma = portugues",
     "import { pt } from 'gherkin';",
-    "@language-pt-br"
+    "@language-pt"
    ],
    "correct_index": 0,
    "explanation": "A diretiva # language: pt (com #, espaço e dois-pontos) configura o parser Gherkin para português.",
@@ -20247,7 +20247,7 @@
    "concept_id": "npx-bddgen-skeleton",
    "question": "Ao rodar npx bddgen logo após escrever features/acesso.feature, o terminal exibiu 'Missing step definitions: 3'. O que isso indica?",
    "options": [
-    "A instalação do Playwright falhou e será necessário reinstalar o Node.js LTS.",
+    "O Playwright falhou; reinstale o Node.",
     "O arquivo .feature possui três erros graves de sintaxe que impedem a leitura.",
     "O navegador Chromium não foi encontrado e exige ativar o Plano C com Edge.",
     "Feature lida; só falta implementar 3 steps."
@@ -20267,7 +20267,7 @@
    "options": [
     "A extensão Cucumber Full Support apagou o conteúdo do arquivo automaticamente.",
     "Arquivo não salvo (Auto Save desligado).",
-    "O Node.js 24 não aceita comentários # language: pt no topo de arquivos .feature.",
+    "O Node.js 24 não aceita # language: pt.",
     "Faltou adicionar channel: 'msedge' dentro do arquivo package.json do projeto."
    ],
    "correct_index": 1,
@@ -20283,7 +20283,7 @@
    "concept_id": "playwright-codegen-locator",
    "question": "Como a turma usou o Playwright Codegen na Aula 08 para descobrir os locators do título e do botão?",
    "options": [
-    "Pediu para uma IA gerar os seletores XPath sem abrir o site de treino.",
+    "Pediu a uma IA os seletores XPath.",
     "Gravou um vídeo completo da tela e converteu os pixels em coordenadas X/Y.",
     "Desmarcou Record e usou Pick Locator.",
     "Editou manualmente o código-fonte do site no servidor da Vercel."
@@ -20321,7 +20321,7 @@
    "options": [
     "Testes precisam evoluir e ser revisados.",
     "Uma suíte automatizada bem escrita nunca precisa de manutenção após a v1.",
-    "Sempre que um seletor quebra, deve-se apagar o cenário sem abrir investigação.",
+    "Seletor quebrado: apagar o cenário.",
     "Testes automatizados substituem totalmente a análise de mudanças na interface."
    ],
    "correct_index": 0,
@@ -20337,7 +20337,7 @@
    "concept_id": "test-pyramid-e2e-api",
    "question": "Ao estruturar a pirâmide com muitos testes de unidade, camada intermediária de API e menos testes E2E no topo, com qual conceito do CTFL v4.0.1 (2.2.1) isso dialoga indiretamente?",
    "options": [
-    "Substituição de todos os níveis de teste por uma única bateria manual no fim.",
+    "Uma única bateria manual no fim.",
     "Restrição de testes automatizados exclusivamente ao nível de aceitação do cliente.",
     "Eliminação dos testes de integração de API quando já existem testes de unidade.",
     "Distribuição complementar por níveis de teste."
@@ -20355,7 +20355,7 @@
    "concept_id": "regression-automation",
    "question": "Um sistema leva 30 minutos de cliques manuais para validar uma proposta completa a cada pequena mudança. Por que a automação de regressão (CTFL v4.0.1, 2.2.3) resolve esse gargalo?",
    "options": [
-    "Elimina a necessidade de testar manualmente qualquer funcionalidade nova.",
+    "Elimina o teste manual de novidades.",
     "Reexecuta fluxos estáveis rápido após mudanças.",
     "Garante 100% de ausência de defeitos visuais e de usabilidade na aplicação.",
     "Dispensa ambientes de homologação rodando diretamente contra dados de clientes."
@@ -20376,7 +20376,7 @@
     "Adotar ferramentas modernas elimina qualquer custo de configuração e aprendizado.",
     "Ferramentas de automação decidem sozinhas quais critérios de negócio importar.",
     "Ferramentas apoiam o teste, mas exigem gestão.",
-    "O uso de extensões no editor dispensa versionamento em repositório Git."
+    "Extensões dispensam versionamento no Git."
    ],
    "correct_index": 2,
    "explanation": "Ferramentas trazem ganhos reais de repetibilidade e velocidade, mas envolvem esforço de configuração, manutenção e capacitação (CTFL v4.0.1, 6.1, p. 59).",
@@ -20405,7 +20405,7 @@
   {
    "id": "vf941",
    "concept_id": "playwright-module-scope",
-   "question": "O Playwright executa apenas testes de navegador e não consegue realizar testes de API.",
+   "question": "O Playwright executa testes de navegador e não consegue realizar testes de API.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -20501,7 +20501,7 @@
   {
    "id": "vf947",
    "concept_id": "playwright-module-scope",
-   "question": "A aula destacou que a migração de Cypress para Playwright ocorreu porque o Playwright só funciona com a linguagem Java.",
+   "question": "A migração de Cypress para Playwright ocorreu porque o Playwright funciona com a linguagem Java.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -20613,7 +20613,7 @@
   {
    "id": "vf954",
    "concept_id": "regression-automation",
-   "question": "Testes de regressão automatizados só valem a pena em telas que mudam toda semana e ainda não foram validadas manualmente.",
+   "question": "Testes de regressão automatizados valem a pena em telas que mudam toda semana e ainda não foram validadas manualmente.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -21221,7 +21221,7 @@
   {
    "id": "vf992",
    "concept_id": "js-async-await",
-   "question": "Colocar await somente na última linha de um bloco garante que todas as linhas anteriores sem await já tenham terminado em ordem.",
+   "question": "Colocar await na última linha de um bloco garante que as linhas anteriores sem await já tenham terminado em ordem.",
    "options": [
     "Verdadeiro",
     "Falso"
@@ -23677,6 +23677,2538 @@
    "lesson": "qe-aula-04",
    "kind": "situacional",
    "difficulty": 3
+  },
+  {
+   "id": "aq327",
+   "concept_id": "bruno-vs-playwright-ci",
+   "question": "Uma equipe precisa rodar testes a cada hora numa pipeline CI/CD, com relatório em dashboard e sem ninguém clicando. Qual abordagem da Academia atende melhor?",
+   "options": [
+    "Bruno aberto na máquina do analista para disparar as requisições",
+    "Testes exploratórios manuais no navegador, registrados em planilha depois",
+    "Playwright em código, integrado à pipeline e sem clique humano",
+    "Somente inspeção visual no DevTools, sem gerar nenhum script executável"
+   ],
+   "correct_index": 2,
+   "explanation": "Na aula, o Bruno foi apresentado como ferramenta de uso manual e exploratório; o Playwright roda em código dentro da pipeline, sem clique humano. (Complemento: o Bruno também tem linha de comando, mas esse uso não foi o tema da aula.)",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 1
+  },
+  {
+   "id": "aq328",
+   "concept_id": "qa-fullstack-profile",
+   "question": "Como a Aula 09 descreveu o perfil de QA mais procurado nos projetos atuais?",
+   "options": [
+    "Combina testes manuais, automação e noções de banco de dados",
+    "Atua só com testes manuais e deixa a automação para outra equipe",
+    "Escreve só scripts de automação e não faz mais testes exploratórios",
+    "Foca em automação de interface e deixa a API para outro time"
+   ],
+   "correct_index": 0,
+   "explanation": "A aula destacou o perfil full-stack de QA, que transita entre testes manuais, automação e consultas a banco.",
+   "source": "síntese da aula 09",
+   "module": "fund",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq329",
+   "concept_id": "step-string-parameter",
+   "question": "Num step definido com Then('vejo o botão {string}', async ({ page }, nome) => ...), de onde vem o valor da variável nome?",
+   "options": [
+    "De uma variável fixa declarada dentro do arquivo package.json",
+    "Do nome do arquivo de configuração playwright.config.js na raiz",
+    "Do comando npm install executado antes de abrir o navegador",
+    "Do texto entre aspas na frase da feature, via {string}"
+   ],
+   "correct_index": 3,
+   "explanation": "O marcador {string} captura o texto entre aspas vindo da .feature e o entrega como argumento ao step.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq330",
+   "concept_id": "hardcoded-vs-parameterized",
+   "question": "Um step recebe o parâmetro titulo, mas continua buscando 'Testa aí QA' fixo no código. Qual problema isso causa?",
+   "options": [
+    "Impede o Chromium de abrir o endereço configurado na baseURL",
+    "Impede reutilizar o mesmo step para outros títulos de tela",
+    "Faz o teste passar mesmo quando o título da página estiver errado",
+    "Obriga a usar getByText no lugar de getByRole em todos os steps"
+   ],
+   "correct_index": 1,
+   "explanation": "Manter o texto chumbado (hardcoded) obriga a criar novos steps para cada título diferente em vez de reaproveitar.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq331",
+   "concept_id": "playwright-debug-mode",
+   "question": "Ao rodar npm test -- -g \"@acesso\" --debug, o navegador abre em branco e parece parado. Qual é a causa esperada?",
+   "options": [
+    "O --debug apagou temporariamente a baseURL do playwright.config.js",
+    "A plataforma de treino bloqueou a conexão com erro 429 na abertura",
+    "O modo debug pausa antes de cada await até clicar em Step Over",
+    "O Chromium precisa ser reinstalado a cada uso do modo debug"
+   ],
+   "correct_index": 2,
+   "explanation": "No modo --debug, o Playwright Inspector pausa antes de cada ação; basta clicar em Step Over para avançar linha a linha.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq332",
+   "concept_id": "headless-vs-headed-run",
+   "question": "Por que o comando padrão npm test termina sem exibir a janela do Chrome na tela?",
+   "options": [
+    "Porque roda em modo headless, com o navegador em segundo plano",
+    "Porque nenhum teste foi encontrado dentro da pasta features",
+    "Porque o modo headless desliga as asserções expect do Playwright",
+    "Porque o VS Code bloqueia janelas quando o Auto Save está ativo"
+   ],
+   "correct_index": 0,
+   "explanation": "O modo headless roda o navegador em segundo plano para ser mais rápido; para ver a janela, usa-se --headed ou --debug.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq333",
+   "concept_id": "devtools-dom-inspection",
+   "question": "No Chrome DevTools (F12), qual aba mostra o papel semântico (como heading ou button) usado pelo getByRole?",
+   "options": [
+    "A aba Network, que lista os cabeçalhos HTTP de cada requisição",
+    "A aba Application, usada para limpar cookies e armazenamento local",
+    "A aba Performance, que mede quadros por segundo na renderização",
+    "A aba Accessibility, que mostra o role e o nome de cada elemento"
+   ],
+   "correct_index": 3,
+   "explanation": "A aba Accessibility revela o role exato de cada elemento (ex.: heading para <h1>/<h2> e button para <button>).",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 1
+  },
+  {
+   "id": "aq334",
+   "concept_id": "html-form-attributes",
+   "question": "Num <input placeholder=\"Seu nome\" name=\"firstName\" data-testid=\"first-name-input\">, o que é o atributo placeholder?",
+   "options": [
+    "O identificador criado para automação e que não muda com o layout",
+    "A dica cinza exibida dentro do campo enquanto ele está vazio",
+    "O rótulo clicável criado pela tag <label> acima do campo de texto",
+    "O papel de acessibilidade lido pelo getByRole no Inspector"
+   ],
+   "correct_index": 1,
+   "explanation": "placeholder é o texto auxiliar cinza que aparece no campo vazio e some ao digitar.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq335",
+   "concept_id": "locator-priority-order",
+   "question": "Segundo a tabela de ordem de preferência da Aula 09, qual sequência parte do locator mais próximo do usuário até o último recurso?",
+   "options": [
+    "locator CSS, getByTestId, getByText, getByLabel e por último getByRole",
+    "getByTestId, locator CSS, getByPlaceholder, getByRole e depois getByText",
+    "getByRole, getByLabel, getByText, getByTestId e por último locator CSS",
+    "getByText, getByPlaceholder, locator CSS, getByLabel e por fim getByRole"
+   ],
+   "correct_index": 2,
+   "explanation": "A escada recomendada começa por getByRole (1º) e só desce para getByLabel, getByText, getByTestId e locator CSS quando necessário.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq336",
+   "concept_id": "user-facing-vs-testid",
+   "question": "Qual é uma vantagem de mapear um botão com getByRole('button', { name: 'Entrar' }) em vez de getByTestId?",
+   "options": [
+    "Acusa regressão se o botão perder o papel ou o texto",
+    "Garante que o teste não falha mesmo que o botão saia da interface",
+    "Dispensa o await antes das ações de clique no Playwright",
+    "Só funciona quando o time já adicionou data-testid no HTML"
+   ],
+   "correct_index": 0,
+   "explanation": "Locators centrados no usuário refletem a experiência real e acusam regressões de texto ou acessibilidade.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq337",
+   "concept_id": "locator-uniqueness-strict",
+   "question": "Ao testar page.getByRole('button').click() numa tela com três botões (Login, Cadastro e Entrar), o que o Playwright faz por padrão?",
+   "options": [
+    "Clica no primeiro botão encontrado, de cima para baixo na tela",
+    "Clica nos três botões em sequência até um deles abrir a home",
+    "Ignora o clique e segue para a próxima asserção em silêncio",
+    "Falha por strict mode: o locator achou mais de um elemento"
+   ],
+   "correct_index": 3,
+   "explanation": "O strict mode impede ambiguidade: se o locator encontrar 2 ou mais elementos, o Playwright falha até você refinar com { name }.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq338",
+   "concept_id": "getbyrole-and-getbylabel",
+   "question": "Qual locator segue a ordem de preferência da aula para preencher um campo associado a <label>Senha</label>?",
+   "options": [
+    "page.locator('div > form > input:nth-child(2)'), com caminho CSS longo",
+    "page.getByLabel('Senha'), que usa o rótulo associado ao campo",
+    "page.getByText('Digite sua senha'), buscando a dica interna do campo",
+    "page.getByRole('heading', { name: 'Senha' }), tratando o campo como título"
+   ],
+   "correct_index": 1,
+   "explanation": "Campos de formulário ligados a um <label> usam getByLabel('Senha') (2º degrau da ordem de preferência).",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 1
+  },
+  {
+   "id": "aq339",
+   "concept_id": "playwright-fill-and-click",
+   "question": "Ao usar await page.getByLabel('E-mail').fill(email), qual comportamento o método fill() executa automaticamente?",
+   "options": [
+    "Só clica no campo e exige um press('Tab') antes de digitar",
+    "Acrescenta o texto novo ao final do valor que já estava no campo",
+    "Limpa o campo e digita o valor informado, sem clique prévio",
+    "Envia o formulário sozinho, sem precisar chamar click() no botão"
+   ],
+   "correct_index": 2,
+   "explanation": "fill() limpa o campo e preenche o novo valor; depois chama-se click() no botão de envio.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq340",
+   "concept_id": "form-actions-preview",
+   "question": "Quais ações do Playwright foram anunciadas como foco do Dia 3 para lidar com checkboxes, radios e listas suspensas?",
+   "options": [
+    "check() para checkbox e radio; selectOption() para listas",
+    "fill() e click() aplicados diretamente sobre a tag <select>",
+    "goto() e toBeVisible() executados dentro do support/bdd.js",
+    "bddgen() e loadEnvFile() configurados em .vscode/settings.json"
+   ],
+   "correct_index": 0,
+   "explanation": "O slide de ações separou fill()/click() para o Dia 2 e check()/selectOption() para o Dia 3.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq341",
+   "concept_id": "codegen-lupa-vs-record",
+   "question": "Por que a aula recomendou desativar o botão Record no Codegen e digitar na caixa Locator?",
+   "options": [
+    "Porque o Record envia o código gerado para uma IA externa",
+    "Porque o Codegen não destaca elementos quando a caixa Locator é usada",
+    "Porque o Record altera o playwright.config.js sem avisar",
+    "Porque o Record grava cliques e Tabs redundantes a limpar"
+   ],
+   "correct_index": 3,
+   "explanation": "O Codegen deve ser usado como lupa de locators; o modo Record gera ações redundantes que precisam ser limpas.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq342",
+   "concept_id": "lgpd-synthetic-test-user",
+   "question": "Por que os alunos foram orientados a usar apenas e-mail e CPF inventados ao criar a conta na plataforma Testa aí QA?",
+   "options": [
+    "O site rejeita endereços que tenham letras maiúsculas no domínio",
+    "O banco é compartilhado com a turma e dados reais ferem a LGPD",
+    "O Playwright só consegue preencher campos se o CPF começar com zero",
+    "O .env não aceita e-mails reais por limitação do Node.js 22"
+   ],
+   "correct_index": 1,
+   "explanation": "Como o banco de treino é visível para toda a turma, somente dados fictícios devem ser cadastrados.",
+   "source": "síntese da aula 09",
+   "module": "fund",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 1
+  },
+  {
+   "id": "aq343",
+   "concept_id": "env-example-vs-env",
+   "question": "Qual prática protege corretamente as credenciais de login em um projeto Git com Playwright?",
+   "options": [
+    "Versionar o .env com as credenciais e ignorar o .env.example",
+    "Escrever e-mail e senha direto no login.steps.js para compartilhar",
+    "Versionar o .env.example como modelo e manter o .env no .gitignore",
+    "Apagar o .gitignore para a pipeline conseguir ler as senhas"
+   ],
+   "correct_index": 2,
+   "explanation": "O .env.example serve como modelo seguro versionado; o .env fica só na máquina local e listado no .gitignore.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq344",
+   "concept_id": "process-loadenvfile-node",
+   "question": "Como playwright.config.js carrega as variáveis do arquivo .env para process.env sem depender do pacote externo dotenv?",
+   "options": [
+    "Chamando process.loadEnvFile(), nativo do Node, em try/catch",
+    "Importando o .env dentro do features/login.feature com a tag @env",
+    "Rodando npx bddgen --load-env antes de cada chamada de page.goto('/')",
+    "Lendo o .env.example em tempo de execução por uma extensão do VS Code"
+   ],
+   "correct_index": 0,
+   "explanation": "No Node.js 20.12+ / 22+, process.loadEnvFile() é nativo e carrega o .env dentro de um bloco try/catch em playwright.config.js.",
+   "source": "síntese da aula 09 (complemento técnico: o código já vinha no dia1-fim; a explicação é do Guia)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "aq345",
+   "concept_id": "secret-vault-cicd",
+   "question": "Num projeto real de produção, se o arquivo .env nunca sobe para o repositório Git, como a pipeline obtém as senhas?",
+   "options": [
+    "Pedindo ao QA para colar a senha no terminal a cada execução agendada",
+    "Lendo as credenciais salvas no .env.example público do repositório",
+    "Desligando a autenticação do ambiente quando a regressão começa",
+    "Por um cofre de segredos da pipeline, que injeta as variáveis"
+   ],
+   "correct_index": 3,
+   "explanation": "Em pipelines reais, cofres de segredos (como Key Vault ou GitHub Secrets) injetam as variáveis autenticadas na execução.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq346",
+   "concept_id": "rate-limit-429-login",
+   "question": "Após rodar o teste de login muitas vezes seguidas em menos de um minuto, a API retorna status HTTP 429. O que isso indica?",
+   "options": [
+    "Credenciais inválidas, que exigem recriar o usuário na aba Cadastro",
+    "Limite de requisições atingido (Too Many Requests); é só aguardar",
+    "Erro de sintaxe na tabela Exemplos do arquivo login.feature",
+    "Chromium ausente na pasta local de dependências do projeto"
+   ],
+   "correct_index": 1,
+   "explanation": "HTTP 429 significa Too Many Requests: proteção contra excesso de tentativas rápidas de login.",
+   "source": "síntese da aula 09",
+   "module": "api",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq347",
+   "concept_id": "feature-first-bddgen-workflow",
+   "question": "Por que um aluno recebeu erro de step não encontrado mesmo tendo escrito a frase parecida em acesso.steps.js?",
+   "options": [
+    "O playwright-bdd ignora arquivos terminados em .steps.js",
+    "O npm test não roda o bddgen antes de iniciar o Playwright",
+    "Um acento ou letra diferente quebra o vínculo frase-step",
+    "Toda frase de feature em português precisa estar sem acento"
+   ],
+   "correct_index": 2,
+   "explanation": "A frase do step precisa casar exatamente com a feature; copiar o esqueleto do npx bddgen evita diferenças sutis.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq348",
+   "concept_id": "cross-feature-step-reuse",
+   "question": "Como features/login.feature conseguiu executar Dado que acesso a plataforma sem esse passo existir em steps/login.steps.js?",
+   "options": [
+    "O playwright-bdd carrega todos os steps/**/*.js, de qualquer arquivo",
+    "O Playwright abre a baseURL sozinho, sem precisar de um passo Given",
+    "O VS Code copiou o código do acesso.steps.js para o login.steps.js",
+    "O bloco Contexto dispensa a existência de steps correspondentes em JS"
+   ],
+   "correct_index": 0,
+   "explanation": "Todos os arquivos em steps/**/*.js são carregados juntos; qualquer feature reutiliza steps já existentes.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq349",
+   "concept_id": "env-undefined-fill-error",
+   "question": "No Checkpoint 1, npm test falha com: Error: locator.fill: value: expected string, got undefined. Qual é a causa mais provável?",
+   "options": [
+    "O campo de e-mail mudou de <input> para <button> na plataforma",
+    "O timeout global de 60 segundos do config expirou antes do carregamento",
+    "Faltou a flag --headed no script test do package.json",
+    "O .env não existe, virou .env.txt ou a variável tem nome errado"
+   ],
+   "correct_index": 3,
+   "explanation": "Quando process.env.USUARIO_EMAIL retorna undefined, fill() acusa expected string, got undefined.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq350",
+   "concept_id": "gherkin-contexto-background",
+   "question": "Ao adicionar o Esquema do Cenário sem criar Contexto:, os testes falharam tentando preencher o login numa página em branco. Por quê?",
+   "options": [
+    "O Esquema do Cenário não aceita passos Dado em nenhuma situação",
+    "O Esquema ficou sem o passo que abre a plataforma antes do login",
+    "A tabela Exemplos desativa a propriedade baseURL do config",
+    "O Playwright fecha o contexto do navegador antes dos passos Quando"
+   ],
+   "correct_index": 1,
+   "explanation": "Sem Contexto:, apenas o cenário de sucesso tinha Dado que acesso a plataforma; subir o passo para Contexto: resolve todos.",
+   "source": "síntese da aula 09",
+   "module": "artifacts",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq351",
+   "concept_id": "gherkin-esquema-do-cenario",
+   "question": "Num Esquema do Cenário com 3 linhas de dados na tabela Exemplos:, quantos testes o Playwright executa?",
+   "options": [
+    "1 teste único que digita as três combinações na mesma janela",
+    "6 testes, repetindo cada linha em headless e depois em headed",
+    "3 testes independentes, um para cada linha de dados da tabela",
+    "4 testes, contando o cabeçalho das colunas como primeiro caso"
+   ],
+   "correct_index": 2,
+   "explanation": "Cada linha de dados em Exemplos: vira um teste independente precedido pelo Contexto:.",
+   "source": "síntese da aula 09",
+   "module": "artifacts",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq352",
+   "concept_id": "gherkin-tags-vs-comments",
+   "question": "Qual é a diferença entre escrever # nota explicativa e @login em um arquivo .feature?",
+   "options": [
+    "O # só documenta; a @login permite filtrar cenários no terminal",
+    "A @login é ignorada na execução; o # permite filtrar com --grep",
+    "Ambos são comentários visuais, sem efeito na execução do teste",
+    "O # define variáveis globais e a @login cria novos steps em JS"
+   ],
+   "correct_index": 0,
+   "explanation": "Comentários # apenas documentam; tags @ permitem executar subconjuntos de cenários com -- -g ou --grep.",
+   "source": "síntese da aula 09",
+   "module": "artifacts",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq353",
+   "concept_id": "negative-test-green-pass",
+   "question": "Ao rodar os 3 cenários de login inválido (senha errada, e-mail vazio, senha vazia), qual saída indica sucesso?",
+   "options": [
+    "3 failed, já que o login não chegou à página inicial da plataforma",
+    "1 passed e 2 failed, porque campos vazios interrompem a suíte",
+    "0 passed, pois testes negativos só se validam manualmente",
+    "3 passed, pois a mensagem de erro esperada apareceu nos três casos"
+   ],
+   "correct_index": 3,
+   "explanation": "Um teste negativo passa verde quando comprova que o sistema exibiu corretamente a mensagem de erro esperada.",
+   "source": "síntese da aula 09",
+   "module": "fund",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq354",
+   "concept_id": "common-steps-file",
+   "question": "Depois de mover Then('vejo a mensagem {string}') para steps/comum.steps.js, o bddgen falhou com multiple step definitions. Por quê?",
+   "options": [
+    "O padrão steps/**/*.js do config não inclui o comum.steps.js",
+    "A cópia antiga do step continuou no login.steps.js",
+    "Um projeto não pode ter mais de dois arquivos na pasta steps/",
+    "O getByText só pode ser chamado em arquivos da pasta pages/"
+   ],
+   "correct_index": 1,
+   "explanation": "A mesma frase de step não pode existir em dois arquivos ao mesmo tempo; remova a definição duplicada.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq355",
+   "concept_id": "locator-as-recipe-no-await",
+   "question": "Por que em pages/LoginPage.js as linhas this.campoEmail = page.getByLabel('E-mail') no constructor não levam await?",
+   "options": [
+    "Porque o Playwright executa o getByLabel de forma síncrona, clicando na hora",
+    "Porque o JavaScript insere await oculto em qualquer constructor",
+    "Porque o locator é só uma receita; a busca ocorre quando a ação roda",
+    "Porque só os métodos que usam getByRole exigem await na execução"
+   ],
+   "correct_index": 2,
+   "explanation": "Definir um locator apenas guarda a receita de busca; a consulta real ao DOM só acontece no fill(), click() ou expect().",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "aq356",
+   "concept_id": "this-page-reference-error",
+   "question": "Ao mover await page.goto('/') para o método acessar() de LoginPage, ocorreu ReferenceError: page is not defined. Como corrigir?",
+   "options": [
+    "Trocar page.goto('/') por this.page.goto('/')",
+    "Remover o parâmetro page do constructor da classe LoginPage",
+    "Importar { page } de '@playwright/test' no topo do LoginPage.js",
+    "Trocar async acessar() por constructor acessar(), sem await"
+   ],
+   "correct_index": 0,
+   "explanation": "Dentro dos métodos de classe, a instância do navegador salva no construtor precisa ser acessada via this.page.",
+   "source": "síntese da aula 09",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "xq42",
+   "concept_id": "page-object-model-pattern",
+   "question": "Num projeto com Page Object Model (LoginPage e HomePage), se o rótulo 'E-mail' mudar para 'E-mail corporativo', qual o impacto na manutenção?",
+   "options": [
+    "Basta mudar uma linha em pages/LoginPage.js",
+    "É preciso editar cada .feature e cada step de login separadamente",
+    "É obrigatório recriar o .env e reinstalar o Chromium com --force",
+    "Os testes de login inválido deixam de poder usar o Esquema do Cenário"
+   ],
+   "correct_index": 0,
+   "explanation": "O POM concentra o locator numa única classe: o rótulo novo é ajustado em um lugar e vale para todos os cenários que usam o campo.",
+   "source": "síntese da aula 09 (questão difícil)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "xq43",
+   "concept_id": "step-scope-instantiation",
+   "question": "Por que steps/login.steps.js cria const loginPage = new LoginPage(page) dentro de cada When em vez de uma única vez no topo do arquivo?",
+   "options": [
+    "Porque o JavaScript proíbe const fora de funções assíncronas em módulos ES",
+    "Porque o Playwright apaga a classe LoginPage da memória após o primeiro cenário",
+    "Porque o bddgen só gera arquivos com pelo menos dois new por arquivo",
+    "Porque page só existe como parâmetro de cada step; fora dele não há page"
+   ],
+   "correct_index": 3,
+   "explanation": "O fixture { page } é entregue a cada função de step; fora das chaves daquele step, a variável page não existe.",
+   "source": "síntese da aula 09 (questão difícil)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "xq44",
+   "concept_id": "getbytext-vs-getbyplaceholder",
+   "question": "Qual afirmação distingue corretamente getByText, getByPlaceholder e a validação de mensagens na Aula 09?",
+   "options": [
+    "O getByText captura tanto placeholders quanto balões nativos do HTML5",
+    "O getByText lê texto visível no DOM; o placeholder usa getByPlaceholder",
+    "O getByPlaceholder substitui o getByLabel em todos os campos, no 1º degrau",
+    "O getByText nunca gera falso positivo, pois compara só o data-testid"
+   ],
+   "correct_index": 1,
+   "explanation": "getByText busca texto visível renderizado no DOM (e exige cuidado com textos curtos); dicas de input usam getByPlaceholder.",
+   "source": "síntese da aula 09 (questão difícil)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "xq45",
+   "concept_id": "three-layer-bdd-pom",
+   "question": "Na arquitetura em três camadas (Features → Steps → Pages) consolidada no Dia 2, qual é a responsabilidade exata de cada camada?",
+   "options": [
+    "Features: locators CSS; Steps: variáveis do .env; Pages: tabelas Exemplos",
+    "Features: classes JS; Steps: relatório HTML; Pages: workers e timeout",
+    "Features: o negócio em Gherkin; Steps: a ligação; Pages: locators e ações",
+    "Features: execução headless; Steps: criar usuários; Pages: comandos do terminal"
+   ],
+   "correct_index": 2,
+   "explanation": "A separação em 3 camadas mantém as features legíveis ao negócio, os steps enxutos e os detalhes técnicos isolados nas Pages.",
+   "source": "síntese da aula 09 (questão difícil)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1112",
+   "concept_id": "bruno-vs-playwright-ci",
+   "question": "O Bruno é mais indicado para testes manuais e exploratórios de API locais, enquanto o Playwright facilita automação contínua em pipelines.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Em pipelines CI/CD, o Playwright roda sem interface e sem clique. (Complemento: o Bruno também tem linha de comando, mas o uso visto em aula foi o interativo.)",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1113",
+   "concept_id": "bruno-vs-playwright-ci",
+   "question": "O Playwright é uma ferramenta de testes de interface e não consegue chamar APIs em código.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O Playwright também permite testar APIs em código, integrando-se a pipelines.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1114",
+   "concept_id": "bruno-vs-playwright-ci",
+   "question": "Executar regressões automatizadas em pipeline permite publicar resultados periódicos em dashboards sem intervenção humana.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Esse foi o principal argumento apresentado na abertura para automatizar com Playwright em vez de depender só do Bruno.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1115",
+   "concept_id": "qa-fullstack-profile",
+   "question": "A atuação atual de QA frequentemente combina testes manuais, automação e noções de banco de dados.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A aula destacou a transição de papéis isolados para um perfil mais completo (QA full-stack).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1116",
+   "concept_id": "qa-fullstack-profile",
+   "question": "Quando a equipe adota automação com Playwright, os testes manuais exploratórios deixam de ter utilidade.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Testes manuais e automatizados se complementam; o QA precisa dominar ambas as frentes.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1117",
+   "concept_id": "step-string-parameter",
+   "question": "O marcador {string} em um step captura o texto entre aspas vindo da feature e o entrega como parâmetro à função JavaScript.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Assim o mesmo step pode validar diferentes títulos, botões ou mensagens.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1118",
+   "concept_id": "step-string-parameter",
+   "question": "É o arquivo de steps que busca na feature os valores que vai usar, e não a feature que passa os valores ao step.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O fluxo é o inverso: a feature chama o step correspondente passando os valores entre aspas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1119",
+   "concept_id": "step-string-parameter",
+   "question": "Trocar o texto fixo dentro de acesso.steps.js pela variável nome permite reutilizar 'vejo o botão {string}' para qualquer botão da plataforma.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Essa refatoração eliminou o valor chumbado e liberou o reuso do step.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1120",
+   "concept_id": "hardcoded-vs-parameterized",
+   "question": "Um valor chumbado (hardcoded) fica escrito fixo no código do step e dificulta o reaproveitamento em outros cenários.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Parametrizar o step com {string} resolve essa limitação.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1121",
+   "concept_id": "hardcoded-vs-parameterized",
+   "question": "Declarar o parâmetro titulo na função do step já troca o texto fixo que estiver escrito dentro do locator.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Se a variável titulo não for usada no locator, o texto fixo continua valendo (o editor ainda avisa que ela foi declarada e não lida).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1122",
+   "concept_id": "playwright-debug-mode",
+   "question": "Rodar com --debug abre o navegador e o Playwright Inspector pausados para avançar ação por ação com Step Over.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O modo debug ajuda a visualizar cada await acontecendo na tela.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1123",
+   "concept_id": "playwright-debug-mode",
+   "question": "Nas execuções do dia a dia, rodar a suíte com a flag --debug deixa os testes mais rápidos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O modo debug pausa a cada ação e serve para depurar, não para execuções de rotina da suíte.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1124",
+   "concept_id": "playwright-debug-mode",
+   "question": "Alterar o título da página pelo DevTools durante o modo --debug permite simular um bug real e observar o expect falhar após o timeout.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Essa simulação foi feita ao vivo na aula para mostrar a detecção de erro após 10 segundos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1125",
+   "concept_id": "headless-vs-headed-run",
+   "question": "No modo headless, o Playwright executa os testes no navegador em segundo plano sem exibir janela na tela.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Esse é o comportamento padrão de npm test.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1126",
+   "concept_id": "headless-vs-headed-run",
+   "question": "Quando um teste roda em modo headless e dá passed, significa que o navegador não foi utilizado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O Chromium roda normalmente em segundo plano; o passed só diz que as asserções escritas no teste passaram.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1127",
+   "concept_id": "devtools-dom-inspection",
+   "question": "Pressionar F12 no navegador abre o DevTools, permitindo inspecionar o HTML real por trás de cada elemento visível.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Inspecionar é ler a estrutura HTML que sustenta o que o usuário vê na tela.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1128",
+   "concept_id": "devtools-dom-inspection",
+   "question": "A aba Accessibility do DevTools exibe o role semântico do elemento, como heading para <h1>/<h2> e button para <button>.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Esse valor alimenta diretamente o primeiro argumento de page.getByRole().",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1129",
+   "concept_id": "devtools-dom-inspection",
+   "question": "Tags <h1> e <h2> têm o role 'title' na aba de Acessibilidade do navegador.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Na acessibilidade web e no Playwright, o role de títulos <h1>–<h6> é 'heading'.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1130",
+   "concept_id": "html-form-attributes",
+   "question": "O atributo placeholder representa a dica cinza exibida dentro de um campo vazio antes da digitação.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ele some assim que o usuário começa a digitar no campo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1131",
+   "concept_id": "html-form-attributes",
+   "question": "Mapear elementos por classes CSS de estilo é uma estratégia estável, porque essas classes costumam permanecer iguais quando o layout muda.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Classes CSS mudam com frequência quando cor ou layout são ajustados, o que quebra locators frágeis.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1132",
+   "concept_id": "html-form-attributes",
+   "question": "O atributo data-testid funciona como uma etiqueta dedicada a testes, mas nem todo projeto real o inclui nos elementos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Quando existe facilita muito, mas o QA precisa dominar locators que não dependem dele.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1133",
+   "concept_id": "locator-priority-order",
+   "question": "Na ordem de preferência apresentada em aula, getByRole é o primeiro degrau a tentar antes de descer para outros locators.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Quanto mais próximo do que o usuário vê, melhor o locator.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1134",
+   "concept_id": "locator-priority-order",
+   "question": "Na escada de preferência da aula, page.locator('#id') ocupa o primeiro lugar acima de getByRole e getByLabel.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. page.locator() com seletor CSS fica em 5º lugar, como último recurso.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1135",
+   "concept_id": "locator-priority-order",
+   "question": "A ordem completa ensinada na aula é: 1. getByRole, 2. getByLabel, 3. getByText, 4. getByTestId e 5. locator CSS.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Só se desce um degrau quando o nível superior não atende.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1136",
+   "concept_id": "user-facing-vs-testid",
+   "question": "Se um botão mudar de texto de 'Entrar' para 'Acessar', getByRole('button', { name: 'Entrar' }) falha, enquanto getByTestId continua passando.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Isso ilustra o contraste entre a visão centrada no usuário e a visão focada em estabilidade técnica.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1137",
+   "concept_id": "user-facing-vs-testid",
+   "question": "Usar getByTestId detecta automaticamente se um desenvolvedor transformou um <button> acessível em uma <div> sem papel de botão.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Quem detecta essa perda semântica é getByRole('button', ...), não getByTestId.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1138",
+   "concept_id": "locator-uniqueness-strict",
+   "question": "Um locator no Playwright deve identificar exatamente um elemento na tela para evitar ambiguidade.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Essa é a regra do strict mode destacada na aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1139",
+   "concept_id": "locator-uniqueness-strict",
+   "question": "Se page.getByRole('button') encontrar três botões na tela, o Playwright escolhe o botão 'Entrar' pelo texto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O strict mode falha de propósito quando encontra mais de um elemento; é preciso filtrar com { name: 'Entrar' }.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1140",
+   "concept_id": "locator-uniqueness-strict",
+   "question": "Na analogia da sala com 100 pessoas, um bom locator é específico o bastante para apontar 1 pessoa, mas sem detalhes passageiros que mudam amanhã.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Características vagas geram ambiguidade; características excessivas quebram facilmente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1141",
+   "concept_id": "getbyrole-and-getbylabel",
+   "question": "page.getByLabel('E-mail') localiza o campo de texto associado ao rótulo <label> E-mail.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. getByLabel é o 2º degrau da ordem de preferência, ideal para campos de formulário.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1142",
+   "concept_id": "getbyrole-and-getbylabel",
+   "question": "O método getByRole não aceita filtro de nome, e por isso serve quando a página tem um único botão.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Passa-se { name: 'Entrar' } como segundo argumento para isolar o botão exato.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1143",
+   "concept_id": "playwright-fill-and-click",
+   "question": "O método fill() limpa o campo antes de preencher o texto informado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Não é necessário clicar no campo nem selecionar o texto antes de chamar fill().",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1144",
+   "concept_id": "playwright-fill-and-click",
+   "question": "O método click() não aceita opções, como atraso ou força do clique.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ele aceita opções como button, delay, force e posição do clique quando necessário.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1145",
+   "concept_id": "playwright-fill-and-click",
+   "question": "Tanto fill() quanto click() são ações assíncronas no Playwright e precisam ser precedidas por await.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Sem await, o passo seguinte executa antes da ação terminar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1146",
+   "concept_id": "form-actions-preview",
+   "question": "No Playwright, check() marca botões de rádio e checkboxes, enquanto selectOption() escolhe itens de listas suspensas.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ambas foram apresentadas como prévia do Dia 3 (cadastro).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1147",
+   "concept_id": "form-actions-preview",
+   "question": "Para selecionar uma opção em um combobox (<select>), a aula indicou usar o método fill().",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Para listas suspensas usa-se selectOption().",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1148",
+   "concept_id": "codegen-lupa-vs-record",
+   "question": "O Codegen pode ser usado como lupa digitando um locator diretamente na caixa Locator do Inspector para ver se o elemento é destacado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Não é necessário clicar na página quando se testa um locator na caixa.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1149",
+   "concept_id": "codegen-lupa-vs-record",
+   "question": "O código gerado pelo botão Record do Codegen já vem otimizado e pode ir para o projeto sem revisão.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O Record costuma gerar ações redundantes (como click() antes de fill() e tecla Tab) que precisam ser revisadas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1150",
+   "concept_id": "codegen-lupa-vs-record",
+   "question": "Deixar o navegador ou o Inspector do Codegen abertos mantém o terminal ocupado até que sejam fechados ou interrompidos com Ctrl+C.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Esse foi um dos travamentos de terminal resolvidos durante a aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1151",
+   "concept_id": "lgpd-synthetic-test-user",
+   "question": "Como o banco da plataforma Testa aí QA é compartilhado entre toda a turma, todo cadastro deve usar dados estritamente fictícios.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Nunca se deve informar CPF, e-mail ou senha reais em ambientes compartilhados de treino.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1152",
+   "concept_id": "lgpd-synthetic-test-user",
+   "question": "A plataforma de treino exige um CPF real válido na Receita Federal para concluir o cadastro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A aula confirmou que o site não valida o dígito verificador do CPF; use uma sequência inventada de 11 dígitos, nunca o CPF de uma pessoa real.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1153",
+   "concept_id": "env-example-vs-env",
+   "question": "O arquivo .env.example sobe para o Git contendo apenas valores de exemplo, para orientar quem clonar o projeto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ele documenta quais variáveis existem sem expor nenhuma senha.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1154",
+   "concept_id": "env-example-vs-env",
+   "question": "O arquivo .env deve ser enviado ao GitHub junto com o projeto para que os colegas usem a mesma senha.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O .env contém dados sensíveis locais e deve permanecer listado no .gitignore.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1155",
+   "concept_id": "env-example-vs-env",
+   "question": "No Windows, salvar o arquivo de ambiente acidentalmente como .env.txt impede que o projeto carregue as variáveis.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O nome exato precisa ser .env, sem extensão .txt.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1156",
+   "concept_id": "process-loadenvfile-node",
+   "question": "No Node.js 20.12+ e 22+, process.loadEnvFile() carrega o .env nativamente sem precisar instalar o pacote dotenv.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por isso playwright.config.js já lê o .env automaticamente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1157",
+   "concept_id": "process-loadenvfile-node",
+   "question": "Se o arquivo .env não existir na máquina, o bloco try/catch em playwright.config.js impede até os testes de acesso sem login de rodar.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O try/catch captura a ausência do .env justamente para permitir que testes sem login rodem normalmente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1158",
+   "concept_id": "secret-vault-cicd",
+   "question": "Em pipelines reais de CI/CD, variáveis sensíveis ficam armazenadas em cofres de segredos que as injetam na execução.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Assim as credenciais nunca entram no código nem no histórico do Git.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1159",
+   "concept_id": "secret-vault-cicd",
+   "question": "Um cofre de segredos é uma pasta pública dentro do repositório Git, com nome diferente de .env.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Cofres de segredos ficam fora do repositório e exigem autenticação/token para injetar valores.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1160",
+   "concept_id": "rate-limit-429-login",
+   "question": "Disparar muitos logins em menos de um minuto pode fazer a API retornar HTTP 429 (Too Many Requests).",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Trata-se de proteção contra força bruta; aguardar 1 minuto libera novamente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1161",
+   "concept_id": "rate-limit-429-login",
+   "question": "Receber status HTTP 429 no teste de login indica que o arquivo login.feature tem erro de sintaxe Gherkin.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. 429 é resposta da API por excesso de requisições em curto intervalo, não erro de Gherkin.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1162",
+   "concept_id": "feature-first-bddgen-workflow",
+   "question": "No fluxo feature primeiro, escreve-se o cenário na .feature e roda-se npx bddgen para gerar os esqueletos exatos dos steps faltantes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Copiar o esqueleto evita erros de grafia e acentuação.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1163",
+   "concept_id": "feature-first-bddgen-workflow",
+   "question": "Se todos os steps da feature já estiverem implementados, npx bddgen imprime novamente todos os esqueletos no terminal.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ele só imprime esqueletos quando há steps faltando; se tudo já existe, apenas gera os testes.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1164",
+   "concept_id": "feature-first-bddgen-workflow",
+   "question": "Um único acento diferente entre a feature e o step (como titulo e título) é suficiente para quebrar o casamento do BDD.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Esse erro ocorreu ao vivo na turma e foi corrigido igualando exatamente a grafia.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1165",
+   "concept_id": "cross-feature-step-reuse",
+   "question": "Steps definidos em acesso.steps.js podem ser chamados diretamente por login.feature sem precisar duplicá-los.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O playwright-bdd carrega todos os arquivos definidos em steps/**/*.js.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1166",
+   "concept_id": "cross-feature-step-reuse",
+   "question": "Cada arquivo .feature só consegue enxergar steps que estejam em um arquivo .steps.js com exatamente o mesmo nome.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A descoberta de steps é global em steps/**/*.js; a separação por arquivos serve para organização.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1167",
+   "concept_id": "env-undefined-fill-error",
+   "question": "O erro 'locator.fill: value: expected string, got undefined' indica que o valor lido de process.env veio vazio (undefined).",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Geralmente o .env não existe, está com nome .env.txt ou a chave tem nome diferente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1168",
+   "concept_id": "env-undefined-fill-error",
+   "question": "O erro 'locator.fill: value: expected string, got undefined' significa que o botão Entrar não foi encontrado na página.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O erro ocorre no método fill() por receber undefined em vez de texto (string), problema típico de .env.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1169",
+   "concept_id": "gherkin-contexto-background",
+   "question": "O bloco Contexto: executa automaticamente antes de cada cenário e de cada linha do Esquema do Cenário naquela feature.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ele elimina a repetição de pré-condições iguais no início dos cenários.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1170",
+   "concept_id": "gherkin-contexto-background",
+   "question": "O bloco Contexto: roda uma vez, antes do primeiro cenário, e não se repete nos cenários seguintes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ele roda antes de todos os cenários da feature, incluindo cada linha da tabela Exemplos:.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1171",
+   "concept_id": "gherkin-contexto-background",
+   "question": "Esquecer de subir 'Dado que acesso a plataforma' para o Contexto: faz o Esquema do Cenário tentar logar sem abrir a página.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Esse problema foi depurado ao vivo com um aluno durante a aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1172",
+   "concept_id": "gherkin-esquema-do-cenario",
+   "question": "No Esquema do Cenário, os marcadores entre < > são substituídos pelos valores das colunas da tabela Exemplos:.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Assim uma única estrutura testa múltiplas combinações de dados.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1173",
+   "concept_id": "gherkin-esquema-do-cenario",
+   "question": "Uma tabela Exemplos: com 3 linhas de dados executa tudo dentro de um único teste sem reiniciar o navegador.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Cada linha da tabela gera um teste independente (3 linhas = 3 testes).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1174",
+   "concept_id": "gherkin-esquema-do-cenario",
+   "question": "As colunas da tabela Exemplos: em Gherkin são delimitadas por barras verticais chamadas pipes (|).",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Esquecer um pipe ou desalinhar colunas causa erro de sintaxe no bddgen.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1175",
+   "concept_id": "gherkin-tags-vs-comments",
+   "question": "Em Gherkin, linhas com # são comentários explicativos e @tag identifica cenários ou funcionalidades para filtragem.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Tags permitem rodar grupos específicos com npm test -- -g \"@tag\".",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1176",
+   "concept_id": "gherkin-tags-vs-comments",
+   "question": "Adicionar uma tag @login-esquema em um cenário altera a lógica de execução do JavaScript dentro dos steps.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A tag serve apenas para identificar e filtrar o cenário na execução, sem mudar o código do step.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1177",
+   "concept_id": "negative-test-green-pass",
+   "question": "Um teste de login inválido deve terminar como passed (verde) quando a mensagem de erro esperada aparece na tela.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O teste negativo valida que o bloqueio e o aviso funcionaram corretamente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1178",
+   "concept_id": "negative-test-green-pass",
+   "question": "Nos testes de login com senha errada e campos vazios, o resultado correto no terminal deve ser 3 failed.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Se der failed, significa que o teste não conseguiu validar a mensagem de erro esperada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1179",
+   "concept_id": "scenario-outline-title-column",
+   "question": "A coluna <situacao> na tabela Exemplos: é usada apenas no título do cenário para identificar cada caso no relatório.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Nem toda coluna da tabela precisa ser digitada num campo da tela.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1180",
+   "concept_id": "scenario-outline-title-column",
+   "question": "Toda coluna declarada em Exemplos: precisa obrigatoriamente ser passada como argumento para um passo Quando ou Então.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Colunas como <situacao> podem aparecer somente no título do Esquema do Cenário.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1181",
+   "concept_id": "common-steps-file",
+   "question": "Steps genéricos úteis em várias funcionalidades, como validar mensagens visíveis, podem ser centralizados em steps/comum.steps.js.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Isso evita misturar passos genéricos dentro de arquivos específicos como login.steps.js.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1182",
+   "concept_id": "common-steps-file",
+   "question": "O arquivo steps/comum.steps.js precisa ser importado manualmente dentro de login.steps.js para funcionar.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O playwright-bdd descobre automaticamente todos os arquivos em steps/**/*.js.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1183",
+   "concept_id": "getbytext-vs-getbyplaceholder",
+   "question": "page.getByText(mensagem) localiza textos visíveis no DOM, mas pode gerar falsos positivos se a frase buscada for muito genérica.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por isso convém usar textos claros e específicos de cada mensagem.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1184",
+   "concept_id": "getbytext-vs-getbyplaceholder",
+   "question": "page.getByText() é o método correto do Playwright para localizar o texto cinza do atributo placeholder dentro de um input.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Para placeholder, o Playwright oferece o método específico page.getByPlaceholder().",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1185",
+   "concept_id": "getbytext-vs-getbyplaceholder",
+   "question": "No projeto final do Dia 2, Then('vejo a mensagem {string}') utiliza await expect(page.getByText(mensagem)).toBeVisible().",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Esse passo em comum.steps.js valida as três mensagens do Esquema do Cenário.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1186",
+   "concept_id": "multiple-step-definitions-error",
+   "question": "Manter a mesma frase de step definida em login.steps.js e em comum.steps.js gera erro de múltiplas definições no bddgen.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ao mover um step para outro arquivo, é obrigatório remover a cópia antiga.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1187",
+   "concept_id": "multiple-step-definitions-error",
+   "question": "Quando existem duas definições idênticas do mesmo step em arquivos diferentes, o bddgen escolhe a mais recente.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O bddgen interrompe a execução acusando multiple step definitions.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1188",
+   "concept_id": "zip-snapshot-reinstall",
+   "question": "Ao baixar e extrair um snapshot .zip da aula (como dia2-meio ou dia2-fim), é preciso rodar npm install e criar o .env.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Os snapshots não incluem node_modules/ nem credenciais pessoais.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1189",
+   "concept_id": "zip-snapshot-reinstall",
+   "question": "Os arquivos .zip de resgate já incluem a pasta node_modules completa e o arquivo .env pronto para uso.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Por tamanho e segurança, node_modules e .env nunca vão dentro do zip.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1190",
+   "concept_id": "three-layer-bdd-pom",
+   "question": "Na arquitetura em 3 camadas, Features ficam em linguagem natural, Steps ligam frases ao código e Pages isolam locators e ações.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Cada camada tem um papel bem definido.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1191",
+   "concept_id": "three-layer-bdd-pom",
+   "question": "A camada de Features deve conter os comandos page.getByLabel e page.getByRole para reduzir o número de arquivos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Features ficam em Gherkin puro, sem nenhum detalhe técnico do Playwright.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1192",
+   "concept_id": "three-layer-bdd-pom",
+   "question": "Separar Pages dos Steps permite refatorar o mapeamento da tela sem alterar uma única linha das features em Gherkin.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Essa independência é um dos maiores ganhos da arquitetura BDD + POM.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1193",
+   "concept_id": "js-class-constructor-this",
+   "question": "Na analogia usada em aula, a classe (class) é a forma de bolo e cada chamada com new cria uma instância (o bolo).",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A classe define o molde e new instancia objetos concretos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1194",
+   "concept_id": "js-class-constructor-this",
+   "question": "Em JavaScript, o método construtor de uma classe deve ser escrito em português como construtor(page).",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A palavra-chave da linguagem é constructor, em inglês.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1195",
+   "concept_id": "js-class-constructor-this",
+   "question": "O método constructor executa automaticamente toda vez que a classe é instanciada com new.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Nele recebemos dependências obrigatórias como page.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1196",
+   "concept_id": "js-class-constructor-this",
+   "question": "A palavra-chave this dentro de uma classe aponta para o arquivo playwright.config.js.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. this referencia os atributos e métodos da própria instância do objeto criado com new.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1197",
+   "concept_id": "page-object-model-pattern",
+   "question": "No Page Object Model, cada tela relevante da aplicação é representada por uma classe dentro da pasta pages/.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Na aula foram criadas pages/LoginPage.js e pages/HomePage.js.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1198",
+   "concept_id": "page-object-model-pattern",
+   "question": "Adotar o Page Object Model cria novos cenários de teste automaticamente na plataforma.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Migrar para POM é uma refatoração: reorganiza o código mantendo os mesmos cenários passando.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1199",
+   "concept_id": "page-object-model-pattern",
+   "question": "Com POM, se um locator de campo mudar na interface, a correção em um único arquivo atualiza os cenários que usam aquele campo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Isso reduz o esforço de manutenção dos scripts, a mesma preocupação que o CTFL 6.2 lista entre os riscos da automação (relação indireta).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1200",
+   "concept_id": "locator-as-recipe-no-await",
+   "question": "Um locator do Playwright é uma receita de busca que só consulta a tela quando uma ação (fill, click) ou expect() é chamada.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por isso os locators são declarados no constructor sem await.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1201",
+   "concept_id": "locator-as-recipe-no-await",
+   "question": "É obrigatório colocar await na frente de page.getByLabel('E-mail') dentro do constructor de LoginPage.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Construtores em JavaScript não podem ser async nem usar await, e locators não executam busca imediata.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1202",
+   "concept_id": "locator-as-recipe-no-await",
+   "question": "Os métodos acessar() e fazerLogin() em LoginPage levam async/await porque efetivamente executam ações assíncronas no navegador.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O await fica nas ações (goto, fill, click), não na definição dos locators.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1203",
+   "concept_id": "loginpage-and-homepage-classes",
+   "question": "pages/LoginPage.js centraliza campoEmail, campoSenha, botaoEntrar e os métodos acessar() e fazerLogin(email, senha).",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Essa é a estrutura oficial do snapshot dia2-fim.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1204",
+   "concept_id": "loginpage-and-homepage-classes",
+   "question": "pages/HomePage.js do Dia 2 possui o constructor definindo this.page e this.titulo sem precisar de métodos extras por enquanto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. No Dia 2 a HomePage só valida a visibilidade do título de boas-vindas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1205",
+   "concept_id": "loginpage-and-homepage-classes",
+   "question": "Para importar LoginPage em outro arquivo, não é necessário colocar a palavra export antes de class LoginPage.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Sem export class LoginPage, o módulo não disponibiliza a classe para importação nos steps.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1206",
+   "concept_id": "loginpage-and-homepage-classes",
+   "question": "A convenção usada no projeto é inicial maiúscula para a classe (LoginPage) e inicial minúscula para a instância (const loginPage).",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Isso deixa claro o que é o molde e o que é o objeto instanciado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1207",
+   "concept_id": "step-scope-instantiation",
+   "question": "Instanciamos new LoginPage(page) dentro de cada step porque o objeto page só existe no escopo daquela função.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Cada Given/When/Then recebe seu próprio { page } do Playwright.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1208",
+   "concept_id": "step-scope-instantiation",
+   "question": "É possível chamar const loginPage = new LoginPage(page) fora dos steps, no topo do arquivo login.steps.js, sem receber erro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. No topo do arquivo a variável page ainda não existe, causando ReferenceError.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1209",
+   "concept_id": "this-page-reference-error",
+   "question": "Escrever await page.goto('/') em vez de await this.page.goto('/') dentro de LoginPage.acessar() causa ReferenceError: page is not defined.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Esse erro ocorreu ao vivo na refatoração da aula e foi corrigido com this.page.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1210",
+   "concept_id": "this-page-reference-error",
+   "question": "Dentro de fazerLogin(email, senha), basta escrever campoEmail.fill(email) sem o prefixo this.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Como campoEmail é atributo da instância, é obrigatório chamar this.campoEmail.fill(email).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1211",
+   "concept_id": "this-page-reference-error",
+   "question": "No Checkpoint 2 (após a refatoração para POM), rodar npm test sem filtros deve resultar em 5 passed.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. São 1 teste de acesso, 1 login com sucesso e 3 casos do Esquema do Cenário.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1212",
+   "concept_id": "dia2-practice-and-github-prep",
+   "question": "Os exercícios do Dia 2 são opcionais para prática e não exigem criar nenhum step novo no Exercício 1.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Os dois casos novos reutilizam os steps já criados em aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1213",
+   "concept_id": "dia2-practice-and-github-prep",
+   "question": "Os exercícios do Dia 2 têm entrega avaliada e valem nota no desafio final.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Foi confirmado no encerramento que os exercícios são opcionais, a critério de estudo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1214",
+   "concept_id": "dia2-practice-and-github-prep",
+   "question": "Para a Aula 10 (Dia 3 — cadastro, asserções e Git), foi solicitado criar uma conta gratuita no GitHub no fim de semana.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O Git e o GitHub entrarão na prática a partir da Aula 10.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1215",
+   "concept_id": "dia2-practice-and-github-prep",
+   "question": "Para validar o Exercício 1 do Dia 2, rodar a tag @exercicio-dia2 deve mostrar 5 passed.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O critério de pronto do Exercício 1 é mostrar 2 passed (os dois casos novos); os 5 passed são da suíte completa.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1216",
+   "concept_id": "locator-priority-order",
+   "question": "Quando um campo já possui um <label> claro e único, a recomendação da aula é ignorar getByLabel e usar page.locator() com CSS.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. getByLabel (2º degrau) tem prioridade sobre locator CSS (5º degrau).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1217",
+   "concept_id": "gherkin-esquema-do-cenario",
+   "question": "No Esquema do Cenário, as aspas ao redor de \"<email>\" na frase do Quando são proibidas quando o step usa {string}.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O marcador {string} justamente espera o valor entre aspas na frase da feature.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1218",
+   "concept_id": "env-example-vs-env",
+   "question": "Depois de criar o arquivo .env local, deve-se apagar o arquivo .env.example do projeto para evitar conflito.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O .env.example permanece no repositório como modelo para outros desenvolvedores.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1219",
+   "concept_id": "playwright-debug-mode",
+   "question": "Ao rodar npm test -- -g \"@login\", o duplo hífen -- é opcional e pode ser omitido sem afetar o filtro de tag.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. No npm, o -- é obrigatório para repassar a flag -g ao Playwright em vez de ao próprio npm.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1220",
+   "concept_id": "zip-snapshot-reinstall",
+   "question": "O comando npm test roda bddgen && playwright test em sequência conforme definido nos scripts de package.json.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por isso um único comando regenera os testes e executa toda a suíte.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1221",
+   "concept_id": "cross-feature-step-reuse",
+   "question": "Se uma nova feature reutilizar todos os steps já existentes em acesso.steps.js e comum.steps.js, ainda assim é obrigatório criar um arquivo .steps.js vazio para ela.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Como explicado na aula, se todos os steps já existem, basta criar a feature e reutilizá-los.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1222",
+   "concept_id": "devtools-dom-inspection",
+   "question": "Para ver o role de um elemento na aba Accessibility, é preciso instalar a extensão do Playwright no Chrome.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A aba Accessibility já faz parte do Chrome DevTools (F12); nenhuma extensão é necessária.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1223",
+   "concept_id": "html-form-attributes",
+   "question": "O atributo name de um <input> representa a mensagem de erro exibida em vermelho abaixo do formulário.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O atributo name identifica o campo dentro do formulário (ex.: firstName), não mensagens de erro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1224",
+   "concept_id": "getbyrole-and-getbylabel",
+   "question": "O método getByLabel só funciona para botões <button> e não deve ser usado em campos de texto <input>.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. getByLabel é voltado justamente para campos de formulário associados a uma tag <label>, enquanto botões usam getByRole.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1225",
+   "concept_id": "playwright-fill-and-click",
+   "question": "Para preencher um campo com Playwright, é preciso chamar click() e depois fill(), em duas linhas separadas.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O método fill() já limpa e preenche o campo diretamente sem precisar de click() prévio.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1226",
+   "concept_id": "codegen-lupa-vs-record",
+   "question": "O Playwright Codegen é uma extensão de inteligência artificial proibida nas aulas do módulo de automação.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O Codegen é um utilitário nativo do próprio Playwright, não uma ferramenta de IA.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1227",
+   "concept_id": "lgpd-synthetic-test-user",
+   "question": "Por ser um exercício de aula, cada aluno pode cadastrar o CPF verdadeiro na plataforma Testa aí QA, sem risco de exposição.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O banco do site é compartilhado com toda a turma; somente dados fictícios devem ser cadastrados.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1228",
+   "concept_id": "gherkin-tags-vs-comments",
+   "question": "Uma tag @login colocada acima de Funcionalidade: aplica-se apenas ao primeiro cenário e ignora o Esquema do Cenário abaixo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Uma tag no topo da Funcionalidade: aplica-se a todos os cenários daquele arquivo .feature.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "artifacts",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1229",
+   "concept_id": "scenario-outline-title-column",
+   "question": "Se a coluna <situacao> não aparecer dentro de um passo Quando ou Então, o bddgen gera erro de sintaxe.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Colunas usadas apenas no título do Esquema do Cenário são totalmente válidas e servem para nomear cada caso.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1230",
+   "concept_id": "common-steps-file",
+   "question": "Steps colocados em steps/comum.steps.js só podem ser chamados por uma única feature por execução.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A finalidade de comum.steps.js é justamente servir a várias features simultaneamente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1231",
+   "concept_id": "loginpage-and-homepage-classes",
+   "question": "Ao refatorar o projeto para usar LoginPage e HomePage, é necessário apagar todos os arquivos dentro da pasta features/.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. As features permanecem inalteradas; apenas os steps passam a chamar os métodos das classes em pages/.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-09",
+   "kind": "vf",
+   "difficulty": 2
   }
  ],
  "cards": [
@@ -26363,6 +28895,306 @@
    "term": "Regras de entrega do desafio de automação · Automation challenge rules",
    "module": "management",
    "lesson": "qe-aula-08"
+  },
+  {
+   "id": "a09-f-bruno-vs-playwright-ci",
+   "concept_id": "bruno-vs-playwright-ci",
+   "front": "Qual é a principal diferença de uso entre Bruno e Playwright em testes de API?",
+   "back": "Bruno é ideal para testes manuais e exploratórios locais; Playwright automatiza front-end e APIs em pipelines CI/CD sem clique manual.",
+   "example": "Regressão agendada em pipeline → Playwright; testar endpoint rápido na hora → Bruno.",
+   "term": "Bruno × Playwright · Bruno vs Playwright",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-qa-fullstack-profile",
+   "concept_id": "qa-fullstack-profile",
+   "front": "O que caracteriza o perfil de QA full-stack comentado na Aula 09?",
+   "back": "Profissional que combina testes manuais exploratórios, automação (interface/API) e noções de banco de dados conforme o projeto.",
+   "example": "Mesmo QA explora uma tela nova manualmente e depois automatiza o fluxo crítico no Playwright.",
+   "term": "QA full-stack · Full-stack QA",
+   "module": "fund",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-step-string-parameter",
+   "concept_id": "step-string-parameter",
+   "front": "Como um step em JavaScript recebe textos variáveis vindos de uma feature Gherkin?",
+   "back": "Usando o marcador {string} na frase do step, que entrega o texto entre aspas da feature como argumento da função.",
+   "example": "Then('vejo o botão {string}', async ({ page }, nome) => ...).",
+   "term": "Parâmetro {string} · Step {string} parameter",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-hardcoded-vs-parameterized",
+   "concept_id": "hardcoded-vs-parameterized",
+   "front": "Por que evitar textos chumbados (hardcoded) dentro dos steps?",
+   "back": "Porque textos fixos impedem o reaproveitamento do step em outras páginas ou cenários.",
+   "example": "Trocar 'Entrar' fixo pela variável nome permite testar qualquer botão com o mesmo step.",
+   "term": "Hardcoded × parametrizado · Hardcoded vs parameterized",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-playwright-debug-mode",
+   "concept_id": "playwright-debug-mode",
+   "front": "O que acontece ao rodar um teste com npm test -- -g \"@tag\" --debug?",
+   "back": "O navegador e o Playwright Inspector abrem pausados em cada await, permitindo avançar passo a passo com Step Over.",
+   "example": "Útil para ver o Playwright digitando e clicando em câmera lenta ou simular um bug no DevTools.",
+   "term": "Modo --debug · Playwright debug mode",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-headless-vs-headed-run",
+   "concept_id": "headless-vs-headed-run",
+   "front": "Qual é a diferença entre rodar testes em modo headless e modo headed?",
+   "back": "Em headless (padrão) o navegador roda em segundo plano sem janela; em headed (--headed) a janela aparece na tela.",
+   "example": "npm test roda headless; npm run test:headed abre a janela visível.",
+   "term": "Headless × headed · Headless vs headed",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-devtools-dom-inspection",
+   "concept_id": "devtools-dom-inspection",
+   "front": "Por que abrir a aba Accessibility no DevTools ao mapear elementos no Playwright?",
+   "back": "Para descobrir o role semântico real do elemento (como heading ou button) usado no getByRole.",
+   "example": "Inspecionar <h1> ou <h2> mostra role: heading.",
+   "term": "DevTools (F12) · DOM & Accessibility inspection",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-html-form-attributes",
+   "concept_id": "html-form-attributes",
+   "front": "Qual é a diferença entre placeholder, name e data-testid num campo <input>?",
+   "back": "placeholder é a dica cinza interna, name identifica o campo no formulário e data-testid é a etiqueta dedicada a testes.",
+   "example": "<input name=\"firstName\" placeholder=\"Seu nome\" data-testid=\"first-name-input\" />.",
+   "term": "Atributos HTML · HTML form attributes",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-locator-priority-order",
+   "concept_id": "locator-priority-order",
+   "front": "Qual é a ordem de preferência dos 5 locators ensinada na Aula 09?",
+   "back": "1. getByRole, 2. getByLabel, 3. getByText, 4. getByTestId e 5. locator CSS como último recurso.",
+   "example": "Comece sempre pelo 1º degrau e só desça quando o de cima não resolver.",
+   "term": "Ordem de locators · Locator priority order",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-user-facing-vs-testid",
+   "concept_id": "user-facing-vs-testid",
+   "front": "Qual é a diferença prática entre mapear por getByRole e mapear por getByTestId?",
+   "back": "getByRole valida a tela como o usuário a vê (acusa mudança de rótulo/papel); getByTestId é estável como um CPF, mas raro em projetos reais.",
+   "example": "Se 'Entrar' virar 'Acessar', getByRole falha e avisa; getByTestId continua verde.",
+   "term": "Usuário × data-testid · User-facing vs testid",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-locator-uniqueness-strict",
+   "concept_id": "locator-uniqueness-strict",
+   "front": "O que o strict mode do Playwright exige de todo locator?",
+   "back": "Que o locator encontre exatamente 1 elemento na tela; com 2 ou mais, o teste falha para evitar cliques ambíguos.",
+   "example": "getByRole('button') acha 3 botões → refinar para getByRole('button', { name: 'Entrar' }).",
+   "term": "Strict mode · Locator strict mode",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-getbyrole-and-getbylabel",
+   "concept_id": "getbyrole-and-getbylabel",
+   "front": "Quando escolher getByRole e quando escolher getByLabel?",
+   "back": "getByRole para botões, títulos e links (com { name }); getByLabel para campos de formulário ligados a um <label>.",
+   "example": "page.getByLabel('E-mail') e page.getByRole('button', { name: 'Entrar' }).",
+   "term": "getByRole e getByLabel · getByRole and getByLabel",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-playwright-fill-and-click",
+   "concept_id": "playwright-fill-and-click",
+   "front": "O que os métodos fill() e click() fazem num fluxo de login?",
+   "back": "fill() limpa e preenche o campo de texto; click() aciona o botão ou link (ambos com await).",
+   "example": "await this.campoEmail.fill(email); await this.botaoEntrar.click();",
+   "term": "fill() e click() · fill() and click() actions",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-form-actions-preview",
+   "concept_id": "form-actions-preview",
+   "front": "Para que servem check() e selectOption() no Playwright?",
+   "back": "check() marca radio buttons e checkboxes; selectOption() seleciona um item numa lista suspensa (combobox).",
+   "example": "Serão usados no formulário de cadastro da Aula 10.",
+   "term": "check() e selectOption() · check() and selectOption()",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-codegen-lupa-vs-record",
+   "concept_id": "codegen-lupa-vs-record",
+   "front": "Por que usar o Codegen como lupa na caixa Locator em vez de copiar o código do Record?",
+   "back": "Porque a caixa Locator testa seletores limpos na hora, enquanto o Record grava cliques e Tabs redundantes.",
+   "example": "npx playwright codegen <baseURL> → desativar Record → digitar getByLabel('E-mail').",
+   "term": "Codegen: lupa × Record · Codegen Locator vs Record",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-lgpd-synthetic-test-user",
+   "concept_id": "lgpd-synthetic-test-user",
+   "front": "Por que cadastrar apenas dados fictícios na plataforma Testa aí QA?",
+   "back": "Porque o banco de treino é compartilhado por toda a turma; dados pessoais reais violam boas práticas de privacidade e LGPD.",
+   "example": "Usar e-mail inventado, CPF fictício de 11 dígitos e senha exclusiva de treino.",
+   "term": "Dados fictícios (LGPD) · Synthetic test data",
+   "module": "fund",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-env-example-vs-env",
+   "concept_id": "env-example-vs-env",
+   "front": "Qual arquivo sobe para o Git: .env.example ou .env?",
+   "back": "Apenas .env.example (modelo sem segredos). O .env guarda as credenciais locais e fica listado no .gitignore.",
+   "example": "Copiar .env.example → renomear para .env (sem .txt) → preencher suas credenciais fictícias.",
+   "term": ".env.example × .env · .env.example vs .env",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-process-loadenvfile-node",
+   "concept_id": "process-loadenvfile-node",
+   "front": "Como o projeto lê o arquivo .env sem instalar a biblioteca dotenv?",
+   "back": "Usando process.loadEnvFile(), nativo no Node.js 20.12+ / 22+, dentro de um try/catch no playwright.config.js.",
+   "example": "Depois disso, process.env.USUARIO_EMAIL fica disponível nos steps.",
+   "term": "process.loadEnvFile() · Native .env loading",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-secret-vault-cicd",
+   "concept_id": "secret-vault-cicd",
+   "front": "Como uma pipeline real acessa credenciais se o .env não está no Git?",
+   "back": "Através de um cofre de segredos (como Key Vault ou GitHub Secrets) que injeta as variáveis autenticadas na execução.",
+   "example": "Localmente: .env ignorado; na nuvem/pipeline: cofre de segredos.",
+   "term": "Cofre de segredos · CI/CD secret vault",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-rate-limit-429-login",
+   "concept_id": "rate-limit-429-login",
+   "front": "O que fazer se testes de login muito repetidos começarem a retornar HTTP 429?",
+   "back": "Aguardar cerca de 1 minuto: 429 (Too Many Requests) é o limite temporário de tentativas da API.",
+   "example": "Mais de ~8 logins em menos de 1 minuto podem acionar o 429 na plataforma.",
+   "term": "HTTP 429 no login · HTTP 429 rate limit",
+   "module": "api",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-feature-first-bddgen-workflow",
+   "concept_id": "feature-first-bddgen-workflow",
+   "front": "Por que rodar npx bddgen logo depois de escrever a feature e copiar o esqueleto gerado?",
+   "back": "Para garantir grafia idêntica entre feature e step (evitando erros de acento ou letra) e já ver apenas os steps que faltam.",
+   "example": "Em login.feature, bddgen gerou só os 2 steps novos porque o Dado já existia.",
+   "term": "Feature primeiro · Feature-first workflow",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-cross-feature-step-reuse",
+   "concept_id": "cross-feature-step-reuse",
+   "front": "Como uma feature nova reutiliza um step escrito em outro arquivo de steps?",
+   "back": "Automaticamente: o playwright-bdd carrega todos os arquivos em steps/**/*.js juntos.",
+   "example": "login.feature chama 'Dado que acesso a plataforma' definido em acesso.steps.js.",
+   "term": "Reuso entre features · Cross-feature step reuse",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-env-undefined-fill-error",
+   "concept_id": "env-undefined-fill-error",
+   "front": "O que causa 'Error: locator.fill: value: expected string, got undefined' no teste de login?",
+   "back": "O .env está ausente, foi salvo como .env.txt ou o nome da variável em process.env não bate com o .env.",
+   "example": "Erro mais provável do Checkpoint 1 (dia2-meio).",
+   "term": "Erro got undefined · fill() got undefined error",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-gherkin-contexto-background",
+   "concept_id": "gherkin-contexto-background",
+   "front": "Qual é o efeito de colocar 'Dado que acesso a plataforma' no bloco Contexto:?",
+   "back": "Ele roda automaticamente antes de cada cenário da feature e antes de cada linha do Esquema do Cenário.",
+   "example": "Evita repetir o mesmo Dado no início de todos os cenários de login.feature.",
+   "term": "Contexto (Gherkin) · Gherkin Background",
+   "module": "artifacts",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-gherkin-esquema-do-cenario",
+   "concept_id": "gherkin-esquema-do-cenario",
+   "front": "Quantos testes são gerados por um Esquema do Cenário com 3 linhas na tabela Exemplos:?",
+   "back": "3 testes independentes, um por linha, substituindo os marcadores <coluna> e exibindo <situacao> no título.",
+   "example": "Senha errada, e-mail vazio e senha vazia → 3 passed.",
+   "term": "Esquema do Cenário · Scenario Outline",
+   "module": "artifacts",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-negative-test-green-pass",
+   "concept_id": "negative-test-green-pass",
+   "front": "Por que um teste de login inválido precisa dar passed (verde) no terminal?",
+   "back": "Porque o resultado esperado é o sistema bloquear o acesso e exibir a mensagem de erro correta.",
+   "example": "Se a mensagem 'Usuário ou senha inválidos.' aparece, o teste negativo passou.",
+   "term": "Teste negativo verde · Negative test pass",
+   "module": "fund",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-common-steps-file",
+   "concept_id": "common-steps-file",
+   "front": "Que tipo de passo deve morar em steps/comum.steps.js e qual erro evitar ao movê-lo?",
+   "back": "Passos genéricos reutilizáveis por várias features (como 'vejo a mensagem {string}'). Apague a cópia antiga para evitar multiple step definitions.",
+   "example": "Then('vejo a mensagem {string}') usa page.getByText(mensagem).",
+   "term": "steps/comum.steps.js · Shared common steps",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-three-layer-bdd-pom",
+   "concept_id": "three-layer-bdd-pom",
+   "front": "Qual é o papel de cada uma das 3 camadas (Features, Steps e Pages)?",
+   "back": "Features: negócio em português; Steps: ligação entre frase e método; Pages: locators e ações técnicas da tela.",
+   "example": "features/login.feature → steps/login.steps.js → pages/LoginPage.js.",
+   "term": "3 camadas BDD + POM · Three-layer BDD + POM",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-locator-as-recipe-no-await",
+   "concept_id": "locator-as-recipe-no-await",
+   "front": "Por que os locators declarados no constructor de LoginPage não levam await?",
+   "back": "Porque o locator guarda apenas a receita de busca; a consulta na página só acontece no fill(), click() ou expect().",
+   "example": "this.campoEmail = page.getByLabel('E-mail'); (sem await no constructor).",
+   "term": "Locator como receita · Locator as lazy recipe",
+   "module": "automation",
+   "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a09-f-this-page-reference-error",
+   "concept_id": "this-page-reference-error",
+   "front": "Por que ocorreu ReferenceError: page is not defined ao criar o método acessar() em LoginPage?",
+   "back": "Porque faltou o prefixo this. — dentro de métodos da classe, usa-se this.page.goto('/'), não page.goto('/').",
+   "example": "Sempre referencie propriedades salvas no constructor com this.<nome>.",
+   "term": "this.page na Page · this.page ReferenceError",
+   "module": "automation",
+   "lesson": "qe-aula-09"
   }
  ]
 }

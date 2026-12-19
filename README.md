@@ -54,4 +54,4 @@ Nunca edite `sw.js`, `data/build-info.json`, `data/catalog.json` ou `data/change
 
 ## Regras de conteúdo
 
-Sem nomes nem dados de clientes, sem vídeo, transcrição bruta ou marcações de tempo, sem credenciais. Material do ISTQB/BSTQB é resumido e citado, nunca copiado. Gravações e transcrições ficam fora do repositório.
+Sem nomes nem dados de clientes, sem transcrição bruta ou marcações de tempo, sem credenciais. Material do ISTQB/BSTQB é resumido e citado, nunca copiado. As transcrições ficam fora do repositório.

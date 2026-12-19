@@ -2679,7 +2679,7 @@
   "Automação com Tosca (janeiro)"
  ],
  "ctfl_status": "official_sections_checked",
- "source_status": "Caderno de estudos organizado a partir da gravação da aula de 14/12/2026, transcrita e revisada fora do repositório, com as telas da prática no Bruno reconstruídas e complementos identificados.",
+ "source_status": "Caderno de estudos organizado a partir da transcrição da aula de 14/12/2026, revisada fora do repositório, com as telas da prática no Bruno reconstruídas e complementos identificados.",
  "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL v4.0.1 (inglês), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. Tokens, e-mails e identificadores dos exemplos são fictícios. O desafio final aparece só como orientação de entrega: a resolução não está no caderno. O CTFL não usa a palavra API; as conexões são feitas pelas interfaces, níveis, tipos de teste e técnicas.",
  "prep": {
   "title": "Conta Google para as aulas de IA",
@@ -2735,7 +2735,7 @@
       "t": "Só se o repositório for local"
      },
      {
-      "t": "Só funciona com GitHub e GitLab"
+      "t": "Só funciona com repositórios hospedados no GitHub ou no GitLab"
      },
      {
       "t": "Sim, basta o Git instalado e um repositório válido",
@@ -2750,7 +2750,7 @@
     "q": "Qual a principal funcionalidade do Swagger?",
     "opts": [
      {
-      "t": "Fazer chamadas diretas"
+      "t": "Fazer chamadas diretas aos servidores de produção"
      },
      {
       "t": "Documentar e descrever APIs REST",
@@ -2774,7 +2774,7 @@
       "t": "Um termo legal entre duas partes"
      },
      {
-      "t": "Uma lista de servidores disponíveis para uso"
+      "t": "Uma lista de servidores e ambientes disponíveis para a equipe usar"
      },
      {
       "t": "Uma especificação que define como a API deve ser usada",
@@ -2845,5 +2845,308 @@
   "pdf": "resumos/resumo-de-bolso-aula-05.pdf",
   "capa": "resumos/resumo-de-bolso-aula-05.jpg",
   "paginas": 3
+ },
+ "pratica": {
+  "title": "Prática da aula 5: Bruno e GoRest, o ciclo criar, buscar, atualizar e apagar",
+  "intro": "Você vai montar no Bruno a collection de usuários do GoRest, na ordem da aula: criar, buscar, atualizar, apagar e confirmar o 404. O modelo de apoio foi montado a partir da aula e não foi executado contra a API: confira cada resposta com a documentação do GoRest.",
+  "steps": [
+   {
+    "id": "p1",
+    "ic": "📦",
+    "t": "Criar a collection no Bruno",
+    "do": [
+     "Abra o Bruno.",
+     "Crie uma collection nova chamada gorest-usuarios, numa pasta sua.",
+     "Dentro dela, crie uma pasta (folder) chamada usuarios."
+    ],
+    "res": "Collection vazia, com a pasta usuarios.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "como deve ficar",
+      "text": "gorest-usuarios/\n  usuarios/\n    (vazia)"
+     }
+    ],
+    "tip": "Não use a collection do desafio de API. Esta é só de estudo."
+   },
+   {
+    "id": "p2",
+    "ic": "🔑",
+    "t": "Criar o token no GoRest",
+    "do": [
+     "Entre no GoRest (dá para usar a conta Google): Account, My tokens, New token.",
+     "Dê um nome (label), só para lembrar para que serve.",
+     "Deixe o limite em 300 chamadas por minuto (padrão) e a validade curta.",
+     "Marque leitura e escrita só nos recursos que vai usar.",
+     "Copie o token: ele aparece uma vez só."
+    ],
+    "res": "Um token guardado só com você.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "regras do token",
+      "text": "Trate como senha.\nNunca cole em chat, print ou vídeo.\nNunca escreva dentro de um arquivo da collection.\nGuarde só no environment do Bruno, como secret."
+     }
+    ],
+    "tip": "A própria tela recomenda deixar desligados os recursos que mexem na conta (gerenciar tokens e resetar dados)."
+   },
+   {
+    "id": "p3",
+    "ic": "🌐",
+    "t": "Criar o environment \"local\"",
+    "do": [
+     "No Bruno, abra Environments e crie um chamado local.",
+     "Crie as variáveis da tabela do terminal.",
+     "Marque token como Secret e cole o seu token só aí.",
+     "Selecione o environment local no canto superior."
+    ],
+    "res": "baseUrl preenchida, token secret e id_usuario vazio.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "baseUrl (valor)",
+      "text": "https://gorest.co.in/public/v3"
+     },
+     {
+      "k": "view",
+      "label": "variáveis do environment",
+      "text": "baseUrl      = https://gorest.co.in/public/v3\ntoken        = (secret) o seu token\nid_usuario   = (vazio por enquanto)"
+     }
+    ],
+    "tip": "A API passou da v2 para a v3: o id do usuário virou UUID. Quando a API muda, a documentação manda."
+   },
+   {
+    "id": "p4",
+    "ic": "🛡️",
+    "t": "Configurar a autenticação",
+    "do": [
+     "Abra as configurações da collection e a aba Auth.",
+     "Escolha Bearer Token.",
+     "No campo do token, escreva a variável do terminal."
+    ],
+    "res": "Todas as requisições passam a mandar Authorization: Bearer com o seu token.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "campo Token",
+      "text": "{{token}}"
+     }
+    ],
+    "tip": "Bearer significa que quem porta o token tem acesso. Prefira a aba Auth ao header: errar a digitação no header foi a causa do 401 que não ia embora."
+   },
+   {
+    "id": "p5",
+    "ic": "➕",
+    "t": "Criar o usuário (POST)",
+    "do": [
+     "Na pasta usuarios, crie uma requisição POST chamada Criar usuário.",
+     "Cole a URL e o body (aba Body, tipo JSON).",
+     "Troque o e-mail por um só seu: e-mail repetido dá 409.",
+     "Envie. Esperado: 201 Created, com o id no corpo."
+    ],
+    "res": "Usuário criado, com status 201 e um id em formato UUID.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "URL",
+      "text": "{{baseUrl}}/users"
+     },
+     {
+      "k": "copy",
+      "label": "Body (JSON)",
+      "text": "{\n  \"name\": \"Ana Teste\",\n  \"email\": \"ana.teste.123@example.com\",\n  \"status\": \"active\"\n}"
+     },
+     {
+      "k": "view",
+      "label": "o que conferir na resposta",
+      "text": "1. As regras de negócio foram atendidas?\n2. A tipagem segue o Swagger?\n3. O método fez o que deveria?\n4. A estrutura da resposta segue o Swagger?\n5. O código de status está certo?"
+     }
+    ],
+    "tip": "Dados sempre fictícios. Cada aluno usa um e-mail diferente, senão o 409 aparece."
+   },
+   {
+    "id": "p6",
+    "ic": "📌",
+    "t": "Guardar o id do usuário",
+    "do": [
+     "Na requisição Criar usuário, abra Script e a parte Post Response.",
+     "Cole o código e envie de novo (com outro e-mail).",
+     "Veja o environment: id_usuario deve ter ficado preenchido."
+    ],
+    "res": "id_usuario preenchido sozinho depois de cada criação.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "Script, Post Response",
+      "text": "// guarda o id do usuário criado para as próximas requisições\nif (res.body.id) {\n  bru.setEnvVar(\"id_usuario\", res.body.id, { persist: true });\n} else {\n  console.log(\"Usuário não retornado:\", res.body);\n}"
+     }
+    ],
+    "tip": "Na tela da aula o script testava um campo que a resposta não tem e caía sempre no else. Confira o nome do campo na resposta real. O id vem em res.body.id."
+   },
+   {
+    "id": "p7",
+    "ic": "🔍",
+    "t": "Buscar o usuário por id (GET)",
+    "do": [
+     "Crie uma requisição GET chamada Buscar usuário por id.",
+     "Cole a URL.",
+     "Envie. Esperado: 200 OK, com o mesmo id e e-mail."
+    ],
+    "res": "200 OK com os dados do usuário criado.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "URL",
+      "text": "{{baseUrl}}/users/{{id_usuario}}"
+     }
+    ],
+    "tip": "Buscar na v2 um id da v3 dá 404. Id em formato errado dá 400: precisa ser UUID."
+   },
+   {
+    "id": "p8",
+    "ic": "✏️",
+    "t": "Atualizar só o nome (PATCH)",
+    "do": [
+     "Crie uma requisição PATCH chamada Atualizar usuário (parcial).",
+     "Use a mesma URL do GET e o body com só um campo.",
+     "Envie. Esperado: 200, nome novo e e-mail igual."
+    ],
+    "res": "200 OK; só o nome mudou e o updated_at foi atualizado.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "URL",
+      "text": "{{baseUrl}}/users/{{id_usuario}}"
+     },
+     {
+      "k": "copy",
+      "label": "Body (JSON)",
+      "text": "{\"name\": \"Ana Teste Atualizada\"}"
+     }
+    ],
+    "tip": "O PATCH manda só o que muda. Um PUT, nas APIs que seguem o padrão, substitui o recurso inteiro. Confira na documentação qual a API aceita."
+   },
+   {
+    "id": "p9",
+    "ic": "🗑️",
+    "t": "Apagar o usuário (DELETE)",
+    "do": [
+     "Crie uma requisição DELETE chamada Apagar usuário por id.",
+     "Opcional: cole um cURL de \"apagar usuário\" da documentação (Import) e troque o id pelo seu.",
+     "Envie. A documentação prevê 204, sem corpo."
+    ],
+    "res": "Usuário apagado, sem corpo na resposta.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "URL",
+      "text": "{{baseUrl}}/users/{{id_usuario}}"
+     },
+     {
+      "k": "copy",
+      "label": "cURL (troque SEU_TOKEN e ID)",
+      "text": "curl -X DELETE \"https://gorest.co.in/public/v3/users/ID_DO_USUARIO\" \\\n  -H \"Authorization: Bearer SEU_TOKEN\""
+     }
+    ],
+    "tip": "Nunca cole o seu token real num lugar que não seja o environment do Bruno."
+   },
+   {
+    "id": "p10",
+    "ic": "🎯",
+    "t": "Confirmar que sumiu: o 404",
+    "do": [
+     "Envie de novo o GET Buscar usuário por id.",
+     "Esperado: 404 Not Found.",
+     "Esse 404 é a prova de que o DELETE funcionou."
+    ],
+    "res": "O GET depois do DELETE devolve 404.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "a ordem importa",
+      "text": "criar  ->  atualizar  ->  consultar  ->  apagar  ->  consultar (404)\n\nO id criado no primeiro passo alimenta todos os outros,\npor variável preenchida em script pós-resposta."
+     }
+    ]
+   },
+   {
+    "id": "p11",
+    "ic": "💥",
+    "t": "Provocar erros de propósito",
+    "do": [
+     "Teste um erro de cada vez.",
+     "Para o 401, tire um caractere do token do environment e envie qualquer requisição. Depois desfaça.",
+     "Para o 409, crie de novo com o mesmo e-mail.",
+     "Anote o que cada erro significa."
+    ],
+    "res": "Você viu 401, 409, 404 e 400 e sabe lê-los.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "respostas que apareceram em aula",
+      "text": "Criar com dados novos ........ 201 Created\nCriar com o mesmo e-mail ........ 409 Conflict\nToken alterado .................. 401 Unauthorized\nBuscar com id de outra versão ... 404 Not Found\nBuscar com id em formato errado . 400 Bad Request"
+     }
+    ],
+    "tip": "Se der 401 com o token certo: compare o header Authorization no Network, procure espaço a mais, veja se há dois headers de autorização e se o token não venceu."
+   },
+   {
+    "id": "p12",
+    "ic": "🏃",
+    "t": "Rodar tudo no Runner",
+    "do": [
+     "Clique com o botão direito na collection ou na pasta usuarios e escolha Run.",
+     "Confira que a ordem é: criar, buscar, atualizar, apagar, buscar.",
+     "Veja o resultado de cada requisição."
+    ],
+    "res": "O ciclo inteiro rodou na ordem certa.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "ordem do Runner",
+      "text": "1 Criar usuário         201\n2 Buscar por id         200\n3 Atualizar (parcial)   200\n4 Apagar por id         204\n5 Confirmar que sumiu   404"
+     }
+    ],
+    "tip": "A ordem do Runner é a ordem das requisições. Se mudar a ordem, o ciclo quebra."
+   },
+   {
+    "id": "p13",
+    "ic": "✅",
+    "t": "Extra: testes automáticos na própria requisição",
+    "do": [
+     "Na requisição Criar usuário, abra a aba Tests.",
+     "Cole o teste e envie.",
+     "Veja o resultado do teste ao lado da resposta."
+    ],
+    "res": "A resposta passa a ser conferida sozinha.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "Tests, Criar usuário",
+      "text": "test(\"criou o usuário\", function () {\n  expect(res.getStatus()).to.be.oneOf([200, 201]);\n  expect(res.body.name).to.equal(\"Ana Teste\");\n});"
+     }
+    ],
+    "tip": "Este passo foi acrescentado para fechar o raciocínio. Não foi mostrado em aula.",
+    "extra": true
+   },
+   {
+    "id": "p14",
+    "ic": "⏱️",
+    "t": "Extra: e se o token expirar no meio?",
+    "do": [
+     "Imagine 40 cenários em sequência e um token que dura 10 minutos.",
+     "A solução comum: tratar a geração do token como um teste à parte, executado antes.",
+     "Um script pós-resposta no login guarda o token em variável de runtime."
+    ],
+    "res": "Você sabe por que um token que expira pode quebrar a regressão.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "Script, Post Response do login (ideia)",
+      "text": "// o nome do campo depende da API: confira na documentação\nif (res.status === 200 && res.body.token) {\n  bru.setVar(\"token\", res.body.token);\n}"
+     }
+    ],
+    "tip": "Aula: a pergunta foi feita; este script é um complemento e não foi mostrado ao vivo.",
+    "extra": true
+   }
+  ]
  }
 }

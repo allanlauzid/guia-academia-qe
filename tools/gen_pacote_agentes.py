@@ -56,12 +56,13 @@ for p in sorted(FONTE.rglob('*')):
     if rel.startswith('_local/') and rel not in ('_local/README.md', '_local/config.exemplo.md'): continue
     if '__pycache__' in rel: continue
     if rel.startswith('rodadas/') and rel != 'rodadas/README.md': continue
+    if rel.startswith('00_PROJETOS/') and rel != '00_PROJETOS/README.md': continue
     arquivos[RAIZ + rel] = p.read_bytes()
 
 # ---- 2. o molde (motor do site sem aulas)
 def j(b): return json.loads(b.decode('utf-8'))
 def dj(o, indent=1): return (json.dumps(o, ensure_ascii=False, indent=indent) + '\n').encode('utf-8')
-FORA = re.compile(r'^(tools/gen_pacote_agentes\.py$|data/aula-\d+(-projeto)?\.json|resumos/|laboratorio/|tools/out/|CHANGELOG\.md$|RELATORIO\.md$|docs/relatorio-0\.5\.0\.md$)')
+FORA = re.compile(r'^(tools/gen_pacote_agentes\.py$|data/aula-\d+(-projeto)?\.json|resumos/|laboratorio/|tools/out/|tools/gen_concept_map\.py$|CHANGELOG\.md$|RELATORIO\.md$|docs/relatorio-0\.5\.0\.md$)')
 lista = subprocess.check_output(['git', 'ls-files', '-co', '--exclude-standard'], cwd=ROOT, text=True).splitlines()
 for rel in sorted(set(lista)):
     p = ROOT / rel
@@ -75,6 +76,8 @@ for rel in sorted(set(lista)):
         b = dj(o)
     elif rel == 'data/minigames.json':
         o = j(b); o['forca'] = [x for x in o.get('forca', []) if not str(x.get('lesson', '')).startswith('qe-aula')]; o['ranking_endpoint'] = ''; b = dj(o)
+    elif rel == 'data/concept-map.json':
+        b = dj({'schema_version': 1, 'agente_versao': None, 'topicos': [], 'itens': []})
     elif rel == 'data/release.json':
         o = j(b); o['app_version'] = '0.1.0'; o['created_at'] = '2026-01-01'; b = dj(o)
     elif rel == 'src/app.mjs':
@@ -102,7 +105,9 @@ with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         z.writestr(zi, arquivos[nome])
 SAIDA.write_bytes(buf.getvalue())
 pac = sum(1 for n in arquivos if '/molde/' not in n)
-info = {'arquivo': SAIDA.relative_to(ROOT).as_posix(), 'kb': round(len(buf.getvalue()) / 1024), 'arquivos_pacote': pac,
+import re as _re
+_m = _re.search(r'\*\*Versão:\*\* v([\d.]+)', arquivos[RAIZ + 'agente.md'].decode('utf-8')) if (RAIZ + 'agente.md') in arquivos else None
+info = {'versao': _m.group(1) if _m else None, 'arquivo': SAIDA.relative_to(ROOT).as_posix(), 'kb': round(len(buf.getvalue()) / 1024), 'arquivos_pacote': pac,
         'arquivos_molde': len(arquivos) - pac, 'skills': sum(1 for n in arquivos if n.endswith('SKILL.md') and '/molde/' not in n)}
 (ROOT / 'laboratorio' / 'agentes.json').write_text(json.dumps(info, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 print(f"ok · {info['arquivo']} · {info['kb']} KB · pacote {pac} arquivos ({info['skills']} skills) · molde {info['arquivos_molde']} arquivos")

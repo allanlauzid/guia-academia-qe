@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 args = sys.argv[1:]
 AXE = Path(args[args.index('--axe') + 1]) if '--axe' in args else None
+if AXE is None and (Path(__file__).parent / 'out' / 'axe.min.js').exists(): AXE = Path(__file__).parent / 'out' / 'axe.min.js'  # axe-core 4.14.1 (npm pack axe-core)
 OUT = Path(args[args.index('--out') + 1]) if '--out' in args else ROOT / 'tools' / 'out'
 OUT.mkdir(parents=True, exist_ok=True)
 PORT = 8790
@@ -53,7 +54,7 @@ async def main():
                 pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'favicon' not in m.text else None)
                 routes = {'home': 'neutro', 'academy': 'academia', 'academy/qe-aula-01': 'academia', 'acervo': 'alunos', 'guia': 'guia', 'guia-trilhas': 'guia',
                           'guia-ferramentas': 'guia', 'guia/artifacts': 'guia', 'guia/fund': 'guia', 'glossario': 'guia', 'review': 'neutro', 'minigames': 'neutro', 'study': 'neutro',
-                          'apostila': 'neutro', 'changelog': 'neutro', 'help': 'neutro'}
+                          'apostila': 'neutro', 'changelog': 'neutro', 'help': 'neutro', 'conceitos': 'neutro'}
                 for r, area in routes.items():
                     await pg.goto(B + 'index.html#' + r); await pg.wait_for_timeout(700)
                     h1 = await pg.locator('main h1').first.text_content() if await pg.locator('main h1').count() else ''
@@ -67,6 +68,28 @@ async def main():
                         if v or r in ('guia/artifacts', 'home'): ok(f'[{tag}/{theme}] axe #{r}', not v, ', '.join(v))
                     if r == 'guia/artifacts' and theme == 'light': await pg.screenshot(path=str(OUT / f'{tag}-guia-artifacts.png'))
                     if r == 'academy/qe-aula-01' and theme == 'dark': await pg.screenshot(path=str(OUT / f'{tag}-aula01-escuro.png'))
+                # Painel de conceitos: tela travada (sem rolagem da página), início -> quadro, colunas por aula, cartão abre/fecha só pelos botões
+                await pg.goto(B + 'index.html#conceitos'); await pg.wait_for_timeout(900)
+                sem_rolagem = await pg.evaluate('document.documentElement.scrollWidth <= innerWidth + 1 && document.documentElement.scrollHeight <= innerHeight + 1')
+                topo_oculto = await pg.evaluate("getComputedStyle(document.querySelector('.topbar')).display === 'none'")
+                ok(f'[{tag}/{theme}] #conceitos início: tela sem rolagem e barra do site oculta', sem_rolagem and topo_oculto, f'sem_rolagem={sem_rolagem} topo_oculto={topo_oculto}')
+                await pg.get_by_role('button', name='Ver todos os conceitos').first.click(); await pg.wait_for_timeout(600)
+                cols = await pg.locator('.cm-boardview .cm-col').count()
+                sem_rolagem = await pg.evaluate('document.documentElement.scrollWidth <= innerWidth + 1 && document.documentElement.scrollHeight <= innerHeight + 1')
+                ok(f'[{tag}/{theme}] #conceitos quadro: 9 colunas e tela sem rolagem', cols == 9 and sem_rolagem, f'colunas={cols} sem_rolagem={sem_rolagem}')
+                if tag == 'desktop' and theme == 'light':
+                    await pg.locator('.cm-boardview .cm-chip').first.click(); await pg.wait_for_timeout(500)
+                    aberto = await pg.locator('.cm-fly').count()
+                    await pg.mouse.click(3, 855); await pg.wait_for_timeout(300)
+                    ainda = await pg.locator('.cm-fly').count()
+                    await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
+                    fechado = await pg.locator('.cm-fly').count()
+                    ok('[desktop/light] #conceitos: cartão abre, não fecha ao clicar fora, fecha com Esc', aberto == 1 and ainda == 1 and fechado == 0, f'aberto={aberto} após clique fora={ainda} após Esc={fechado}')
+                    await pg.screenshot(path=str(OUT / 'desktop-conceitos.png'))
+                if AXE and theme == 'light':
+                    await pg.add_script_tag(path=str(AXE))
+                    v = await pg.evaluate("axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}}).then(r=>r.violations.map(v=>v.id+':'+v.nodes.length))")
+                    ok(f'[{tag}/{theme}] axe #conceitos (quadro)', not v, ', '.join(v))
                 ok(f'[{tag}/{theme}] sem erros no console', not errs, '; '.join(errs[:3]))
                 await ctx.close()
 

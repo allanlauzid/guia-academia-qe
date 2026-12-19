@@ -1,0 +1,33 @@
+{
+ "title": "Sobre o projeto",
+ "intro": "O Guia Academia QE é um material de estudo independente, feito por um aluno da turma para organizar e revisar o que foi visto nas aulas de Quality Engineering. Funciona no navegador, sem cadastro e sem enviar seus dados a nenhum servidor.",
+ "source": {
+  "title": "De onde vem o conteúdo",
+  "text": "A fonte é a transcrição de cada aula, junto com os materiais de apoio do curso. Tudo é reescrito com palavras próprias. O que veio da aula e o que é complemento do Guia aparecem identificados por selos de origem."
+ },
+ "applied": {
+  "title": "Conceitos das aulas já aplicados no próprio site",
+  "items": [
+   "**Teste de regressão e smoke test:** uma bateria automática confere o site a cada versão.",
+   "**Acessibilidade (WCAG 2.2 AA):** verificação com axe e checagem de contraste das cores.",
+   "**Teste exploratório:** roteiro de navegação antes de cada publicação.",
+   "**Dados sintéticos e LGPD:** o site não guarda dado pessoal e os exemplos usam e-mails fictícios.",
+   "**Rastreabilidade e CTFL:** as citações do programa ISTQB são conferidas contra o documento oficial.",
+   "**Agentes de IA:** instruções, skills, guardrails, humano no circuito e checklist de avaliação."
+  ]
+ },
+ "planned": {
+  "title": "Em andamento",
+  "text": "Plano de teste com matriz de riscos, registro de bugs, cenários em Gherkin e suíte Playwright com Page Object ainda estão planejados e entram aqui quando existirem."
+ },
+ "how": {
+  "title": "Como o projeto é desenvolvido",
+  "items": [
+   "**Início:** o site foi construído com o Claude, usando os modelos Sonnet 5.5 e Opus 5.5, ambos em temperatura Medium.",
+   "**Da Aula 6 em diante:** as aulas passaram a ser transcritas e geradas no Antigravity, com **revisão cruzada** feita pelo Claude.",
+   "**Da Aula 9 em diante:** a geração passou a ser feita por um **agente próprio, desenvolvido no Claude e executado no Antigravity**. Cada aula passa por duas revisões: a do conteúdo exportado e a do próprio agente, ambas feitas pelo Claude.",
+   "**Melhoria contínua:** quando uma revisão acha uma falha, corrige-se o material e também o agente, para o erro não se repetir. Um validador automático confere privacidade, citações, formato dos arquivos e qualidade das perguntas."
+  ]
+ },
+ "footer": "Nada é publicado sem a aprovação do autor. O agente está disponível para download no Laboratório de QA."
+}

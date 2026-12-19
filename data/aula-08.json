@@ -85,7 +85,7 @@
      "tone": "note",
      "origin": "complemento",
      "title": "Como ler esta aula",
-     "text": "Os conceitos, comandos e arquivos abaixo foram reconstruídos a partir da gravação, dos slides e das telas finais do VS Code. Na seção do projeto final há um **simulador de IDE** com a árvore de pastas/arquivos à esquerda e o código exato à direita, permitindo copiar arquivo por arquivo ou baixar o projeto inteiro em `.zip`."
+     "text": "Os conceitos, comandos e arquivos abaixo foram reconstruídos a partir da transcrição, dos slides e das telas finais do VS Code. Na seção do projeto final há um **simulador de IDE** com a árvore de pastas/arquivos à esquerda e o código exato à direita, permitindo copiar arquivo por arquivo ou baixar o projeto inteiro em `.zip`."
     }
    ]
   },
@@ -2319,7 +2319,7 @@
   "Lembrete: entrega do desafio de IA até sexta-feira, 18/12"
  ],
  "ctfl_status": "official_sections_checked",
- "source_status": "Caderno de estudos organizado a partir da gravação da aula de 17/12/2026, transcrita e revisada fora do repositório, com leitura dos 27 slides, reconstrução integral dos 8 arquivos finais do VS Code e complementos técnicos identificados.",
+ "source_status": "Caderno de estudos organizado a partir da transcrição da aula de 17/12/2026, revisada fora do repositório, com leitura dos 27 slides, reconstrução integral dos 8 arquivos finais do VS Code e complementos técnicos identificados.",
  "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional ou precisão técnica do caderno; “ISTQB” = conexão indireta com o syllabus CTFL v4.0.1 (inglês), com seção e página conferidas. Síntese com palavras próprias, sem nomes de pessoas ou e-mails reais no repositório. Ferramentas específicas (Playwright, Node.js, playwright-bdd) não integram o CTFL v4.0.1; por isso os conceitos marcam relação “nenhuma” ou “indireta” com honestidade.",
  "prep": {
   "title": "Instalar o Playwright",
@@ -2519,5 +2519,316 @@
   "pdf": "resumos/resumo-de-bolso-aula-08.pdf",
   "capa": "resumos/resumo-de-bolso-aula-08.jpg",
   "paginas": 3
+ },
+ "pratica": {
+  "title": "Prática da aula 8: Playwright, ambiente e primeiro teste BDD",
+  "intro": "Você vai montar do zero o projeto academia-playwright e rodar o primeiro teste verde, na ordem da aula. Digite ou cole você mesmo: sem IA para gerar código nesta prática. Reserve de 40 a 60 minutos e cerca de 600 MB de disco.",
+  "steps": [
+   {
+    "id": "p1",
+    "ic": "🧰",
+    "t": "Instalar o básico",
+    "do": [
+     "Instale o Node.js (a versão LTS mais recente) pelo site oficial. Não marque o Chocolatey.",
+     "Instale o Visual Studio Code. No instalador, marque \"Abrir com Code\".",
+     "Instale o Git com a instalação padrão.",
+     "Feche e reabra o PowerShell e rode os comandos do terminal."
+    ],
+    "res": "Os quatro comandos mostram uma versão, sem erro.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "PowerShell",
+      "text": "node -v\nnpm -v\ngit --version\ncode -v"
+     }
+    ],
+    "tip": "A aula disse Node 20 ou superior. A documentação do Playwright de 18/12/2026 lista Node 22, 24 ou 26. Na dúvida, use o LTS mais novo."
+   },
+   {
+    "id": "p2",
+    "ic": "📁",
+    "t": "Criar a pasta do projeto",
+    "do": [
+     "Crie a pasta academia-playwright.",
+     "No VS Code: File, Open Folder, e escolha essa pasta.",
+     "Ligue File, Auto Save. Evita rodar comandos em arquivo não salvo.",
+     "Abra o terminal do VS Code (Terminal, New Terminal)."
+    ],
+    "res": "Pasta vazia aberta no VS Code, com Auto Save ligado.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "como deve estar",
+      "text": "academia-playwright/     <- aberta no VS Code\n  (vazia)"
+     }
+    ],
+    "tip": "Rodar npm install ou npx bddgen sem salvar o arquivo foi um dos erros mais comuns da turma."
+   },
+   {
+    "id": "p3",
+    "ic": "📦",
+    "t": "Criar o package.json",
+    "do": [
+     "Crie o arquivo package.json na raiz.",
+     "Cole o conteúdo do terminal e salve.",
+     "Repare no type module, nos scripts e nas versões fixas, sem ^ nem ~."
+    ],
+    "res": "package.json salvo na raiz.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "package.json",
+      "text": "{\n  \"name\": \"academia-playwright\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Projeto da Academia de Automação: Playwright + Cucumber\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"bddgen && playwright test\",\n    \"test:headed\": \"bddgen && playwright test --headed\",\n    \"test:ui\": \"bddgen && playwright test --ui\",\n    \"report\": \"playwright show-report\"\n  },\n  \"devDependencies\": {\n    \"@playwright/test\": \"1.66.0\",\n    \"playwright-bdd\": \"9.2.1\"\n  }\n}"
+     }
+    ],
+    "tip": "Versões fixas fazem a turma toda rodar exatamente a mesma coisa."
+   },
+   {
+    "id": "p4",
+    "ic": "⬇️",
+    "t": "Instalar as dependências e o navegador",
+    "do": [
+     "No terminal do VS Code, rode os comandos.",
+     "Espere terminar: o download do navegador pode demorar.",
+     "Apareceram a pasta node_modules e o arquivo package-lock.json."
+    ],
+    "res": "Dependências e Chromium instalados.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npm install\nnpx playwright install chromium\n\n# Plano B (se o download do Chromium travar):\nnpx playwright install --force chromium"
+     }
+    ],
+    "tip": "npm instala o que está no package.json. npx executa um programa direto, sem instalar no computador inteiro."
+   },
+   {
+    "id": "p5",
+    "ic": "⚙️",
+    "t": "Configurar o Playwright",
+    "do": [
+     "Crie playwright.config.js na raiz. É .js, não .json: ele precisa executar lógica.",
+     "Cole, salve e leia os comentários.",
+     "Entenda os tempos: 60 s por teste, 10 s por verificação e 20 s por ação."
+    ],
+    "res": "playwright.config.js salvo.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "playwright.config.js",
+      "text": "import { defineConfig } from '@playwright/test';\nimport { defineBddConfig } from 'playwright-bdd';\n\n// Lê o arquivo .env (se ele existir) e coloca os valores em process.env\ntry {\n  process.loadEnvFile();\n} catch {\n  // Sem .env: tudo bem, os testes que não precisam de login rodam normalmente\n}\n\n// Onde estão as features (Gherkin) e os steps (JavaScript)\nconst testDir = defineBddConfig({\n  features: 'features/**/*.feature',\n  steps: ['steps/**/*.js', 'support/**/*.js'],\n  language: 'pt',\n});\n\nexport default defineConfig({\n  testDir,\n  workers: 2,\n  timeout: 60_000,\n  expect: { timeout: 10_000 },\n  // noCopyPrompt: tira do relatório o botão que copia o erro para colar numa IA\n  reporter: [['list'], ['html', { open: 'never', noCopyPrompt: true }]],\n  use: {\n    baseURL: 'https://projeto-front-automacao.vercel.app',\n    actionTimeout: 20_000, // clicar, preencher e chamar a API: espera até 20 s\n    trace: 'retain-on-failure',\n    screenshot: 'only-on-failure',\n  },\n});"
+     }
+    ],
+    "tip": "Plano C: se o Chromium nunca baixar, acrescente channel: 'msedge' dentro de use, logo abaixo de baseURL (no Mac, channel: 'chrome')."
+   },
+   {
+    "id": "p6",
+    "ic": "🧱",
+    "t": "Criar os arquivos de apoio",
+    "do": [
+     "Crie support/bdd.js: ele cria Given, When e Then uma vez só.",
+     "Crie .gitignore na raiz.",
+     "Crie a pasta .vscode com extensions.json e settings.json.",
+     "Use as abas do terminal para copiar cada arquivo."
+    ],
+    "res": "Quatro arquivos de apoio criados.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "support/bdd.js",
+      "text": "import { createBdd } from 'playwright-bdd';\n\n// Cria as palavras Given, When e Then que usamos nos arquivos de steps\nexport const { Given, When, Then } = createBdd();"
+     },
+     {
+      "k": "copy",
+      "label": ".gitignore",
+      "text": "node_modules/\n.env\n.features-gen/\ntest-results/\nplaywright-report/"
+     },
+     {
+      "k": "copy",
+      "label": ".vscode/extensions.json",
+      "text": "{\n  \"recommendations\": [\n    \"ms-playwright.playwright\",\n    \"alexkrechik.cucumberautocomplete\"\n  ]\n}"
+     },
+     {
+      "k": "copy",
+      "label": ".vscode/settings.json",
+      "text": "{\n  // Liga cada frase da .feature ao step correspondente (Ctrl+clique)\n  \"cucumberautocomplete.steps\": [\"steps/**/*.js\"],\n  \"cucumberautocomplete.strictGherkinCompletion\": false,\n  \"cucumberautocomplete.strictGherkinValidation\": false,\n\n  // Academia: recursos de IA do VS Code desligados (IA é proibida no desafio)\n  \"chat.disableAIFeatures\": true\n}"
+     }
+    ],
+    "tip": "Em settings.json, chat.disableAIFeatures precisa ser true. A turma achou um false copiado errado ao vivo."
+   },
+   {
+    "id": "p7",
+    "ic": "🚦",
+    "t": "Checkpoint 1: confirmar a instalação",
+    "do": [
+     "Rode o comando no terminal do VS Code.",
+     "Compare com a saída esperada."
+    ],
+    "res": "Version 1.66.0 no terminal.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npx playwright --version\n# Saída esperada: Version 1.66.0"
+     }
+    ],
+    "tip": "Se aparecer \"Playwright requires Node.js 20+\", atualize o Node e reabra o terminal."
+   },
+   {
+    "id": "p8",
+    "ic": "🥒",
+    "t": "Escrever a primeira feature",
+    "do": [
+     "Crie a pasta features na raiz do projeto (não dentro de .vscode).",
+     "Crie features/acesso.feature e cole o texto.",
+     "Confira a primeira linha: # language: pt, com # e espaço.",
+     "Salve."
+    ],
+    "res": "Feature salva em features/.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "features/acesso.feature",
+      "text": "# language: pt\n@acesso\nFuncionalidade: Acesso à plataforma Testa aí QA\n  Como aluno da academia\n  Quero abrir a plataforma\n  Para começar a praticar automação\n\n  Cenário: Abrir a tela de login\n    Dado que acesso a plataforma\n    Então vejo o título \"Testa aí QA - Plataforma de Teste\"\n    E vejo o botão \"Entrar\""
+     }
+    ],
+    "tip": "O Gherkin diferencia maiúsculas e acentos: Funcionalidade e Cenário, não funcionalidade e Cenario."
+   },
+   {
+    "id": "p9",
+    "ic": "🔄",
+    "t": "Rodar o bddgen",
+    "do": [
+     "Rode o comando.",
+     "Leia a saída: Missing step definitions: 3.",
+     "Isso não é erro de instalação. O Gherkin foi lido e faltam os steps.",
+     "Se não apareceu nada, salve o arquivo e rode de novo."
+    ],
+    "res": "O bddgen lista 3 steps que faltam e mostra o esqueleto.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npx bddgen\n# Saída esperada: Missing step definitions: 3"
+     }
+    ]
+   },
+   {
+    "id": "p10",
+    "ic": "🧩",
+    "t": "Escrever o primeiro step",
+    "do": [
+     "Crie a pasta steps e o arquivo steps/acesso.steps.js.",
+     "Cole o código. Cada frase da feature vira uma função.",
+     "A frase tem que ser idêntica à da feature, até o acento.",
+     "O texto entre aspas vira o parâmetro {string}."
+    ],
+    "res": "Os 3 steps escritos.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "steps/acesso.steps.js",
+      "text": "import { expect } from '@playwright/test';\nimport { Given, Then } from '../support/bdd.js';\n\nGiven('que acesso a plataforma', async ({ page }) => {\n  await page.goto('/');\n});\n\nThen('vejo o título {string}', async ({ page }, titulo) => {\n  await expect(page.getByRole('heading', { name: titulo })).toBeVisible();\n});\n\nThen('vejo o botão {string}', async ({ page }, nome) => {\n  await expect(page.getByRole('button', { name: nome })).toBeVisible();\n});"
+     }
+    ],
+    "tip": "Na tela da aula, os steps usaram getByTestId. A versão final do instrutor usa getByRole com os parâmetros, que é esta."
+   },
+   {
+    "id": "p11",
+    "ic": "🔦",
+    "t": "Descobrir os elementos com o Codegen",
+    "do": [
+     "Rode o comando. Abre o navegador e o Playwright Inspector.",
+     "Desligue o botão Record.",
+     "Clique em Pick Locator e aponte para o título e para o botão Entrar.",
+     "Veja o locator que o Playwright sugere e feche o navegador."
+    ],
+    "res": "Você viu como o Playwright identifica os elementos da tela.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npx playwright codegen https://projeto-front-automacao.vercel.app"
+     }
+    ],
+    "tip": "O Codegen não é IA. É uma ferramenta do Playwright que lê o HTML da página."
+   },
+   {
+    "id": "p12",
+    "ic": "🩺",
+    "t": "Quando der erro: os 7 erros da turma",
+    "do": [
+     "Leia esta lista só se algo falhar.",
+     "Salve todos os arquivos antes de rodar de novo.",
+     "Reabra o terminal depois de instalar qualquer programa."
+    ],
+    "res": "Você sabe onde olhar antes de pedir ajuda.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "sintoma, causa e correção",
+      "text": "bddgen não imprime nada\n  -> arquivo não salvo. Salve e ligue o Auto Save.\n\nbdd is not defined\n  -> o nome do arquivo foi colado na linha 1. Comece no import.\n\nErro de sintaxe ou extensão\n  -> arquivo salvo com extensão errada. Confira package.json,\n     settings.json e playwright.config.js.\n\nArquivo não encontrado na raiz\n  -> features/ dentro de .vscode, ou \"suport\" com 1 p.\n\nErro na feature\n  -> falta # ou espaço em \"# language: pt\", ou espaço antes de \":\".\n\nPalavras sem cor\n  -> minúscula em Funcionalidade ou falta de acento em Cenário.\n\nPlaywright requires Node.js 20+\n  -> Node antigo. Atualize para o LTS e reabra o terminal."
+     }
+    ]
+   },
+   {
+    "id": "p13",
+    "ic": "🟢",
+    "t": "Primeiro teste verde",
+    "do": [
+     "Rode o comando.",
+     "Ele roda o bddgen e depois o playwright test.",
+     "Espere a linha 1 passed."
+    ],
+    "res": "1 passed no terminal.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npm test\n# Saída esperada: 1 passed"
+     }
+    ],
+    "tip": "Fim do Dia 1: ambiente, projeto, uma feature, um arquivo de steps e um teste verde."
+   },
+   {
+    "id": "p14",
+    "ic": "🔁",
+    "t": "Extra 1: o ciclo que você acabou de fazer",
+    "do": [
+     "Olhe os 4 passos que você repetiu.",
+     "Esse mesmo ciclo vale para qualquer teste novo."
+    ],
+    "res": "Você sabe o ciclo de memória.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "o ciclo do BDD com Playwright",
+      "text": "1. Feature    escreva o cenário em Gherkin\n2. bddgen     converte e mostra os steps que faltam\n3. Steps      cada frase vira uma função JavaScript\n4. npm test   roda tudo e gera o relatório"
+     }
+    ],
+    "tip": "Este passo foi acrescentado para fechar o raciocínio. O ciclo foi retomado na aula seguinte.",
+    "extra": true
+   },
+   {
+    "id": "p15",
+    "ic": "👀",
+    "t": "Extra 2: ver o teste acontecendo",
+    "do": [
+     "Rode a versão com o navegador visível.",
+     "Depois, o modo visual, que deixa andar passo a passo.",
+     "Por fim, abra o relatório HTML."
+    ],
+    "res": "Você viu o teste rodar e abriu o relatório.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npm run test:headed\nnpm run test:ui\nnpm run report"
+     }
+    ],
+    "tip": "Estes scripts já existem no seu package.json, mas não foram usados na prática da aula.",
+    "extra": true
+   }
+  ]
  }
 }

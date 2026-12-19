@@ -1140,7 +1140,7 @@
   {
    "id": "f104",
    "lesson": "qe-aula-05",
-   "palavra": "PRE CONDICAO",
+   "palavra": "PRÉ CONDIÇÃO",
    "tema": "API",
    "dicas": [
     "O que precisa existir antes do teste.",
@@ -1349,7 +1349,7 @@
   {
    "id": "f123",
    "lesson": "qe-aula-01",
-   "palavra": "DADO QUANDO ENTAO",
+   "palavra": "DADO QUANDO ENTÃO",
    "tema": "BDD",
    "dicas": [
     "As três palavras-chave principais de um cenário em Gherkin, na ordem.",
@@ -2097,7 +2097,7 @@
   {
    "id": "f191",
    "lesson": "qe-aula-04",
-   "palavra": "MARCACAO",
+   "palavra": "MARCAÇÃO",
    "tema": "REST e SOAP",
    "dicas": [
     "O XML é uma linguagem desse tipo, com aberturas e fechamentos.",
@@ -2152,7 +2152,7 @@
   {
    "id": "f196",
    "lesson": "qe-aula-04",
-   "palavra": "CRIACAO",
+   "palavra": "CRIAÇÃO",
    "tema": "Métodos HTTP",
    "dicas": [
     "O que o POST faz no CRUD.",
@@ -2163,7 +2163,7 @@
   {
    "id": "f197",
    "lesson": "qe-aula-04",
-   "palavra": "ATUALIZACAO",
+   "palavra": "ATUALIZAÇÃO",
    "tema": "Métodos HTTP",
    "dicas": [
     "O que PUT e PATCH fazem, cada um do seu jeito.",
@@ -2515,7 +2515,7 @@
   {
    "id": "f229",
    "lesson": "qe-aula-05",
-   "palavra": "PRE REQUEST",
+   "palavra": "PRÉ REQUEST",
    "tema": "Bruno",
    "dicas": [
     "Script que roda antes de enviar.",
@@ -2834,7 +2834,7 @@
   {
    "id": "f258",
    "lesson": "qe-aula-06",
-   "palavra": "BUSCA SEMANTICA",
+   "palavra": "BUSCA SEMÂNTICA",
    "tema": "Contexto",
    "dicas": [
     "Consulta por significado em vez de correspondência exata de letras.",
@@ -2856,7 +2856,7 @@
   {
    "id": "f260",
    "lesson": "qe-aula-06",
-   "palavra": "NAO DETERMINISMO",
+   "palavra": "NÃO DETERMINISMO",
    "tema": "Parâmetros",
    "dicas": [
     "Propriedade em que a mesma pergunta gera redações diferentes.",
@@ -2878,7 +2878,7 @@
   {
    "id": "f262",
    "lesson": "qe-aula-06",
-   "palavra": "ALUCINACAO",
+   "palavra": "ALUCINAÇÃO",
    "tema": "Limites",
    "dicas": [
     "Resposta plausível e escrita com confiança, mas falsa.",
@@ -2900,7 +2900,7 @@
   {
    "id": "f264",
    "lesson": "qe-aula-06",
-   "palavra": "PRE TREINO",
+   "palavra": "PRÉ TREINO",
    "tema": "Treinamento",
    "dicas": [
     "Primeira etapa de construção de um grande modelo.",
@@ -2922,7 +2922,7 @@
   {
    "id": "f266",
    "lesson": "qe-aula-06",
-   "palavra": "INFERENCIA",
+   "palavra": "INFERÊNCIA",
    "tema": "Treinamento",
    "dicas": [
     "Fase de uso cotidiano do modelo já publicado.",
@@ -3021,7 +3021,7 @@
   {
    "id": "f275",
    "lesson": "qe-aula-06",
-   "palavra": "INSTRUCAO DE SISTEMA",
+   "palavra": "INSTRUÇÃO DE SISTEMA",
    "tema": "Prompt Engineering",
    "dicas": [
     "Regra fixa aplicada à conversa inteira desde o início.",
@@ -3076,7 +3076,7 @@
   {
    "id": "f280",
    "lesson": "qe-aula-06",
-   "palavra": "SAIDA ESTRUTURADA",
+   "palavra": "SAÍDA ESTRUTURADA",
    "tema": "Prompt Engineering",
    "dicas": [
     "Resposta pedida em tabela, CSV ou JSON com contrato fixo.",
@@ -3120,7 +3120,7 @@
   {
    "id": "f284",
    "lesson": "qe-aula-06",
-   "palavra": "AUTO REVISAO",
+   "palavra": "AUTO REVISÃO",
    "tema": "Prompt Engineering",
    "dicas": [
     "Técnica em que o assistente critica a própria resposta.",
@@ -3175,7 +3175,7 @@
   {
    "id": "f289",
    "lesson": "qe-aula-06",
-   "palavra": "DADO SINTETICO",
+   "palavra": "DADO SINTÉTICO",
    "tema": "Privacidade",
    "dicas": [
     "Informação fictícia gerada a partir das regras de negócio.",
@@ -3296,7 +3296,7 @@
   {
    "id": "f300",
    "lesson": "qe-aula-06",
-   "palavra": "VALIDACAO POR CRITERIO",
+   "palavra": "VALIDAÇÃO POR CRITÉRIO",
    "tema": "Prática QA",
    "dicas": [
     "Conferir regra, valor e formato em vez de texto idêntico.",
@@ -3318,7 +3318,7 @@
   {
    "id": "f302",
    "lesson": "qe-aula-07",
-   "palavra": "ERA AGENTICA",
+   "palavra": "ERA AGÊNTICA",
    "tema": "Conceito central",
    "dicas": [
     "Fase da adoção de IA em que sistemas planejam e executam ações em etapas",
@@ -3340,7 +3340,7 @@
   {
    "id": "f304",
    "lesson": "qe-aula-07",
-   "palavra": "LACO DE EXECUCAO",
+   "palavra": "LAÇO DE EXECUÇÃO",
    "tema": "Arquitetura",
    "dicas": [
     "Ciclo contínuo de pensar, agir e observar até cumprir o objetivo",
@@ -3362,7 +3362,7 @@
   {
    "id": "f306",
    "lesson": "qe-aula-07",
-   "palavra": "CRITERIO DE PARADA",
+   "palavra": "CRITÉRIO DE PARADA",
    "tema": "Controle",
    "dicas": [
     "Condição explícita que encerra o ciclo de tentativas de um sistema autônomo",
@@ -3406,7 +3406,7 @@
   {
    "id": "f310",
    "lesson": "qe-aula-07",
-   "palavra": "PERMISSAO DE ESCRITA",
+   "palavra": "PERMISSÃO DE ESCRITA",
    "tema": "Segurança",
    "dicas": [
     "Autorização necessária quando uma ação cria, altera ou apaga arquivos",
@@ -3428,7 +3428,7 @@
   {
    "id": "f312",
    "lesson": "qe-aula-07",
-   "palavra": "APROVACAO HUMANA",
+   "palavra": "APROVAÇÃO HUMANA",
    "tema": "Governança",
    "dicas": [
     "Confirmação obrigatória de uma pessoa antes de executar ação sensível",
@@ -3450,7 +3450,7 @@
   {
    "id": "f314",
    "lesson": "qe-aula-07",
-   "palavra": "PADRAO ABERTO",
+   "palavra": "PADRÃO ABERTO",
    "tema": "Arquitetura",
    "dicas": [
     "Característica do MCP que permite a qualquer cliente compatível se conectar",
@@ -3483,7 +3483,7 @@
   {
    "id": "f317",
    "lesson": "qe-aula-07",
-   "palavra": "CATALOGO DE ACOES",
+   "palavra": "CATÁLOGO DE AÇÕES",
    "tema": "Integração",
    "dicas": [
     "Lista de capacidades e dados anunciada pelo servidor logo após a conexão",
@@ -3494,7 +3494,7 @@
   {
    "id": "f318",
    "lesson": "qe-aula-07",
-   "palavra": "MEMORIA EXTERNA",
+   "palavra": "MEMÓRIA EXTERNA",
    "tema": "Arquitetura",
    "dicas": [
     "Informações guardadas fora da janela atual e consultadas sob demanda",
@@ -3527,7 +3527,7 @@
   {
    "id": "f321",
    "lesson": "qe-aula-07",
-   "palavra": "DESCRICAO DA SKILL",
+   "palavra": "DESCRIÇÃO DA SKILL",
    "tema": "Skills",
    "dicas": [
     "Texto curto que o agente lê antes de decidir carregar um manual",
@@ -3560,7 +3560,7 @@
   {
    "id": "f324",
    "lesson": "qe-aula-07",
-   "palavra": "PROMPT UNICO",
+   "palavra": "PROMPT ÚNICO",
    "tema": "Autonomia",
    "dicas": [
     "Abordagem de menor autonomia, resolvida numa só chamada ao modelo",
@@ -3593,7 +3593,7 @@
   {
    "id": "f327",
    "lesson": "qe-aula-07",
-   "palavra": "ACAO DESTRUTIVA",
+   "palavra": "AÇÃO DESTRUTIVA",
    "tema": "Segurança",
    "dicas": [
     "Operação que remove dados ou apaga casos de teste do repositório",
@@ -3626,7 +3626,7 @@
   {
    "id": "f330",
    "lesson": "qe-aula-07",
-   "palavra": "INSTRUCOES",
+   "palavra": "INSTRUÇÕES",
    "tema": "Arquitetura",
    "dicas": [
     "Manual permanente que vale para todas as sessões de um assistente",
@@ -3659,7 +3659,7 @@
   {
    "id": "f333",
    "lesson": "qe-aula-07",
-   "palavra": "PRECEDENCIA POR DATA",
+   "palavra": "PRECEDÊNCIA POR DATA",
    "tema": "Memória",
    "dicas": [
     "Regra que faz a versão mais nova de um documento valer sobre a antiga",
@@ -3670,7 +3670,7 @@
   {
    "id": "f334",
    "lesson": "qe-aula-07",
-   "palavra": "FORMATO DE SAIDA",
+   "palavra": "FORMATO DE SAÍDA",
    "tema": "Especificação",
    "dicas": [
     "Definição prévia de idioma, seções, padrão e exemplo curto de entrega",
@@ -3747,7 +3747,7 @@
   {
    "id": "f341",
    "lesson": "qe-aula-07",
-   "palavra": "REGRESSAO DO AGENTE",
+   "palavra": "REGRESSÃO DO AGENTE",
    "tema": "Qualidade",
    "dicas": [
     "Prática de reexecutar a mesma lista de verificação após mudar instruções",
@@ -3769,7 +3769,7 @@
   {
    "id": "f343",
    "lesson": "qe-aula-07",
-   "palavra": "REVISAO CRUZADA",
+   "palavra": "REVISÃO CRUZADA",
    "tema": "Qualidade",
    "dicas": [
     "Auditoria de um plano por um segundo assistente ou modelo em contexto limpo",
@@ -3791,7 +3791,7 @@
   {
    "id": "f345",
    "lesson": "qe-aula-07",
-   "palavra": "PERSISTENCIA",
+   "palavra": "PERSISTÊNCIA",
    "tema": "Prática",
    "dicas": [
     "Gravação explícita do artefato gerado em arquivo na pasta planos/",
@@ -4374,7 +4374,7 @@
   {
    "id": "f398",
    "lesson": "qe-aula-08",
-   "palavra": "HISTORICO GIT",
+   "palavra": "HISTÓRICO GIT",
    "tema": "Desafio",
    "dicas": [
     "Sequência de commits incrementais avaliada no desafio final",
@@ -4402,6 +4402,556 @@
     "Fonte técnica sempre atualizada incentivada acima de respostas de IA",
     "Liberada para consulta durante todo o desafio individual",
     "Inclui referências de Playwright, Gherkin, MDN e Git"
+   ]
+  },
+  {
+   "id": "f401",
+   "lesson": "qe-aula-09",
+   "palavra": "LOCATOR",
+   "tema": "Playwright",
+   "dicas": [
+    "Objeto que descreve como encontrar um elemento na tela",
+    "Só executa a busca real no DOM quando uma ação ou asserção roda",
+    "No Page Object, é declarado dentro do método especial da classe, sem await"
+   ]
+  },
+  {
+   "id": "f402",
+   "lesson": "qe-aula-09",
+   "palavra": "GETBYROLE",
+   "tema": "Seletores",
+   "dicas": [
+    "Primeiro degrau na ordem de preferência ensinada na aula",
+    "Encontra botões e títulos pelo papel de acessibilidade",
+    "Aceita um segundo argumento com a propriedade name"
+   ]
+  },
+  {
+   "id": "f403",
+   "lesson": "qe-aula-09",
+   "palavra": "GETBYLABEL",
+   "tema": "Seletores",
+   "dicas": [
+    "Segundo degrau na ordem de preferência de seletores",
+    "Localiza campos de formulário ligados a um rótulo visível",
+    "Usado na aula para os campos E-mail e Senha"
+   ]
+  },
+  {
+   "id": "f404",
+   "lesson": "qe-aula-09",
+   "palavra": "GETBYTEXT",
+   "tema": "Seletores",
+   "dicas": [
+    "Terceiro degrau na escada de preferência da aula",
+    "Localiza mensagens visíveis renderizadas diretamente na página",
+    "Usado em comum.steps.js para validar avisos de erro"
+   ]
+  },
+  {
+   "id": "f405",
+   "lesson": "qe-aula-09",
+   "palavra": "DATA TESTID",
+   "tema": "Seletores",
+   "dicas": [
+    "Atributo HTML criado especialmente para facilitar automação",
+    "Comparado na aula ao CPF de um elemento na página",
+    "Nem todo projeto real inclui essa etiqueta nos campos"
+   ]
+  },
+  {
+   "id": "f406",
+   "lesson": "qe-aula-09",
+   "palavra": "PLACEHOLDER",
+   "tema": "HTML",
+   "dicas": [
+    "Atributo de input que exibe a dica cinza dentro do campo vazio",
+    "Desaparece assim que o usuário começa a digitar",
+    "No campo Nome do cadastro tinha o valor 'Seu nome'"
+   ]
+  },
+  {
+   "id": "f407",
+   "lesson": "qe-aula-09",
+   "palavra": "INSPECIONAR",
+   "tema": "DevTools",
+   "dicas": [
+    "Ação do menu de contexto ou tecla F12 para ler o HTML",
+    "Mostra tags, atributos e a aba de acessibilidade do elemento",
+    "Primeiro passo antes de escolher um seletor confiável"
+   ]
+  },
+  {
+   "id": "f408",
+   "lesson": "qe-aula-09",
+   "palavra": "SEMÂNTICA",
+   "tema": "Acessibilidade",
+   "dicas": [
+    "Significado estrutural de tags como h1, botões e rótulos de campo",
+    "Permite que leitores de tela e o Playwright entendam cada peça",
+    "Base do primeiro degrau na ordem de preferência de seletores"
+   ]
+  },
+  {
+   "id": "f409",
+   "lesson": "qe-aula-09",
+   "palavra": "STRICT MODE",
+   "tema": "Playwright",
+   "dicas": [
+    "Regra que exige que um seletor aponte exatamente um elemento",
+    "Faz o teste falhar se encontrar dois ou mais botões iguais",
+    "Evita cliques ambíguos na automação web"
+   ]
+  },
+  {
+   "id": "f410",
+   "lesson": "qe-aula-09",
+   "palavra": "HEADING",
+   "tema": "Acessibilidade",
+   "dicas": [
+    "Papel semântico exibido na aba Accessibility para h1 e h2",
+    "Passado como primeiro argumento da busca por papel para títulos",
+    "Usado tanto em um arquivo de steps quanto em uma página do projeto"
+   ]
+  },
+  {
+   "id": "f411",
+   "lesson": "qe-aula-09",
+   "palavra": "BUTTON",
+   "tema": "Acessibilidade",
+   "dicas": [
+    "Papel semântico usado para localizar elementos clicáveis de envio",
+    "Sem filtro de name, encontrou três elementos na tela de login",
+    "Papel usado no mapeamento do elemento clicável com o texto Entrar"
+   ]
+  },
+  {
+   "id": "f412",
+   "lesson": "qe-aula-09",
+   "palavra": "SELECTOPTION",
+   "tema": "Ações",
+   "dicas": [
+    "Método do Playwright anunciado para o Dia 3",
+    "Escolhe uma opção dentro de uma lista suspensa ou combobox",
+    "Complementa fill, click e check em formulários"
+   ]
+  },
+  {
+   "id": "f413",
+   "lesson": "qe-aula-09",
+   "palavra": "CHECKBOX",
+   "tema": "Formulários",
+   "dicas": [
+    "Caixinha de formulário que pode ser marcada ou desmarcada",
+    "Citado junto com botões de rádio na prévia do Dia 3",
+    "Permite marcar ou desmarcar opções em um cadastro"
+   ]
+  },
+  {
+   "id": "f414",
+   "lesson": "qe-aula-09",
+   "palavra": "COMBOBOX",
+   "tema": "Formulários",
+   "dicas": [
+    "Lista suspensa com opções pré-definidas em um formulário",
+    "Interage com o método selectOption no Playwright",
+    "Exemplo citado em aula: lista fixa de cidades"
+   ]
+  },
+  {
+   "id": "f415",
+   "lesson": "qe-aula-09",
+   "palavra": "RECORD",
+   "tema": "Codegen",
+   "dicas": [
+    "Botão da janela de depuração do Playwright que grava cada ação feita na tela",
+    "Costuma gerar cliques e teclas Tab redundantes no código",
+    "A aula recomendou desativá-lo para usar a caixa de busca limpa"
+   ]
+  },
+  {
+   "id": "f416",
+   "lesson": "qe-aula-09",
+   "palavra": "INSPECTOR",
+   "tema": "Playwright",
+   "dicas": [
+    "Janela de depuração que o Playwright abre com o comando de pausa",
+    "Na aula foi usada para testar seletores, sem gravar nada",
+    "Tem uma lupa: digita-se o seletor e o campo acende na tela"
+   ]
+  },
+  {
+   "id": "f417",
+   "lesson": "qe-aula-09",
+   "palavra": "STEP OVER",
+   "tema": "Depuração",
+   "dicas": [
+    "Botão da janela de depuração, usado no modo --debug, para avançar uma linha",
+    "Permite acompanhar cada await em câmera lenta no navegador",
+    "Evita que o teste fique parado em about:blank"
+   ]
+  },
+  {
+   "id": "f418",
+   "lesson": "qe-aula-09",
+   "palavra": "HEADLESS",
+   "tema": "Execução",
+   "dicas": [
+    "Modo padrão do npm test em que o navegador roda em segundo plano",
+    "Mais rápido por não renderizar a janela visível na tela",
+    "Oposto ao modo --headed"
+   ]
+  },
+  {
+   "id": "f419",
+   "lesson": "qe-aula-09",
+   "palavra": "HEADED",
+   "tema": "Execução",
+   "dicas": [
+    "Flag que faz o Chromium abrir visível na tela durante o teste",
+    "Configurada num script alternativo do package.json para ver o browser",
+    "Fecha rápido demais para acompanhar sem pausa"
+   ]
+  },
+  {
+   "id": "f420",
+   "lesson": "qe-aula-09",
+   "palavra": "CHUMBADO",
+   "tema": "Boas práticas",
+   "dicas": [
+    "Apelido informal para um valor escrito fixo direto no código",
+    "Impede reaproveitar o mesmo step para textos diferentes",
+    "Foi eliminado de acesso.steps.js usando parâmetros"
+   ]
+  },
+  {
+   "id": "f421",
+   "lesson": "qe-aula-09",
+   "palavra": "PARAMETRO",
+   "tema": "BDD",
+   "dicas": [
+    "Valor variável recebido por uma função ou step",
+    "Em Gherkin chega pelo marcador {string} entre aspas",
+    "Permite validar vários títulos com uma única função"
+   ]
+  },
+  {
+   "id": "f422",
+   "lesson": "qe-aula-09",
+   "palavra": "ENV EXAMPLE",
+   "tema": "Segurança",
+   "dicas": [
+    "Arquivo modelo versionado no Git com valores fictícios",
+    "Orientação para quem clonar o projeto criar sua cópia local",
+    "Nunca deve conter senhas ou credenciais verdadeiras"
+   ]
+  },
+  {
+   "id": "f423",
+   "lesson": "qe-aula-09",
+   "palavra": "LOADENVFILE",
+   "tema": "Node.js",
+   "dicas": [
+    "Método nativo de process no Node 20.12+ e 22+",
+    "Carrega variáveis do arquivo local sem instalar dotenv",
+    "Chamado dentro de try/catch em playwright.config.js"
+   ]
+  },
+  {
+   "id": "f424",
+   "lesson": "qe-aula-09",
+   "palavra": "COFRE",
+   "tema": "CI/CD",
+   "dicas": [
+    "Local seguro fora do Git onde pipelines guardam senhas",
+    "Injeta variáveis sensíveis na execução mediante autenticação",
+    "Substitui o arquivo local em deploys reais"
+   ]
+  },
+  {
+   "id": "f425",
+   "lesson": "qe-aula-09",
+   "palavra": "UNDEFINED",
+   "tema": "Erros",
+   "dicas": [
+    "Valor recebido por fill quando a variável de ambiente não carregou",
+    "Aparece no erro clássico do Checkpoint 1",
+    "Indica arquivo local ausente, mal nomeado ou chave errada"
+   ]
+  },
+  {
+   "id": "f426",
+   "lesson": "qe-aula-09",
+   "palavra": "BLOQUEIO",
+   "tema": "API",
+   "dicas": [
+    "O que a API faz com quem repete logins rápido demais",
+    "Aparece com o status HTTP 429 e não é um erro de senha",
+    "Na aula: cerca de 8 logins em menos de 1 minuto já podiam causar"
+   ]
+  },
+  {
+   "id": "f427",
+   "lesson": "qe-aula-09",
+   "palavra": "BACKGROUND",
+   "tema": "Gherkin",
+   "dicas": [
+    "Nome em inglês do bloco que agrupa pré-condições repetidas",
+    "Executa antes do login válido e antes de cada linha da tabela",
+    "Recebeu 'Dado que acesso a plataforma' em login.feature"
+   ]
+  },
+  {
+   "id": "f428",
+   "lesson": "qe-aula-09",
+   "palavra": "ESQUEMA",
+   "tema": "Gherkin",
+   "dicas": [
+    "Modelo de cenário parametrizado que usa uma tabela de dados",
+    "Permite rodar três logins inválidos com apenas duas linhas de passo",
+    "Escreve-se com o sinal de menor e maior nos passos que usam seus valores"
+   ]
+  },
+  {
+   "id": "f429",
+   "lesson": "qe-aula-09",
+   "palavra": "COLUNA",
+   "tema": "Gherkin",
+   "dicas": [
+    "Cada nome entre barras na primeira linha da tabela de dados do cenário",
+    "Vira um parâmetro entre sinais de menor e maior no texto dos passos",
+    "Na aula: situação, e-mail, senha e mensagem eram quatro delas"
+   ]
+  },
+  {
+   "id": "f430",
+   "lesson": "qe-aula-09",
+   "palavra": "PIPES",
+   "tema": "Gherkin",
+   "dicas": [
+    "Barras verticais que separam colunas numa tabela de dados",
+    "Um caractere faltando quebra a leitura do arquivo .feature",
+    "Delimitam situacao, email, senha e mensagem"
+   ]
+  },
+  {
+   "id": "f431",
+   "lesson": "qe-aula-09",
+   "palavra": "SITUAÇÃO",
+   "tema": "Gherkin",
+   "dicas": [
+    "Coluna descritiva usada só no título do cenário de login inválido",
+    "Não é digitada em nenhum campo da tela",
+    "Ajuda a identificar cada caso no terminal e no relatório"
+   ]
+  },
+  {
+   "id": "f432",
+   "lesson": "qe-aula-09",
+   "palavra": "COMUM STEPS",
+   "tema": "Arquitetura",
+   "dicas": [
+    "Arquivo criado para guardar passos genéricos de várias features",
+    "Abriga a validação de qualquer mensagem visível na tela",
+    "Evita prender passos reutilizáveis dentro do login"
+   ]
+  },
+  {
+   "id": "f433",
+   "lesson": "qe-aula-09",
+   "palavra": "DUPLICADO",
+   "tema": "Erros",
+   "dicas": [
+    "Causa do erro multiple step definitions no bddgen",
+    "Acontece ao mover um passo sem apagar a cópia antiga",
+    "Obriga manter cada frase definida em um único arquivo"
+   ]
+  },
+  {
+   "id": "f434",
+   "lesson": "qe-aula-09",
+   "palavra": "SNAPSHOT",
+   "tema": "Material",
+   "dicas": [
+    "Pacote .zip de resgate entregue em checkpoints da aula",
+    "Não traz node_modules nem credenciais locais",
+    "Teve as versões dia2-meio e dia2-fim"
+   ]
+  },
+  {
+   "id": "f435",
+   "lesson": "qe-aula-09",
+   "palavra": "REUSO",
+   "tema": "Arquitetura",
+   "dicas": [
+    "Vantagem de guardar seletores e ações de uma tela em um único lugar",
+    "Evita copiar o mesmo código em vários steps",
+    "Palavra de 5 letras, ligada a reaproveitar em vez de repetir"
+   ]
+  },
+  {
+   "id": "f436",
+   "lesson": "qe-aula-09",
+   "palavra": "CLASSE",
+   "tema": "JavaScript",
+   "dicas": [
+    "Molde que define atributos e métodos de um objeto",
+    "Comparada na aula a uma forma de bolo",
+    "Usada para modelar LoginPage e HomePage"
+   ]
+  },
+  {
+   "id": "f437",
+   "lesson": "qe-aula-09",
+   "palavra": "CONSTRUCTOR",
+   "tema": "JavaScript",
+   "dicas": [
+    "Método especial que executa automaticamente ao dar new",
+    "Recebe page e declara os seletores da página sem await",
+    "Palavra reservada do JavaScript, com 11 letras, usada dentro de toda classe"
+   ]
+  },
+  {
+   "id": "f438",
+   "lesson": "qe-aula-09",
+   "palavra": "INSTÂNCIA",
+   "tema": "JavaScript",
+   "dicas": [
+    "Objeto concreto criado a partir de um molde usando new",
+    "Comparada na aula ao bolo feito na forma",
+    "No projeto usa inicial minúscula, como loginPage"
+   ]
+  },
+  {
+   "id": "f439",
+   "lesson": "qe-aula-09",
+   "palavra": "LOGINPAGE",
+   "tema": "Page Object",
+   "dicas": [
+    "Classe que centraliza campoEmail, campoSenha e botaoEntrar",
+    "Expõe dois métodos assíncronos: um abre a página, o outro preenche e envia",
+    "Fica salva em pages/ no snapshot dia2-fim"
+   ]
+  },
+  {
+   "id": "f440",
+   "lesson": "qe-aula-09",
+   "palavra": "HOMEPAGE",
+   "tema": "Page Object",
+   "dicas": [
+    "Classe criada para representar a tela inicial após autenticação",
+    "Guarda apenas o seletor do título de boas-vindas no Dia 2",
+    "Importada em steps/login.steps.js para o Then final"
+   ]
+  },
+  {
+   "id": "f441",
+   "lesson": "qe-aula-09",
+   "palavra": "REFATORAÇÃO",
+   "tema": "Engenharia",
+   "dicas": [
+    "Reorganização interna do código sem criar funcionalidades novas",
+    "Manteve os 5 testes verdes ao migrar para Page Object",
+    "Também foi feita no início da aula em acesso.steps.js"
+   ]
+  },
+  {
+   "id": "f442",
+   "lesson": "qe-aula-09",
+   "palavra": "PROCESS ENV",
+   "tema": "Node.js",
+   "dicas": [
+    "Objeto global do Node de onde os steps leem USUARIO_EMAIL",
+    "Recebe os valores do arquivo local de segredos, lidos pelo config",
+    "Retorna undefined quando o arquivo local de segredos está ausente"
+   ]
+  },
+  {
+   "id": "f443",
+   "lesson": "qe-aula-09",
+   "palavra": "THIS PAGE",
+   "tema": "Page Object",
+   "dicas": [
+    "Referência obrigatória ao navegador dentro de métodos de classe",
+    "Esquecer o prefixo causou ReferenceError ao vivo em acessar()",
+    "Aponta para o valor salvo no constructor"
+   ]
+  },
+  {
+   "id": "f444",
+   "lesson": "qe-aula-09",
+   "palavra": "MÉTODO",
+   "tema": "JavaScript",
+   "dicas": [
+    "Função definida dentro de uma classe para executar uma ação",
+    "Exemplos na aula: apresentar, acessar e fazerLogin",
+    "Leva async quando executa comandos do Playwright"
+   ]
+  },
+  {
+   "id": "f445",
+   "lesson": "qe-aula-09",
+   "palavra": "RECEITA",
+   "tema": "Playwright",
+   "dicas": [
+    "Metáfora do slide para explicar por que seletores não usam await no constructor",
+    "Só busca o elemento na página na hora do fill, click ou expect",
+    "Evita erros de sintaxe dentro do construtor"
+   ]
+  },
+  {
+   "id": "f446",
+   "lesson": "qe-aula-09",
+   "palavra": "CAMADAS",
+   "tema": "Arquitetura",
+   "dicas": [
+    "Divisão do projeto em Features, Steps e Pages",
+    "Separa linguagem de negócio dos detalhes técnicos da tela",
+    "Torna a suíte mais legível e fácil de manter"
+   ]
+  },
+  {
+   "id": "f447",
+   "lesson": "qe-aula-09",
+   "palavra": "LOGIN INVÁLIDO",
+   "tema": "Testes",
+   "dicas": [
+    "Fluxo de teste que valida rejeição de credenciais incorretas",
+    "Deve terminar como passed quando a mensagem de erro aparece",
+    "Cobriu senha errada, e-mail vazio e senha vazia"
+   ]
+  },
+  {
+   "id": "f448",
+   "lesson": "qe-aula-09",
+   "palavra": "ACENTO",
+   "tema": "Depuração",
+   "dicas": [
+    "Detalhe de grafia que quebrou o casamento entre feature e step",
+    "Exemplo real da turma: 'titulo' contra 'título' e 'ai' contra 'aí'",
+    "Copiar o esqueleto do bddgen previne esse problema"
+   ]
+  },
+  {
+   "id": "f449",
+   "lesson": "qe-aula-09",
+   "palavra": "GITHUB",
+   "tema": "Próxima aula",
+   "dicas": [
+    "Plataforma de repositórios pedida para criar conta gratuita no fim de semana",
+    "Será usada na Aula 10 junto com Git, cadastro e asserções",
+    "Nunca deve receber o arquivo .env com credenciais"
+   ]
+  },
+  {
+   "id": "f450",
+   "lesson": "qe-aula-09",
+   "palavra": "EXPORT",
+   "tema": "JavaScript",
+   "dicas": [
+    "Palavra-chave colocada antes de class para permitir importação",
+    "Sem ela, os steps não conseguem usar LoginPage ou HomePage",
+    "Par natural de import em módulos ES"
    ]
   }
  ]

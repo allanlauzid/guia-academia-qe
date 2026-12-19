@@ -2753,7 +2753,7 @@
   "Entrega do desafio de BDD até domingo, 13/12"
  ],
  "ctfl_status": "official_sections_checked",
- "source_status": "Caderno de estudos organizado a partir da gravação da aula de 11/12/2026, transcrita e revisada fora do repositório, com complementos identificados.",
+ "source_status": "Caderno de estudos organizado a partir da transcrição da aula de 11/12/2026, revisada fora do repositório, com complementos identificados.",
  "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL v4.0.1 (inglês), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. O CTFL não usa a palavra API; as conexões são feitas pelas interfaces, níveis e tipos de teste. Credenciais de exemplo dos slides foram omitidas.",
  "prep": {
   "title": "Chegar pronto para a Aula 05",
@@ -2868,7 +2868,7 @@
     "q": "API que funciona por acordo entre empresas, com acesso controlado, é uma API:",
     "opts": [
      {
-      "t": "Pública",
+      "t": "Pública, aberta a qualquer desenvolvedor",
       "inv": true
      },
      {
@@ -2971,7 +2971,7 @@
     "q": "Que parte do endpoint indica o dado manipulado?",
     "opts": [
      {
-      "t": "Protocolo"
+      "t": "Protocolo de comunicação (http ou https)"
      },
      {
       "t": "Domínio"
@@ -3040,7 +3040,7 @@
       "inv": true
      },
      {
-      "t": "POST é o método padrão de atualização"
+      "t": "POST é o método padrão de atualização completa e PUT só consulta registros"
      },
      {
       "t": "POST cria; PUT atualiza e pode criar se não existir; PATCH atualiza parte",
@@ -3056,7 +3056,7 @@
     "q": "Com base no protocolo HTTP, assinale a alternativa CORRETA que corresponde ao retorno 401:",
     "opts": [
      {
-      "t": "Requisição bem-sucedida, recurso criado com sucesso"
+      "t": "Requisição bem-sucedida, com o recurso criado no servidor"
      },
      {
       "t": "O recurso solicitado não foi encontrado"

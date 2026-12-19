@@ -358,7 +358,7 @@
   {
    "id": "s06",
    "title": "Teste exploratório, limpa-trilho e smoke test",
-   "minutes": 22,
+   "minutes": 21,
    "summary": "O exploratório não segue roteiro: o testador aprende enquanto testa e procura o que os casos não previram. Limpa-trilho e smoke test são verificações rápidas de estabilidade.",
    "concepts": [
     "exploratory",
@@ -697,7 +697,7 @@
   {
    "id": "s10",
    "title": "O QA no time ágil",
-   "minutes": 20,
+   "minutes": 19,
    "summary": "No ágil, o teste é contínuo e a qualidade é do time. O QA participa desde os requisitos, colabora com PO e dev e precisa de habilidades além da técnica.",
    "concepts": [
     "agile-testing",
@@ -3042,10 +3042,10 @@
   "Gherkin: escrita de cenários e desafio para entrega"
  ],
  "ctfl_status": "official_sections_checked",
- "source_status": "Caderno de estudos organizado a partir da gravação da aula de 09/12/2026, transcrita e revisada fora do repositório, com complementos identificados.",
+ "source_status": "Caderno de estudos organizado a partir da transcrição da aula de 09/12/2026, revisada fora do repositório, com complementos identificados.",
  "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL (v4.0.1 em inglês e tradução BSTQB v4.0), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório.",
  "quiz": {
-  "intro": "Quiz da Aula 2 (reconstruído pela fala; o vídeo desta aula não tem as telas).",
+  "intro": "Quiz da Aula 2 (reconstruído pela fala; a transcrição desta aula não traz as telas).",
   "items": [
    {
     "q": "Só é possível realizar o teste de regressão de forma automatizada.",
@@ -3133,7 +3133,7 @@
       "t": "Teste exploratório"
      },
      {
-      "t": "Teste de integração"
+      "t": "Teste de integração contínua"
      },
      {
       "t": "Teste de performance",

@@ -1,0 +1,3060 @@
+{
+ "schema_version": "2.0",
+ "lesson_id": "qe-aula-09",
+ "number": 9,
+ "title": "Automação web com Playwright (Dia 2): seletores, login com .env, Gherkin e Page Object Model",
+ "date": "2026-12-18",
+ "visibility": "approved",
+ "duration_label": "≈ 2 h 40 min de aula",
+ "overview": "Nona aula da Academia e segundo encontro de automação web com Playwright + Cucumber em JavaScript: Bruno × Playwright em CI/CD, refatoração dos steps com parâmetros {string} e modo --debug, inspeção no DevTools (F12), ordem de preferência de locators e strict mode, ações fill() e click(), Codegen como lupa, cadastro fictício (LGPD) e proteção de credenciais com .env, login com sucesso (Checkpoint 1), Gherkin avançado com Contexto e Esquema do Cenário, steps compartilhados em comum.steps.js, classes em JavaScript e refatoração completa para Page Object Model com LoginPage e HomePage (Checkpoint 2).",
+ "objectives": [
+  "Diferenciar testes manuais de API no Bruno de suítes automatizadas com Playwright em pipelines de CI/CD.",
+  "Refatorar steps BDD para consumir parâmetros {string} vindos da feature e depurar execuções com --debug.",
+  "Inspecionar elementos no DevTools (HTML e Acessibilidade) e aplicar a ordem de preferência de locators com unicidade (strict mode).",
+  "Executar interações de login com fill() e click() utilizando o Codegen como lupa de locators.",
+  "Configurar credenciais fictícias em .env fora do Git (a partir de .env.example) respeitando a LGPD.",
+  "Construir e validar o cenário de login com sucesso (Checkpoint 1) reaproveitando steps entre features.",
+  "Estruturar pré-condições com Contexto: e variações de teste negativo com Esquema do Cenário e tabela Exemplos:.",
+  "Centralizar validações reutilizáveis em steps/comum.steps.js com getByText e diagnosticar duplicação de steps.",
+  "Aplicar classes em JavaScript (constructor, this, métodos) para modelar páginas no padrão Page Object Model.",
+  "Refatorar o projeto com LoginPage e HomePage mantendo toda a suíte verde no Checkpoint 2 (5 passed)."
+ ],
+ "prerequisites": [
+  "Aula 08: Node.js LTS, VS Code, Git, extensões recomendadas e projeto academia-playwright rodando o primeiro teste verde.",
+  "Aulas 03 e 05: noções de BDD/Gherkin e conceitos básicos de API e códigos HTTP."
+ ],
+ "sections": [
+  {
+   "id": "s01",
+   "title": "Abertura, mapa da aula e Bruno × Playwright em CI/CD",
+   "minutes": 10,
+   "keywords": [
+    "Bruno × Playwright",
+    "Pipeline CI/CD"
+   ],
+   "summary": "Abertura do Dia 2 de automação com Playwright (seletores, .env, login, Gherkin avançado e Page Object Model) e esclarecimento sobre o papel do Bruno frente ao Playwright em pipelines.",
+   "concepts": [
+    "bruno-vs-playwright-ci",
+    "qa-fullstack-profile"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A nona aula (Dia 2 do módulo de **Playwright + Cucumber**) foi quase inteiramente prática: partindo do projeto do Dia 1, a turma refatorou os steps para usar parâmetros, aprendeu a inspecionar elementos no DevTools, protegeu credenciais com `.env`, automatizou o login válido e inválido com `Contexto` e `Esquema do Cenário`, e reorganizou tudo no padrão **Page Object Model** (`LoginPage` e `HomePage`)."
+    },
+    {
+     "type": "list",
+     "origin": "complemento",
+     "title": "Mapa da aula",
+     "items": [
+      "Diferença prática entre Bruno (API manual/exploratória) e Playwright (automação em pipeline CI/CD).",
+      "Recap do Dia 1 e refatoração de `steps/acesso.steps.js` com parâmetros `{string}` e modo `--debug`.",
+      "DevTools (F12), anatomia do HTML, ordem de preferência de locators e strict mode.",
+      "Ações `fill()` e `click()`, prévia de `check()`/`selectOption()` e Codegen como lupa.",
+      "Cadastro com dados fictícios (LGPD), `.env.example`, `.env`, cofre de segredos e HTTP 429.",
+      "Primeiro cenário de login (`features/login.feature` + `steps/login.steps.js`) e Checkpoint 1 (`dia2-meio`).",
+      "Gherkin avançado: `Contexto:`, `Esquema do Cenário`, tabela `Exemplos:` e `@tags`.",
+      "Reaproveitamento de steps em `steps/comum.steps.js`, `getByText` e depuração de erros comuns.",
+      "Classes em JavaScript e arquitetura Page Object Model em 3 camadas.",
+      "Implementação de `LoginPage.js` e `HomePage.js`, Checkpoint 2 (`5 passed`) e explorador interativo do projeto.",
+      "Revisão ativa, exercícios opcionais do Dia 2 e preparo de conta no GitHub para a Aula 10."
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "complemento",
+     "tone": "note",
+     "title": "Como ler esta aula",
+     "text": "Esta aula mostra a **evolução real** do código em duas etapas: primeiro o login funcionando direto nos steps (`dia2-meio`, Checkpoint 1) e depois o mesmo projeto refatorado com **Page Object Model** (`dia2-fim`, Checkpoint 2). No explorador interativo da seção 10 estão os 14 arquivos da versão final (`dia2-fim`; só os e-mails foram trocados por `@example.com`)."
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Bruno × Playwright para testes de API e interface",
+     "left": {
+      "label": "Bruno (uso exploratório e manual)",
+      "items": [
+       "Focado em chamadas diretas de API no back-end",
+       "Ideal para testar manualmente, criar massa ou investigar um endpoint na hora",
+       "Na aula, aparece como ferramenta aberta na máquina para disparar requisições e conferir respostas"
+      ]
+     },
+     "right": {
+      "label": "Playwright (automação contínua e CI/CD)",
+      "items": [
+       "Automatiza interface web (front-end) e também chamadas de API em código",
+       "Roda sozinho em pipelines (por exemplo, Azure DevOps e GitHub Actions) sem clique manual",
+       "Gera relatórios automáticos para regressões recorrentes em dashboards"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "origin": "complemento",
+     "tone": "note",
+     "title": "Complemento: o Bruno também roda em linha de comando",
+     "text": "O Bruno tem uma versão de linha de comando (`bru run`) que pode ser chamada numa pipeline. A diferença apresentada em aula é de **uso principal**: o Bruno para explorar e conferir APIs manualmente; o Playwright para automatizar interface e API em código, com relatórios."
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "key",
+     "title": "QA full-stack na prática",
+     "text": "Foi destacado que, no mercado atual, o profissional de qualidade raramente fica isolado apenas em testes manuais ou apenas em código: conhecer testes manuais, automação com Playwright e noções de banco de dados amplia a atuação no dia a dia dos projetos."
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "note",
+     "title": "Jira: citado, não estudado",
+     "text": "O **Jira** foi citado em aula como uma ferramenta importante para quem trabalha com qualidade. Ele só foi mencionado: não foi estudado nem usado nesta aula."
+    },
+    {
+     "type": "callout",
+     "origin": "complemento",
+     "tone": "note",
+     "title": "Complemento: para que serve o Jira",
+     "text": "O Jira é muito usado para organizar o trabalho do time e **registrar defeitos** (bugs) com status, responsável e histórico. Ele não executa testes automatizados nem roda pipeline: aparece ao lado do Playwright e do Bruno, no acompanhamento do que foi testado e encontrado."
+    },
+    {
+     "type": "callout",
+     "origin": "istqb",
+     "tone": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "A escolha entre ferramenta interativa e automação em pipeline dialoga com os benefícios e critérios de ferramentas de apoio a testes (6.1; p. 59 da v4.0.1) e, de forma indireta, com os papéis em testes (1.4.5; p. 21 da v4.0.1)."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Recap do Dia 1, parâmetros {string} e modo debug",
+   "minutes": 15,
+   "keywords": [
+    "Parâmetro {string}",
+    "Modo --debug"
+   ],
+   "summary": "Revisão do fluxo Feature → bddgen → Steps → npm test, refatoração de steps/acesso.steps.js para consumir os parâmetros titulo e nome da feature, e demonstração do modo --debug simulando um bug.",
+   "concepts": [
+    "step-string-parameter",
+    "hardcoded-vs-parameterized",
+    "playwright-debug-mode",
+    "headless-vs-headed-run"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Antes de criar novos cenários, a turma retomou o ciclo em quatro etapas do Dia 1 (**Feature → bddgen → Steps → npm test**) e corrigiu um detalhe deixado pendente em `steps/acesso.steps.js`: os parâmetros `titulo` e `nome` estavam declarados nas funções, mas os textos continuavam fixos (**chumbados / hardcoded**) dentro dos locators."
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Ciclo do Dia 1: do cenário ao relatório",
+     "items": [
+      {
+       "t": "1. Feature",
+       "d": "Cenário escrito em Gherkin em português com Dado, Quando e Então."
+      },
+      {
+       "t": "2. bddgen",
+       "d": "Converte as frases da feature em testes do Playwright e exibe o esqueleto dos steps que faltam."
+      },
+      {
+       "t": "3. Steps",
+       "d": "Cada frase exata da feature vira uma função JavaScript que executa ações ou validações."
+      },
+      {
+       "t": "4. npm test",
+       "d": "Executa bddgen, roda toda a suíte em modo headless e gera o relatório HTML."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "steps/acesso.steps.js — refatorado com getByRole e parâmetros",
+     "code": "import { expect } from '@playwright/test';\nimport { Given, Then } from '../support/bdd.js';\n\nGiven('que acesso a plataforma', async ({ page }) => {\n  await page.goto('/');\n});\n\nThen('vejo o título {string}', async ({ page }, titulo) => {\n  await expect(page.getByRole('heading', { name: titulo })).toBeVisible();\n});\n\nThen('vejo o botão {string}', async ({ page }, nome) => {\n  await expect(page.getByRole('button', { name: nome })).toBeVisible();\n});"
+    },
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Ao trocar o texto fixo pelas variáveis `titulo` e `nome`, quem passa o valor é a `.feature` (tudo que vai entre aspas). Assim, o mesmo step `vejo o botão {string}` pode validar `Entrar`, `Login` ou `Cadastro` sem escrever nenhuma linha nova de JavaScript."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "bash",
+     "title": "Rodando uma tag em modo debug passo a passo",
+     "code": "npm test -- -g \"@acesso\" --debug"
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "note",
+     "title": "Modo headless × headed × debug",
+     "text": "No dia a dia, `npm test` roda em **headless** (sem abrir janela, mais rápido). Com `--headed` o navegador aparece, mas fecha rápido demais para acompanhar. Já o `--debug` abre o navegador junto com o Playwright Inspector e pausa em cada `await` — clicando em **Step Over**, é possível acompanhar linha por linha e até alterar um texto no DevTools para simular um bug e ver o teste falhar após o timeout de 10 segundos."
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "warn",
+     "title": "Atenção ao terminal e à grafia exata",
+     "text": "Três tropeços reais resolvidos nessa etapa: (1) tentar digitar na aba **Problemas** do VS Code em vez da aba **Terminal**; (2) terminal travado por um navegador/Codegen anterior aberto (pressione `Ctrl + C` ou feche o Chrome); (3) um único acento diferente entre feature e step (`titulo` × `título`) quebra o vínculo."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "DevTools, anatomia do HTML e ordem de preferência de locators",
+   "minutes": 18,
+   "keywords": [
+    "DevTools (F12)",
+    "Ordem de locators"
+   ],
+   "summary": "Como ler o HTML e a aba de Acessibilidade no DevTools (F12), o papel de placeholder, name e data-testid, a tabela dos 5 níveis de locators e a regra de unicidade (strict mode).",
+   "concepts": [
+    "devtools-dom-inspection",
+    "html-form-attributes",
+    "locator-priority-order",
+    "user-facing-vs-testid",
+    "locator-uniqueness-strict",
+    "getbyrole-and-getbylabel"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "**Mapear um elemento** (criar um *locator*) é dizer ao Playwright exatamente com qual peça da tela ele deve interagir. A analogia usada na aula compara a página a uma sala com 100 pessoas: características vagas demais (*camisa cinza*) encontram 10 pessoas; características em excesso (*usa óculos hoje*) quebram no dia seguinte. O bom locator identifica **exatamente um elemento** sem depender de detalhes frágeis de estilo."
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Inspecionando um elemento no DevTools (F12)",
+     "items": [
+      {
+       "t": "1. Abrir o DevTools",
+       "d": "Abra a plataforma no navegador e pressione F12 (ou clique com o botão direito e escolha Inspecionar)."
+      },
+      {
+       "t": "2. Selecionar com a seta",
+       "d": "Clique no ícone de seta no canto do DevTools e aponte para o campo E-mail ou para o botão Entrar."
+      },
+      {
+       "t": "3. Ler tags e atributos",
+       "d": "Observe o <label>, o <input>, o <button> e atributos como placeholder, name e data-testid."
+      },
+      {
+       "t": "4. Conferir Acessibilidade",
+       "d": "Abra a aba Accessibility do DevTools para ver o role do elemento (ex.: heading para <h1>/<h2>, button para <button>)."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "text",
+     "title": "Exemplo real do HTML de um campo de formulário (Cadastro)",
+     "code": "<input\n  value=\"\"\n  type=\"text\"\n  name=\"firstName\"\n  placeholder=\"Seu nome\"\n  autocomplete=\"given-name\"\n  data-testid=\"first-name-input\"\n/>"
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "O que o HTML revela",
+     "items": [
+      {
+       "t": "placeholder",
+       "d": "A dica cinza que aparece dentro do campo vazio (`Seu nome`) e desaparece ao digitar."
+      },
+      {
+       "t": "name",
+       "d": "O nome técnico do campo no formulário (`firstName`)."
+      },
+      {
+       "t": "data-testid",
+       "d": "Etiqueta criada especialmente para testes (funciona como o *CPF* do elemento), usada com `getByTestId`. Nem todo sistema real possui esse atributo."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Ordem de preferência de locators (quanto mais parecido com o que o usuário vê, melhor)",
+     "head": [
+      "Ordem",
+      "Locator",
+      "Exemplo",
+      "O que encontra no site"
+     ],
+     "rows": [
+      [
+       "1",
+       "getByRole",
+       "page.getByRole('button', { name: 'Entrar' })",
+       "O botão Entrar (pelo papel de acessibilidade)"
+      ],
+      [
+       "2",
+       "getByLabel",
+       "page.getByLabel('E-mail')",
+       "O campo associado ao rótulo E-mail"
+      ],
+      [
+       "3",
+       "getByText",
+       "page.getByText(mensagem)",
+       "Uma mensagem de texto visível na tela"
+      ],
+      [
+       "4",
+       "getByTestId",
+       "page.getByTestId('header-user-name')",
+       "Elemento marcado com atributo data-testid"
+      ],
+      [
+       "5",
+       "locator",
+       "page.locator('#id')",
+       "Último recurso: seletor CSS (# indica id)"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "key",
+     "title": "Regra da escada e strict mode",
+     "text": "Comece sempre pelo **1º degrau** e só desça quando o de cima não resolver. Além disso, o Playwright exige **unicidade** (*strict mode*): se `getByRole('button')` encontrar 3 botões, o teste falha de propósito porque o Playwright não adivinha em qual clicar — é preciso refinar com `{ name: 'Entrar' }` até restar exatamente 1 elemento."
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Duas visões de mercado sobre data-testid",
+     "left": {
+      "label": "Foco em data-testid (CPF do elemento)",
+      "items": [
+       "Não quebra se o texto do botão mudar de Entrar para Acessar",
+       "Muito estável quando existe no código-fonte",
+       "Raro em projetos reais legados se o time de dev não adicionar"
+      ]
+     },
+     "right": {
+      "label": "Foco no que o usuário vê (recomendação do Playwright)",
+      "items": [
+       "Testa o elemento da mesma forma que uma pessoa ou leitor de tela",
+       "Detecta bugs reais se um botão virar div ou perder o rótulo",
+       "Funciona em qualquer site, mesmo sem data-testid"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Ações fill() e click() e Codegen como lupa do locator",
+   "minutes": 12,
+   "keywords": [
+    "fill() e click()",
+    "Codegen (lupa)"
+   ],
+   "summary": "Como o Playwright interage com formulários usando fill() e click(), prévia das ações check() e selectOption() do Dia 3, e como usar o Codegen sem cair nas armadilhas do modo Record.",
+   "concepts": [
+    "playwright-fill-and-click",
+    "form-actions-preview",
+    "codegen-lupa-vs-record"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Depois de localizar o elemento, o teste precisa agir sobre ele. No fluxo de login, duas ações resolvem tudo: `.fill(valor)` para limpar e digitar nos campos de e-mail e senha, e `.click()` para acionar o botão **Entrar**."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Principais ações de interação no Playwright",
+     "head": [
+      "Ação",
+      "Quando entra",
+      "O que faz na tela"
+     ],
+     "rows": [
+      [
+       "fill(texto)",
+       "Dia 2 (hoje)",
+       "Limpa o campo e digita o texto informado"
+      ],
+      [
+       "click()",
+       "Dia 2 (hoje)",
+       "Clica no botão ou link (aceita opções como button, delay e force)"
+      ],
+      [
+       "check()",
+       "Dia 3 (próxima aula)",
+       "Marca botões de rádio (radio) e caixas de seleção (checkbox)"
+      ],
+      [
+       "selectOption()",
+       "Dia 3 (próxima aula)",
+       "Escolhe uma opção em listas suspensas (combobox / select)"
+      ]
+     ]
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "bash",
+     "title": "Abrindo o Codegen como lupa para testar locators",
+     "code": "npx playwright codegen <baseURL>"
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "warn",
+     "title": "Codegen é lupa; o código final quem escreve somos nós",
+     "text": "Ao abrir o Codegen, o botão **Record** começa ligado e grava cada clique e tecla `Tab` (gerando código redundante, como clicar no campo antes de usar `fill()`). Para testar um locator com precisão, desative o **Record** e digite diretamente na caixa **Locator** do Playwright Inspector (ex.: `getByLabel('E-mail')`) — se o campo ficar destacado na página, o mapeamento funcionou."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Cadastro fictício (LGPD), .env.example, .env e cofre de segredos",
+   "minutes": 14,
+   "keywords": [
+    "Arquivo .env",
+    "Dados fictícios"
+   ],
+   "summary": "Criação de usuário fictício na plataforma respeitando a LGPD, separação entre .env.example e .env fora do Git, leitura nativa via process.loadEnvFile() e aviso de HTTP 429.",
+   "concepts": [
+    "lgpd-synthetic-test-user",
+    "env-example-vs-env",
+    "process-loadenvfile-node",
+    "secret-vault-cicd",
+    "rate-limit-429-login"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Antes de automatizar o login, cada estudante criou manualmente uma conta na aba **Cadastro** da plataforma de testes. Como o banco de dados do ambiente de treino é **compartilhado** por toda a turma, todos os dados inseridos devem ser **100% fictícios** (e-mail inventado como `nome.academia@example.com`, CPF de 11 dígitos inventado e senha simples exclusiva de treino)."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "text",
+     "title": ".env.example (versionado no Git, apenas modelo sem segredos)",
+     "code": "# Copie este arquivo para \".env\" e coloque o SEU usuário do site\nUSUARIO_EMAIL=seu.email@example.com\nUSUARIO_SENHA=sua_senha"
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Do .env.example ao .env local",
+     "items": [
+      {
+       "t": "1. Criar .env.example",
+       "d": "Salve o modelo na raiz do projeto apenas com valores de exemplo."
+      },
+      {
+       "t": "2. Copiar para .env",
+       "d": "Duplique o arquivo e renomeie exatamente para .env (cuidado para o Windows não deixar .env.txt)."
+      },
+      {
+       "t": "3. Preencher sua conta de treino",
+       "d": "Substitua USUARIO_EMAIL e USUARIO_SENHA pelas credenciais fictícias cadastradas na plataforma."
+      },
+      {
+       "t": "4. Conferir .gitignore",
+       "d": "Verifique se .env está listado em .gitignore para nunca subir senha ao GitHub."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "complemento",
+     "tone": "note",
+     "title": "Complemento: por que o projeto não instala dotenv?",
+     "text": "Desde o Node.js 20.12 (e no Node 22+), `process.loadEnvFile()` é **nativo**. O `playwright.config.js` já executa essa função dentro de um `try/catch`, carregando automaticamente `USUARIO_EMAIL` e `USUARIO_SENHA` em `process.env`."
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "note",
+     "title": "E na pipeline de um projeto real?",
+     "text": "Como o `.env` nunca vai para o repositório, em ambientes reais as credenciais ficam num **cofre de segredos** (como Azure Key Vault ou GitHub Secrets), acessível apenas com autenticação e injetado automaticamente no momento do deploy ou da execução dos testes."
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "warn",
+     "title": "Cuidado com HTTP 429 (Too Many Requests)",
+     "text": "A API da plataforma limita tentativas rápidas de login (cerca de 8 em menos de 1 minuto). Se você disparar muitos testes em sequência e começar a receber erro **429**, aguarde um minuto antes de rodar novamente."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Primeiro cenário de login com sucesso e Checkpoint 1 (dia2-meio)",
+   "minutes": 16,
+   "keywords": [
+    "Login com sucesso",
+    "Checkpoint 1"
+   ],
+   "summary": "Escrita de features/login.feature, geração dos esqueletos com npx bddgen, reaproveitamento automático de acesso.steps.js, implementação inicial de login.steps.js e diagnóstico do erro expected string, got undefined.",
+   "concepts": [
+    "feature-first-bddgen-workflow",
+    "cross-feature-step-reuse",
+    "env-undefined-fill-error"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Seguindo o lema **feature primeiro, steps depois**, a turma criou `features/login.feature` com o primeiro cenário de login válido. Ao rodar `npx bddgen`, o gerador mostrou esqueletos apenas para os **dois passos novos**, porque `Dado que acesso a plataforma` já existia em `steps/acesso.steps.js` e foi reaproveitado automaticamente."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "gherkin",
+     "title": "features/login.feature (versão do Checkpoint 1 — dia2-meio)",
+     "code": "# language: pt\n@login\nFuncionalidade: Login na plataforma Testa aí QA\n  Como aluno da academia\n  Quero entrar na plataforma com o meu usuário\n  Para praticar automação de testes\n\n  Cenário: Login com sucesso\n    Dado que acesso a plataforma\n    Quando faço login com o meu usuário do arquivo .env\n    Então vejo a página inicial da plataforma"
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "steps/login.steps.js (versão inicial sem Page Object — dia2-meio)",
+     "code": "import { expect } from '@playwright/test';\nimport { When, Then } from '../support/bdd.js';\n\nWhen('faço login com o meu usuário do arquivo .env', async ({ page }) => {\n  await page.getByLabel('E-mail').fill(process.env.USUARIO_EMAIL);\n  await page.getByLabel('Senha').fill(process.env.USUARIO_SENHA);\n  await page.getByRole('button', { name: 'Entrar' }).click();\n});\n\nThen('vejo a página inicial da plataforma', async ({ page }) => {\n  await expect(page.getByRole('heading', { name: 'Bem-vindo ao Testa aí QA' })).toBeVisible();\n});"
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "key",
+     "title": "Checkpoint 1 — 2 passed (snapshot dia2-meio)",
+     "text": "Com `npm test`, os dois testes (`Abrir a tela de login` e `Login com sucesso`) passaram verdes (`2 passed`). Esse ponto de parada corresponde ao snapshot oficial `dia2-meio.zip`."
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "warn",
+     "title": "Erro mais provável no Checkpoint 1",
+     "text": "`Error: locator.fill: value: expected string, got undefined`. Significa que `process.env.USUARIO_EMAIL` ou `USUARIO_SENHA` chegou vazio (`undefined`). Confira se o arquivo `.env` está na raiz do projeto, sem `.txt` no nome, e com os nomes das variáveis escritos exatamente iguais."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Gherkin de verdade: Contexto e Esquema do Cenário",
+   "minutes": 16,
+   "keywords": [
+    "Contexto:",
+    "Esquema do Cenário"
+   ],
+   "summary": "Extração de passos repetidos para Contexto:, criação do Esquema do Cenário com tabela Exemplos: para 3 logins inválidos, diferença entre @tag e # comentário, e por que testes negativos passam verdes.",
+   "concepts": [
+    "gherkin-contexto-background",
+    "gherkin-esquema-do-cenario",
+    "gherkin-tags-vs-comments",
+    "negative-test-green-pass",
+    "scenario-outline-title-column"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Na segunda metade da aula, `features/login.feature` ganhou dois recursos centrais do Gherkin: o bloco **`Contexto:`**, que sobe passos repetidos para rodar automaticamente antes de cada cenário, e o **`Esquema do Cenário:`**, que transforma uma única estrutura + tabela `Exemplos:` em múltiplos testes independentes."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "gherkin",
+     "title": "features/login.feature (versão final com Contexto e Esquema do Cenário)",
+     "code": "# language: pt\n@login\nFuncionalidade: Login na plataforma Testa aí QA\n  Como aluno da academia\n  Quero entrar na plataforma com o meu usuário\n  Para praticar automação de testes\n\n  Contexto:\n    Dado que acesso a plataforma\n\n  Cenário: Login com sucesso\n    Quando faço login com o meu usuário do arquivo .env\n    Então vejo a página inicial da plataforma\n\n  Esquema do Cenário: Login inválido: <situacao>\n    Quando faço login com o e-mail \"<email>\" e a senha \"<senha>\"\n    Então vejo a mensagem \"<mensagem>\"\n\n    Exemplos:\n      | situacao     | email                    | senha     | mensagem                    |\n      | senha errada | academia.aluno@example.com | Errada123 | Usuário ou senha inválidos. |\n      | e-mail vazio |                          | Senha123  | E-mail é obrigatório.       |\n      | senha vazia  | academia.aluno@example.com |           | Senha é obrigatório.        |"
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Peças-chave do Gherkin avançado",
+     "items": [
+      {
+       "t": "Contexto:",
+       "d": "Executa `Dado que acesso a plataforma` antes do cenário de sucesso **e** antes de cada uma das 3 linhas do Esquema."
+      },
+      {
+       "t": "<coluna>",
+       "d": "Cada marcador entre sinais `< >` é substituído pelo valor da coluna correspondente em cada linha da tabela `Exemplos:`."
+      },
+      {
+       "t": "Coluna <situacao>",
+       "d": "Não vai para nenhum campo da tela — serve para nomear cada teste no terminal e no relatório HTML."
+      },
+      {
+       "t": "@tag × # comentário",
+       "d": "Comentário `#` apenas documenta; `@tag` permite filtrar execuções no terminal (ex.: `npm test -- -g \"@login\"`)."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "key",
+     "title": "Teste negativo tem que dar passed (verde)",
+     "text": "Uma dúvida clássica da turma: se estamos testando logins inválidos, o terminal deveria mostrar 3 erros? **Não!** O objetivo do teste negativo é provar que a plataforma bloqueia o acesso e exibe a mensagem correta. Se a mensagem esperada aparece, o teste **passa verde** (`3 passed`)."
+    },
+    {
+     "type": "callout",
+     "origin": "istqb",
+     "tone": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Combinar cenário válido com variações inválidas na tabela `Exemplos:` lembra, de forma indireta, o particionamento de equivalência (4.2.1; p. 39 da v4.0.1): cada linha representa uma entrada válida ou inválida."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Steps compartilhados (comum.steps.js), getByText e depuração",
+   "minutes": 14,
+   "keywords": [
+    "comum.steps.js",
+    "getByText"
+   ],
+   "summary": "Criação de steps/comum.steps.js com getByText(mensagem), diferença para getByPlaceholder, erro de step duplicado e solução dos principais tropeços da turma.",
+   "concepts": [
+    "common-steps-file",
+    "getbytext-vs-getbyplaceholder",
+    "multiple-step-definitions-error",
+    "zip-snapshot-reinstall"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "O passo `Então vejo a mensagem \"<mensagem>\"` não pertence apenas ao login: qualquer tela do sistema exibe avisos ou mensagens de validação. Por isso, em vez de deixá-lo em `login.steps.js`, a turma criou `steps/comum.steps.js` para centralizar steps reutilizáveis por toda a suíte."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "steps/comum.steps.js — validação reutilizável de mensagens",
+     "code": "import { expect } from '@playwright/test';\nimport { Then } from '../support/bdd.js';\n\n// Steps que servem para várias features\n\nThen('vejo a mensagem {string}', async ({ page }, mensagem) => {\n  await expect(page.getByText(mensagem)).toBeVisible();\n});"
+    },
+    {
+     "type": "callout",
+     "origin": "complemento",
+     "tone": "note",
+     "title": "Complemento: getByText × getByPlaceholder × pop-ups nativos",
+     "text": "Na aula surgiu a dúvida se `getByText` lê `placeholder` ou balões nativos do navegador. No Playwright, `getByText` busca **texto visível renderizado no DOM** (e pode gerar falso positivo se a frase for curta demais). Para a dica cinza interna de um input, existe `page.getByPlaceholder(...)`; já balões nativos de validação HTML5 são verificados pela propriedade `validationMessage` do campo."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Erros comuns depurados em grupo nesta etapa",
+     "head": [
+      "Sintoma",
+      "Causa",
+      "Como resolver"
+     ],
+     "rows": [
+      [
+       "Multiple step definitions",
+       "O step vejo a mensagem ficou em login.steps.js e em comum.steps.js",
+       "Remover a definição duplicada de login.steps.js"
+      ],
+      [
+       "Esquema tenta logar sem abrir o site",
+       "Faltou mover Dado que acesso a plataforma para o bloco Contexto:",
+       "Colocar o Dado dentro de Contexto: acima dos cenários"
+      ],
+      [
+       "Falhas após baixar um .zip novo",
+       "Snapshots não vêm com node_modules nem com .env",
+       "Rodar npm install, instalar o Chromium e recriar o .env"
+      ],
+      [
+       "Terminal preso após Codegen",
+       "Janela do Inspector ou Chrome ainda aberta",
+       "Fechar o navegador ou pressionar Ctrl+C no terminal"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Classes em JavaScript e arquitetura Page Object Model (POM)",
+   "minutes": 14,
+   "keywords": [
+    "Classes JS",
+    "Page Object Model"
+   ],
+   "summary": "Por que duplicar locators nos steps dificulta a manutenção, revisão de class/constructor/this, arquitetura em 3 camadas (Features → Steps → Pages) e o conceito de locator como receita.",
+   "concepts": [
+    "three-layer-bdd-pom",
+    "js-class-constructor-this",
+    "page-object-model-pattern",
+    "locator-as-recipe-no-await"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Ao terminar o Esquema do Cenário, `steps/login.steps.js` ficou com os mesmos locators (`getByLabel('E-mail')`, `getByLabel('Senha')`, `getByRole('button', { name: 'Entrar' })`) repetidos em dois steps diferentes. Se o rótulo **E-mail** mudasse para **Email** sem hífen, seria preciso corrigir em vários lugares. O padrão **Page Object Model (POM)** resolve exatamente isso: cada página vira uma **classe** que centraliza seus locators e ações."
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Arquitetura em três camadas do projeto",
+     "items": [
+      {
+       "t": "1. Features (features/)",
+       "d": "Linguagem natural em Gherkin: descreve o que testar, legível por pessoas técnicas e de negócio."
+      },
+      {
+       "t": "2. Steps (steps/)",
+       "d": "Camada intermediária: liga cada frase da feature aos métodos das Pages sem expor locators."
+      },
+      {
+       "t": "3. Pages (pages/)",
+       "d": "Camada técnica: guarda os locators no constructor e as ações da tela em métodos assíncronos."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "Revisão de classe em JavaScript: molde × objeto",
+     "code": "class Pessoa {\n  constructor(nome) {\n    this.nome = nome;\n  }\n\n  apresentar() {\n    console.log('Oi, eu sou ' + this.nome);\n  }\n}\n\nconst ana = new Pessoa('Ana');\nconst bia = new Pessoa('Bia');\nana.apresentar(); // Oi, eu sou Ana"
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Peças de uma classe no Page Object",
+     "items": [
+      {
+       "t": "class (molde)",
+       "d": "A forma de bolo (`class LoginPage`): define o que a página tem e sabe fazer."
+      },
+      {
+       "t": "new (instância)",
+       "d": "Cada bolo feito a partir da forma (`new LoginPage(page)`), recebendo o `page` atual do teste."
+      },
+      {
+       "t": "constructor(page)",
+       "d": "Roda automaticamente ao dar `new`; salva `this.page = page` e declara os locators."
+      },
+      {
+       "t": "this",
+       "d": "Refere-se à própria instância criada (`this.campoEmail`, `this.page`)."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "key",
+     "title": "Por que não há await no constructor?",
+     "text": "Um **locator é uma receita**, não uma busca imediata. Quando o `constructor` faz `this.campoEmail = page.getByLabel('E-mail')`, o Playwright ainda não procurou nada na tela — a busca só acontece quando um método chama `await this.campoEmail.fill(email)` ou `expect(...)`."
+    },
+    {
+     "type": "callout",
+     "origin": "istqb",
+     "tone": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Centralizar locators em Page Objects responde ao problema de manutenção dos scripts, que o CTFL lista entre os riscos da automação (6.2; p. 59–60 da v4.0.1); a relação com o POM é indireta."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Refatoração com LoginPage, HomePage e projeto completo no VS Code",
+   "minutes": 16,
+   "keywords": [
+    "LoginPage e HomePage",
+    "Projeto no VS Code"
+   ],
+   "summary": "Implementação de pages/LoginPage.js e pages/HomePage.js, refatoração de acesso.steps.js e login.steps.js, erro ao vivo de this.page, Checkpoint 2 (5 passed) e explorador interativo dos 14 arquivos oficiais.",
+   "concepts": [
+    "loginpage-and-homepage-classes",
+    "step-scope-instantiation",
+    "this-page-reference-error"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Com a pasta `pages/` criada, a turma implementou `LoginPage.js` e `HomePage.js` e atualizou `steps/acesso.steps.js` e `steps/login.steps.js` para delegar navegação, preenchimento e validações às classes. Repare que nenhuma funcionalidade nova foi criada: isso é uma **refatoração**, reorganizando o código mantendo todos os 5 testes verdes."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "pages/LoginPage.js",
+     "code": "export class LoginPage {\n  constructor(page) {\n    this.page = page;\n    this.campoEmail = page.getByLabel('E-mail');\n    this.campoSenha = page.getByLabel('Senha');\n    this.botaoEntrar = page.getByRole('button', { name: 'Entrar' });\n  }\n\n  async acessar() {\n    await this.page.goto('/');\n  }\n\n  async fazerLogin(email, senha) {\n    await this.campoEmail.fill(email);\n    await this.campoSenha.fill(senha);\n    await this.botaoEntrar.click();\n  }\n}"
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "pages/HomePage.js",
+     "code": "export class HomePage {\n  constructor(page) {\n    this.page = page;\n    this.titulo = page.getByRole('heading', { name: 'Bem-vindo ao Testa aí QA' });\n  }\n}"
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "warn",
+     "title": "Erro ao vivo: ReferenceError: page is not defined",
+     "text": "Ao mover `await page.goto('/')` de `acesso.steps.js` para o método `acessar()` de `LoginPage`, esquecer a palavra **`this.`** antes de `page` gerou `ReferenceError: page is not defined`. Dentro de métodos de classe, use sempre `this.page`, `this.campoEmail`, `this.campoSenha` e `this.botaoEntrar`."
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "note",
+     "title": "Por que instanciar new LoginPage(page) em cada step?",
+     "text": "A variável `page` só existe dentro do escopo de cada função `Given`/`When`/`Then`. Por isso, cada step cria sua própria constante `const loginPage = new LoginPage(page)` (com `l` minúsculo para a instância e `L` maiúsculo para a classe `LoginPage`)."
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "key",
+     "title": "Checkpoint 2 — 5 passed (snapshot dia2-fim)",
+     "text": "Rodando `npm test` sem filtros, a suíte completa executa **5 testes verdes**: 1 de `acesso.feature`, 1 de login com sucesso e 3 do Esquema do Cenário de login inválido."
+    },
+    {
+     "type": "ide",
+     "origin": "aula",
+     "title": "Projeto completo da Aula 09 — academia-playwright (dia2-fim)",
+     "project_name": "academia-playwright",
+     "files_src": "data/aula-09-projeto.json",
+     "default_file": "pages/LoginPage.js"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Revisão ativa: perguntas-chave e pegadinhas da aula",
+   "minutes": 6,
+   "keywords": [
+    "Revisão ativa",
+    "Pegadinhas"
+   ],
+   "summary": "Síntese rápida das principais decisões técnicas da aula (locators, .env, Gherkin e POM) para fixação antes de ir para a aba Praticar.",
+   "concepts": [],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "complemento",
+     "text": "Não houve Kahoot ao vivo nesta aula; a tabela abaixo reúne as perguntas-chave e pegadinhas discutidas durante o live coding e as dúvidas da turma."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Perguntas-chave da Aula 09",
+     "head": [
+      "Pergunta",
+      "Resposta curta",
+      "Por quê"
+     ],
+     "rows": [
+      [
+       "Qual locator tentar primeiro?",
+       "getByRole",
+       "Reflete o que o usuário e a acessibilidade enxergam na página"
+      ],
+      [
+       "Por que .env não sobe ao Git?",
+       "Contém credenciais locais",
+       "Fica listado no .gitignore; só .env.example sobe como modelo"
+      ],
+      [
+       "O que causa expected string, got undefined no fill()?",
+       ".env ausente ou variável errada",
+       "process.env retorna undefined quando o arquivo não foi carregado"
+      ],
+      [
+       "Login inválido deve dar passed ou failed?",
+       "passed (verde)",
+       "O teste valida que a mensagem de erro esperada apareceu"
+      ],
+      [
+       "Por que não há await no constructor da Page?",
+       "Locator é uma receita",
+       "A busca na tela só ocorre no fill(), click() ou expect()"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "warn",
+     "title": "Pegadinha clássica",
+     "text": "Copiar um código de step para um método de Page e esquecer `this.` antes de `page` — ou mover `vejo a mensagem {string}` para `comum.steps.js` sem apagar a cópia antiga em `login.steps.js` — derruba a suíte inteira de uma vez."
+    },
+    {
+     "type": "practice-link",
+     "origin": "complemento",
+     "text": "Teste sua memória nas questões objetivas, V/F, flashcards e Forca desta aula."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "Exercícios opcionais do Dia 2 e próximos passos (GitHub)",
+   "minutes": 6,
+   "keywords": [
+    "Exercícios Dia 2",
+    "Conta GitHub"
+   ],
+   "summary": "Proposta dos dois exercícios opcionais de fixação do Dia 2 (sem nota) e preparação obrigatória para o Dia 3: criar conta gratuita no GitHub.",
+   "concepts": [
+    "dia2-practice-and-github-prep"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Para praticar no fim de semana, foram propostos dois **exercícios opcionais** (a critério de estudo, sem nota) no mesmo projeto `academia-playwright`, além do lembrete de criar uma conta gratuita no **GitHub** para a Aula 10 (cadastro, asserções e Git)."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Exercícios opcionais do Dia 2",
+     "items": [
+      {
+       "t": "Exercício 1 — mais casos",
+       "d": "Criar uma feature com tag `@exercicio-dia2`, `Contexto:` e `Esquema do Cenário` testando dois casos novos: (1) e-mail e senha vazios; (2) usuário que não existe. **Nenhum step novo** precisa ser criado. Pronto quando `npm test -- --grep \"@exercicio-dia2\"` mostrar `2 passed`."
+      },
+      {
+       "t": "Exercício 2 — pense e responda",
+       "d": "Sem código: em comentários `#` na própria feature, explicar onde mora o step `vejo a mensagem {string}` e o que muda no projeto com POM se o botão **Entrar** mudar de nome."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "key",
+     "title": "Para a próxima aula (Dia 3 — segunda-feira)",
+     "text": "Crie sua conta gratuita no **GitHub** antes da Aula 10 (que cobrirá **cadastro automatizado, asserções e Git/GitHub**). Continua valendo a regra do módulo: sem IA para gerar código nas práticas e no desafio final."
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "bruno-vs-playwright-ci",
+   "pt": "Bruno × Playwright em pipelines de CI/CD",
+   "en": "Bruno vs Playwright in CI/CD pipelines",
+   "guide_section": "automation",
+   "ctfl_candidate": "6.1",
+   "editorial_explanation": "O Bruno atende testes manuais e exploratórios de API na máquina local; o Playwright permite automatizar front-end e APIs sem intervenção humana em pipelines contínuas.",
+   "istqb": {
+    "ctfl_sections": [
+     "6.1"
+    ],
+    "learning_objectives": [
+     "FL-6.1.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 59; relação indireta com seleção e benefícios de ferramentas de apoio a testes",
+    "practice": "Liste dois cenários em que você abriria o Bruno manualmente e dois em que automatizaria no Playwright para rodar na pipeline."
+   },
+   "taught": "Comparação na abertura explicando por que automatizar em código para regressões agendadas com relatórios em dashboards.",
+   "pitfall": "Achar que o Playwright substitui o uso exploratório do Bruno ou tentar rodar testes manuais de interface gráfica numa pipeline.",
+   "section": "s01",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "qa-fullstack-profile",
+   "pt": "Perfil de QA com atuação manual e automatizada",
+   "en": "Full-stack QA profile (manual and automated)",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.4.5",
+   "editorial_explanation": "No mercado atual, profissionais de qualidade combinam testes manuais exploratórios, automação de interface/API e noções de banco de dados conforme a necessidade do projeto.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.4.5"
+    ],
+    "learning_objectives": [
+     "FL-1.4.5"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 21; relação indireta com os papéis em testes (1.4.5)",
+    "practice": "Identifique num fluxo de login o que vale explorar manualmente e o que deve virar regressão automatizada."
+   },
+   "taught": "Comentário em aula sobre a transição de equipes separadas (manual × automação) para QAs que dominam as duas frentes.",
+   "pitfall": "Acreditar que automação elimina o teste manual ou que o QA pode ignorar leitura de código e execução automatizada.",
+   "section": "s01",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "step-string-parameter",
+   "pt": "Parâmetro {string} em steps BDD",
+   "en": "BDD step {string} parameter",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O marcador {string} na definição do step captura qualquer texto entre aspas vindo da feature e o entrega como argumento à função JavaScript.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Altere um texto entre aspas na feature e confirme que o step reutiliza a mesma função sem editar o JavaScript."
+   },
+   "taught": "Refatoração de steps/acesso.steps.js substituindo valores fixos pelas variáveis titulo e nome vindas de features/acesso.feature.",
+   "pitfall": "Declarar o parâmetro na função do step, mas manter o texto fixo (hardcoded) dentro do locator.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "hardcoded-vs-parameterized",
+   "pt": "Valor chumbado (hardcoded) × parametrizado",
+   "en": "Hardcoded vs parameterized values",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Valores chumbados ficam escritos diretamente no código e impedem reuso; valores parametrizados chegam da feature ou de variáveis, permitindo testar múltiplos casos com o mesmo step.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Revise um step existente e identifique se há algum texto fixo que poderia virar parâmetro {string}."
+   },
+   "taught": "Remoção dos textos fixos de título e botão em acesso.steps.js para reaproveitar o mesmo step em outras páginas.",
+   "pitfall": "Criar um step diferente para cada botão da tela em vez de parametrizar o nome do botão.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "playwright-debug-mode",
+   "pt": "Modo debug passo a passo (--debug)",
+   "en": "Playwright step-by-step debug mode",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Executar com --debug abre o navegador e o Playwright Inspector pausados a cada comando await, permitindo avançar linha a linha com Step Over.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Rode uma tag específica com --debug e avance cada await observando o destaque no navegador."
+   },
+   "taught": "Demonstração de npm test -- -g \"@acesso\" --debug avançando ação por ação para visualizar o que o Playwright faz.",
+   "pitfall": "Achar que o navegador travou em about:blank no modo debug sem clicar em Step Over (ou usar --debug na execução diária).",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "headless-vs-headed-run",
+   "pt": "Execução headless × headed",
+   "en": "Headless vs headed execution",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "No modo headless (padrão do npm test) os testes rodam em segundo plano sem abrir janela; no modo headed (--headed) o navegador aparece visível na tela.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Compare o tempo de execução de npm test (headless) com npm run test:headed no mesmo projeto."
+   },
+   "taught": "Explicação da diferença entre rodar rápido em segundo plano (headless) e acompanhar visualmente em headed ou debug.",
+   "pitfall": "Confundir a ausência de janela no modo headless com o teste não ter sido executado.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "devtools-dom-inspection",
+   "pt": "Inspeção do HTML pelo DevTools (F12)",
+   "en": "DOM inspection with DevTools",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Abrir o DevTools (F12) e usar a seta de inspeção revela a tag HTML, os atributos e a aba de Acessibilidade (role) por trás de cada elemento visível na tela.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Abra uma página de login, pressione F12, inspecione o botão Entrar e confira sua tag e seu role na aba Accessibility."
+   },
+   "taught": "Inspeção ao vivo da tela de login mostrando tags <label>, <input>, <button>, <h1> e a aba Accessibility.",
+   "pitfall": "Tentar adivinhar locators no código sem inspecionar o HTML real nem verificar o papel semântico do elemento.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "html-form-attributes",
+   "pt": "Atributos HTML de formulário (placeholder, name, data-testid)",
+   "en": "HTML form attributes",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Um campo <input> expõe atributos como type, value, name (identificador no formulário), placeholder (dica cinza interna) e data-testid (etiqueta dedicada a testes).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Inspecione um campo de texto e liste os atributos type, name, placeholder e data-testid presentes no elemento."
+   },
+   "taught": "Leitura do HTML real do campo Nome do cadastro destacando a diferença entre placeholder, name e data-testid.",
+   "pitfall": "Usar classes CSS visuais que mudam quando o layout é alterado, tornando o seletor frágil.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "locator-priority-order",
+   "pt": "Ordem de preferência de locators no Playwright",
+   "en": "Playwright locator priority order",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "A ordem recomendada prioriza o que o usuário vê: 1. getByRole, 2. getByLabel, 3. getByText, 4. getByTestId e 5. locator CSS como último recurso.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Classifique cinco elementos de um formulário indicando qual método da ordem de preferência escolher primeiro."
+   },
+   "taught": "Tabela de cinco degraus explicando que só se desce um nível quando o locator mais próximo do usuário não atende.",
+   "pitfall": "Começar sempre por seletores CSS longos ou XPath frágeis quando o elemento já possui role ou label claros.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "user-facing-vs-testid",
+   "pt": "Visão centrada no usuário × visão por data-testid",
+   "en": "User-facing locators vs data-testid",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Locators centrados no usuário (getByRole, getByLabel) detectam quando um botão perde semântica ou muda de rótulo; data-testid funciona como um CPF estável, mas nem todo projeto real o inclui.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Compare o comportamento de getByRole('button', { name: 'Entrar' }) e getByTestId se o texto do botão mudar para 'Acessar'."
+   },
+   "taught": "Discussão contrastando a recomendação oficial do Playwright (visão do usuário) com a estabilidade do data-testid em projetos reais.",
+   "pitfall": "Assumir que todo site de produção terá data-testid pronto ou ignorar que data-testid não detecta mudanças no texto visível.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "locator-uniqueness-strict",
+   "pt": "Unicidade do locator (strict mode)",
+   "en": "Locator uniqueness and strict mode",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "No Playwright, todo locator usado numa ação ou asserção deve corresponder a exatamente um elemento na tela; se encontrar dois ou mais, o strict mode falha para evitar ambiguidade.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Teste getByRole('button') no Inspector e refine com { name: '...' } até a contagem mostrar exatamente 1 elemento."
+   },
+   "taught": "Demonstração no Inspector em que getByRole('button') encontrou 3 botões e precisou do filtro { name: 'Entrar' } para isolar 1.",
+   "pitfall": "Mapear um elemento de forma genérica que casa com vários itens da tela e receber erro de strict mode violation.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "getbyrole-and-getbylabel",
+   "pt": "Locators getByRole e getByLabel",
+   "en": "getByRole and getByLabel locators",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "getByRole localiza elementos pelo papel de acessibilidade (heading, button) e nome visível; getByLabel localiza campos de formulário associados a um rótulo <label>.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Escreva um getByLabel para o campo Senha e um getByRole para o título principal da página inicial."
+   },
+   "taught": "Uso de getByRole('heading', { name: titulo }), getByRole('button', { name: 'Entrar' }) e getByLabel('E-mail') / getByLabel('Senha').",
+   "pitfall": "Esquecer de passar { name: '...' } no getByRole quando há múltiplos botões ou títulos na página.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "playwright-fill-and-click",
+   "pt": "Ações fill() e click() no Playwright",
+   "en": "Playwright fill() and click() actions",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "fill(texto) limpa o campo e digita o valor informado; click() aciona botões ou links, aceitando opções avançadas como button, delay e force quando necessário.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Combine dois comandos await com fill() e um com click() para submeter um formulário de login."
+   },
+   "taught": "Implementação do fluxo de login usando .fill() nos campos de e-mail e senha e .click() no botão Entrar.",
+   "pitfall": "Tentar usar click() antes de fill() desnecessariamente ou esquecer await antes de fill() e click().",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "form-actions-preview",
+   "pt": "Ações check() e selectOption() (prévia do Dia 3)",
+   "en": "check() and selectOption() actions preview",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Além de fill() e click(), o Playwright oferece check() para marcar botões de rádio e checkboxes e selectOption() para escolher itens em listas suspensas (combobox).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Associe cada tipo de campo (texto, botão, checkbox, lista suspensa) ao método correto do Playwright."
+   },
+   "taught": "Apresentação no slide de ações distinguindo o que entra no Dia 2 (fill, click) do que entra no Dia 3 (check, selectOption).",
+   "pitfall": "Tentar usar fill() num checkbox ou numa lista <select> em vez de check() ou selectOption().",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "codegen-lupa-vs-record",
+   "pt": "Codegen: caixa de Locator (lupa) × modo Record",
+   "en": "Codegen Locator box vs Record mode",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O Codegen serve como lupa para testar locators digitando diretamente na caixa Locator; o botão Record grava cliques redundantes (como clicar antes de digitar ou apertar Tab) e exige revisão manual.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Abra o Codegen, desative Record e teste dois locators digitando diretamente na caixa de locator."
+   },
+   "taught": "Demonstração de que basta digitar getByLabel('E-mail') na caixa do Inspector para destacar o campo, evitando copiar código bruto do Record.",
+   "pitfall": "Copiar o código gravado pelo Record sem limpar cliques e Tabs desnecessários, ou esquecer de fechar o Codegen para liberar o terminal.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "lgpd-synthetic-test-user",
+   "pt": "Cadastro com dados fictícios em banco compartilhado (LGPD)",
+   "en": "Synthetic test user on shared database (LGPD)",
+   "guide_section": "fund",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Em ambientes de treino cujo banco de dados é compartilhado entre toda a turma, todo cadastro deve usar e-mail, CPF e senha totalmente fictícios para proteger dados pessoais.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Crie uma massa de cadastro 100% fictícia seguindo o padrão nome.academia@example.com."
+   },
+   "taught": "Criação manual do usuário de teste na aba Cadastro com e-mail inventado e CPF inventado de 11 dígitos (nunca o de uma pessoa real) antes de automatizar o login.",
+   "pitfall": "Cadastrar e-mail pessoal, CPF real ou senha usada em serviços verdadeiros num ambiente compartilhado.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "env-example-vs-env",
+   "pt": "Arquivo .env.example (versionado) × .env (privado)",
+   "en": ".env.example vs .env files",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O .env.example funciona como modelo seguro com valores fictícios que sobe ao repositório; o .env guarda as credenciais locais da máquina e fica listado no .gitignore.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Verifique se .env aparece no .gitignore e confirme que .env.example contém apenas placeholders."
+   },
+   "taught": "Criação do .env.example com USUARIO_EMAIL e USUARIO_SENHA, cópia para .env (sem extensão .txt) e conferência no .gitignore.",
+   "pitfall": "Colocar credenciais reais no .env.example ou salvar o arquivo local como .env.txt no Windows.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "process-loadenvfile-node",
+   "pt": "Leitura nativa de .env com process.loadEnvFile()",
+   "en": "Native .env loading with process.loadEnvFile()",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "No Node.js 20.12+ e 22+, process.loadEnvFile() carrega as variáveis do arquivo .env para process.env sem exigir a biblioteca externa dotenv.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Confira no playwright.config.js o bloco try { process.loadEnvFile(); } e explique por que ele não quebra quando o .env não existe."
+   },
+   "taught": "O bloco try { process.loadEnvFile(); } já vinha no playwright.config.js do dia1-fim e do dia2-fim; nos steps, a turma passou a ler process.env.USUARIO_EMAIL e process.env.USUARIO_SENHA. A explicação do que o bloco faz e da versão do Node é complemento do Guia.",
+   "pitfall": "Esquecer que o nome da variável em process.env.USUARIO_EMAIL precisa ser idêntico ao escrito no arquivo .env.",
+   "section": "s05",
+   "origin": "complemento",
+   "difficulty": 2
+  },
+  {
+   "id": "secret-vault-cicd",
+   "pt": "Cofre de segredos em pipelines reais",
+   "en": "Secret vault in CI/CD pipelines",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Como o .env nunca sobe para o Git, pipelines de deploy e execução automática usam cofres de segredos (como Key Vault ou GitHub Secrets) que injetam as variáveis autenticadas em tempo de execução.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Explique em duas frases a diferença entre fornecer credenciais localmente (.env) e na pipeline (cofre de segredos)."
+   },
+   "taught": "Resposta à dúvida da turma sobre como aplicações e testes acessam variáveis sensíveis no servidor sem versionar o .env.",
+   "pitfall": "Achar que é preciso enviar o .env para o repositório para que a pipeline consiga rodar.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "rate-limit-429-login",
+   "pt": "Limite de requisições (HTTP 429) em testes de login",
+   "en": "HTTP 429 rate limiting in login tests",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Múltiplas tentativas de login em menos de um minuto podem acionar proteção contra força bruta na API, retornando status HTTP 429 (Too Many Requests).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Se um teste de login passar a falhar após várias execuções rápidas, aguarde 1 minuto e inspecione o status HTTP na rede."
+   },
+   "taught": "Aviso em aula de que cerca de 8 logins muito rápidos em sequência podem disparar 429 na plataforma de treino.",
+   "pitfall": "Rodar a suíte de login várias vezes seguidas em segundos e confundir bloqueio 429 com bug no código do teste.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "feature-first-bddgen-workflow",
+   "pt": "Fluxo feature primeiro, bddgen depois",
+   "en": "Feature-first bddgen workflow",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Em BDD com playwright-bdd, escreve-se primeiro o cenário em português na .feature, roda-se npx bddgen para gerar os esqueletos exatos dos steps que faltam e só então se implementa o JavaScript.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Adicione uma nova frase numa feature, rode npx bddgen e copie o esqueleto gerado trocando ({}) por ({ page })."
+   },
+   "taught": "Criação de features/login.feature, execução de npx bddgen obtendo apenas os 2 steps novos e cópia para steps/login.steps.js.",
+   "pitfall": "Digitar o texto do step à mão com um acento ou letra diferente da feature, quebrando o vínculo automático.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "cross-feature-step-reuse",
+   "pt": "Reutilização automática de steps entre features",
+   "en": "Automatic step reuse across features",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O playwright-bdd carrega todos os arquivos listados em steps/**/*.js; assim, um passo definido em acesso.steps.js pode ser chamado diretamente por login.feature sem duplicar código.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Verifique quais steps de login.feature são atendidos por acesso.steps.js, login.steps.js e comum.steps.js."
+   },
+   "taught": "Explicação de por que Dado que acesso a plataforma funcionou em login.feature sem precisar ser recriado em login.steps.js.",
+   "pitfall": "Duplicar o mesmo Given em dois arquivos de steps diferentes e provocar erro de definição múltipla.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "env-undefined-fill-error",
+   "pt": "Erro locator.fill: expected string, got undefined",
+   "en": "Error locator.fill: expected string, got undefined",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Quando process.env.USUARIO_EMAIL retorna undefined, o método fill() falha informando que esperava uma string; a causa mais comum é arquivo .env ausente, salvo como .env.txt ou variável com nome errado.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Diagnostique em três passos o que conferir no projeto quando surgir expected string, got undefined no fill()."
+   },
+   "taught": "Erro destacado no slide do Checkpoint 1 como a falha mais provável ao rodar o login com .env.",
+   "pitfall": "Procurar o erro no locator do campo E-mail quando na verdade o valor passado ao fill() chegou undefined.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "gherkin-contexto-background",
+   "pt": "Bloco Contexto (Background) em Gherkin",
+   "en": "Gherkin Background (Contexto)",
+   "guide_section": "artifacts",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O bloco Contexto: agrupa pré-condições repetidas no início de todos os cenários da mesma feature e executa automaticamente antes de cada cenário e de cada linha do Esquema do Cenário.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Identifique passos repetidos no início de dois cenários e mova-os para um bloco Contexto:."
+   },
+   "taught": "Extração de Dado que acesso a plataforma para Contexto: em features/login.feature.",
+   "pitfall": "Esquecer de subir o passo de abertura da página para Contexto: e fazer o Esquema do Cenário tentar logar numa página em branco.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "gherkin-esquema-do-cenario",
+   "pt": "Esquema do Cenário e tabela Exemplos",
+   "en": "Scenario Outline and Examples table",
+   "guide_section": "artifacts",
+   "ctfl_candidate": "4.2.1",
+   "editorial_explanation": "O Esquema do Cenário define um modelo parametrizado com marcadores <coluna>; cada linha da tabela Exemplos: (delimitada por pipes |) gera um teste independente.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.2.1"
+    ],
+    "learning_objectives": [
+     "FL-4.2.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 39; relação indireta com particionamento de equivalência (entradas válidas e inválidas)",
+    "practice": "Acrescente uma quarta linha na tabela Exemplos: e verifique quantos testes o npm test passa a executar."
+   },
+   "taught": "Criação do Esquema do Cenário: Login inválido: <situacao> executando 3 testes (senha errada, e-mail vazio e senha vazia) com apenas duas linhas de passo.",
+   "pitfall": "Errar o alinhamento de pipes | ou esquecer as aspas ao redor de \"<email>\" quando o step espera {string}.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "gherkin-tags-vs-comments",
+   "pt": "Tags (@tag) × comentários (#) em Gherkin",
+   "en": "Gherkin tags vs comments",
+   "guide_section": "artifacts",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Comentários iniciados por # apenas documentam e são ignorados; tags como @login ou @exercicio-dia2 identificam funcionalidades ou cenários para execução seletiva com -- -g ou --grep.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Rode apenas os cenários de login usando npm test -- -g \"@login\" e confirme a contagem no terminal."
+   },
+   "taught": "Dúvida respondida em aula diferenciando comentários explicativos de tags filtráveis no terminal.",
+   "pitfall": "Achar que @login é apenas um comentário visual ou esquecer o duplo hífen -- antes de -g no npm test.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "negative-test-green-pass",
+   "pt": "Teste negativo deve passar verde (passed)",
+   "en": "Negative test should pass green",
+   "guide_section": "fund",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Um teste de login inválido valida que o sistema rejeita credenciais incorretas e exibe a mensagem esperada; portanto, quando a mensagem aparece, o resultado correto do teste é passed.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e BDD (o CTFL não trata de como o terminal mostra testes negativos)",
+    "practice": "Explique por que um teste negativo falhar (vermelho) significa que o sistema deixou de mostrar o bloqueio esperado."
+   },
+   "taught": "Esclarecimento em aula quando houve dúvida se os três testes de login inválido deveriam aparecer como três erros no terminal.",
+   "pitfall": "Confundir erro esperado da aplicação (mensagem de validação) com falha do teste automatizado.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "scenario-outline-title-column",
+   "pt": "Coluna descritiva (<situacao>) no título do cenário",
+   "en": "Descriptive column in Scenario Outline title",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Uma coluna da tabela Exemplos: pode ser usada apenas no título do Esquema do Cenário (sem aparecer na tela) para nomear claramente cada execução no terminal e no relatório HTML.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Observe o nome de cada teste no terminal ao rodar npm test e veja como <situacao> diferencia os três casos."
+   },
+   "taught": "Explicação sobre o papel da coluna situacao (senha errada, e-mail vazio, senha vazia) em login.feature.",
+   "pitfall": "Achar que toda coluna da tabela Exemplos: precisa ser digitada num campo da interface.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "common-steps-file",
+   "pt": "Arquivo steps/comum.steps.js para steps compartilhados",
+   "en": "Shared steps in steps/comum.steps.js",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Steps genéricos úteis em várias funcionalidades — como validar qualquer mensagem visível na tela — ficam organizados em steps/comum.steps.js em vez de presos a uma única feature.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Liste dois steps genéricos que fariam sentido morar em comum.steps.js em um projeto maior."
+   },
+   "taught": "Criação de steps/comum.steps.js com Then('vejo a mensagem {string}') para reutilização em login e futuras features.",
+   "pitfall": "Colocar validações genéricas dentro de login.steps.js e dificultar a manutenção quando novas features precisarem delas.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "getbytext-vs-getbyplaceholder",
+   "pt": "getByText para mensagens × getByPlaceholder para dicas",
+   "en": "getByText vs getByPlaceholder",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "getByText localiza texto visível renderizado no DOM (como alertas e mensagens de erro), mas pode gerar falsos positivos se o texto for genérico; dicas internas de inputs usam getByPlaceholder.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Teste getByText('E-mail é obrigatório.') no Inspector e compare com getByPlaceholder para o texto cinza do campo."
+   },
+   "taught": "Da aula: uso de page.getByText(mensagem) em comum.steps.js. Complemento do Guia: a comparação com getByPlaceholder e com pop-ups nativos, que responde à dúvida da turma.",
+   "pitfall": "Tentar capturar texto de placeholder com getByText ou usar getByText com palavras curtas repetidas na tela.",
+   "section": "s08",
+   "origin": "complemento",
+   "difficulty": 2
+  },
+  {
+   "id": "multiple-step-definitions-error",
+   "pt": "Erro de definição duplicada de step",
+   "en": "Multiple step definitions error",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Se a mesma frase de step existir em dois arquivos dentro de steps/ simultaneamente, o bddgen acusa múltiplas definições e interrompe a geração dos testes.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Ao receber erro de multiple step definitions, busque a frase no VS Code (Ctrl+Shift+F) e remova a duplicata."
+   },
+   "taught": "Erro ocorrido ao vivo quando vejo a mensagem {string} foi copiado para comum.steps.js antes de ser removido de login.steps.js.",
+   "pitfall": "Mover um step para comum.steps.js e esquecer de apagar a cópia antiga no arquivo anterior.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "zip-snapshot-reinstall",
+   "pt": "Reinstalação de dependências ao baixar snapshot .zip",
+   "en": "Reinstalling dependencies after downloading snapshot zip",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Os arquivos .zip de resgate (como dia2-meio.zip e dia2-fim.zip) não incluem node_modules/ nem .env; ao extrair um snapshot novo, é preciso rodar npm install e recriar o .env.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Ao abrir um projeto recém-extraído, execute npm install, copie .env.example para .env e valide com npm test."
+   },
+   "taught": "Orientação em aula para alunos que baixaram o zip de resgate e encontraram erros por não terem rodado npm install.",
+   "pitfall": "Extrair o zip em uma pasta nova e rodar npm test direto sem npm install nem arquivo .env.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "three-layer-bdd-pom",
+   "pt": "Arquitetura em três camadas: Features → Steps → Pages",
+   "en": "Three-layer architecture: Features, Steps, Pages",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Separar o projeto em Features (linguagem natural), Steps (cola entre frase e código) e Pages (locators e ações da tela) concentra mudanças de interface num único arquivo.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Desenhe o fluxo de uma chamada desde a frase da feature até o clique no botão dentro da Page."
+   },
+   "taught": "Explicação dos três níveis de abstração: negócio na feature, ligação nos steps e detalhes técnicos do Playwright nas pages.",
+   "pitfall": "Misturar locators de página diretamente nos steps e precisar corrigir dezenas de linhas quando um campo muda.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "js-class-constructor-this",
+   "pt": "Classes em JavaScript: molde, constructor, this e instância",
+   "en": "JavaScript classes: blueprint, constructor, this and instance",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Uma class é o molde; new cria uma instância (objeto); o constructor executa automaticamente na criação recebendo dependências; e this referencia propriedades e métodos da própria instância.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Identifique molde, construtor, atributo e método em pages/LoginPage.js."
+   },
+   "taught": "Analogia da forma de bolo (classe) × bolo (instância) e exemplo genérico class Pessoa com constructor(nome) e apresentar().",
+   "pitfall": "Escrever construtor em português em vez de constructor, ou esquecer de passar o argumento obrigatório no new.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "page-object-model-pattern",
+   "pt": "Padrão Page Object Model (POM)",
+   "en": "Page Object Model (POM) pattern",
+   "guide_section": "automation",
+   "ctfl_candidate": "6.2",
+   "editorial_explanation": "Page Object Model é um padrão de arquitetura de automação em que cada tela (ou componente relevante) vira uma classe com seus locators e ações, eliminando duplicação entre testes.",
+   "istqb": {
+    "ctfl_sections": [
+     "6.2"
+    ],
+    "learning_objectives": [
+     "FL-6.2.1"
+    ],
+    "k_levels": [
+     "K1"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 59–60; relação indireta: o 6.2 lista a manutenção dos scripts entre os riscos da automação, e o POM é uma forma de lidar com isso",
+    "practice": "Explique quantos arquivos precisam ser editados com POM se o botão Entrar mudar de nome."
+   },
+   "taught": "Criação da pasta pages/ com LoginPage.js e HomePage.js para centralizar o mapeamento da tela de login e da home.",
+   "pitfall": "Criar apenas uma classe gigante para o site inteiro ou colocar regras de negócio demais dentro da Page.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "locator-as-recipe-no-await",
+   "pt": "Locator como receita (sem await no constructor)",
+   "en": "Locator as a lazy recipe (no await in constructor)",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Um locator no Playwright não busca o elemento no momento em que é declarado no constructor: ele guarda apenas a receita de busca, que só executa de verdade no fill(), click() ou expect().",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Diferencie o momento em que um locator é definido no constructor do momento em que a ação assíncrona o executa."
+   },
+   "taught": "Destaque no slide de LoginPage explicando por que this.campoEmail = page.getByLabel('E-mail') não leva await no construtor.",
+   "pitfall": "Colocar await na frente de page.getByLabel() dentro do constructor (o que inclusive é inválido em construtores JS).",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "loginpage-and-homepage-classes",
+   "pt": "Classes LoginPage e HomePage no projeto",
+   "en": "LoginPage and HomePage classes",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "LoginPage centraliza campoEmail, campoSenha, botaoEntrar e os métodos async acessar() e fazerLogin(email, senha); HomePage centraliza o locator titulo da tela inicial.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Compare login.steps.js antes (dia2-meio) e depois (dia2-fim) e conte quantos locators restaram nos steps."
+   },
+   "taught": "Implementação completa em pages/LoginPage.js e pages/HomePage.js seguida da refatoração de acesso.steps.js e login.steps.js.",
+   "pitfall": "Esquecer a palavra export antes de class LoginPage ou errar a capitalização (LoginPage classe × loginPage instância).",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "step-scope-instantiation",
+   "pt": "Escopo de instanciação (new LoginPage(page)) nos steps",
+   "en": "Step-scoped Page Object instantiation",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Como o objeto page do Playwright é injetado dentro de cada função de step, instancia-se const loginPage = new LoginPage(page) dentro de cada Given, When ou Then que o utiliza.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Observe onde { page } é recebido em login.steps.js e por que const loginPage só vale dentro daquelas chaves."
+   },
+   "taught": "Resposta à dúvida sobre por que declarar const loginPage em dois blocos When diferentes em vez de uma única vez fora deles.",
+   "pitfall": "Tentar chamar new LoginPage(page) no topo do arquivo onde a variável page ainda não existe.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "this-page-reference-error",
+   "pt": "Erro ReferenceError: page is not defined na Page",
+   "en": "ReferenceError: page is not defined in Page Object",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Dentro de um método de classe (como acessar()), a referência ao navegador armazenada no construtor deve ser acessada como this.page, e não apenas page.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Ao ver ReferenceError: page is not defined numa Page, confira se o método usa this.page e se o constructor salvou this.page = page."
+   },
+   "taught": "Erro ocorrido ao vivo ao mover await page.goto('/') para LoginPage.acessar() sem acrescentar o prefixo this.",
+   "pitfall": "Copiar um trecho de step para dentro de um método da classe e esquecer de trocar page por this.page.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "dia2-practice-and-github-prep",
+   "pt": "Exercícios opcionais do Dia 2 e conta no GitHub",
+   "en": "Day 2 optional exercises and GitHub setup",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Os exercícios do Dia 2 reforçam Esquema do Cenário sem criar novos steps (tag @exercicio-dia2) e análise de manutenção com POM; para o Dia 3, pede-se conta gratuita no GitHub.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright e JavaScript",
+    "practice": "Crie sua conta gratuita no GitHub e pratique o Exercício 1 confirmando 2 passed com --grep \"@exercicio-dia2\"."
+   },
+   "taught": "Apresentação final dos dois exercícios opcionais (sem nota) e lembrete de criar conta no GitHub no fim de semana para a Aula 10.",
+   "pitfall": "Achar que precisa criar novos steps para os casos extras do Exercício 1 ou deixar para criar a conta no GitHub durante a aula.",
+   "section": "s12",
+   "origin": "aula",
+   "difficulty": 1
+  }
+ ],
+ "questions": [
+  {
+   "id": "a09-q01",
+   "concept_id": "bruno-vs-playwright-ci",
+   "question": "Por que automatizar testes de API no Playwright se o Bruno também valida status e corpo da resposta?",
+   "answer": "Porque o Bruno é voltado ao uso manual/exploratório local, enquanto o Playwright roda sem intervenção humana em pipelines de CI/CD e publica resultados automáticos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q02",
+   "concept_id": "qa-fullstack-profile",
+   "question": "Como a aula descreveu a atuação atual do QA nos projetos?",
+   "answer": "Como um perfil mais completo (full-stack de QA), combinando testes manuais, automação de interface/API e noções de banco de dados.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q03",
+   "concept_id": "step-string-parameter",
+   "question": "Como um step recebe o texto escrito entre aspas na feature?",
+   "answer": "Pelo marcador {string} na assinatura do step, que entrega o texto como argumento à função JavaScript (ex.: titulo ou nome).",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q04",
+   "concept_id": "step-string-parameter",
+   "question": "Na dúvida da turma sobre quem chama quem: é a feature que chama o step ou o step que busca na feature?",
+   "answer": "É a feature que chama o step: o bddgen lê cada linha da feature e invoca o step correspondente passando os valores entre aspas.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q05",
+   "concept_id": "hardcoded-vs-parameterized",
+   "question": "O que significa um valor estar chumbado (hardcoded) e por que evitá-lo nos steps?",
+   "answer": "Significa escrever o texto fixo direto no código JavaScript; parametrizá-lo permite reutilizar o mesmo step para diferentes títulos, botões ou mensagens.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q06",
+   "concept_id": "playwright-debug-mode",
+   "question": "Como rodar apenas os testes de uma tag passo a passo com o Playwright Inspector?",
+   "answer": "Executando npm test -- -g \"@tag\" --debug e avançando cada await pelo botão Step Over.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q07",
+   "concept_id": "playwright-debug-mode",
+   "question": "Por que o navegador abre em branco (about:blank) ao rodar com --debug?",
+   "answer": "Porque o modo debug pausa antes do primeiro comando; o teste só avança conforme você clica em Step Over.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q08",
+   "concept_id": "headless-vs-headed-run",
+   "question": "Qual é a diferença entre rodar em modo headless e modo headed?",
+   "answer": "Em headless (padrão) o navegador executa em segundo plano sem abrir janela; em headed (--headed) a janela aparece visível durante a execução.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q09",
+   "concept_id": "devtools-dom-inspection",
+   "question": "Para que serve abrir a aba Accessibility no DevTools ao mapear um elemento?",
+   "answer": "Para descobrir o role semântico do elemento (como heading para <h1>/<h2> ou button para <button>) e usá-lo no getByRole.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q10",
+   "concept_id": "html-form-attributes",
+   "question": "Qual a diferença entre os atributos placeholder, name e data-testid de um <input>?",
+   "answer": "placeholder é a dica cinza interna do campo vazio, name identifica o campo no formulário e data-testid é uma etiqueta dedicada a testes.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q11",
+   "concept_id": "locator-priority-order",
+   "question": "Qual é a ordem de preferência de locators recomendada na aula?",
+   "answer": "1. getByRole, 2. getByLabel, 3. getByText, 4. getByTestId e 5. locator CSS como último recurso.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q12",
+   "concept_id": "user-facing-vs-testid",
+   "question": "Por que o Playwright prioriza locators centrados no usuário em vez de data-testid?",
+   "answer": "Porque validam a interface como o usuário a enxerga (detectando mudanças de rótulo ou papel) e funcionam mesmo em projetos que não possuem data-testid.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q13",
+   "concept_id": "user-facing-vs-testid",
+   "question": "Por que alguns automatizadores comparam o data-testid ao CPF de um elemento?",
+   "answer": "Porque é um identificador exclusivo criado para testes que não muda quando o texto visível ou o estilo CSS é alterado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q14",
+   "concept_id": "locator-uniqueness-strict",
+   "question": "O que acontece no Playwright se um locator corresponder a mais de um elemento na tela?",
+   "answer": "O strict mode faz o teste falhar de propósito, pois o Playwright exige exatamente um elemento para evitar ações ambíguas.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q15",
+   "concept_id": "getbyrole-and-getbylabel",
+   "question": "Quando usar getByRole e quando usar getByLabel?",
+   "answer": "Usa-se getByRole para botões, títulos e links (filtrando por { name }) e getByLabel para campos de formulário associados a um <label>.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q16",
+   "concept_id": "playwright-fill-and-click",
+   "question": "O que o método fill() faz antes de digitar um texto no campo?",
+   "answer": "Ele limpa o conteúdo anterior do campo e preenche com o novo valor informado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q17",
+   "concept_id": "playwright-fill-and-click",
+   "question": "O método click() aceita parâmetros opcionais? Cite dois exemplos citados na aula.",
+   "answer": "Sim; entre outros, aceita button (left/right/middle), delay e force.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q18",
+   "concept_id": "form-actions-preview",
+   "question": "Quais duas ações de formulário foram apresentadas como prévia para o Dia 3?",
+   "answer": "check() para marcar radio buttons e checkboxes, e selectOption() para escolher itens em listas suspensas (combobox).",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q19",
+   "concept_id": "codegen-lupa-vs-record",
+   "question": "Qual a diferença entre usar a caixa Locator do Codegen e o botão Record?",
+   "answer": "Na caixa Locator você digita e testa o seletor diretamente como uma lupa; o Record grava cliques e Tabs redundantes que precisam ser limpos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q20",
+   "concept_id": "codegen-lupa-vs-record",
+   "question": "Por que o terminal às vezes fica travado após usar o Codegen?",
+   "answer": "Porque o processo do Codegen continua ativo enquanto a janela do navegador/Inspector não for fechada (ou encerrada com Ctrl+C).",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q21",
+   "concept_id": "lgpd-synthetic-test-user",
+   "question": "Por que a aula proibiu o uso de e-mail e CPF reais no cadastro da plataforma Testa aí QA?",
+   "answer": "Porque o banco de dados do site de treino é compartilhado entre toda a turma; pela LGPD, devem ser usados apenas dados fictícios.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q22",
+   "concept_id": "env-example-vs-env",
+   "question": "Qual é a diferença entre .env.example e .env no repositório?",
+   "answer": ".env.example é o modelo seguro com valores fictícios que sobe ao Git; .env guarda as credenciais locais e fica listado no .gitignore.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q23",
+   "concept_id": "process-loadenvfile-node",
+   "question": "Como o playwright.config.js carrega o .env sem instalar a biblioteca dotenv?",
+   "answer": "Usando process.loadEnvFile(), recurso nativo do Node.js 20.12+ / 22+, dentro de um bloco try/catch.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q24",
+   "concept_id": "secret-vault-cicd",
+   "question": "Se o .env não sobe para o Git, como pipelines reais acessam variáveis sensíveis?",
+   "answer": "Por meio de cofres de segredos (como Key Vault ou GitHub Secrets), que injetam as variáveis autenticadas no momento da execução.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q25",
+   "concept_id": "rate-limit-429-login",
+   "question": "O que significa receber status HTTP 429 ao rodar testes de login repetidamente?",
+   "answer": "Too Many Requests: o servidor limitou temporariamente novas tentativas após muitos logins em menos de um minuto.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q26",
+   "concept_id": "feature-first-bddgen-workflow",
+   "question": "Qual é a vantagem de copiar o esqueleto gerado pelo npx bddgen em vez de digitar a frase do step na mão?",
+   "answer": "Evita erros sutis de letra, espaço ou acento (como titulo × título) que quebram o vínculo entre feature e step.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q27",
+   "concept_id": "cross-feature-step-reuse",
+   "question": "Como login.feature conseguiu usar Dado que acesso a plataforma sem esse passo existir em login.steps.js?",
+   "answer": "Porque o playwright-bdd carrega todos os arquivos de steps/**/*.js; qualquer feature reutiliza steps já definidos em outros arquivos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q28",
+   "concept_id": "env-undefined-fill-error",
+   "question": "Qual é a causa mais provável de Error: locator.fill: value: expected string, got undefined?",
+   "answer": "O arquivo .env está faltando, foi salvo como .env.txt ou o nome da variável em process.env não bate com o .env.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q29",
+   "concept_id": "gherkin-contexto-background",
+   "question": "Quando um passo deve subir para o bloco Contexto: numa feature?",
+   "answer": "Sempre que ele se repete no início de todos os cenários daquela funcionalidade, rodando automaticamente antes de cada um.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q30",
+   "concept_id": "gherkin-contexto-background",
+   "question": "O que aconteceu na aula quando um aluno esqueceu de colocar Dado que acesso a plataforma no Contexto:?",
+   "answer": "O Esquema do Cenário tentou preencher e-mail e senha sem abrir a página antes, fazendo os testes falharem.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q31",
+   "concept_id": "gherkin-esquema-do-cenario",
+   "question": "Quantos testes independentes são executados por um Esquema do Cenário com 3 linhas na tabela Exemplos:?",
+   "answer": "Três testes independentes, um para cada linha da tabela, todos precedidos pelo Contexto:.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q32",
+   "concept_id": "gherkin-tags-vs-comments",
+   "question": "Qual é a diferença prática entre # comentário e @tag em um arquivo .feature?",
+   "answer": "Comentários # são ignorados na execução e servem só para explicar; @tags identificam features ou cenários para filtragem no terminal.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q33",
+   "concept_id": "negative-test-green-pass",
+   "question": "Por que os 3 cenários de login inválido devem terminar como 3 passed no terminal?",
+   "answer": "Porque são testes negativos cujo objetivo é confirmar que o sistema exibe a mensagem de erro correta; se a mensagem aparece, o teste passou.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q34",
+   "concept_id": "scenario-outline-title-column",
+   "question": "Para que serve a coluna <situacao> na tabela Exemplos: se ela não é digitada na tela?",
+   "answer": "Para compor o título de cada execução (ex.: Login inválido: senha errada), facilitando a leitura no terminal e no relatório HTML.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q35",
+   "concept_id": "common-steps-file",
+   "question": "Por que o passo Then('vejo a mensagem {string}') foi colocado em steps/comum.steps.js?",
+   "answer": "Porque validar uma mensagem visível na tela é um passo genérico reutilizável por várias features, não exclusivo do login.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q36",
+   "concept_id": "getbytext-vs-getbyplaceholder",
+   "question": "getByText captura o texto de um placeholder? Qual o cuidado ao usar getByText?",
+   "answer": "Não: para placeholder existe getByPlaceholder. Além disso, getByText pode gerar falso positivo se o texto buscado for muito genérico.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q37",
+   "concept_id": "multiple-step-definitions-error",
+   "question": "O que provoca o erro de multiple step definitions ao reorganizar arquivos de steps?",
+   "answer": "Manter a mesma frase de step definida em dois arquivos diferentes (por exemplo, em login.steps.js e em comum.steps.js ao mesmo tempo).",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q38",
+   "concept_id": "zip-snapshot-reinstall",
+   "question": "O que é obrigatório fazer depois de baixar e extrair um snapshot .zip (como dia2-meio ou dia2-fim)?",
+   "answer": "Rodar npm install (e npx playwright install chromium se necessário) e criar o arquivo .env local, pois o zip não traz node_modules nem .env.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q39",
+   "concept_id": "three-layer-bdd-pom",
+   "question": "Quais são as três camadas de organização do projeto com BDD e Page Object Model?",
+   "answer": "Features (regras em linguagem natural), Steps (ligação entre frases e código) e Pages (locators e ações da interface).",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q40",
+   "concept_id": "js-class-constructor-this",
+   "question": "Qual é o papel do constructor e da palavra this em uma classe JavaScript?",
+   "answer": "O constructor roda automaticamente no new para inicializar o objeto com os parâmetros recebidos; this referencia os atributos e métodos daquela instância.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q41",
+   "concept_id": "page-object-model-pattern",
+   "question": "Qual é o principal ganho de manutenção ao adotar o Page Object Model?",
+   "answer": "Cada locator fica em um único lugar: se um campo ou botão mudar na tela, corrige-se apenas na classe da página e todos os cenários se atualizam.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q42",
+   "concept_id": "locator-as-recipe-no-await",
+   "question": "Por que os locators declarados no constructor de LoginPage não usam await?",
+   "answer": "Porque locator é apenas uma receita de busca; o Playwright só procura o elemento no DOM quando uma ação (fill, click) ou expect() é executada com await.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q43",
+   "concept_id": "loginpage-and-homepage-classes",
+   "question": "O que fica em LoginPage.js e o que fica em HomePage.js no projeto final do Dia 2?",
+   "answer": "LoginPage guarda campoEmail, campoSenha, botaoEntrar e os métodos acessar() e fazerLogin(email, senha); HomePage guarda o locator titulo da tela inicial.",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q44",
+   "concept_id": "step-scope-instantiation",
+   "question": "Por que criamos const loginPage = new LoginPage(page) dentro de cada step em vez de uma única vez no topo do arquivo?",
+   "answer": "Porque o objeto page só existe dentro do escopo de cada função de step (async ({ page }) => { ... }).",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q45",
+   "concept_id": "this-page-reference-error",
+   "question": "O que causou o erro ReferenceError: page is not defined ao refatorar o método acessar() em LoginPage?",
+   "answer": "Ter escrito await page.goto('/') sem o prefixo this.; dentro de métodos da classe é obrigatório usar this.page.goto('/').",
+   "origin": "aula"
+  },
+  {
+   "id": "a09-q46",
+   "concept_id": "dia2-practice-and-github-prep",
+   "question": "O que foi pedido para preparar antes da Aula 10 (Dia 3)?",
+   "answer": "Criar uma conta gratuita no GitHub no fim de semana e, opcionalmente, praticar os dois exercícios do Dia 2.",
+   "origin": "aula"
+  }
+ ],
+ "examples": [
+  {
+   "concept_id": "step-string-parameter",
+   "title": "Refatoração de vejo o título {string}",
+   "summary": "Troca do título fixo em acesso.steps.js pela variável titulo recebida da feature, permitindo reutilizar o step em qualquer tela.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "playwright-debug-mode",
+   "title": "Simulação de bug no título via DevTools",
+   "summary": "Alteração manual do título no navegador pausado em --debug para observar o teste falhar após 10 s de timeout.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "locator-uniqueness-strict",
+   "title": "Analogia da sala com 100 pessoas",
+   "summary": "Descrever alguém de forma vaga encontra várias pessoas; detalhar demais quebra no dia seguinte — o bom locator isola exatamente 1 elemento.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "html-form-attributes",
+   "title": "HTML real do campo Nome do Cadastro",
+   "summary": "Inspeção de <input> exibindo type, name='firstName', placeholder='Seu nome' e data-testid='first-name-input'.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "locator-priority-order",
+   "title": "Escada de 5 degraus de locators",
+   "summary": "Sequência getByRole → getByLabel → getByText → getByTestId → locator CSS começando sempre pelo 1º degrau.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "codegen-lupa-vs-record",
+   "title": "Cliques redundantes do Record",
+   "summary": "O modo Record gerou click() antes de fill() e tecla Tab, mostrando por que usar o Codegen apenas como lupa de locators.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "env-example-vs-env",
+   "title": "Modelo .env.example copiado para .env",
+   "summary": "Separação entre o modelo seguro versionado no Git e o .env local protegido pelo .gitignore.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "env-undefined-fill-error",
+   "title": "Diagnóstico de expected string, got undefined",
+   "summary": "Falha no fill() quando o .env estava ausente ou salvo como .env.txt no Windows.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "gherkin-contexto-background",
+   "title": "Subida de Dado que acesso a plataforma para Contexto:",
+   "summary": "Eliminação da repetição do passo de abertura de página em login.feature.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "gherkin-esquema-do-cenario",
+   "title": "Três logins inválidos em uma tabela Exemplos:",
+   "summary": "Senha errada, e-mail vazio e senha vazia gerando 3 testes independentes a partir de duas linhas de Gherkin.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "common-steps-file",
+   "title": "Step vejo a mensagem {string} em comum.steps.js",
+   "summary": "Reaproveitamento da validação de qualquer mensagem visível usando page.getByText(mensagem).",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "multiple-step-definitions-error",
+   "title": "Conflito de step duplicado ao mover para comum.steps.js",
+   "summary": "Erro imediato do bddgen até apagar a definição antiga que permanecera em login.steps.js.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "js-class-constructor-this",
+   "title": "Analogia da forma de bolo e class Pessoa",
+   "summary": "A classe é a forma (molde) e cada chamada a new cria uma instância independente com seus próprios dados.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "locator-as-recipe-no-await",
+   "title": "Locators no constructor de LoginPage",
+   "summary": "Declaração de campoEmail, campoSenha e botaoEntrar sem await, executados apenas em fazerLogin().",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "this-page-reference-error",
+   "title": "Erro ao vivo page is not defined em LoginPage.acessar()",
+   "summary": "Correção imediata acrescentando this.page.goto('/') dentro do método da classe.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "dia2-practice-and-github-prep",
+   "title": "Checkpoint 2 com 5 passed",
+   "summary": "Execução da suíte completa após refatoração para POM mantendo 1 acesso + 1 login válido + 3 inválidos verdes.",
+   "origin": "aula"
+  }
+ ],
+ "tools": [
+  {
+   "name": "Chrome DevTools (F12)",
+   "context": "Inspeção do HTML (<label>, <input>, <button>) e da aba Accessibility (role) dos elementos da tela"
+  },
+  {
+   "name": "Playwright Inspector / Codegen",
+   "context": "Caixa Locator usada como lupa (npx playwright codegen) e depuração passo a passo (--debug)"
+  },
+  {
+   "name": "Playwright Test",
+   "context": "Locators (getByRole, getByLabel, getByText), ações (fill, click) e asserções (expect().toBeVisible())"
+  },
+  {
+   "name": "playwright-bdd (bddgen)",
+   "context": "Geração de esqueletos de steps, suporte a Contexto, Esquema do Cenário e reutilização entre arquivos"
+  },
+  {
+   "name": "Node.js process.loadEnvFile()",
+   "context": "Leitura nativa do arquivo .env em playwright.config.js sem instalar pacotes extras"
+  },
+  {
+   "name": "VS Code",
+   "context": "Edição da arquitetura features/, steps/ e pages/, autocomplete de imports e terminal integrado"
+  },
+  {
+   "name": "Git (.gitignore)",
+   "context": "Bloqueio do versionamento de .env, node_modules/, .features-gen/ e relatórios"
+  },
+  {
+   "name": "Testa aí QA",
+   "context": "Plataforma web de treino com cadastro fictício, login válido e mensagens de erro de validação"
+  },
+  {
+   "name": "GitHub",
+   "context": "Plataforma de repositórios para a qual foi solicitada criação de conta gratuita antes da Aula 10"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ex1",
+   "level": 1,
+   "title": "Escolher o melhor locator pela ordem de preferência",
+   "concepts": [
+    "locator-priority-order",
+    "getbyrole-and-getbylabel"
+   ],
+   "prompt": "Numa tela de login há: (a) um botão com texto 'Entrar', (b) um campo com <label> 'E-mail' e (c) uma mensagem 'Senha é obrigatório.'.\nQual método do Playwright você deve escolher primeiro para cada item seguindo a ordem de preferência da aula?",
+   "answer": "(a) page.getByRole('button', { name: 'Entrar' }) — 1º degrau (papel + nome visível).\n(b) page.getByLabel('E-mail') — 2º degrau (campo associado a rótulo).\n(c) page.getByText('Senha é obrigatório.') — 3º degrau (mensagem visível na tela)."
+  },
+  {
+   "id": "ex2",
+   "level": 1,
+   "title": "Diagnosticar erro de .env no Checkpoint 1",
+   "concepts": [
+    "env-example-vs-env",
+    "env-undefined-fill-error"
+   ],
+   "prompt": "Ao rodar npm test, o teste de login falha com:\nError: locator.fill: value: expected string, got undefined\nListe três verificações objetivas para descobrir e corrigir a causa.",
+   "answer": "1. Conferir se o arquivo .env existe na raiz do projeto (ao lado de package.json).\n2. Verificar se o Windows não salvou o arquivo como .env.txt.\n3. Confirmar se os nomes USUARIO_EMAIL e USUARIO_SENHA no .env são idênticos aos usados em process.env."
+  },
+  {
+   "id": "ex3",
+   "level": 2,
+   "title": "Refatorar cenários repetidos com Contexto e Esquema do Cenário",
+   "concepts": [
+    "gherkin-contexto-background",
+    "gherkin-esquema-do-cenario",
+    "scenario-outline-title-column"
+   ],
+   "prompt": "Você precisa testar dois casos extras de login inválido: (1) e-mail e senha vazios; (2) usuário inexistente.\nExplique como estruturar a feature usando Contexto: e Esquema do Cenário sem criar nenhum step novo, e diga quantos testes serão executados.",
+   "answer": "Coloque 'Dado que acesso a plataforma' em um bloco Contexto: no topo.\nUse 'Esquema do Cenário: Login inválido: <situacao>' chamando 'Quando faço login com o e-mail \"<email>\" e a senha \"<senha>\"' e 'Então vejo a mensagem \"<mensagem>\"'.\nAdicione 2 linhas na tabela Exemplos: — serão executados 2 testes independentes (2 passed) reutilizando os steps já existentes."
+  },
+  {
+   "id": "ex4",
+   "level": 2,
+   "title": "Resolver conflito de steps duplicados",
+   "concepts": [
+    "common-steps-file",
+    "multiple-step-definitions-error"
+   ],
+   "prompt": "Você criou steps/comum.steps.js com Then('vejo a mensagem {string}', ...), mas ao rodar npm test o bddgen falhou acusando múltiplas definições de step.\nPor que isso aconteceu e como corrigir?",
+   "answer": "O playwright-bdd carrega todos os arquivos de steps/**/*.js juntos. A mesma frase 'vejo a mensagem {string}' ficou definida em dois arquivos (ex.: login.steps.js e comum.steps.js).\nPara corrigir, mantenha a definição apenas em steps/comum.steps.js e apague a cópia antiga de login.steps.js."
+  },
+  {
+   "id": "ex5",
+   "level": 2,
+   "title": "Análise de impacto de manutenção com Page Object Model",
+   "concepts": [
+    "page-object-model-pattern",
+    "loginpage-and-homepage-classes"
+   ],
+   "prompt": "Suponha que o time de desenvolvimento mudou o texto do botão 'Entrar' para 'Acessar' na tela de login.\nNo projeto final com Page Object Model (dia2-fim), qual arquivo de código JavaScript precisa ser alterado para consertar todos os testes de login?",
+   "answer": "Apenas pages/LoginPage.js, na linha do constructor onde está this.botaoEntrar = page.getByRole('button', { name: 'Entrar' }).\nTodos os cenários de login (sucesso e inválidos) passam a usar o novo nome automaticamente (exceto o cenário de acesso.feature caso ele valide o texto literal 'Entrar' na feature)."
+  },
+  {
+   "id": "ex6",
+   "level": 3,
+   "title": "Depurar ReferenceError e ausência de await em Page Objects",
+   "concepts": [
+    "locator-as-recipe-no-await",
+    "this-page-reference-error",
+    "step-scope-instantiation"
+   ],
+   "prompt": "Analise os dois trechos abaixo de uma Page:\n(A) constructor(page) { this.page = page; this.campo = await page.getByLabel('E-mail'); }\n(B) async acessar() { await page.goto('/'); }\nExplique qual erro ocorre em (A) e em (B) e mostre a forma correta de cada um.",
+   "answer": "(A) Erro de sintaxe e conceito: constructor não pode ser async nem usar await, e locators são receitas que não precisam de await na declaração. Correto: this.campo = page.getByLabel('E-mail');\n(B) ReferenceError: page is not defined, pois page foi salva como atributo da instância. Correto: await this.page.goto('/');"
+  }
+ ],
+ "competencies": [
+  {
+   "id": "c1",
+   "text": "Diferencio o uso exploratório do Bruno da automação com Playwright integrada em pipelines de CI/CD."
+  },
+  {
+   "id": "c2",
+   "text": "Refatoro steps BDD para receber parâmetros {string} da feature e executo testes passo a passo em modo --debug."
+  },
+  {
+   "id": "c3",
+   "text": "Inspeciono elementos no DevTools (F12 e aba Accessibility) e escolho locators seguindo a ordem de preferência e o strict mode."
+  },
+  {
+   "id": "c4",
+   "text": "Utilizo fill(), click() e a caixa Locator do Codegen sem copiar código redundante do modo Record."
+  },
+  {
+   "id": "c5",
+   "text": "Protejo credenciais fictícias separando .env.example (versionado) de .env (.gitignore) e diagnostico erros de variável undefined."
+  },
+  {
+   "id": "c6",
+   "text": "Crio features novas usando npx bddgen e reaproveito steps existentes entre diferentes arquivos de steps."
+  },
+  {
+   "id": "c7",
+   "text": "Estruturo cenários repetidos com Contexto: e testes orientados a dados com Esquema do Cenário e tabela Exemplos:."
+  },
+  {
+   "id": "c8",
+   "text": "Organizo passos genéricos em steps/comum.steps.js, evito definições duplicadas e interpreto testes negativos verdes."
+  },
+  {
+   "id": "c9",
+   "text": "Explico a arquitetura em 3 camadas (Features → Steps → Pages), classes em JavaScript e o conceito de locator como receita."
+  },
+  {
+   "id": "c10",
+   "text": "Implemento Page Objects (LoginPage e HomePage), instancio classes no escopo dos steps e corrijo erros de referência this.page."
+  }
+ ],
+ "next_topics": [
+  "Aula 10 (seg 21/12): Playwright — cadastro automatizado, asserções e Git/GitHub (criar conta gratuita no GitHub no fim de semana)",
+  "Aula 11 (ter 22/12): API com Playwright e lançamento do desafio individual de automação",
+  "Prática opcional: Exercícios do Dia 2 (tag @exercicio-dia2 → 2 passed)"
+ ],
+ "ctfl_status": "official_sections_checked",
+ "source_status": "Caderno de estudos organizado a partir da transcrição da aula de 18/12/2026, revisada fora do repositório, com leitura dos 16 slides, conferência integral dos snapshots dia2-meio e dia2-fim e complementos técnicos identificados.",
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional ou precisão técnica do caderno; “ISTQB” = conexão indireta com o syllabus CTFL v4.0.1 (inglês), com seção e página conferidas. Código dos blocos conferido byte a byte com os snapshots dia1-fim, dia2-meio e dia2-fim (só os e-mails foram trocados por @example.com). Síntese com palavras próprias, sem nomes de pessoas ou e-mails reais no repositório. Ferramentas específicas (Playwright, Node.js, playwright-bdd) não integram o CTFL v4.0.1; por isso os conceitos marcam relação “nenhuma” ou “indireta” com honestidade.",
+ "prep": {
+  "title": "Criar conta no GitHub e conferir o projeto",
+  "for": "Para a Aula 10 · seg 21/12 · Playwright: cadastro, asserções e Git/GitHub",
+  "summary": [
+   "Seletores no DevTools (F12), ordem de preferência de locators e strict mode.",
+   "Credenciais fictícias em `.env` (fora do Git) e login com sucesso (`dia2-meio`).",
+   "Gherkin avançado com `Contexto:`, `Esquema do Cenário` e `steps/comum.steps.js`.",
+   "Refatoração para Page Object Model com `LoginPage.js` e `HomePage.js` (`dia2-fim`, 5 passed)."
+  ],
+  "intro": "Reserve cerca de **15 a 20 minutos** no fim de semana e acesso à internet. Na Aula 10 começaremos a versionar o projeto com **Git e GitHub**, além de automatizar o formulário de cadastro e novas asserções.",
+  "steps": [
+   {
+    "id": "github",
+    "title": "Crie sua conta gratuita no GitHub",
+    "text": "Acesse **github.com** e crie uma conta gratuita (se ainda não tiver). Confirme o e-mail de verificação para conseguir criar repositórios na Aula 10.",
+    "note": "Não é necessário nenhum plano pago; a conta gratuita atende todo o módulo e o desafio final.",
+    "check": "Você consegue fazer login em github.com e visualizar o painel inicial da conta."
+   },
+   {
+    "id": "git-check",
+    "title": "Confirme que o Git está instalado",
+    "text": "Abra o terminal do VS Code ou o PowerShell e confirme a versão do Git instalada na Aula 08.",
+    "code": "git --version",
+    "check": "Aparece `git version 2.x.x` sem mensagem de erro."
+   },
+   {
+    "id": "git-config",
+    "title": "Configure seu nome e e-mail no Git (documentação oficial — não executado na aula)",
+    "text": "Segundo a documentação oficial do Git (git-scm.com, consultada em 19/12/2026), antes do primeiro commit é preciso informar nome e e-mail (use o mesmo e-mail da conta do GitHub). **Comando da documentação oficial, não executado na Aula 09.**",
+    "code": "git config --global user.name \"Seu Nome\"\ngit config --global user.email \"seu.email@example.com\"",
+    "check": "Ao rodar `git config --list`, `user.name` e `user.email` aparecem preenchidos.",
+    "note": "Para não expor o e-mail pessoal nos commits, o GitHub oferece um endereço `noreply` (em Configurações → E-mails); se preferir, use esse. Não é obrigatório para a Aula 10."
+   },
+   {
+    "id": "checkpoint2",
+    "title": "Confirme os 5 testes verdes do Dia 2",
+    "text": "Na pasta `academia-playwright`, confirme que o projeto do Dia 2 (com `LoginPage`, `HomePage` e `.env` preenchido) passa integralmente. Se baixou o `dia2-fim.zip`, rode `npm install` antes.",
+    "code": "npm test",
+    "link": {
+     "href": "#academy/qe-aula-09/s10",
+     "text": "Abrir o projeto completo do Dia 2 (seção 10 do Caderno)"
+    },
+    "check": "O terminal exibe **5 passed**."
+   }
+  ],
+  "done": "Tudo pronto para a Aula 10 (cadastro, asserções e Git/GitHub). Se quiser treinar mais, faça os exercícios opcionais da seção 12.",
+  "help": [
+   {
+    "q": "Baixei o dia2-fim.zip e npm test falhou",
+    "a": "Rode `npm install` na pasta extraída e crie o `.env` copiando `.env.example` com o seu usuário fictício."
+   },
+   {
+    "q": "Deu Error: locator.fill: value: expected string, got undefined",
+    "a": "Confira se o arquivo se chama `.env` (sem `.txt`) e se `USUARIO_EMAIL` e `USUARIO_SENHA` estão preenchidos."
+   }
+  ]
+ },
+ "quiz": {
+  "intro": "Quiz da Aula 9 (não houve Kahoot ao vivo; perguntas montadas a partir dos slides, dúvidas e erros depurados em aula).",
+  "items": [
+   {
+    "q": "Qual é a ordem de preferência de locators recomendada na aula para ficar mais próximo do que o usuário vê?",
+    "opts": [
+     {
+      "t": "locator CSS → getByTestId → getByText → getByLabel → getByRole",
+      "inv": true
+     },
+     {
+      "t": "getByTestId → getByRole → getByPlaceholder → locator CSS → getByText",
+      "inv": true
+     },
+     {
+      "t": "getByRole → getByLabel → getByText → getByTestId → locator CSS",
+      "ok": true
+     },
+     {
+      "t": "getByText → getByRole → getByLabel → locator CSS → getByTestId",
+      "inv": true
+     }
+    ],
+    "why": "Comece pelo 1º degrau (getByRole) e só desça quando o de cima não resolver.",
+    "src": "gabarito",
+    "inv": true,
+    "id": "q01"
+   },
+   {
+    "q": "Por que o Playwright falha quando um locator encontra 2 ou mais elementos na tela?",
+    "opts": [
+     {
+      "t": "Pelo strict mode: o locator precisa apontar para 1 só elemento",
+      "ok": true
+     },
+     {
+      "t": "Porque o Playwright aceita apenas seletores CSS que usem #id da página",
+      "inv": true
+     },
+     {
+      "t": "Porque o navegador está rodando em modo headless neste momento",
+      "inv": true
+     },
+     {
+      "t": "Porque falta a extensão Cucumber instalada no VS Code do aluno",
+      "inv": true
+     }
+    ],
+    "why": "Na automação, todo locator precisa ser único; com vários botões, refina-se com { name }.",
+    "src": "fala",
+    "inv": true,
+    "id": "q02"
+   },
+   {
+    "q": "Qual é a diferença entre .env.example e .env no projeto?",
+    "opts": [
+     {
+      "t": "Os dois sobem ao GitHub, mas só o .env guarda a senha real",
+      "inv": true
+     },
+     {
+      "t": "Só o .env sobe para o GitHub; o .env.example fica no .gitignore",
+      "inv": true
+     },
+     {
+      "t": "Os dois são gerados sozinhos pelo comando npx bddgen",
+      "inv": true
+     },
+     {
+      "t": "O .env.example sobe como modelo sem segredos; o .env fica local",
+      "ok": true
+     }
+    ],
+    "why": "Senha nunca vai para o código nem para o GitHub: o .env fica no .gitignore.",
+    "src": "gabarito",
+    "inv": true,
+    "id": "q03"
+   },
+   {
+    "q": "Qual é a causa mais provável de Error: locator.fill: value: expected string, got undefined no login?",
+    "opts": [
+     {
+      "t": "O botão Entrar mudou de nome na página de login",
+      "inv": true
+     },
+     {
+      "t": "O .env não existe, virou .env.txt ou a variável tem nome errado",
+      "ok": true
+     },
+     {
+      "t": "O modo headless desativa a leitura das variáveis de ambiente",
+      "inv": true
+     },
+     {
+      "t": "O Playwright precisa da flag --headed para conseguir ler o .env",
+      "inv": true
+     }
+    ],
+    "why": "Destacado no Checkpoint 1: quando process.env retorna undefined, fill() acusa expected string, got undefined.",
+    "src": "gabarito",
+    "inv": true,
+    "id": "q04"
+   },
+   {
+    "q": "O bloco Contexto: em uma feature executa apenas antes do primeiro cenário do arquivo.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "O Contexto: roda antes de cada cenário e também antes de cada linha da tabela Exemplos: do Esquema do Cenário.",
+    "src": "gabarito",
+    "inv": true,
+    "id": "q05"
+   },
+   {
+    "q": "Quantos testes independentes o Esquema do Cenário executa quando a tabela Exemplos: tem 3 linhas de dados?",
+    "opts": [
+     {
+      "t": "3 testes independentes, um para cada linha de dados da tabela",
+      "ok": true
+     },
+     {
+      "t": "1 teste único que junta as três linhas da tabela de dados",
+      "inv": true
+     },
+     {
+      "t": "2 testes, um positivo e um negativo, repetidos pelo Contexto",
+      "inv": true
+     },
+     {
+      "t": "6 testes, porque cada linha roda duas vezes seguidas no terminal",
+      "inv": true
+     }
+    ],
+    "why": "Cada linha da tabela Exemplos: gera uma execução própria precedida pelo Contexto:.",
+    "src": "gabarito",
+    "inv": true,
+    "id": "q06"
+   },
+   {
+    "q": "Nos testes de login inválido, o resultado esperado no terminal é 3 passed, pois a mensagem de erro esperada aparece na tela.",
+    "opts": [
+     {
+      "t": "Verdadeiro",
+      "ok": true
+     },
+     {
+      "t": "Falso"
+     }
+    ],
+    "why": "Testes negativos passam (ficam verdes) quando o sistema reage como esperado, mostrando a mensagem de erro; falhar seria sinal de defeito.",
+    "src": "fala",
+    "inv": true,
+    "id": "q07"
+   },
+   {
+    "q": "Por que Then('vejo a mensagem {string}') foi movido para steps/comum.steps.js?",
+    "opts": [
+     {
+      "t": "Porque o Playwright só lê steps que estejam em comum.steps.js",
+      "inv": true
+     },
+     {
+      "t": "Porque o login.steps.js aceita no máximo dois steps por arquivo de teste",
+      "inv": true
+     },
+     {
+      "t": "Porque getByText só funciona dentro do arquivo comum.steps.js",
+      "inv": true
+     },
+     {
+      "t": "Porque validar mensagem visível é um passo genérico e reutilizável",
+      "ok": true
+     }
+    ],
+    "why": "Steps comuns a múltiplas funcionalidades ficam centralizados em comum.steps.js (sem duplicar em login.steps.js).",
+    "src": "fala",
+    "inv": true,
+    "id": "q08"
+   },
+   {
+    "q": "No Page Object Model (pages/LoginPage.js), por que os locators no constructor não levam await?",
+    "opts": [
+     {
+      "t": "Porque o Playwright desativa operações assíncronas dentro de classes",
+      "inv": true
+     },
+     {
+      "t": "Porque o constructor já coloca await sozinho em todas as linhas",
+      "inv": true
+     },
+     {
+      "t": "Porque o locator é só uma receita; a busca ocorre ao usar fill()",
+      "ok": true
+     },
+     {
+      "t": "Porque getByLabel é um comando síncrono que já clica no campo sozinho",
+      "inv": true
+     }
+    ],
+    "why": "Declarar um locator no constructor apenas guarda a receita; o await vai nos métodos assíncronos.",
+    "src": "gabarito",
+    "inv": true,
+    "id": "q09"
+   },
+   {
+    "q": "Ao mover await page.goto('/') para LoginPage.acessar(), o que causa ReferenceError: page is not defined?",
+    "opts": [
+     {
+      "t": "Faltou importar page de @playwright/test no topo da classe",
+      "inv": true
+     },
+     {
+      "t": "Faltou trocar goto('/') pela URL completa do ambiente de teste",
+      "inv": true
+     },
+     {
+      "t": "Faltou rodar npx bddgen antes de executar o npm test de novo",
+      "inv": true
+     },
+     {
+      "t": "Faltou this.page.goto('/'): a página fica guardada na classe",
+      "ok": true
+     }
+    ],
+    "why": "Dentro de métodos da classe, a referência guardada no construtor deve ser chamada com this.page.",
+    "src": "fala",
+    "inv": true,
+    "id": "q10"
+   }
+  ]
+ },
+ "bolso": {
+  "pdf": "resumos/resumo-de-bolso-aula-09.pdf",
+  "capa": "resumos/resumo-de-bolso-aula-09.jpg",
+  "paginas": 4
+ },
+ "pratica": {
+  "title": "Prática da aula 9: Playwright, login com .env, Gherkin e Page Object Model",
+  "intro": "Você parte do projeto academia-playwright do Dia 1 e chega aos 5 testes verdes com Page Object Model, na ordem da aula. Sem IA para gerar código. Se vier de um .zip, rode npm install e npx playwright install chromium, e recrie o .env.",
+  "steps": [
+   {
+    "id": "p1",
+    "ic": "🏁",
+    "t": "Conferir o ponto de partida",
+    "do": [
+     "Abra o projeto academia-playwright do Dia 1.",
+     "Abra steps/acesso.steps.js.",
+     "Confirme que os textos vêm dos parâmetros titulo e nome, e não estão escritos fixos.",
+     "Rode npm test: o teste do Dia 1 passa."
+    ],
+    "res": "O teste de acesso passa (1 passed).",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "steps/acesso.steps.js",
+      "text": "import { expect } from '@playwright/test';\nimport { Given, Then } from '../support/bdd.js';\n\nGiven('que acesso a plataforma', async ({ page }) => {\n  await page.goto('/');\n});\n\nThen('vejo o título {string}', async ({ page }, titulo) => {\n  await expect(page.getByRole('heading', { name: titulo })).toBeVisible();\n});\n\nThen('vejo o botão {string}', async ({ page }, nome) => {\n  await expect(page.getByRole('button', { name: nome })).toBeVisible();\n});"
+     },
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npm test"
+     }
+    ],
+    "tip": "Quem passa o valor é a feature, tudo que vai entre aspas. O mesmo step vale para Entrar, Login ou Cadastro, sem JavaScript novo."
+   },
+   {
+    "id": "p2",
+    "ic": "🐞",
+    "t": "Rodar uma tag em modo debug",
+    "do": [
+     "Rode o comando só para a tag @acesso, com o debug ligado.",
+     "No Inspector, ande passo a passo.",
+     "Se o terminal travar, aperte Ctrl+C ou feche o navegador."
+    ],
+    "res": "Você viu o teste andar um passo de cada vez.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npm test -- -g \"@acesso\" --debug"
+     }
+    ],
+    "tip": "Digite na aba Terminal, não na aba Problemas. E um acento diferente entre feature e step (titulo × título) quebra o teste."
+   },
+   {
+    "id": "p3",
+    "ic": "🔬",
+    "t": "Inspecionar a página no DevTools",
+    "do": [
+     "Abra a plataforma no navegador e aperte F12.",
+     "Clique na seta do DevTools e aponte para o campo E-mail e para o botão Entrar.",
+     "Leia as tags e os atributos: label, input, placeholder, name e data-testid.",
+     "Na aba Accessibility, veja o role do botão: button."
+    ],
+    "res": "Você sabe achar o papel e o texto de um elemento.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "ordem de preferência dos locators",
+      "text": "1  getByRole    page.getByRole('button', { name: 'Entrar' })\n2  getByLabel   page.getByLabel('E-mail')\n3  getByText    page.getByText(mensagem)\n4  getByTestId  page.getByTestId('header-user-name')\n5  locator      page.locator('#id')   (último recurso)\n\nQuanto mais parecido com o que o usuário vê, melhor.\nStrict mode: se achar 3 botões, o teste falha de propósito."
+     }
+    ],
+    "tip": "Um bom locator identifica exatamente um elemento e não depende de detalhes frágeis, como estilo."
+   },
+   {
+    "id": "p4",
+    "ic": "🔦",
+    "t": "Testar locators no Codegen",
+    "do": [
+     "Rode o comando para abrir o Codegen.",
+     "Desligue o Record: ele grava cliques demais.",
+     "Digite cada locator na caixa Locator e veja o elemento piscar.",
+     "Anote as duas ações do login: fill() digita e click() clica."
+    ],
+    "res": "Você confirmou que cada locator acha um elemento só.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npx playwright codegen https://projeto-front-automacao.vercel.app"
+     },
+     {
+      "k": "copy",
+      "label": "locators para testar",
+      "text": "getByLabel('E-mail')\ngetByLabel('Senha')\ngetByRole('button', { name: 'Entrar' })"
+     }
+    ],
+    "tip": "O Codegen é a lupa. O código final quem escreve é você."
+   },
+   {
+    "id": "p5",
+    "ic": "🪪",
+    "t": "Criar a conta de treino (dados fictícios)",
+    "do": [
+     "Na plataforma, abra a aba Cadastro.",
+     "Invente tudo: e-mail @example.com, CPF de 11 dígitos inventado e senha simples só de treino.",
+     "Guarde e-mail e senha para o próximo passo.",
+     "Nunca use dado real: o banco é compartilhado pela turma."
+    ],
+    "res": "Uma conta de treino criada.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "regra dos dados",
+      "text": "e-mail ..... nome.academia@example.com (inventado)\nCPF ........ 11 dígitos inventados\nsenha ...... só de treino, que você não usa em mais lugar nenhum\n\nBanco compartilhado = tudo fictício. LGPD vale no treino também."
+     }
+    ]
+   },
+   {
+    "id": "p6",
+    "ic": "🔐",
+    "t": "Criar o .env.example e o .env",
+    "do": [
+     "Crie .env.example na raiz, só com valores de exemplo.",
+     "Copie para .env, com esse nome exato. Cuidado: o Windows pode criar .env.txt.",
+     "Troque pelos dados da sua conta de treino.",
+     "Confira se .env está no .gitignore."
+    ],
+    "res": ".env com a sua conta de treino e .gitignore protegendo.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": ".env.example",
+      "text": "# Copie este arquivo para \".env\" e coloque o SEU usuário do site\nUSUARIO_EMAIL=seu.email@example.com\nUSUARIO_SENHA=sua_senha"
+     },
+     {
+      "k": "copy",
+      "label": ".gitignore (conferir)",
+      "text": "node_modules/\n.env\n.features-gen/\ntest-results/\nplaywright-report/"
+     }
+    ],
+    "tip": "Se aparecer erro 429, espere 1 minuto. A API limita cerca de 8 tentativas de login em menos de 1 minuto."
+   },
+   {
+    "id": "p7",
+    "ic": "🥒",
+    "t": "Escrever o primeiro cenário de login",
+    "do": [
+     "Primeiro a feature, depois os steps.",
+     "Crie features/login.feature e cole.",
+     "Rode o bddgen: aparecem só 2 steps novos. O \"Dado que acesso a plataforma\" já existe e é reaproveitado."
+    ],
+    "res": "bddgen mostra 2 steps faltando.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "features/login.feature",
+      "text": "# language: pt\n@login\nFuncionalidade: Login na plataforma Testa aí QA\n  Como aluno da academia\n  Quero entrar na plataforma com o meu usuário\n  Para praticar automação de testes\n\n  Cenário: Login com sucesso\n    Dado que acesso a plataforma\n    Quando faço login com o meu usuário do arquivo .env\n    Então vejo a página inicial da plataforma"
+     },
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npx bddgen"
+     }
+    ]
+   },
+   {
+    "id": "p8",
+    "ic": "🧩",
+    "t": "Escrever os steps do login e o Checkpoint 1",
+    "do": [
+     "Crie steps/login.steps.js e cole.",
+     "Os valores vêm de process.env. Os nomes das variáveis precisam ser idênticos aos do .env.",
+     "Rode npm test: Abrir a tela de login e Login com sucesso passam."
+    ],
+    "res": "2 passed no terminal. É o Checkpoint 1 (dia2-meio).",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "steps/login.steps.js",
+      "text": "import { expect } from '@playwright/test';\nimport { When, Then } from '../support/bdd.js';\n\nWhen('faço login com o meu usuário do arquivo .env', async ({ page }) => {\n  await page.getByLabel('E-mail').fill(process.env.USUARIO_EMAIL);\n  await page.getByLabel('Senha').fill(process.env.USUARIO_SENHA);\n  await page.getByRole('button', { name: 'Entrar' }).click();\n});\n\nThen('vejo a página inicial da plataforma', async ({ page }) => {\n  await expect(page.getByRole('heading', { name: 'Bem-vindo ao Testa aí QA' })).toBeVisible();\n});"
+     },
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npm test\n# Saída esperada: 2 passed"
+     }
+    ],
+    "tip": "Erro \"expected string, got undefined\": o .env não está na raiz, virou .env.txt ou tem nome de variável diferente."
+   },
+   {
+    "id": "p9",
+    "ic": "🗂️",
+    "t": "Contexto e Esquema do Cenário",
+    "do": [
+     "Troque o conteúdo de features/login.feature pela versão final.",
+     "Contexto: roda o Dado antes de cada cenário, inclusive de cada linha dos Exemplos.",
+     "Esquema do Cenário: uma estrutura mais uma tabela vira vários testes.",
+     "A coluna situacao só dá nome ao teste no terminal e no relatório.",
+     "Rode npx bddgen: faltam 2 steps novos."
+    ],
+    "res": "Feature final salva; o bddgen pede os steps do login inválido.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "features/login.feature (versão final)",
+      "text": "# language: pt\n@login\nFuncionalidade: Login na plataforma Testa aí QA\n  Como aluno da academia\n  Quero entrar na plataforma com o meu usuário\n  Para praticar automação de testes\n\n  Contexto:\n    Dado que acesso a plataforma\n\n  Cenário: Login com sucesso\n    Quando faço login com o meu usuário do arquivo .env\n    Então vejo a página inicial da plataforma\n\n  Esquema do Cenário: Login inválido: <situacao>\n    Quando faço login com o e-mail \"<email>\" e a senha \"<senha>\"\n    Então vejo a mensagem \"<mensagem>\"\n\n    Exemplos:\n      | situacao     | email                      | senha     | mensagem                    |\n      | senha errada | academia.aluno@example.com | Errada123 | Usuário ou senha inválidos. |\n      | e-mail vazio |                            | Senha123  | E-mail é obrigatório.       |\n      | senha vazia  | academia.aluno@example.com |           | Senha é obrigatório.        |"
+     },
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npx bddgen"
+     }
+    ],
+    "tip": "# comenta; @tag permite filtrar: npm test -- -g \"@login\"."
+   },
+   {
+    "id": "p10",
+    "ic": "♻️",
+    "t": "Steps do esquema e step compartilhado",
+    "do": [
+     "Atualize steps/login.steps.js com o novo step de e-mail e senha.",
+     "Crie steps/comum.steps.js: a mensagem na tela serve para várias features.",
+     "Se aparecer \"Multiple step definitions\", apague a definição duplicada.",
+     "Rode npm test: 5 testes, e os 3 negativos passam verdes."
+    ],
+    "res": "5 passed, com os testes negativos verdes.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "steps/login.steps.js",
+      "text": "import { expect } from '@playwright/test';\nimport { When, Then } from '../support/bdd.js';\n\nWhen('faço login com o meu usuário do arquivo .env', async ({ page }) => {\n  await page.getByLabel('E-mail').fill(process.env.USUARIO_EMAIL);\n  await page.getByLabel('Senha').fill(process.env.USUARIO_SENHA);\n  await page.getByRole('button', { name: 'Entrar' }).click();\n});\n\nWhen('faço login com o e-mail {string} e a senha {string}', async ({ page }, email, senha) => {\n  await page.getByLabel('E-mail').fill(email);\n  await page.getByLabel('Senha').fill(senha);\n  await page.getByRole('button', { name: 'Entrar' }).click();\n});\n\nThen('vejo a página inicial da plataforma', async ({ page }) => {\n  await expect(page.getByRole('heading', { name: 'Bem-vindo ao Testa aí QA' })).toBeVisible();\n});"
+     },
+     {
+      "k": "copy",
+      "label": "steps/comum.steps.js",
+      "text": "import { expect } from '@playwright/test';\nimport { Then } from '../support/bdd.js';\n\n// Steps que servem para várias features\n\nThen('vejo a mensagem {string}', async ({ page }, mensagem) => {\n  await expect(page.getByText(mensagem)).toBeVisible();\n});"
+     },
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npm test"
+     }
+    ],
+    "tip": "Teste negativo passa quando o sistema bloqueia e mostra a mensagem certa. A versão do login.steps.js deste passo foi montada a partir da final, com os locators diretos, como antes do Page Object."
+   },
+   {
+    "id": "p11",
+    "ic": "🏗️",
+    "t": "Entender classes e o Page Object Model",
+    "do": [
+     "Leia o exemplo da classe Pessoa: molde e objetos.",
+     "O problema: os mesmos locators repetidos em vários steps. Se o rótulo mudar, é preciso corrigir em todos.",
+     "A solução: cada página vira uma classe, com locators e ações.",
+     "Locator não leva await no constructor: é uma receita, a busca só acontece na ação."
+    ],
+    "res": "Você entendeu por que cada página vira uma classe.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "classe de exemplo",
+      "text": "class Pessoa {\n  constructor(nome) {\n    this.nome = nome;\n  }\n\n  apresentar() {\n    console.log('Oi, eu sou ' + this.nome);\n  }\n}\n\nconst ana = new Pessoa('Ana');\nconst bia = new Pessoa('Bia');\nana.apresentar(); // Oi, eu sou Ana"
+     },
+     {
+      "k": "view",
+      "label": "três camadas",
+      "text": "features/   o que testar, em Gherkin\nsteps/      liga cada frase aos métodos das páginas\npages/      locators e ações de cada tela"
+     }
+    ]
+   },
+   {
+    "id": "p12",
+    "ic": "📄",
+    "t": "Criar a LoginPage e a HomePage",
+    "do": [
+     "Crie a pasta pages na raiz.",
+     "Crie pages/LoginPage.js e pages/HomePage.js.",
+     "Dentro dos métodos use sempre this.page, this.campoEmail e this.botaoEntrar."
+    ],
+    "res": "Duas páginas criadas, ainda sem uso.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "pages/LoginPage.js",
+      "text": "export class LoginPage {\n  constructor(page) {\n    this.page = page;\n    this.campoEmail = page.getByLabel('E-mail');\n    this.campoSenha = page.getByLabel('Senha');\n    this.botaoEntrar = page.getByRole('button', { name: 'Entrar' });\n  }\n\n  async acessar() {\n    await this.page.goto('/');\n  }\n\n  async fazerLogin(email, senha) {\n    await this.campoEmail.fill(email);\n    await this.campoSenha.fill(senha);\n    await this.botaoEntrar.click();\n  }\n}"
+     },
+     {
+      "k": "copy",
+      "label": "pages/HomePage.js",
+      "text": "export class HomePage {\n  constructor(page) {\n    this.page = page;\n    this.titulo = page.getByRole('heading', { name: 'Bem-vindo ao Testa aí QA' });\n  }\n}"
+     }
+    ],
+    "tip": "Esquecer o this. dá \"ReferenceError: page is not defined\"."
+   },
+   {
+    "id": "p13",
+    "ic": "🔧",
+    "t": "Refatorar os steps para usar as páginas",
+    "do": [
+     "Atualize steps/acesso.steps.js e steps/login.steps.js.",
+     "Os steps passam a chamar os métodos das páginas, sem locators.",
+     "Nenhuma funcionalidade nova: é só reorganizar. comum.steps.js continua igual."
+    ],
+    "res": "Steps delegando às páginas.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "steps/acesso.steps.js",
+      "text": "import { expect } from '@playwright/test';\nimport { Given, Then } from '../support/bdd.js';\nimport { LoginPage } from '../pages/LoginPage.js';\n\nGiven('que acesso a plataforma', async ({ page }) => {\n  const loginPage = new LoginPage(page);\n  await loginPage.acessar();\n});\n\nThen('vejo o título {string}', async ({ page }, titulo) => {\n  await expect(page.getByRole('heading', { name: titulo })).toBeVisible();\n});\n\nThen('vejo o botão {string}', async ({ page }, nome) => {\n  await expect(page.getByRole('button', { name: nome })).toBeVisible();\n});"
+     },
+     {
+      "k": "copy",
+      "label": "steps/login.steps.js",
+      "text": "import { expect } from '@playwright/test';\nimport { When, Then } from '../support/bdd.js';\nimport { LoginPage } from '../pages/LoginPage.js';\nimport { HomePage } from '../pages/HomePage.js';\n\nWhen('faço login com o meu usuário do arquivo .env', async ({ page }) => {\n  const loginPage = new LoginPage(page);\n  await loginPage.fazerLogin(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);\n});\n\nWhen('faço login com o e-mail {string} e a senha {string}', async ({ page }, email, senha) => {\n  const loginPage = new LoginPage(page);\n  await loginPage.fazerLogin(email, senha);\n});\n\nThen('vejo a página inicial da plataforma', async ({ page }) => {\n  const homePage = new HomePage(page);\n  await expect(homePage.titulo).toBeVisible();\n});"
+     }
+    ]
+   },
+   {
+    "id": "p14",
+    "ic": "🟢",
+    "t": "Rodar tudo: Checkpoint 2",
+    "do": [
+     "Rode npm test sem filtro.",
+     "Conte os testes: 1 de acesso, 1 de login com sucesso e 3 do esquema.",
+     "Se algo quebrar, volte um arquivo por vez."
+    ],
+    "res": "5 passed. É o Checkpoint 2 (dia2-fim).",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npm test\n# Saída esperada: 5 passed"
+     }
+    ],
+    "tip": "Refatorar é mudar a organização mantendo todos os testes verdes."
+   },
+   {
+    "id": "p15",
+    "ic": "📝",
+    "t": "Exercícios opcionais do fim de semana",
+    "do": [
+     "Exercício 1: crie uma feature com a tag @exercicio-dia2, Contexto e Esquema do Cenário, testando dois casos novos.",
+     "Exercício 2: sem código, responda em comentários # na própria feature.",
+     "Antes da próxima aula, crie uma conta gratuita no GitHub."
+    ],
+    "res": "Você sabe o que praticar sozinho.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "exercícios opcionais",
+      "text": "Exercício 1: mais casos\n  tag @exercicio-dia2, Contexto e Esquema do Cenário\n  caso 1: e-mail e senha vazios\n  caso 2: usuário que não existe\n  Nenhum step novo é necessário.\n  Pronto quando: npm test -- --grep \"@exercicio-dia2\" mostrar 2 passed\n\nExercício 2: pense e responda (sem código)\n  Onde mora o step \"vejo a mensagem {string}\"?\n  O que muda no projeto com POM se o botão Entrar mudar de nome?"
+     }
+    ],
+    "tip": "Sem IA para gerar código nas práticas e no desafio final."
+   },
+   {
+    "id": "p16",
+    "ic": "🧪",
+    "t": "Extra: o que o POM te deu",
+    "do": [
+     "Em pages/LoginPage.js, troque o nome do botão por \"Entrar2\" e rode npm test.",
+     "Veja os testes de login falharem.",
+     "Volte para \"Entrar\" em um lugar só e rode de novo: tudo verde."
+    ],
+    "res": "Você sentiu o ganho: uma mudança, um arquivo.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "o experimento",
+      "text": "Antes do POM:  trocar o rótulo = mexer em vários steps\nCom o POM:     trocar o rótulo = mexer em pages/LoginPage.js\n\nDesfaça no fim: o nome certo é \"Entrar\"."
+     }
+    ],
+    "tip": "Este experimento foi acrescentado para fechar o raciocínio. Não foi feito em aula.",
+    "extra": true
+   }
+  ]
+ }
+}

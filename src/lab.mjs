@@ -8,10 +8,11 @@ const ZIP = 'laboratorio/agentes-guia-qe.zip';
 const GRUPOS = [
   ['Criação', 'Construtor do site (cria do zero a partir do molde)'],
   ['Coordenação', 'Orquestrador, Auditor de privacidade, Documentador'],
-  ['Captura da aula', 'Transcritor (Whisper turbo, vídeo ou áudio), Leitor de telas, Analista da aula, Conferente de material do instrutor'],
+  ['Captura da aula', 'Transcritor (Whisper turbo), Leitor de telas (slides e código mostrados), Analista da aula, Conferente de material do instrutor'],
   ['Conteúdo da aula', 'Caderno, prática, Quiz, Preparar, palavras-chave, simulador de IDE, Ilustrador, Resumo de Bolso'],
   ['Conteúdo geral', 'Glossário e revisão, minigames, Guia QA, tutoriais, Acervo, agenda, identidade visual'],
   ['Laboratório', 'Plano de teste, API, Playwright, bugs, painel e plano do site (em espera)'],
+  ['Painel de conceitos', 'Mantenedor do painel: liga cada conceito das aulas aos agentes que o aplicam'],
   ['Entrega', 'Build e versão, Verificador final'],
 ];
 
@@ -24,7 +25,7 @@ export function viewLab() {
       h('p', {class: 'lede'}, 'Aqui o próprio site vira objeto de estudo: como ele é construído, conferido e testado com o que as aulas ensinaram.')),
     h('section', {class: 'card lab-card', 'aria-labelledby': 'lab-ag'},
       h('h2', {id: 'lab-ag'}, 'Pacote de agentes para o Antigravity'),
-      h('p', {}, 'Os agentes que transformam a gravação de cada aula (vídeo ou só áudio) num site de estudo como este: caderno, quiz, revisão, minigames, Resumo de Bolso e tutoriais. Se o site ainda não existe, eles criam do zero. A organização segue o workspace de agente mostrado na Aula 07.'),
+      h('p', {}, 'Os agentes que transformam a transcrição de cada aula num site de estudo como este: caderno, quiz, revisão, minigames, Resumo de Bolso e tutoriais. Se o site ainda não existe, eles criam do zero. A organização segue o workspace de agente mostrado na Aula 07.'),
       h('div', {class: 'row wrap lab-acoes'},
         h('a', {class: 'btn primary', href: ZIP, download: 'agentes-guia-qe.zip'}, icon('download', 18), 'Baixar o pacote (.zip)'),
         h('a', {class: 'btn ghost', href: '#academy/qe-aula-07'}, 'Rever a Aula 07')),
@@ -33,7 +34,7 @@ export function viewLab() {
       h('ol', {class: 'lab-passos'},
         h('li', {}, 'Baixe e descompacte o pacote numa pasta sua.'),
         h('li', {}, 'Instale Antigravity, Python e ffmpeg, e o transcritor (passo a passo no README.md do pacote).'),
-        h('li', {}, 'Abra a pasta no Antigravity. Na primeira vez, o agente pergunta no chat onde ficam o site, as gravações e o transcritor, e guarda as respostas.'),
+        h('li', {}, 'Abra a pasta no Antigravity. Na primeira vez, o agente pergunta no chat onde ficam o site, as transcrições e o transcritor, e guarda as respostas.'),
         h('li', {}, 'Digite /criar-guia. Ele descobre sozinho se precisa criar o site ou fazer uma aula nova.')),
       h('h3', {}, 'Os agentes'),
       h('dl', {class: 'about-dl lab-grupos'}, GRUPOS.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v)])),
@@ -47,7 +48,7 @@ export function viewLab() {
       h('ul', {}, h('li', {}, 'Plano de teste do site, riscos e cenários em Gherkin (Aulas 01 a 03)'), h('li', {}, 'Os dados do site como API, com OpenAPI e collection do Bruno (Aulas 04 e 05)'),
         h('li', {}, 'Suíte Playwright + BDD do próprio site e Painel de qualidade (Aula 08)'), h('li', {}, 'Tour animado pelos recursos do Laboratório'))));
   fetch('laboratorio/agentes.json').then(r => r.json()).then(d => {
-    nums.textContent = `Pacote em .zip · ${(d.kb / 1024).toFixed(1).replace('.', ',')} MB · ${d.skills} skills · ${d.arquivos_pacote} arquivos do pacote e ${d.arquivos_molde} do molde do site.`;
+    nums.textContent = `${d.versao ? 'Agente v' + d.versao + ' · ' : ''}Pacote em .zip · ${(d.kb / 1024).toFixed(1).replace('.', ',')} MB · ${d.skills} skills · ${d.arquivos_pacote} arquivos do pacote e ${d.arquivos_molde} do molde do site.`;
   }).catch(() => {});
   return root;
 }

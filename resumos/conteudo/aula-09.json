@@ -1,0 +1,147 @@
+{
+ "titulo": "Playwright, Dia 2: seletores, login com .env, Gherkin e Page Object Model",
+ "ideia": "Meta do dia: login com .env, login inválido com Esquema do Cenário e código organizado com LoginPage e HomePage — fechando em 5 testes verdes.",
+ "blocos": [
+  {
+   "h": "Bruno × Playwright e parâmetros {string}"
+  },
+  {
+   "b": [
+    "**Bruno × Playwright:** Bruno brilha no teste manual/exploratório de API local; Playwright automatiza front-end e APIs sem clique humano em pipelines CI/CD.",
+    "**Parâmetro {string}:** o texto entre aspas na feature chega como variável ao step (titulo, nome), evitando textos chumbados e permitindo reuso.",
+    "**Modo debug:** npm test -- -g \"@acesso\" --debug pausa em cada await para avançar linha a linha (Step Over). No dia a dia, npm test roda em headless."
+   ]
+  },
+  {
+   "h": "DevTools, HTML e ordem de preferência de locators"
+  },
+  {
+   "b": [
+    "**Inspecionar (F12):** leia a tag (<label>, <input>, <button>), atributos (placeholder, name, data-testid) e a aba **Accessibility** para descobrir o role (heading, button).",
+    "**Strict mode:** um locator precisa achar **exatamente 1 elemento**. Se achar 2 ou mais, o Playwright falha de propósito; refine com { name: '...' }."
+   ]
+  },
+  {
+   "t": {
+    "head": [
+     "#",
+     "Locator",
+     "Exemplo e uso"
+    ],
+    "rows": [
+     [
+      "1",
+      "getByRole",
+      "page.getByRole('button', { name: 'Entrar' }) — o que o usuário vê"
+     ],
+     [
+      "2",
+      "getByLabel",
+      "page.getByLabel('E-mail') — campo ligado a um <label>"
+     ],
+     [
+      "3",
+      "getByText",
+      "page.getByText(mensagem) — mensagem visível na tela"
+     ],
+     [
+      "4",
+      "getByTestId",
+      "page.getByTestId('header-user-name') — etiqueta feita para testes"
+     ],
+     [
+      "5",
+      "locator",
+      "page.locator('#id') — último recurso (seletor CSS)"
+     ]
+    ],
+    "w": [
+     0.8,
+     3.2,
+     13.0
+    ]
+   }
+  },
+  {
+   "x": {
+    "t": "Codegen é lupa, não gravador automático",
+    "x": "Rode npx playwright codegen <baseURL>, desative Record e teste locators direto na caixa Locator. O Record grava cliques e Tabs desnecessários; o código final quem escreve somos nós."
+   }
+  },
+  {
+   "h": "Ações, dados fictícios e .env fora do Git"
+  },
+  {
+   "b": [
+    "**Ações do Dia 2:** fill(texto) limpa e digita no campo; click() aciona botões/links. (Dia 3 trará check() e selectOption().)",
+    "**LGPD:** o banco da plataforma de treino é compartilhado — cadastre só e-mail, CPF e senha fictícios.",
+    "**.env.example × .env:** .env.example sobe ao Git só como modelo; .env guarda suas credenciais locais e fica no .gitignore. Em pipelines reais, usa-se cofre de segredos.",
+    "**Rate limit (HTTP 429):** muitos logins em menos de 1 minuto podem bloquear temporariamente — aguarde 1 minuto."
+   ]
+  },
+  {
+   "x": {
+    "t": "Erro mais comum do Checkpoint 1 (dia2-meio)",
+    "x": "Error: locator.fill: value: expected string, got undefined → o arquivo .env está faltando na raiz, salvo como .env.txt ou com o nome da variável diferente de process.env."
+   }
+  },
+  {
+   "h": "Gherkin avançado: Contexto, Esquema e comum.steps.js"
+  },
+  {
+   "b": [
+    "**Contexto:** sobe passos repetidos (Dado que acesso a plataforma) para rodar antes de cada cenário e de cada linha do Esquema.",
+    "**Esquema do Cenário + Exemplos:** uma tabela com 3 linhas (senha errada, e-mail vazio, senha vazia) gera **3 testes independentes**.",
+    "**Teste negativo passa verde:** validar que a mensagem de erro apareceu resulta em passed, não em failed.",
+    "**steps/comum.steps.js:** concentra passos genéricos como Then('vejo a mensagem {string}') com page.getByText(mensagem). Apague a cópia antiga para evitar multiple step definitions."
+   ]
+  },
+  {
+   "c": {
+    "t": "features/login.feature (trecho com Contexto e Esquema)",
+    "x": "  Contexto:\n    Dado que acesso a plataforma\n\n  Esquema do Cenário: Login inválido: <situacao>\n    Quando faço login com o e-mail \"<email>\" e a senha \"<senha>\"\n    Então vejo a mensagem \"<mensagem>\"\n    Exemplos:\n      | situacao     | email                      | senha     | mensagem                    |\n      | senha errada | academia.aluno@example.com | Errada123 | Usuário ou senha inválidos. |"
+   }
+  },
+  {
+   "h": "Page Object Model (POM): LoginPage e HomePage"
+  },
+  {
+   "b": [
+    "**3 camadas:** Features (linguagem natural) → Steps (ligação) → Pages (locators e ações da tela).",
+    "**Classe × instância:** class é a forma de bolo; new LoginPage(page) é o bolo criado dentro de cada step (onde page existe).",
+    "**Locator é receita:** no constructor não vai await — a busca só acontece no fill(), click() ou expect()."
+   ]
+  },
+  {
+   "c": {
+    "t": "pages/LoginPage.js (dia2-fim — 5 passed)",
+    "x": "export class LoginPage {\n  constructor(page) {\n    this.page = page;\n    this.campoEmail = page.getByLabel('E-mail');\n    this.campoSenha = page.getByLabel('Senha');\n    this.botaoEntrar = page.getByRole('button', { name: 'Entrar' });\n  }\n  async acessar() { await this.page.goto('/'); }\n  async fazerLogin(email, senha) {\n    await this.campoEmail.fill(email);\n    await this.campoSenha.fill(senha);\n    await this.botaoEntrar.click();\n  }\n}"
+   }
+  },
+  {
+   "x": {
+    "t": "Erro ao vivo no POM: ReferenceError: page is not defined",
+    "x": "Ao mover código de um step para um método da classe, use sempre this.page (e this.campoEmail), nunca page solto."
+   }
+  },
+  {
+   "h": "Exercícios opcionais e preparo para a Aula 10"
+  },
+  {
+   "b": [
+    "**Exercício 1 (opcional):** Esquema do Cenário (@exercicio-dia2) com 2 casos novos (campos vazios e usuário inexistente), sem criar nenhum step novo → 2 passed.",
+    "**Exercício 2 (opcional):** em comentários #, explicar onde mora vejo a mensagem {string} e o que muda com POM se o botão Entrar trocar de nome.",
+    "**Para o Dia 3 (segunda):** crie sua conta gratuita no **GitHub** (cadastro, asserções e Git). Sem IA no código; regras e prazo do desafio no enunciado oficial."
+   ]
+  }
+ ],
+ "revisar": [
+  "Ordem de locators: getByRole → getByLabel → getByText → getByTestId → locator CSS.",
+  "Strict mode exige exatamente 1 elemento; refine com { name: '...' }.",
+  ".env.example sobe ao Git; .env fica só na máquina e no .gitignore.",
+  "Contexto: roda antes de cada cenário e de cada linha de Exemplos:.",
+  "Testes negativos (login inválido) devem terminar em passed (verde).",
+  "No POM, locators ficam no constructor (sem await) e métodos usam this.page."
+ ],
+ "frase": "Com locators limpos, .env protegido, Esquema do Cenário e Page Object Model, mudar um botão na tela passa a ser ajuste de uma linha."
+}

@@ -2565,7 +2565,7 @@
   "Automação com Tosca (janeiro)"
  ],
  "ctfl_status": "official_sections_checked",
- "source_status": "Caderno de estudos organizado a partir da gravação da aula de 15/12/2026, transcrita e revisada fora do repositório, com leitura dos slides em alta resolução e complementos técnicos identificados.",
+ "source_status": "Caderno de estudos organizado a partir da transcrição da aula de 15/12/2026, revisada fora do repositório, com leitura dos slides em alta resolução e complementos técnicos identificados.",
  "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional ou precisão técnica do caderno; “ISTQB” = conexão indireta com o syllabus CTFL v4.0.1 (inglês), com seção e página conferidas. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos internos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. Prompts e exemplos são próprios e usam dados fictícios. IA generativa não integra o CTFL v4.0.1; por isso a maioria dos conceitos marca relação “nenhuma” ou “indireta” com honestidade.",
  "prep": {
   "title": "Praticar com Gemini e Google AI Studio",

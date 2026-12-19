@@ -5,6 +5,7 @@ import {mountPractice} from './practice.mjs';
 import {exportButton} from './export.mjs';
 import {hasPrep, prepTab} from './prep.mjs';
 import {hasQuiz, quizTab} from './quiz.mjs';
+import {hasPratica, praticaTab} from './pratica.mjs';
 
 const TABS = [['visao', 'Visão geral'], ['caderno', 'Caderno'], ['conceitos', 'Conceitos'], ['perguntas', 'Perguntas'], ['praticar', 'Praticar'], ['exemplos', 'Exemplos']];
 // Aba extra, à esquerda de "Visão geral", só nas aulas com `prep` (o que preparar para a próxima aula). Nunca é a aba padrão.
@@ -13,7 +14,9 @@ const PREP_TAB = ['preparar', 'Preparar para a próxima aula'];
 const QUIZ_TAB = ['quiz', 'Quiz'];
 // Aba "Resumo de Bolso": sempre a última, só nas aulas que já têm o PDF (campo `bolso`).
 const BOLSO_TAB = ['bolso', 'Resumo de Bolso'];
-const tabsOf = l => { let base = hasQuiz(l) ? [...TABS.slice(0, 5), QUIZ_TAB, ...TABS.slice(5)] : TABS; if (l.bolso?.pdf) base = [...base, BOLSO_TAB]; return hasPrep(l) ? [PREP_TAB, ...base] : base; };
+// Aba "Prática": Wizard em tela cheia, só nas aulas com o campo `pratica`; fica depois de Exemplos e antes do Resumo de Bolso.
+const PRATICA_TAB = ['pratica', 'Prática'];
+const tabsOf = l => { let base = hasQuiz(l) ? [...TABS.slice(0, 5), QUIZ_TAB, ...TABS.slice(5)] : TABS; if (hasPratica(l)) base = [...base, PRATICA_TAB]; if (l.bolso?.pdf) base = [...base, BOLSO_TAB]; return hasPrep(l) ? [PREP_TAB, ...base] : base; };
 const SCHEDULE = () => { const today = new Date().toISOString().slice(0, 10); return (S.acervo?.upcoming || []).filter(u => u.date >= today); };
 
 /** Trilha de seções: um segmento por seção, preenchido quando estudada. É o indicador de progresso da Academia. */
@@ -174,7 +177,7 @@ export function viewLesson(l, sub) {
   root.append(panel);
   // "Imprimir / Salvar PDF" também no fim da página; no celular, só lá (no alto ele competia com o começo da aula)
   root.append(h('div', {class: 'page-actions end-print'}, exportButton({kind: 'aula', id: l.lesson_id})));
-  ({preparar: prepTab, visao: overview, caderno: notebook, conceitos: conceptsTab, perguntas: questionsTab, praticar: practiceTab, quiz: quizTab, exemplos: examplesTab, bolso: bolsoTab})[tab](panel, l, sec, concept);
+  ({preparar: prepTab, visao: overview, caderno: notebook, conceitos: conceptsTab, perguntas: questionsTab, praticar: practiceTab, quiz: quizTab, exemplos: examplesTab, pratica: praticaTab, bolso: bolsoTab})[tab](panel, l, sec, concept);
   whenMounted(root, () => {
     reveal(root);
     // aba ativa centralizada só na horizontal (scrollIntoView podia rolar a página) e bordas que indicam mais abas

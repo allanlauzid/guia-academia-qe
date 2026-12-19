@@ -2638,7 +2638,7 @@
   "Entrega do desafio de BDD: carrinho e efetivar compra"
  ],
  "ctfl_status": "official_sections_checked",
- "source_status": "Caderno de estudos organizado a partir da gravação da aula de 10/12/2026, transcrita e revisada fora do repositório, com complementos identificados.",
+ "source_status": "Caderno de estudos organizado a partir da transcrição da aula de 10/12/2026, revisada fora do repositório, com complementos identificados.",
  "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional do caderno; “ISTQB” = conexão com o syllabus CTFL v4.0.1 (inglês), com seção e página. O conteúdo é uma síntese com nossas palavras: não reproduz falas, não traz nomes de pessoas, clientes ou projetos, e nenhum material bruto da aula (vídeo, transcrição, marcações de tempo) está no repositório. Os exemplos em Gherkin foram reescritos para estudo.",
  "quiz": {
   "intro": "Os dois Kahoots da Aula 3: papel do QA, risco e gerenciamento de testes.",
@@ -2779,7 +2779,7 @@
       "t": "Planejamento"
      },
      {
-      "t": "Preparação"
+      "t": "Preparação do ambiente e dos dados"
      },
      {
       "t": "Execução"
@@ -2801,7 +2801,7 @@
       "ok": true
      },
      {
-      "t": "Definir requisitos de hardware"
+      "t": "Definir requisitos de hardware e licenças de software do ambiente"
      },
      {
       "t": "Desenvolver recursos"
@@ -2840,7 +2840,7 @@
       "t": "Preparar o Ambiente de Teste"
      },
      {
-      "t": "Estratégia de Teste / Plano de Teste"
+      "t": "Estratégia de Teste / Plano de Teste do projeto inteiro"
      },
      {
       "t": "Execução do UAT"
@@ -2886,5 +2886,200 @@
   "pdf": "resumos/resumo-de-bolso-aula-03.pdf",
   "capa": "resumos/resumo-de-bolso-aula-03.jpg",
   "paginas": 4
+ },
+ "pratica": {
+  "title": "Prática da aula 3: escrever cenários em Gherkin",
+  "intro": "Você vai escrever, à mão, os cenários da prática guiada da aula: criar uma conta e falar com o atendimento. Nada é executado; o foco é a estrutura. Tente escrever antes de abrir cada modelo.",
+  "steps": [
+   {
+    "id": "p1",
+    "ic": "📝",
+    "t": "Abrir um arquivo para escrever",
+    "do": [
+     "Abra um editor de texto (Bloco de Notas ou VS Code).",
+     "Crie o arquivo cadastro.feature.",
+     "Cole a primeira linha, que define o idioma.",
+     "Salve. Todas as palavras do Gherkin ficam em português."
+    ],
+    "res": "Um arquivo cadastro.feature com a linha de idioma.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "cadastro.feature",
+      "text": "# language: pt\nFuncionalidade: Criação de conta na loja online"
+     }
+    ],
+    "tip": "Sem a linha # language: pt, o Gherkin espera as palavras em inglês."
+   },
+   {
+    "id": "p2",
+    "ic": "🧭",
+    "t": "Entender a história e a funcionalidade do momento",
+    "do": [
+     "Leia a história macro: \"Como usuário, quero comprar roupas online para ter mais tempo para outras atividades\".",
+     "A funcionalidade do momento é criar uma conta, para poder comprar.",
+     "Você escreve cenários só para essa parte, não para a jornada inteira."
+    ],
+    "res": "Você sabe o que vai cobrir: o cadastro.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "o que cobrir agora",
+      "text": "História macro (dá o contexto):\n  comprar roupas online\n\nFuncionalidade do momento (é o que você testa):\n  criar uma conta\n\nDepois vem outra:\n  registrar uma mensagem no atendimento"
+     }
+    ],
+    "tip": "Na vida real você recebe a história completa e escreve cenários para a parte que está em teste."
+   },
+   {
+    "id": "p3",
+    "ic": "😀",
+    "t": "Escrever o caminho feliz",
+    "do": [
+     "Copie o esqueleto do terminal e cole abaixo da Funcionalidade.",
+     "Troque cada ... por uma frase sua.",
+     "Use um Dado, um Quando e um Então. Para mais passos, use E.",
+     "Escreva em terceira pessoa: a visitante, o cliente."
+    ],
+    "res": "Um cenário feliz completo, com a mensagem de sucesso e o redirecionamento.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "esqueleto do cenário feliz",
+      "text": "  Cenário: Criar conta com dados válidos\n    Dado que ...\n    Quando ...\n    E ...\n    Então ...\n    E ..."
+     }
+    ],
+    "tip": "Valide a mensagem de sucesso quando o site mostra uma. Depois, o redirecionamento."
+   },
+   {
+    "id": "p4",
+    "ic": "✅",
+    "t": "Conferir as regras que mais derrubam iniciante",
+    "do": [
+     "Passe cada item da lista no seu cenário.",
+     "Corrija o que faltar."
+    ],
+    "res": "O cenário tem Dado, Quando e Então, sem repetição.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "lista de conferência",
+      "text": "[ ] Tem Dado, Quando e Então (as três)\n[ ] Dado, Quando e Então não se repetem: use E\n[ ] Só existe um Então principal\n[ ] Terceira pessoa (não \"eu estou na página\")\n[ ] Detalhe suficiente para quem não conhece o sistema\n[ ] Todas as palavras no mesmo idioma\n[ ] Nenhum \"e\" dentro da frase que pareça um novo passo"
+     }
+    ],
+    "tip": "Um cenário só com Dado e Então ficou sem a ação. Falta o Quando."
+   },
+   {
+    "id": "p5",
+    "ic": "🔀",
+    "t": "Escrever um caminho alternativo",
+    "do": [
+     "Pense: e se o nome de usuário já existir?",
+     "Copie o esqueleto e complete.",
+     "Não esqueça o que o sistema deve mostrar e onde o usuário fica."
+    ],
+    "res": "Um segundo cenário, negativo.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "esqueleto do caminho alternativo",
+      "text": "  Cenário: Tentar criar conta com nome de usuário já existente\n    Dado que ...\n    E ...\n    Quando ...\n    E ...\n    Então ...\n    E ..."
+     }
+    ],
+    "tip": "Gherkin não é só caminho feliz. O cenário negativo é tão válido quanto o de sucesso."
+   },
+   {
+    "id": "p6",
+    "ic": "🔎",
+    "t": "Comparar com o modelo do cadastro",
+    "do": [
+     "Só agora abra o modelo.",
+     "Compare a estrutura, não as palavras. Não precisa ficar igual.",
+     "Anote o que você deixou de fora."
+    ],
+    "res": "Você comparou o seu cadastro com o modelo.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "modelo: cadastro",
+      "text": "# language: pt\nFuncionalidade: Criação de conta na loja online\n\n  Cenário: Criar conta com dados válidos\n    Dado que a visitante está na página de criação de conta\n    Quando preenche o formulário com nome de usuário, senha e e-mail válidos\n    E aciona a opção \"Criar conta\"\n    Então deve ver uma mensagem de conta criada com sucesso\n    E deve ser direcionada para a página de confirmação da conta\n\n  Cenário: Tentar criar conta com nome de usuário já existente\n    Dado que já existe uma conta com o nome de usuário informado\n    E a visitante está na página de criação de conta\n    Quando preenche o formulário com esse nome de usuário e os demais dados válidos\n    E aciona a opção \"Criar conta\"\n    Então deve permanecer na página de criação de conta\n    E deve ver uma mensagem informando que o nome de usuário já está em uso"
+     }
+    ],
+    "tip": "Redirecionar para outra página ou mostrar um pop-up são formas corretas. Depende de como o site se comporta."
+   },
+   {
+    "id": "p7",
+    "ic": "💬",
+    "t": "Escrever o atendimento ao cliente",
+    "do": [
+     "Crie o arquivo atendimento.feature, com a linha de idioma.",
+     "Escreva dois cenários: enviar a mensagem com sucesso e enviar sem a descrição.",
+     "Lembre do campo opcional que carrega informação importante: o anexo com a foto do produto."
+    ],
+    "res": "Dois cenários do atendimento, um feliz e um com campo obrigatório em branco.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "esqueleto do atendimento",
+      "text": "# language: pt\nFuncionalidade: Atendimento ao cliente\n\n  Cenário: Enviar mensagem com sucesso\n    Dado que ...\n    Quando ...\n    E ...\n    Então ...\n\n  Cenário: Enviar mensagem sem preencher a descrição\n    Dado que ...\n    Quando ...\n    Então ...\n    E ..."
+     }
+    ],
+    "tip": "Na dúvida, prefira pecar pelo excesso a deixar passar algo para produção. Teste exaustivo é impossível, então escolha pelo risco."
+   },
+   {
+    "id": "p8",
+    "ic": "🔎",
+    "t": "Comparar com o modelo do atendimento",
+    "do": [
+     "Abra o modelo e compare.",
+     "Procure: o Quando está presente? A confirmação traz o protocolo? O aviso de campo obrigatório aparece?"
+    ],
+    "res": "Você comparou o atendimento com o modelo.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "modelo: atendimento",
+      "text": "# language: pt\nFuncionalidade: Atendimento ao cliente\n\n  Cenário: Enviar mensagem com sucesso\n    Dado que o cliente está na página de atendimento\n    Quando preenche os campos obrigatórios com a descrição da dúvida\n    E anexa uma foto do produto\n    E aciona a opção \"Enviar\"\n    Então deve ver a confirmação de envio com o número do protocolo\n\n  Cenário: Enviar mensagem sem preencher a descrição\n    Dado que o cliente está na página de atendimento\n    Quando aciona a opção \"Enviar\" com a descrição em branco\n    Então a mensagem não deve ser enviada\n    E deve ver um aviso de que a descrição é obrigatória"
+     }
+    ]
+   },
+   {
+    "id": "p9",
+    "ic": "🏁",
+    "t": "Fechar: quem valida os cenários",
+    "do": [
+     "Antes de executar, os cenários passam pela aprovação do PO (ou do usuário-chave).",
+     "Depois ele aprova de novo, com as evidências.",
+     "Hoje uma IA pode gerar os cenários. O seu trabalho vira revisar se estão certos e cobrem a demanda."
+    ],
+    "res": "Você escreveu e revisou cenários nos dois formatos: feliz e negativo.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "o que você praticou",
+      "text": "[x] arquivo .feature com # language: pt\n[x] Funcionalidade e Cenário\n[x] Dado, Quando, Então, E\n[x] terceira pessoa\n[x] caminho feliz e caminho negativo\n[x] revisão contra a lista de erros comuns\n\nO desafio da semana usa a mesma estrutura.\nA solução é sua: aqui não tem gabarito dele."
+     }
+    ],
+    "tip": "O desafio da semana é avaliado. Este Wizard guia só a prática feita em aula."
+   },
+   {
+    "id": "p10",
+    "ic": "🧪",
+    "t": "Extra: o mesmo Gherkin vira teste automático",
+    "do": [
+     "Os cenários que você escreveu podem ser ligados a código, passo a passo.",
+     "Nas aulas 8 e 9 você vai ver exatamente isso, com o Playwright.",
+     "Por isso a estrutura importa: cada frase vira uma função."
+    ],
+    "res": "Você sabe para onde o Gherkin vai.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "Gherkin hoje, automação depois",
+      "text": "Gherkin (aula 3)        Playwright (aulas 8 e 9)\n-------------------    ------------------------------\nDado que acesso ...     Given('que acesso ...', fn)\nQuando faço login ...   When('faço login ...', fn)\nEntão vejo ...          Then('vejo ...', fn)"
+     }
+    ],
+    "extra": true
+   }
+  ]
  }
 }

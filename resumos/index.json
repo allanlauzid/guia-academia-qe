@@ -79,6 +79,16 @@
    "capa": "resumos/resumo-de-bolso-aula-08.jpg",
    "paginas": 3,
    "kb": 10
+  },
+  {
+   "aula": 9,
+   "lesson_id": "qe-aula-09",
+   "data": "2026-12-18",
+   "titulo": "Playwright, Dia 2: seletores, login com .env, Gherkin e Page Object Model",
+   "pdf": "resumos/resumo-de-bolso-aula-09.pdf",
+   "capa": "resumos/resumo-de-bolso-aula-09.jpg",
+   "paginas": 4,
+   "kb": 14
   }
  ],
  "zip": "resumos/resumos-de-bolso.zip"

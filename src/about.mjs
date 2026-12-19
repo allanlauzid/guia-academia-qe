@@ -16,6 +16,21 @@ export function techInfo() {
     ['Service Worker / cache', b.cache_id], ['Ambiente', `${u.standalone ? 'app instalado' : 'navegador'} · ${navigator.onLine ? 'online' : 'offline'}`], ['Atualização', u.label]];
 }
 
+// Texto "Sobre o projeto": vem de data/about-project.json (editável sem mexer no código).
+function projectBlock() {
+  const box = h('details', {class: 'about-more about-project'}, h('summary', {}, 'Sobre o projeto'), h('p', {class: 'muted'}, 'Carregando…'));
+  fetch('data/about-project.json').then(r => r.json()).then(a => {
+    const list = items => h('ul', {}, items.map(t => h('li', {html: md(t)})));
+    box.replaceChildren(h('summary', {}, a.title), h('p', {html: md(a.intro)}),
+      h('h3', {}, a.source.title), h('p', {html: md(a.source.text)}),
+      h('h3', {}, a.applied.title), list(a.applied.items),
+      h('h3', {}, a.planned.title), h('p', {html: md(a.planned.text)}),
+      h('h3', {}, a.how.title), list(a.how.items),
+      h('p', {class: 'muted'}, a.footer));
+  }).catch(() => box.replaceChildren(h('summary', {}, 'Sobre o projeto'), h('p', {class: 'muted'}, 'Texto indisponível offline.')));
+  return box;
+}
+
 export function openAbout() {
   const b = S.build || {}, u = updateState();
   const rows = (list) => h('dl', {class: 'about-dl'}, list.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v ?? '—')]));
@@ -24,6 +39,7 @@ export function openAbout() {
     h('div', {class: 'about-head'}, h('span', {class: 'mark', 'aria-hidden': 'true'}, 'QE'), h('div', {}, h('h2', {id: 'about-t'}, 'Guia Academia QE'), h('p', {class: 'muted'}, 'Material independente de estudo. Sem vínculo oficial com a Accenture ou o ISTQB.'))),
     rows([['Versão carregada', 'v' + (b.app_version || '?')], ['Conteúdo didático', b.content_version], ['Esta versão foi gerada em', local(b.built_at)], ['Concepção do projeto', day(b.created_at)]]),
     status,
+    projectBlock(),
     h('details', {class: 'about-more'}, h('summary', {}, 'Detalhes técnicos'), rows(techInfo().slice(4))),
     h('div', {class: 'row wrap'},
       h('button', {class: 'btn ghost sm', onclick: async () => { const t = techInfo().map(([k, v]) => `${k}: ${v ?? '—'}`).join('\n'); try { await navigator.clipboard.writeText(t); toast('Informações técnicas copiadas'); } catch { toast('Não foi possível copiar', 'err'); } }}, 'Copiar informações técnicas'),
@@ -31,7 +47,8 @@ export function openAbout() {
       h('button', {class: 'btn ghost sm', onclick: () => { d.close(); forceUpdate(); }}, icon('replay', 14), 'Forçar atualização'),
       h('a', {class: 'btn ghost sm', href: '#changelog', onclick: () => d.close()}, 'Histórico de versões'),
       h('a', {class: 'btn ghost sm', href: REPO, target: '_blank', rel: 'noopener'}, 'Repositório público'),
-      h('a', {class: 'btn ghost sm about-lab', href: '#laboratorio', onclick: () => d.close()}, 'Laboratório de QA')),
+      h('a', {class: 'btn ghost sm about-lab', href: '#laboratorio', onclick: () => d.close()}, 'Laboratório de QA'),
+      h('a', {class: 'btn ghost sm about-lab', href: '#conceitos', onclick: () => d.close()}, 'Painel de conceitos')),
     h('form', {method: 'dialog', class: 'row end'}, h('button', {class: 'btn primary'}, 'Fechar')));
   d.addEventListener('close', () => d.remove());
   d.addEventListener('click', e => { if (e.target === d) d.close(); });

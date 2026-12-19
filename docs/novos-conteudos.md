@@ -2,7 +2,7 @@
 
 ## Nova aula da Academia QE
 
-1. Revise a transcrição fora do repositório. Remova nomes e dados de clientes, marcações de tempo e trechos brutos; nada de vídeo nem transcrição no repositório.
+1. Revise a transcrição fora do repositório. Remova nomes e dados de clientes, marcações de tempo e trechos brutos; nada de transcrição nem material bruto no repositório.
 2. Crie `data/aula-NN.json` seguindo `aula-01.json`: seções com blocos tipados e `origin` (`aula`, `complemento`, `istqb`); conceitos com `guide_section` apontando para o módulo do Guia; perguntas, exemplos, exercícios e competências.
 3. Escreva objetivos verificáveis (verbo de Bloom + condição). Evite "entender" e "conhecer".
 4. Acrescente a aula em `data/content-index.json` (`lessons`). Se houver aula futura com data confirmada, use `upcoming: [{"n": 3, "date": "AAAA-MM-DD", "title": "..."}]`.

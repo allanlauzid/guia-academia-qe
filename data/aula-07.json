@@ -2191,7 +2191,7 @@
   "Prazo do desafio de IA (agente no Antigravity) até sexta-feira, 18/12"
  ],
  "ctfl_status": "official_sections_checked",
- "source_status": "Caderno de estudos organizado a partir da gravação da aula de 16/12/2026, transcrita e revisada fora do repositório, com leitura dos slides, reconstrução da prática ao vivo no Antigravity e complementos técnicos identificados.",
+ "source_status": "Caderno de estudos organizado a partir da transcrição da aula de 16/12/2026, revisada fora do repositório, com leitura dos slides, reconstrução da prática ao vivo no Antigravity e complementos técnicos identificados.",
  "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional ou precisão técnica do caderno; “ISTQB” = conexão indireta com o syllabus CTFL v4.0.1 (inglês), com seção e página conferidas. Síntese com palavras próprias, sem nomes de pessoas, clientes ou projetos internos, e sem material bruto no repositório. Exemplos usam dados fictícios e o desafio aparece apenas como orientação de entrega. IA agêntica não integra o CTFL v4.0.1; por isso os conceitos marcam relação “nenhuma” ou “indireta” com honestidade.",
  "quiz": {
   "intro": "Kahoot da Aula 7 (revisão da Aula 6) e mini-exercício \"Prompt, workflow ou agente?\".",
@@ -2200,7 +2200,7 @@
     "q": "O que é alucinação?",
     "opts": [
      {
-      "t": "Resposta cortada pelo máximo de tokens"
+      "t": "Resposta cortada ao atingir o limite máximo de tokens do modelo"
      },
      {
       "t": "Resposta plausível e confiante, mas falsa",
@@ -2224,7 +2224,7 @@
       "t": "Deixar o prompt mais curto"
      },
      {
-      "t": "Esconder os dados pessoais"
+      "t": "Esconder os dados pessoais do usuário do modelo"
      },
      {
       "t": "Separar a instrução do material",
@@ -2245,7 +2245,7 @@
       "t": "Um compilador de linguagem natural"
      },
      {
-      "t": "Um banco de dados com todas as respostas"
+      "t": "Um banco de dados com todas as respostas já escritas por humanos"
      },
      {
       "t": "Um buscador que consulta a internet"
@@ -2444,5 +2444,260 @@
   "pdf": "resumos/resumo-de-bolso-aula-07.pdf",
   "capa": "resumos/resumo-de-bolso-aula-07.jpg",
   "paginas": 4
+ },
+ "pratica": {
+  "title": "Prática da aula 7: seu agente de testes no Antigravity",
+  "intro": "Você vai refazer a prática ao vivo da aula: pedir a estrutura de um agente, revisar, dar uma US fictícia, achar uma falha real, corrigir a skill e ler o plano e a revisão. Use sempre dados fictícios.",
+  "steps": [
+   {
+    "id": "p1",
+    "ic": "📁",
+    "t": "Preparar o workspace",
+    "do": [
+     "Abra o Antigravity.",
+     "Crie uma pasta nova, por exemplo meu-agente-qa (na aula foi academia-qe-agent).",
+     "Abra essa pasta como workspace.",
+     "Comece uma conversa nova."
+    ],
+    "res": "Uma pasta vazia aberta no Antigravity, com conversa nova.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "como deve estar",
+      "text": "meu-agente-qa/     <- workspace aberto\n  (vazia)"
+     }
+    ],
+    "tip": "Trabalhe só com dados fictícios. Nada de dados reais de trabalho."
+   },
+   {
+    "id": "p2",
+    "ic": "✍️",
+    "t": "Pedir o agente em um prompt só",
+    "do": [
+     "Copie o prompt do terminal e cole na conversa.",
+     "Envie e acompanhe o checklist do agente (criar agente, instruções, duas skills).",
+     "Não peça nenhum plano ainda. Primeiro, só a estrutura."
+    ],
+    "res": "O agente cria 4 arquivos: agente.md, instrucoes.md e 2 skills.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "prompt 1: cole na conversa do Antigravity",
+      "text": "Vamos criar o agente.md de um agente sênior de testes (QE/QA), com a capacidade de gerar planos de testes a partir de User Stories (US).\n\nDefina o papel, o objetivo, os passos, as regras e a forma de saída.\n\nCrie estes arquivos:\n1. agente.md\n2. instrucoes.md - com regras inegociáveis (guardrails), por exemplo: zero invenção silenciosa (nunca assumir; registrar como dúvida) e rastreabilidade total (todo cenário aponta para o critério ou a regra que cobre).\n3. skills/gerar-plano-de-testes/SKILL.md\n4. skills/revisar-plano-de-testes/SKILL.md - para revisar o plano gerado.\n\nCrie só a estrutura. Ainda não gere nenhum plano."
+     }
+    ],
+    "tip": "Na aula, o instrutor avisou: um primeiro pedido nunca sai perfeito. Por isso o próximo passo é revisar."
+   },
+   {
+    "id": "p3",
+    "ic": "🔍",
+    "t": "Revisar o que foi criado",
+    "do": [
+     "Abra o painel de arquivos (Files) para ver o workspace.",
+     "agente.md: tem papel, objetivo, passos, regras e formato de saída?",
+     "instrucoes.md: tem os guardrails (zero invenção silenciosa, nunca assumir, rastreabilidade total)?",
+     "Cada SKILL.md: tem os passos e um checklist de validação?"
+    ],
+    "res": "Você leu cada arquivo e achou o papel, os guardrails e os passos.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "estrutura esperada",
+      "text": "meu-agente-qa/\n  agente.md\n  instrucoes.md\n  skills/\n    gerar-plano-de-testes/\n      SKILL.md\n    revisar-plano-de-testes/\n      SKILL.md"
+     }
+    ],
+    "tip": "Nomes e pastas podem variar um pouco no seu. O que importa é ter as 4 peças."
+   },
+   {
+    "id": "p4",
+    "ic": "📄",
+    "t": "Dar a entrada: a US fictícia",
+    "do": [
+     "Crie o arquivo US-CLUBE-310.md na pasta do workspace.",
+     "Copie o texto do terminal e cole dentro dele.",
+     "Salve. É a entrada controlada do agente."
+    ],
+    "res": "O arquivo US-CLUBE-310.md salvo na raiz da pasta.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "US-CLUBE-310.md: cole dentro do arquivo",
+      "text": "ID: CLUBE-310\nTítulo: Redefinir senha por e-mail\n\nComo sócio do Clube de Leitura,\nquero redefinir minha senha por e-mail,\npara voltar a acessar minha conta quando eu a esquecer.\n\nCritérios de aceite\nCA1. A tela de login tem o link \"Esqueci minha senha\".\nCA2. Ao informar um e-mail cadastrado, o sistema envia um link de redefinição e mostra a mensagem neutra \"Se o e-mail existir, enviaremos as instruções.\".\nCA3. Ao informar um e-mail não cadastrado, o sistema mostra a mesma mensagem neutra e não envia nada.\nCA4. O link abre a tela de nova senha, com os campos \"Nova senha\" e \"Confirmar senha\".\nCA5. O link vale por 20 minutos.\nCA6. Depois de usado com sucesso, o link não pode ser usado de novo.\n\nRegras de negócio\nRN1. Pedir um novo link invalida o link anterior.\nRN2. No máximo 4 pedidos de link por hora para o mesmo e-mail.\nRN3. A nova senha precisa ter 10 ou mais caracteres, com letra e número, e não pode ser igual às 3 últimas senhas.\n\nDados de teste: use apenas e-mails fictícios, como socio.teste@exemplo.test."
+     }
+    ],
+    "tip": "É uma US inventada para estudo. Use sempre e-mails @exemplo.test."
+   },
+   {
+    "id": "p5",
+    "ic": "🎚️",
+    "t": "Escolher o modelo e o esforço",
+    "do": [
+     "Na caixa da conversa, abra o seletor de modelo.",
+     "Deixe o esforço em Medium.",
+     "Lembre: Low, Medium e High são esforço de raciocínio, não temperatura."
+    ],
+    "res": "Seletor em Medium, para não gastar a cota do plano gratuito.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "o que conferir",
+      "text": "Modelo ........ o que sua conta oferecer\nEsforço ....... Medium\n\nMais esforço = raciocina mais.\nNão é temperatura (sorteio de palavras).\nDemorar mais nem sempre significa mais tokens."
+     }
+    ]
+   },
+   {
+    "id": "p6",
+    "ic": "▶️",
+    "t": "Primeira execução",
+    "do": [
+     "Copie o prompt e cole na conversa. O @ chama o arquivo.",
+     "Leia a resposta: destaques, dúvidas e cobertura.",
+     "Confira a pasta: existe um .md dentro de planos/?"
+    ],
+    "res": "O agente responde no chat, mas talvez não salve o plano em arquivo.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "prompt 2: conversa do Antigravity",
+      "text": "@US-CLUBE-310.md gerar o plano de testes"
+     }
+    ],
+    "tip": "Na aula, NÃO existia: o agente disse que gerou, mas não gravou. Se no seu já gravou, pule para o passo 8."
+   },
+   {
+    "id": "p7",
+    "ic": "🔧",
+    "t": "Corrigir a skill",
+    "do": [
+     "Copie o prompt e cole na conversa.",
+     "Abra skills/gerar-plano-de-testes/SKILL.md e ache o novo passo de gravação do arquivo.",
+     "Lição: o agente erra de forma ambígua. Só revisando você percebe."
+    ],
+    "res": "A skill de gerar plano passa a exigir gravação em planos/.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "prompt 3: conversa do Antigravity",
+      "text": "Ajuste a skill gerar-plano-de-testes: o plano deve ser gerado em arquivo .md dentro da pasta planos/, com o nome <ID-da-US>-plano-de-testes.md. Depois de gravar, informe o caminho do arquivo. A tarefa só termina quando o arquivo existir."
+     }
+    ]
+   },
+   {
+    "id": "p8",
+    "ic": "🔁",
+    "t": "Segunda execução",
+    "do": [
+     "Copie o prompt e cole na conversa.",
+     "Aguarde. Na aula levou cerca de 1 minuto.",
+     "Abra planos/ e ache os dois arquivos: o plano e a revisão."
+    ],
+    "res": "A pasta planos/ com o plano e o relatório de revisão.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "prompt 4: conversa do Antigravity",
+      "text": "@US-CLUBE-310.md gerar o plano e revisar o plano"
+     }
+    ]
+   },
+   {
+    "id": "p9",
+    "ic": "📋",
+    "t": "Ler o plano",
+    "do": [
+     "Abra o arquivo do plano em planos/.",
+     "Veja as partes: objetivo, escopo, pré-requisitos, massa de dados.",
+     "Na matriz de rastreabilidade, marque cada item da lista ao lado.",
+     "Olhe os cenários: felizes, alternativos e negativos, com prioridade e tipo."
+    ],
+    "res": "Você conferiu se cada critério e regra tem cenário.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "todo item abaixo tem cenário?",
+      "text": "[ ] CA1  link Esqueci minha senha\n[ ] CA2  e-mail cadastrado + mensagem neutra\n[ ] CA3  e-mail não cadastrado\n[ ] CA4  tela de nova senha\n[ ] CA5  link vale 20 minutos\n[ ] CA6  link não reutilizável\n[ ] RN1  novo link invalida o anterior\n[ ] RN2  máximo de 4 pedidos por hora\n[ ] RN3  regras da nova senha"
+     }
+    ],
+    "tip": "O número de cenários muda a cada execução. Compare com a US, não com o de ninguém."
+   },
+   {
+    "id": "p10",
+    "ic": "🧐",
+    "t": "Ler a revisão",
+    "do": [
+     "Abra o relatório de revisão em planos/.",
+     "Veja o parecer (na aula: aprovado com ressalvas).",
+     "Leia os achados: lacunas na US que o plano já corrigiu.",
+     "A decisão final é sua. O agente não aprova nada por você."
+    ],
+    "res": "Você entendeu o parecer e os achados, e decidiu o que vale.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "tipos de achado vistos em aula",
+      "text": "1. Burlar o limite de pedidos trocando\n   maiúsculas e minúsculas no e-mail.\n\n2. Link que expira entre abrir a tela e\n   enviar o formulário. Na aula: 29 e 31 min.\n   Na sua US o link vale 20 minutos.\n\n3. Duplo clique no botão de envio gastando\n   a cota de pedidos por hora.\n\nOs seus achados podem ser outros."
+     }
+    ]
+   },
+   {
+    "id": "p11",
+    "ic": "🏁",
+    "t": "Fechar a aula",
+    "do": [
+     "É uma versão zero: sem ferramentas, scripts nem MCP.",
+     "Sem pedir Gherkin, o formato veio passo a passo.",
+     "Agora o QA revisa tudo e decide: executar na mão, automatizar ou pedir ajuste."
+    ],
+    "res": "Uma versão zero de agente, que você sabe revisar.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "o que você montou",
+      "text": "[x] agente.md (papel, objetivo, passos, saída)\n[x] instrucoes.md (guardrails)\n[x] skill: gerar plano de testes\n[x] skill: revisar plano de testes\n[x] entrada fictícia: US-CLUBE-310\n[x] 1 erro real achado e corrigido\n[x] plano + revisão salvos em planos/\n\nNão é um agente pronto para o projeto.\nÉ a anatomia de um agente."
+     }
+    ]
+   },
+   {
+    "id": "p12",
+    "ic": "🧪",
+    "t": "Extra 1: por que veio sem Gherkin?",
+    "do": [
+     "O agente usou passo a passo porque o prompt não pediu formato.",
+     "Copie o prompt e cole na conversa para pedir Gherkin.",
+     "Compare os dois arquivos: o conteúdo é o mesmo, muda a escrita."
+    ],
+    "res": "Você viu que o formato sai como você pedir.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "prompt 5: conversa do Antigravity",
+      "text": "@US-CLUBE-310.md gerar o plano de testes com os cenários em Gherkin (Dado, Quando, Então) e salvar em planos/CLUBE-310-gherkin.md"
+     }
+    ],
+    "tip": "Este passo foi acrescentado para fechar o raciocínio. Não foi feito em aula.",
+    "extra": true
+   },
+   {
+    "id": "p13",
+    "ic": "🧭",
+    "t": "Extra 2: e depois?",
+    "do": [
+     "Guardrail: teste de verdade. Peça algo proibido, por exemplo inventar um critério, e veja se ele recusa.",
+     "Repita a execução mais de uma vez e compare com um checklist.",
+     "Ferramentas e MCP: o instrutor deixou para uma etapa avançada.",
+     "Mantenha sempre a revisão humana contra a US."
+    ],
+    "res": "Você sabe o que faltaria para confiar no agente.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "próximos passos (não vistos em aula)",
+      "text": "1. Forçar um pedido proibido.\n2. Rodar de novo e comparar.\n3. Conferir contra a US, sempre.\n4. Só depois pensar em ferramentas e MCP."
+     }
+    ],
+    "tip": "Também não foi visto na prática da aula. A teoria sim.",
+    "extra": true
+   }
+  ]
  }
 }
