@@ -47,7 +47,7 @@ export function openAbout() {
       h('button', {class: 'btn ghost sm', onclick: () => { d.close(); forceUpdate(); }}, icon('replay', 14), 'Forçar atualização'),
       h('a', {class: 'btn ghost sm', href: '#changelog', onclick: () => d.close()}, 'Histórico de versões'),
       h('a', {class: 'btn ghost sm', href: REPO, target: '_blank', rel: 'noopener'}, 'Repositório público'),
-      h('a', {class: 'btn ghost sm about-lab', href: '#laboratorio', onclick: () => d.close()}, 'Laboratório de QA'),
+      h('a', {class: 'btn lab-btn about-lab', href: '#laboratorio', onclick: () => d.close()}, 'Laboratório de QA'),
       h('a', {class: 'btn ghost sm about-lab', href: '#conceitos', onclick: () => d.close()}, 'Painel de conceitos')),
     h('form', {method: 'dialog', class: 'row end'}, h('button', {class: 'btn primary'}, 'Fechar')));
   d.addEventListener('close', () => d.remove());

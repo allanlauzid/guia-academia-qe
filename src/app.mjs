@@ -131,7 +131,7 @@ function render() {
   const r = route(); const [base, a, b] = r.split('/');
   try { rememberRoute(localStorage, r); if (base === 'academy' && a) localStorage.setItem('guia-qa-resume-academy', r); } catch {}
   if (base === 'learn' || base === 'road') { location.replace('#' + (base === 'road' || a === 'trilhas' ? 'guia-trilhas' : 'guia')); return; }
-  const area = AREA_OF(base);
+  const area = base === 'academy' && a === 'tutoriais' ? 'tutoriais' : AREA_OF(base);
   document.documentElement.dataset.area = area;
   const chip = $('area-chip'); if (chip) { const [t, ic] = AREAS[area]; chip.replaceChildren(icon(ic, 16), h('span', {}, t)); chip.hidden = area === 'neutro'; }
   const navKey = base.startsWith('guia') || base === 'glossario' ? 'guia' : ['adaptive', 'practice', 'minigames'].includes(base) ? 'review' : base;
@@ -156,8 +156,8 @@ function render() {
   current = r;
   updateDue();
 }
-const AREAS = {guia: ['Guia QA', 'guide'], academia: ['Academia QE', 'academy'], alunos: ['Acervo dos alunos', 'library'], neutro: ['', 'home']};
-function AREA_OF(base) { return base === 'academy' ? 'academia' : base.startsWith('guia') || base === 'glossario' ? 'guia' : base === 'acervo' ? 'alunos' : 'neutro'; }
+const AREAS = {guia: ['Guia QA', 'guide'], academia: ['Academia QE', 'academy'], alunos: ['Acervo dos alunos', 'library'], bolso: ['Resumos de Bolso', 'pocket'], tutoriais: ['Tutoriais', 'play'], lab: ['Laboratório de QA', 'sparkle'], neutro: ['', 'home']};
+function AREA_OF(base) { return base === 'academy' ? 'academia' : base.startsWith('guia') || base === 'glossario' ? 'guia' : base === 'acervo' ? 'alunos' : base === 'bolso' ? 'bolso' : base === 'laboratorio' ? 'lab' : 'neutro'; }
 const notFound = () => h('div', {class: 'page'}, h('h1', {}, 'Página não encontrada'), h('p', {}, 'O endereço pode ter mudado.'), h('a', {class: 'btn primary', href: '#home'}, 'Ir para o início'));
 
 // Tabelas que aparecem depois (abas da aula, seções abertas, diálogos) também ganham o formato de cartão no celular.

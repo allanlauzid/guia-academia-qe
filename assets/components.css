@@ -171,9 +171,9 @@
 /* 0.6.3 · Início: os três ambientes em botões quadrados no alto, cada um com a cor do ambiente.
    Descrição aparece no hover (mouse), no foco do teclado ou no primeiro toque (.open, via JS). */
 .env-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,172px));gap:var(--s-4);margin:var(--s-1) 0 var(--s-6)}
-.env-tile{--c1:#6E45C2;--c2:#4C2D8F;position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:1;padding:14px;border-radius:var(--radius-lg);overflow:hidden;color:#fff;text-decoration:none;background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:var(--shadow-1);-webkit-tap-highlight-color:transparent;transition:transform 220ms cubic-bezier(.16,1,.3,1),box-shadow 220ms;animation:fadeUp 420ms cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0) * 60ms)}
-.env-tile.guia{--c1:#2F5FD0;--c2:#1F4290}
-.env-tile.alunos{--c1:#1D6F68;--c2:#124A45}
+.env-tile{--c1:#A100FF;--c2:#460073;position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:1;padding:14px;border-radius:var(--radius-lg);overflow:hidden;color:#fff;text-decoration:none;background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:var(--shadow-1);-webkit-tap-highlight-color:transparent;transition:transform 220ms cubic-bezier(.16,1,.3,1),box-shadow 220ms;animation:fadeUp 420ms cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0) * 60ms)}
+.env-tile.guia{--c1:#1C69E0;--c2:#0F3A85}
+.env-tile.alunos{--c1:#00A88F;--c2:#00443A}
 .env-tile::before{content:"";position:absolute;inset:-30% -30% auto auto;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);pointer-events:none}
 .env-tile-ic{position:absolute;top:14px;left:14px;display:grid;place-items:center;width:52px;height:52px;border-radius:var(--radius);background:rgba(255,255,255,.18);transition:transform 220ms cubic-bezier(.16,1,.3,1),opacity 180ms}
 .env-tile-t{position:relative;font-family:var(--font-display);font-size:16px;font-weight:750;line-height:1.15;letter-spacing:-.01em}
@@ -250,31 +250,31 @@
 
 /* Acervo dos alunos: cada material leva a tag do tipo (coluna "Tipo" da planilha ou, sem ela, o endereço do link) e uma faixa no alto com a cor da tag.
    A tag diz o tipo em texto; a cor só reforça. Texto branco a 5:1 ou mais; no amarelo-dourado do Site, texto escuro (7:1). */
-.acervo-card{--tone:#E3A008;--tone-line:#E3A008;--tone-ink:#2E2100;position:relative;overflow:hidden;padding-top:24px}
+.acervo-card{--tone:#7C3AED;--tone-line:#7C3AED;--tone-ink:#fff;position:relative;overflow:hidden;padding-top:24px}
 .acervo-card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--tone-line)}
-.acervo-card.tag-pdf{--tone:#B4441C;--tone-line:#B4441C;--tone-ink:#fff}
+.acervo-card.tag-pdf{--tone:#D6006B;--tone-line:#D6006B;--tone-ink:#fff}
 .acervo-card.tag-youtube{--tone:#C4302B;--tone-line:#C4302B;--tone-ink:#fff}
 .acervo-card.tag-quizlet{--tone:#3B4FD8;--tone-line:#3B4FD8;--tone-ink:#fff}
-.acervo-card.tag-notion{--tone:#37352F;--tone-line:#37352F;--tone-ink:#fff}
+.acervo-card.tag-notion{--tone:#6B21A8;--tone-line:#6B21A8;--tone-ink:#fff}
 .acervo-card.tag-doc{--tone:#0E7490;--tone-line:#0E7490;--tone-ink:#fff}
 .acervo-card.tag-spotify{--tone:#1A7F37;--tone-line:#1A7F37;--tone-ink:#fff}
-.acervo-card.tag-drive{--tone:#4F5D75;--tone-line:#4F5D75;--tone-ink:#fff}
+.acervo-card.tag-drive{--tone:#0369A1;--tone-line:#0369A1;--tone-ink:#fff}
 .acervo-card.tag-imagem{--tone:#8B3FA8;--tone-line:#8B3FA8;--tone-ink:#fff}
-.acervo-card.tag-md{--tone:#F2B705;--tone-line:#F2B705;--tone-ink:#2E2100}
-.acervo-card.tag-outro{--tone:#6B6B7B;--tone-line:#6B6B7B;--tone-ink:#fff}
+.acervo-card.tag-md{--tone:#C6D800;--tone-line:#C6D800;--tone-ink:#2B0A47}
+.acervo-card.tag-outro{--tone:#4F46E5;--tone-line:#4F46E5;--tone-ink:#fff}
 /* versões pastel das mesmas cores: campo "Tipo" vazio na planilha ou formato novo (texto escuro, 9:1 ou mais) */
-.acervo-card.soft{--tone-ink:#2A2620}
-.acervo-card.soft.s-site{--tone:#F7DE9B;--tone-line:#F7DE9B}
-.acervo-card.soft.s-pdf{--tone:#F2C4B0;--tone-line:#F2C4B0}
+.acervo-card.soft{--tone-ink:#2B0A47}
+.acervo-card.soft.s-site{--tone:#E3F29A;--tone-line:#E3F29A}
+.acervo-card.soft.s-pdf{--tone:#F6BEDC;--tone-line:#F6BEDC}
 .acervo-card.soft.s-youtube{--tone:#F3B9B6;--tone-line:#F3B9B6}
 .acervo-card.soft.s-quizlet{--tone:#C3CAF6;--tone-line:#C3CAF6}
-.acervo-card.soft.s-notion{--tone:#D6D4CE;--tone-line:#D6D4CE}
+.acervo-card.soft.s-notion{--tone:#D9C2F2;--tone-line:#D9C2F2}
 .acervo-card.soft.s-doc{--tone:#B4DDE7;--tone-line:#B4DDE7}
 .acervo-card.soft.s-spotify{--tone:#B5DFC2;--tone-line:#B5DFC2}
-.acervo-card.soft.s-drive{--tone:#C9D0DD;--tone-line:#C9D0DD}
+.acervo-card.soft.s-drive{--tone:#BBD9F7;--tone-line:#BBD9F7}
 .acervo-card.soft.s-imagem{--tone:#E3C9EF;--tone-line:#E3C9EF}
-.acervo-card.soft.s-md{--tone:#FBE7A1;--tone-line:#FBE7A1}
-.acervo-card.soft.s-outro{--tone:#DADAE3;--tone-line:#DADAE3}
+.acervo-card.soft.s-md{--tone:#FFD0A6;--tone-line:#FFD0A6}
+.acervo-card.soft.s-outro{--tone:#C9C6F5;--tone-line:#C9C6F5}
 .acervo-card.tag-md::before,.acervo-card.soft.s-md::before{background:linear-gradient(90deg,var(--tone-line),#FFF3B0,var(--tone-line));background-size:200% 100%}
 .acervo-card.tag-md .acv-tag,.acv-tag.t-md{box-shadow:0 0 0 0 rgba(242,183,5,.7)}
 /* dourado que pisca, devagar (ciclo de 2,4 s, sem flash rápido) */
@@ -287,17 +287,17 @@
 .acv-actions{display:flex;flex-wrap:wrap;gap:10px}
 .acv-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .acv-date{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2,var(--ink));font-size:12.5px;font-weight:650;line-height:1.3;white-space:nowrap}
-[data-theme=dark] .acervo-card{--tone-line:#F2C14E}
-[data-theme=dark] .acervo-card.tag-pdf{--tone-line:#EE9A62}
+[data-theme=dark] .acervo-card{--tone-line:#C4B5FD}
+[data-theme=dark] .acervo-card.tag-pdf{--tone-line:#F472B6}
 [data-theme=dark] .acervo-card.tag-youtube{--tone-line:#F08A84}
 [data-theme=dark] .acervo-card.tag-quizlet{--tone-line:#8F9CF5}
-[data-theme=dark] .acervo-card.tag-notion{--tone-line:#D6D3CC}
+[data-theme=dark] .acervo-card.tag-notion{--tone-line:#D8B4FE}
 [data-theme=dark] .acervo-card.tag-doc{--tone-line:#5BC0D8}
 [data-theme=dark] .acervo-card.tag-spotify{--tone-line:#5FD48A}
-[data-theme=dark] .acervo-card.tag-drive{--tone-line:#A3B1C9}
+[data-theme=dark] .acervo-card.tag-drive{--tone-line:#7DD3FC}
 [data-theme=dark] .acervo-card.tag-imagem{--tone-line:#D9A5EE}
-[data-theme=dark] .acervo-card.tag-md{--tone-line:#FFD84D}
-[data-theme=dark] .acervo-card.tag-outro{--tone-line:#B5B4C4}
+[data-theme=dark] .acervo-card.tag-md{--tone-line:#D6E84A}
+[data-theme=dark] .acervo-card.tag-outro{--tone-line:#A5B4FC}
 .acv-tag{align-self:flex-start;display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;background:var(--tone);color:var(--tone-ink,#fff);font-size:12.5px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
 [data-theme=dark] .acv-tag{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 /* a mesma tag fora do cartão do Acervo (linha do Início) */
@@ -749,8 +749,8 @@ a.kw:focus-visible{outline:3px solid var(--focus,#0b57d0);outline-offset:2px}
 .cm-foot2{grid-column:1/-1;margin:0}
 
 /* Barra de rolagem do painel: só uma linha roxa discreta */
-.cm-page{--cm-roxo:#8B5CF6}
-[data-theme=dark] .cm-page{--cm-roxo:#C084FC}
+.cm-page{--cm-roxo:#A100FF}
+[data-theme=dark] .cm-page{--cm-roxo:#BE82FF}
 .cm-page,.cm-page *{scrollbar-color:auto;scrollbar-width:auto}
 .cm-page ::-webkit-scrollbar{width:3px;height:3px;background:transparent}
 .cm-page ::-webkit-scrollbar-track{background:transparent}
@@ -795,8 +795,8 @@ html.cm-notop .topbar{display:none}
 .pw-dialog[open]{display:flex;flex-direction:column}
 .pw-dialog::backdrop{background:rgba(10,15,25,.6)}
 .pw-dialog *{box-sizing:border-box}
-.pw-dialog.is-extra{--bg:#FFF1CF;--surface:#FFFAF0;--line:#E2C986;--primary:#8A4B00;--primary-2:#6B3A00;--primary-ink:#FFFFFF;--ok-bg:#FDE7B0;--ok:#7A4A00;--warn-bg:#F7D98A;--warn:#5C3A00;--muted:#6B5A35}
-[data-theme=dark] .pw-dialog.is-extra{--bg:#2A2108;--surface:#342A0E;--line:#6B5620;--primary:#F0C46A;--primary-2:#F7D98A;--primary-ink:#2A2108;--ok-bg:#4A3A10;--ok:#F0C46A;--warn-bg:#5A4511;--warn:#FFE3A0;--muted:#CDB77A}
+.pw-dialog.is-extra{--bg:#FFEFE4;--surface:#FFF8F2;--line:#F7C3A0;--primary:#C24608;--primary-2:#A33D06;--primary-ink:#FFFFFF;--ok-bg:#FFDCC2;--ok:#7A2E04;--warn-bg:#FFD0A6;--warn:#6B2504;--muted:#5B3A6B}
+[data-theme=dark] .pw-dialog.is-extra{--bg:#2E1938;--surface:#3A2147;--line:#8F4413;--primary:#FF9A5C;--primary-2:#FFB284;--primary-ink:#2E1938;--ok-bg:#4A2A12;--ok:#FFB284;--warn-bg:#5A2E14;--warn:#FFCBAA;--muted:#D9C2F2}
 .pw-top{flex:none;padding:8px 20px 6px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .pw-row{display:flex;align-items:center;gap:12px}
 .pw-row h1{font-size:.95em;font-weight:600;margin:0;flex:1;min-width:0;line-height:1.25}
@@ -852,3 +852,16 @@ html.cm-notop .topbar{display:none}
 }
 @media (prefers-reduced-motion:reduce){.pw-bar i{transition:none}}
 @media print{.pw-dialog{display:none!important}}
+
+/* Cores por setor (19/12): Laboratório de QA em amarelo; os outros setores mantêm o fundo e mudam só o destaque (tokens.css). */
+.btn.lab-btn{background:#C98500;color:#fff;border-color:#C98500;font-size:19px;font-weight:700;min-height:46px;padding:0 22px;letter-spacing:.005em}
+.btn.lab-btn:hover:not(:disabled){background:#B87500;border-color:#B87500;color:#fff;box-shadow:var(--shadow-hover)}
+.btn.lab-btn:focus-visible{outline:3px solid #2B0A47;outline-offset:3px}
+html[data-area=lab] main{--bg:#FFE57A;--surface:#FFFFFF;--surface-2:#FFF6D1;--ink:#2B0A47;--ink-2:#4A2A66;--muted:#5E4A72;--line:#E3CB6A;--line-2:#F0DE93;--accent:#FFF3C4;--accent-ink:#2B0A47;--ok:#1F7A55;--ok-bg:#E3F4EC;--err:#B42335;--err-bg:#FBE7EA;color-scheme:light;background:var(--bg);color:var(--ink)}
+html[data-area=lab] main .btn.primary{background:#C98500;color:#fff;font-size:19px;font-weight:700;min-height:46px;padding:0 22px}
+html[data-area=lab] main .btn.primary:hover:not(:disabled){background:#B87500}
+html[data-area=lab] main .btn.primary:focus-visible{outline:3px solid #2B0A47;outline-offset:3px}
+html[data-area=lab] main .btn.ghost{background:#fff;border-color:#C98500;color:#2B0A47}
+html[data-area=lab] main .btn.ghost:hover:not(:disabled){background:#FFF3C4;border-color:#B87500;color:#2B0A47}
+html[data-area=lab] main a:not(.btn){color:#460073}
+html[data-area=lab] main .card{background:#fff;border-color:#E3CB6A}
