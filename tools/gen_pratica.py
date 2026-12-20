@@ -172,27 +172,81 @@ P['05'] = {
 }
 
 # ---------------------------------------------------------------- Aula 07: agente no Antigravity
-US = '''ID: CLUBE-310
-Título: Redefinir senha por e-mail
+US = '''# LOJA-201 · Recuperar senha por e-mail
 
-Como sócio do Clube de Leitura,
-quero redefinir minha senha por e-mail,
-para voltar a acessar minha conta quando eu a esquecer.
+> **Material de treinamento: tudo aqui é fictício.** A "Loja Exemplo" (loja-exemplo.test), as contas, os e-mails e o ID LOJA-201 foram criados para a Academia de QE.
 
-Critérios de aceite
-CA1. A tela de login tem o link "Esqueci minha senha".
-CA2. Ao informar um e-mail cadastrado, o sistema envia um link de redefinição e mostra a mensagem neutra "Se o e-mail existir, enviaremos as instruções.".
-CA3. Ao informar um e-mail não cadastrado, o sistema mostra a mesma mensagem neutra e não envia nada.
-CA4. O link abre a tela de nova senha, com os campos "Nova senha" e "Confirmar senha".
-CA5. O link vale por 20 minutos.
-CA6. Depois de usado com sucesso, o link não pode ser usado de novo.
+| Campo | Valor |
+|---|---|
+| Tipo | História de usuário |
+| ID | LOJA-201 (fictício) |
+| Épico | Conta do cliente |
+| Status | Pronta para refinamento |
+| Prioridade | Alta |
+| Componentes | Front-end de login · serviço de autenticação (`auth-service`) · envio de e-mail (`notifica-service`) |
+| Ambiente de homologação | https://hml.loja-exemplo.test |
 
-Regras de negócio
-RN1. Pedir um novo link invalida o link anterior.
-RN2. No máximo 4 pedidos de link por hora para o mesmo e-mail.
-RN3. A nova senha precisa ter 10 ou mais caracteres, com letra e número, e não pode ser igual às 3 últimas senhas.
+---
 
-Dados de teste: use apenas e-mails fictícios, como socio.teste@exemplo.test.'''
+## Contexto
+
+Hoje, quem esquece a senha precisa ligar para o atendimento, que redefine a senha manualmente. São cerca de 300 chamados por semana. O objetivo é o próprio cliente recuperar o acesso por um link enviado ao e-mail cadastrado, sem revelar se um e-mail existe ou não na base.
+
+## História
+
+**Como** cliente da Loja Exemplo que esqueceu a senha,
+**quero** receber um link no meu e-mail para criar uma senha nova,
+**para** voltar a acessar a minha conta sem ligar para o atendimento.
+
+## Critérios de aceite
+
+- **CA1**: Na tela de login, o link "Esqueci minha senha" leva para a tela "Recuperar senha".
+- **CA2**: Ao informar um e-mail cadastrado e clicar em **Enviar link**, o sistema envia o link de redefinição e exibe "Se o e-mail estiver cadastrado, você receberá um link em instantes".
+- **CA3**: Ao informar um e-mail **não** cadastrado, a tela exibe a **mesma** mensagem do CA2 e nenhum e-mail é enviado.
+- **CA4**: E-mail em formato inválido exibe "Informe um e-mail válido" e nada é enviado.
+- **CA5**: O link vale por **30 minutos**. Depois disso, ao abrir o link, a tela exibe "Link expirado. Solicite um novo".
+- **CA6**: A nova senha deve ter de **8 a 20 caracteres**, com pelo menos **uma letra e um número**. Fora disso: "A senha não atende aos requisitos".
+- **CA7**: O link é de **uso único**. Depois de redefinir a senha, abrir o mesmo link exibe "Link já utilizado".
+
+## Regras de negócio
+
+- **RN1**: Ao pedir um novo link, o link anterior deixa de valer.
+- **RN2**: O cliente pode pedir no máximo **3 links por hora** para o mesmo e-mail.
+- **RN3**: A nova senha não pode ser igual às senhas anteriores.
+- **RN4**: Depois de redefinir a senha, o cliente é levado à tela de login com a mensagem "Senha alterada. Entre com a nova senha".
+- **RN5**: Os campos "Nova senha" e "Confirmar nova senha" precisam ser iguais. Se não forem: "As senhas não conferem".
+
+### Contas de HML (fictícias)
+
+| E-mail | Situação da conta |
+|---|---|
+| cliente.ativo@exemplo.test | ativa |
+| cliente.novo@exemplo.test | ativa, criada hoje |
+| cliente.bloqueado@exemplo.test | bloqueada pelo atendimento |
+
+## Fora de escopo
+
+- Recuperação por SMS ou por aplicativo.
+- Alteração de senha pelo cliente logado (tela "Minha conta").
+- Login social.
+
+## Telas e mensagens
+
+**Telas:** Login › "Recuperar senha" › e-mail com o link › "Criar nova senha".
+
+| Situação | Mensagem exibida |
+|---|---|
+| Link solicitado (e-mail cadastrado ou não) | "Se o e-mail estiver cadastrado, você receberá um link em instantes" |
+| E-mail em formato inválido | "Informe um e-mail válido" |
+| Link com mais de 30 minutos | "Link expirado. Solicite um novo" |
+| Link usado de novo | "Link já utilizado" |
+| Senha fora das regras | "A senha não atende aos requisitos" |
+| Confirmação diferente | "As senhas não conferem" |
+| Senha redefinida | "Senha alterada. Entre com a nova senha" |
+
+## Exemplo
+
+Senhas para conferir o CA6: `abc12345` (8 caracteres, aceita) · `abc1234` (7, recusa) · `abcdefgh` (sem número, recusa) · `12345678` (sem letra, recusa).'''
 
 P1 = '''Vamos criar o agente.md de um agente sênior de testes (QE/QA), com a capacidade de gerar planos de testes a partir de User Stories (US).
 
@@ -226,10 +280,10 @@ P['07'] = {
           [V('estrutura esperada', 'meu-agente-qa/\n  agente.md\n  instrucoes.md\n  skills/\n    gerar-plano-de-testes/\n      SKILL.md\n    revisar-plano-de-testes/\n      SKILL.md')],
           tip='Nomes e pastas podem variar um pouco no seu. O que importa é ter as 4 peças.'),
         S('p4', '📄', 'Dar a entrada: a US fictícia',
-          ['Crie o arquivo US-CLUBE-310.md na pasta do workspace.', 'Copie o texto do terminal e cole dentro dele.', 'Salve. É a entrada controlada do agente.'],
-          'O arquivo US-CLUBE-310.md salvo na raiz da pasta.',
-          [C('US-CLUBE-310.md: cole dentro do arquivo', US)],
-          tip='É uma US inventada para estudo. Use sempre e-mails @exemplo.test.'),
+          ['Crie o arquivo LOJA-201-recuperar-senha.md na pasta do workspace.', 'Copie o texto do terminal e cole dentro dele.', 'Salve. É a entrada controlada do agente.'],
+          'O arquivo LOJA-201-recuperar-senha.md salvo na raiz da pasta.',
+          [C('LOJA-201-recuperar-senha.md: cole dentro do arquivo', US)],
+          tip='É a US fictícia da aula (LOJA-201, do pacote de USs do instrutor). Use sempre e-mails @exemplo.test.'),
         S('p5', '🎚️', 'Escolher o modelo e o esforço',
           ['Na caixa da conversa, abra o seletor de modelo.', 'Deixe o esforço em Medium.', 'Lembre: Low, Medium e High são esforço de raciocínio, não temperatura.'],
           'Seletor em Medium, para não gastar a cota do plano gratuito.',
@@ -237,7 +291,7 @@ P['07'] = {
         S('p6', '▶️', 'Primeira execução',
           ['Copie o prompt e cole na conversa. O @ chama o arquivo.', 'Leia a resposta: destaques, dúvidas e cobertura.', 'Confira a pasta: existe um .md dentro de planos/?'],
           'O agente responde no chat, mas talvez não salve o plano em arquivo.',
-          [C('prompt 2: conversa do Antigravity', '@US-CLUBE-310.md gerar o plano de testes')],
+          [C('prompt 2: conversa do Antigravity', '@LOJA-201-recuperar-senha.md gerar o plano de testes')],
           tip='Na aula, NÃO existia: o agente disse que gerou, mas não gravou. Se no seu já gravou, pule para o passo 8.'),
         S('p7', '🔧', 'Corrigir a skill',
           ['Copie o prompt e cole na conversa.', 'Abra skills/gerar-plano-de-testes/SKILL.md e ache o novo passo de gravação do arquivo.', 'Lição: o agente erra de forma ambígua. Só revisando você percebe.'],
@@ -246,24 +300,24 @@ P['07'] = {
         S('p8', '🔁', 'Segunda execução',
           ['Copie o prompt e cole na conversa.', 'Aguarde. Na aula levou cerca de 1 minuto.', 'Abra planos/ e ache os dois arquivos: o plano e a revisão.'],
           'A pasta planos/ com o plano e o relatório de revisão.',
-          [C('prompt 4: conversa do Antigravity', '@US-CLUBE-310.md gerar o plano e revisar o plano')]),
+          [C('prompt 4: conversa do Antigravity', '@LOJA-201-recuperar-senha.md gerar o plano e revisar o plano')]),
         S('p9', '📋', 'Ler o plano',
           ['Abra o arquivo do plano em planos/.', 'Veja as partes: objetivo, escopo, pré-requisitos, massa de dados.', 'Na matriz de rastreabilidade, marque cada item da lista ao lado.', 'Olhe os cenários: felizes, alternativos e negativos, com prioridade e tipo.'],
           'Você conferiu se cada critério e regra tem cenário.',
-          [V('todo item abaixo tem cenário?', '[ ] CA1  link Esqueci minha senha\n[ ] CA2  e-mail cadastrado + mensagem neutra\n[ ] CA3  e-mail não cadastrado\n[ ] CA4  tela de nova senha\n[ ] CA5  link vale 20 minutos\n[ ] CA6  link não reutilizável\n[ ] RN1  novo link invalida o anterior\n[ ] RN2  máximo de 4 pedidos por hora\n[ ] RN3  regras da nova senha')],
+          [V('todo item abaixo tem cenário?', '[ ] CA1  link Esqueci minha senha\n[ ] CA2  e-mail cadastrado + mensagem neutra\n[ ] CA3  e-mail não cadastrado\n[ ] CA4  e-mail em formato inválido\n[ ] CA5  link vale 30 minutos\n[ ] CA6  regras da nova senha (8 a 20, letra e número)\n[ ] CA7  link de uso único\n[ ] RN1  novo link invalida o anterior\n[ ] RN2  máximo de 3 pedidos por hora\n[ ] RN3  senha diferente das anteriores\n[ ] RN4  volta ao login com a mensagem\n[ ] RN5  nova senha e confirmação iguais')],
           tip='O número de cenários muda a cada execução. Compare com a US, não com o de ninguém.'),
         S('p10', '🧐', 'Ler a revisão',
           ['Abra o relatório de revisão em planos/.', 'Veja o parecer (na aula: aprovado com ressalvas).', 'Leia os achados: lacunas na US que o plano já corrigiu.', 'A decisão final é sua. O agente não aprova nada por você.'],
           'Você entendeu o parecer e os achados, e decidiu o que vale.',
-          [V('tipos de achado vistos em aula', '1. Burlar o limite de pedidos trocando\n   maiúsculas e minúsculas no e-mail.\n\n2. Link que expira entre abrir a tela e\n   enviar o formulário. Na aula: 29 e 31 min.\n   Na sua US o link vale 20 minutos.\n\n3. Duplo clique no botão de envio gastando\n   a cota de pedidos por hora.\n\nOs seus achados podem ser outros.')]),
+          [V('tipos de achado vistos em aula', '1. Burlar o limite de pedidos trocando\n   maiúsculas e minúsculas no e-mail.\n\n2. Link que expira entre abrir a tela e\n   enviar o formulário. Na aula: aberto aos 29 min e enviado\n   aos 31 min (o link vale 30, CA5).\n\n3. Duplo clique no botão de envio gastando\n   a cota de pedidos por hora.\n\nOs seus achados podem ser outros.')]),
         S('p11', '🏁', 'Fechar a aula',
           ['É uma versão zero: sem ferramentas, scripts nem MCP.', 'Sem pedir Gherkin, o formato veio passo a passo.', 'Agora o QA revisa tudo e decide: executar na mão, automatizar ou pedir ajuste.'],
           'Uma versão zero de agente, que você sabe revisar.',
-          [V('o que você montou', '[x] agente.md (papel, objetivo, passos, saída)\n[x] instrucoes.md (guardrails)\n[x] skill: gerar plano de testes\n[x] skill: revisar plano de testes\n[x] entrada fictícia: US-CLUBE-310\n[x] 1 erro real achado e corrigido\n[x] plano + revisão salvos em planos/\n\nNão é um agente pronto para o projeto.\nÉ a anatomia de um agente.')]),
+          [V('o que você montou', '[x] agente.md (papel, objetivo, passos, saída)\n[x] instrucoes.md (guardrails)\n[x] skill: gerar plano de testes\n[x] skill: revisar plano de testes\n[x] entrada fictícia: LOJA-201\n[x] 1 erro real achado e corrigido\n[x] plano + revisão salvos em planos/\n\nNão é um agente pronto para o projeto.\nÉ a anatomia de um agente.')]),
         S('p12', '🧪', 'Extra 1: por que veio sem Gherkin?',
           ['O agente usou passo a passo porque o prompt não pediu formato.', 'Copie o prompt e cole na conversa para pedir Gherkin.', 'Compare os dois arquivos: o conteúdo é o mesmo, muda a escrita.'],
           'Você viu que o formato sai como você pedir.',
-          [C('prompt 5: conversa do Antigravity', '@US-CLUBE-310.md gerar o plano de testes com os cenários em Gherkin (Dado, Quando, Então) e salvar em planos/CLUBE-310-gherkin.md')],
+          [C('prompt 5: conversa do Antigravity', '@LOJA-201-recuperar-senha.md gerar o plano de testes com os cenários em Gherkin (Dado, Quando, Então) e salvar em planos/LOJA-201-gherkin.md')],
           tip='Este passo foi acrescentado para fechar o raciocínio. Não foi feito em aula.', extra=True),
         S('p13', '🧭', 'Extra 2: e depois?',
           ['Guardrail: teste de verdade. Peça algo proibido, por exemplo inventar um critério, e veja se ele recusa.', 'Repita a execução mais de uma vez e compare com um checklist.', 'Ferramentas e MCP: o instrutor deixou para uma etapa avançada.', 'Mantenha sempre a revisão humana contra a US.'],

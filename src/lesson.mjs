@@ -163,7 +163,7 @@ export function viewLesson(l, sub) {
     h('p', {class: 'meta'}, `Aula ${String(l.number).padStart(2, '0')} · ${fmtDate(l.date)} · ${l.duration_label || ''}`),
     h('p', {class: 'lede'}, l.overview),
     h('div', {class: 'page-actions'}, exportButton({kind: 'aula', id: l.lesson_id})),
-    h('div', {class: 'hero-progress'}, sectionTrack(l, {cls: 'lg'}),
+    h('div', {class: 'hero-progress'}, h('p', {class: 'hero-sections-label'}, 'Seções de Cadernos'), sectionTrack(l, {cls: 'lg'}),
       h('p', {class: 'meta'}, h('strong', {'data-count': l.lesson_id}, String(st.studied)), ` de ${st.sections} seções estudadas · ${st.concepts} de ${st.conceptTotal} conceitos dominados · ${st.correct} de ${st.questionTotal} questões certas`))));
   const tabs = h('nav', {class: 'tabs', 'aria-label': 'Partes da aula'});
   for (const [id, label] of T) {
@@ -171,7 +171,7 @@ export function viewLesson(l, sub) {
     const a = h('a', {href: `#academy/${l.lesson_id}/${id}`, 'aria-current': id === tab ? 'page' : null, class: (id === tab ? 'on' : '') + (prep ? ' tab-prep' : ''), 'aria-label': prep ? label : null, title: prep ? label : null}, prep ? icon('alert', 20) : label);
     tabs.append(a);
   }
-  root.append(h('div', {class: 'tabs-wrap'}, tabs));
+  root.append(h('div', {class: 'tabs-sentinel', 'aria-hidden': 'true'}), h('div', {class: 'tabs-wrap'}, tabs));
   const panel = h('section', {class: 'tab-panel', 'aria-label': T.find(t => t[0] === tab)[1]});
   root.dataset.part = T.find(t => t[0] === tab)[1];
   root.append(panel);
@@ -184,7 +184,7 @@ export function viewLesson(l, sub) {
     const on = tabs.querySelector('.on'); if (on && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = Math.max(0, on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2);
     const edges = () => { const m = tabs.scrollWidth - tabs.clientWidth; tabs.classList.toggle('more-l', tabs.scrollLeft > 4); tabs.classList.toggle('more-r', tabs.scrollLeft < m - 4); };
     tabs.addEventListener('scroll', edges, {passive: true}); edges();
-    if (sec) document.getElementById('sec-' + sec.id)?.scrollIntoView({behavior: 'auto', block: 'start'});
+    if (sec) root.querySelector('.notebook')?.scrollIntoView({behavior: 'auto', block: 'start'});
     if (concept) openConcept(l, concept.id);
   });
   return root;
@@ -305,21 +305,65 @@ export function toggleRow(key, text, kind) {
   return row;
 }
 
-/* ---------- Caderno ---------- */
-function notebook(p, l) {
-  const toc = h('nav', {class: 'toc', 'aria-label': 'Seções do caderno'}, h('p', {class: 'toc-label'}, 'Seções do caderno'));
+/* ---------- Caderno (em passos: uma seção por vez) ---------- */
+let glideId = 0;
+/** Rola a página em 2 s até a posição em que as abas (Visão geral, Caderno…) ficam coladas no topo. */
+function glideToTabs(p, ms = 2000) {
+  const root = p.closest('.page.lesson'), sent = root?.querySelector('.tabs-sentinel'), wrap = root?.querySelector('.tabs-wrap');
+  if (!sent || !wrap) return;
+  const y0 = scrollY, y1 = Math.max(0, Math.round(sent.getBoundingClientRect().top + y0 - (parseFloat(getComputedStyle(wrap).top) || 0)));
+  cancelAnimationFrame(glideId);
+  if (reduced() || Math.abs(y1 - y0) < 2) { scrollTo({top: y1, behavior: 'auto'}); return; }
+  const html = document.documentElement, t0 = performance.now(), ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  const end = () => { cancelAnimationFrame(glideId); html.style.scrollBehavior = ''; evs.forEach(n => removeEventListener(n, end)); };
+  html.style.scrollBehavior = 'auto';
+  evs.forEach(n => addEventListener(n, end, {passive: true, once: true}));
+  const step = now => {
+    const k = Math.min(1, (now - t0) / ms);
+    scrollTo(0, y0 + (y1 - y0) * ease(k));
+    if (k < 1) glideId = requestAnimationFrame(step); else end();
+  };
+  glideId = requestAnimationFrame(step);
+}
+
+function notebook(p, l, sec) {
+  const total = l.sections.length;
+  if (!total) { p.append(h('p', {class: 'muted'}, 'Esta aula ainda não tem seções no caderno.')); return; }
+  const idx = Math.max(0, l.sections.findIndex(s => s.id === sec?.id));
+  const nextHref = idx < total - 1 ? `#academy/${l.lesson_id}/${l.sections[idx + 1].id}` : `#academy/${l.lesson_id}/praticar`;
   const list = h('ol', {});
-  const body = h('div', {class: 'reader'});
   l.sections.forEach((s, i) => {
     const done = isDone(K.section(l, s.id));
-    list.append(h('li', {}, h('a', {href: `#academy/${l.lesson_id}/${s.id}`, 'data-sec': s.id, class: done ? 'done' : '', title: s.title}, h('span', {class: 'toc-n'}, done ? icon('check', 18) : String(i + 1)), h('span', {class: 'toc-t'}, s.title))));
-    body.append(renderSection(l, s, i));
+    list.append(h('li', {}, h('a', {href: `#academy/${l.lesson_id}/${s.id}`, 'data-sec': s.id, class: (done ? 'done' : '') + (i === idx ? ' active' : ''), 'aria-current': i === idx ? 'step' : null, title: s.title}, h('span', {class: 'toc-n'}, done ? icon('check', 18) : String(i + 1)), h('span', {class: 'toc-t'}, s.title))));
   });
-  toc.append(list);
-  const mobileToc = h('details', {class: 'mtoc'}, h('summary', {}, icon('note', 16), h('span', {}, 'Seções do caderno')), list.cloneNode(true));
-  p.append(h('div', {class: 'notebook'}, toc, h('div', {}, mobileToc, body)));
-  // scrollspy + marcação de leitura
-  whenMounted(p, () => spy(p, l));
+  const menuBtn = h('button', {type: 'button', class: 'btn primary nb-menu-btn', 'aria-expanded': 'false', 'aria-controls': 'nb-menu'}, icon('note', 16), h('span', {}, 'Seções do caderno'), icon('chevron', 16));
+  const menuWrap = h('div', {class: 'nb-menu-wrap'}, h('div', {class: 'nb-menu-in'}, h('nav', {class: 'toc nb-menu', id: 'nb-menu', 'aria-label': 'Seções do caderno'}, list)));
+  menuWrap.inert = true;
+  const bar = h('div', {class: 'nb-wiz'},
+    h('div', {class: 'nb-wiz-row'}, menuBtn, h('span', {class: 'spacer'}), h('a', {class: 'btn primary nb-next', href: nextHref}, 'Avançar', icon('chevron', 16))),
+    menuWrap);
+  const setOpen = (v, glide) => {
+    menuBtn.setAttribute('aria-expanded', String(v));
+    menuWrap.classList.toggle('open', v);
+    menuWrap.inert = !v;
+    if (v && glide) glideToTabs(p);
+  };
+  menuBtn.onclick = () => setOpen(menuBtn.getAttribute('aria-expanded') !== 'true', true);
+  list.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  const body = h('div', {class: 'reader'}, renderSection(l, l.sections[idx], idx));
+  p.append(h('div', {class: 'notebook nb-wizard'}, bar, h('div', {}, body)));
+  whenMounted(p, () => {
+    // clicar fora do menu (ou apertar Esc) fecha
+    const away = e => {
+      if (!p.isConnected) { document.removeEventListener('pointerdown', away, true); document.removeEventListener('keydown', esc); return; }
+      if (menuBtn.getAttribute('aria-expanded') === 'true' && !menuBtn.contains(e.target) && !menuWrap.contains(e.target)) setOpen(false);
+    };
+    const esc = e => { if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { setOpen(false); menuBtn.focus({preventScroll: true}); } };
+    document.addEventListener('pointerdown', away, true);
+    document.addEventListener('keydown', esc);
+    spy(p, l);
+  });
 }
 
 function spy(p, l) {
@@ -363,7 +407,7 @@ function renderSection(l, s, i) {
   const nav = h('footer', {class: 'nb-foot'}, btn,
     h('span', {class: 'spacer'}),
     i > 0 ? h('a', {class: 'btn ghost', href: `#academy/${l.lesson_id}/${l.sections[i - 1].id}`}, icon('back', 16), 'Anterior') : null,
-    i < l.sections.length - 1 ? h('a', {class: 'btn ghost', href: `#academy/${l.lesson_id}/${l.sections[i + 1].id}`}, 'Próxima', icon('chevron', 16)) : h('a', {class: 'btn ghost', href: `#academy/${l.lesson_id}/praticar`}, 'Praticar', icon('chevron', 16)));
+    i < l.sections.length - 1 ? h('a', {class: 'btn primary nb-next', href: `#academy/${l.lesson_id}/${l.sections[i + 1].id}`}, 'Avançar', icon('chevron', 16)) : h('a', {class: 'btn primary nb-next', href: `#academy/${l.lesson_id}/praticar`}, 'Avançar', icon('chevron', 16)));
   sec.append(nav);
   return sec;
 }
