@@ -341,7 +341,7 @@ function notebook(p, l, sec) {
   const menuWrap = h('div', {class: 'nb-menu-wrap'}, h('div', {class: 'nb-menu-in'}, h('nav', {class: 'toc nb-menu', id: 'nb-menu', 'aria-label': 'Seções do caderno'}, list)));
   menuWrap.inert = true;
   const bar = h('div', {class: 'nb-wiz'},
-    h('div', {class: 'nb-wiz-row'}, menuBtn, h('span', {class: 'spacer'}), h('a', {class: 'btn primary nb-next', href: nextHref}, 'Avançar', icon('chevron', 16))),
+    h('div', {class: 'nb-wiz-row'}, menuBtn, h('span', {class: 'spacer'}), h('a', {class: 'btn nb-next', href: nextHref}, 'Avançar', icon('chevron', 16))),
     menuWrap);
   const setOpen = (v, glide) => {
     menuBtn.setAttribute('aria-expanded', String(v));
@@ -393,12 +393,12 @@ function renderSection(l, s, i) {
   for (const b of s.blocks) sec.append(block(b, l));
   if (s.concepts.length) sec.append(h('div', {class: 'nb-concepts'}, h('span', {class: 'muted small'}, 'Conceitos desta seção'),
     h('div', {class: 'chips'}, s.concepts.map(cid => { const c = l.concepts.find(x => x.id === cid); return c && h('button', {class: 'chip' + (isDone(K.concept(l, cid)) ? ' done' : ''), onclick: () => openConcept(l, cid)}, c.pt); }))));
-  const btn = h('button', {class: 'btn ' + (isDone(key) ? 'done' : 'primary'), disabled: !S.repo}, isDone(key) ? [icon('check', 16), 'Seção estudada'] : 'Marcar seção como estudada');
+  const btn = h('button', {class: 'btn ' + (isDone(key) ? 'done' : 'quiet'), disabled: !S.repo}, isDone(key) ? [icon('check', 16), 'Seção estudada'] : 'Marcar seção como estudada');
   btn.onclick = async () => {
     const v = !isDone(key);
     try {
       await setDone(key, v);
-      btn.className = 'btn ' + (v ? 'done pop' : 'primary'); btn.replaceChildren(...(v ? [icon('check', 16), 'Seção estudada'] : ['Marcar seção como estudada']));
+      btn.className = 'btn ' + (v ? 'done pop' : 'quiet'); btn.replaceChildren(...(v ? [icon('check', 16), 'Seção estudada'] : ['Marcar seção como estudada']));
       document.querySelectorAll(`a[data-sec="${s.id}"]`).forEach(a => { a.classList.toggle('done', v); a.querySelector('.toc-n')?.replaceChildren(v ? icon('check', 12) : String(i + 1)); });
       markTrack(l, s.id, v);
       if (v) toast('Seção marcada como estudada');
@@ -407,7 +407,7 @@ function renderSection(l, s, i) {
   const nav = h('footer', {class: 'nb-foot'}, btn,
     h('span', {class: 'spacer'}),
     i > 0 ? h('a', {class: 'btn ghost', href: `#academy/${l.lesson_id}/${l.sections[i - 1].id}`}, icon('back', 16), 'Anterior') : null,
-    i < l.sections.length - 1 ? h('a', {class: 'btn primary nb-next', href: `#academy/${l.lesson_id}/${l.sections[i + 1].id}`}, 'Avançar', icon('chevron', 16)) : h('a', {class: 'btn primary nb-next', href: `#academy/${l.lesson_id}/praticar`}, 'Avançar', icon('chevron', 16)));
+    i < l.sections.length - 1 ? h('a', {class: 'btn nb-next', href: `#academy/${l.lesson_id}/${l.sections[i + 1].id}`}, 'Avançar', icon('chevron', 16)) : h('a', {class: 'btn nb-next', href: `#academy/${l.lesson_id}/praticar`}, 'Avançar', icon('chevron', 16)));
   sec.append(nav);
   return sec;
 }

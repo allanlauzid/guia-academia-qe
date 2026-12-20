@@ -876,5 +876,15 @@ html[data-area=lab] main .btn.primary:focus-visible{outline:3px solid var(--ctx-
 .nb-menu.toc{position:static;display:block;max-height:min(60dvh,520px);overflow:auto;padding:8px;border:1px solid var(--line-2);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-1)}
 .nb-wizard .nb-sec{margin-bottom:0;padding-bottom:12px;border-bottom:0}
 .nb-foot>.nb-next{margin-left:0}
-@media (max-width:900px){.nb-foot>.btn.primary.nb-next{flex:1}}
+@media (max-width:900px){.nb-foot>.nb-next{flex:0 0 calc(50% - 5px);margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.nb-menu-wrap,.nb-menu-btn .ico:last-child{transition:none}}
+/* Botões do caderno: Avançar discreto (cinza, texto e contorno roxos); marcar como estudada em cinza até ser clicado */
+.btn.nb-next{background:var(--surface-2);color:var(--primary);border-color:var(--primary)}
+.btn.nb-next:hover:not(:disabled){background:var(--accent);color:var(--accent-ink);box-shadow:none}
+.btn.quiet{background:var(--surface-2);color:var(--ink-2);border-color:var(--line-2)}
+.btn.quiet:hover:not(:disabled){background:var(--line-2);color:var(--ink)}
+
+/* Janelas: X no canto superior direito (src/dialogs.mjs) */
+dialog.has-x{position:fixed}
+.dlg-x{position:absolute;top:10px;right:10px;width:36px;height:36px;z-index:2}
+dialog.has-x>h2:first-child{padding-right:40px}

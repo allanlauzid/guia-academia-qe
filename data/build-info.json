@@ -3,9 +3,9 @@
  "channel": "estável",
  "created_at": "2026-12-07",
  "content_version": "2026.12.20-ec900b6c",
- "content_updated_at": "2026-12-20T06:16:49Z",
- "build_id": "c0a6555582d2",
- "built_at": "2026-12-20T06:16:55Z",
- "commit": "617745a-modificado",
- "cache_id": "guia-qa-shell-c0a6555582d2"
+ "content_updated_at": "2026-12-20T06:22:03Z",
+ "build_id": "1b704229f90d",
+ "built_at": "2026-12-20T06:39:12Z",
+ "commit": "7addeb7-modificado",
+ "cache_id": "guia-qa-shell-1b704229f90d"
 }

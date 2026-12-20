@@ -18,6 +18,7 @@ import {viewGuide, viewModule, viewGlossary, guideMeta} from './guide.mjs';
 import {aboutButton, viewChangelog} from './about.mjs';
 import {viewApostila} from './export.mjs';
 import {mountFocus} from './focus.mjs';
+import {mountDialogs} from './dialogs.mjs';
 
 const $ = id => document.getElementById(id);
 const main = $('main');
@@ -682,6 +683,7 @@ applyTheme(themePref());
 mountTTS();
 mountTextZoom();
 mountFocus();
+mountDialogs();
 $('theme').onclick = () => { const v = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('guia-qa-theme', v); } catch {} applyTheme(v); };
 $('search-btn').onclick = () => openSearch('tap');
 $('theme').before(aboutButton());
