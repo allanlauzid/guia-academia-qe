@@ -1,0 +1,61 @@
+# Complemento (GitHub Actions não foi visto nas aulas).
+# Toda vez que alguém faz push ou abre um pull request para a main,
+# o GitHub liga uma máquina Linux, baixa o projeto e roda as verificações abaixo.
+# Se qualquer passo falhar, a execução fica vermelha (reprovada).
+name: Testes do site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # botão "Run workflow" para rodar na mão, pela aba Actions
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar o código do repositório
+        uses: actions/checkout@v4
+
+      # 1. Scripts que já existiam no projeto (Python, só biblioteca padrão)
+      - name: Instalar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Conferir o build (dados, versão, guarda de privacidade)
+        run: python tools/build.py --check
+
+      - name: Conferir o contraste das cores (WCAG 2.2 AA)
+        run: python tools/contrast.py
+
+      # 2. Suíte Playwright + BDD (pasta testes-e2e), no formato das Aulas 08 e 09
+      - name: Instalar o Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: testes-e2e/package-lock.json
+
+      - name: Instalar as dependências dos testes
+        working-directory: testes-e2e
+        run: npm ci
+
+      - name: Instalar o navegador Chromium
+        working-directory: testes-e2e
+        run: npx playwright install --with-deps chromium
+
+      - name: Rodar os testes (npm test = bddgen + playwright test)
+        working-directory: testes-e2e
+        run: npm test
+
+      # Guarda o relatório HTML do Playwright como evidência, mesmo se os testes falharem
+      - name: Guardar o relatório do Playwright
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-playwright
+          path: testes-e2e/playwright-report/
+          retention-days: 14
