@@ -2,10 +2,10 @@
  "app_version": "0.10.1",
  "channel": "estável",
  "created_at": "2026-12-07",
- "content_version": "2026.12.20-ec900b6c",
- "content_updated_at": "2026-12-20T06:22:03Z",
- "build_id": "1b704229f90d",
- "built_at": "2026-12-20T06:39:12Z",
- "commit": "7addeb7-modificado",
- "cache_id": "guia-qa-shell-1b704229f90d"
+ "content_version": "2026.12.21-ec900b6c",
+ "content_updated_at": "2026-12-21T04:45:43Z",
+ "build_id": "af85bd9c394e",
+ "built_at": "2026-12-21T19:29:20Z",
+ "commit": "6c9f45c-modificado",
+ "cache_id": "guia-qa-shell-af85bd9c394e"
 }

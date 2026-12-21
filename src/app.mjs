@@ -23,7 +23,7 @@ import {mountDialogs} from './dialogs.mjs';
 const $ = id => document.getElementById(id);
 const main = $('main');
 const NAV = [
-  ['home', 'Início', 'home'], ['academy', 'Academia QE', 'academy'], ['acervo', 'Acervo dos alunos', 'library'], ['guia', 'Guia QA', 'guide'],
+  ['home', 'Início', 'home'], ['academy', 'Academia QE', 'academy'], ['academy/tutoriais', 'Tutoriais', 'play'], ['acervo', 'Acervo dos alunos', 'library'], ['guia', 'Guia QA', 'guide'],
   ['review', 'Revisar', 'review'], ['minigames', 'Minigames', 'game'], ['study', 'Meu estudo', 'user'], ['apostila', 'Minha apostila', 'book'], ['bolso', 'Resumos de Bolso', 'pocket'], ['help', 'Ajuda', 'help']];
 const MOBILE = {home: 'Início', academy: 'Academia', guia: 'Guia QA', review: 'Revisar'};
 
@@ -32,7 +32,7 @@ function buildNav() {
   const side = $('nav'), mob = $('mobile');
   side.replaceChildren(); mob.replaceChildren();
   NAV.forEach(([id, label, ic], i) => {
-    if (i === 4) side.append(h('hr', {class: 'nav-sep'}));
+    if (i === 5) side.append(h('hr', {class: 'nav-sep'}));
     side.append(h('a', {href: '#' + id, 'data-route': id, class: 'nav-item'}, icon(ic), h('span', {}, label), id === 'review' ? h('span', {class: 'nav-count', 'data-due': '', hidden: true}) : null));
     if (MOBILE[id]) mob.append(h('a', {href: '#' + id, 'data-route': id}, h('span', {class: 'mob-ic'}, icon(ic, 22), id === 'review' ? h('span', {class: 'mob-dot', 'data-due': '', hidden: true}) : null), h('span', {}, MOBILE[id])));
   });
@@ -135,7 +135,7 @@ function render() {
   const area = base === 'academy' && a === 'tutoriais' ? 'tutoriais' : AREA_OF(base);
   document.documentElement.dataset.area = area;
   const chip = $('area-chip'); if (chip) { const [t, ic] = AREAS[area]; chip.replaceChildren(icon(ic, 16), h('span', {}, t)); chip.hidden = area === 'neutro'; }
-  const navKey = base.startsWith('guia') || base === 'glossario' ? 'guia' : ['adaptive', 'practice', 'minigames'].includes(base) ? 'review' : base;
+  const navKey = base === 'academy' && a === 'tutoriais' ? 'academy/tutoriais' : base.startsWith('guia') || base === 'glossario' ? 'guia' : ['adaptive', 'practice', 'minigames'].includes(base) ? 'review' : base;
   // nos minigames, o menu lateral marca "Minigames" e o menu de baixo do celular continua marcando "Revisar"
   document.querySelectorAll('[data-route]').forEach(n => {
     const key = base === 'minigames' && n.closest('#nav') ? 'minigames' : navKey;
