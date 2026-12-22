@@ -31,3 +31,7 @@ b.onclick=()=>{if(o.i===q.c){b.classList.add("good");m.textContent="Correto";g.q
 if(ok.filter(Boolean).length===qs.length){wrap.querySelectorAll(".opt").forEach(b=>b.disabled=true);st.textContent="Revisão já concluída.";unlock()}
 sk&&(sk.onclick=()=>{unlock();nx&&nx.focus()})}
 lb.addEventListener("click",()=>lb.hidden=true);addEventListener("keydown",e=>{if(e.key==="Escape")lb.hidden=true});})();
+/* Botão Copiar dos links da documentação oficial (data-copy) */
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const t=b.dataset.copy;let ok=true;
+try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0;opacity:0";document.body.append(a);a.select();try{ok=document.execCommand("copy")}catch(x){ok=false}a.remove();b.focus()}
+b.textContent=ok?"Copiado":"Não copiou";setTimeout(()=>b.textContent="Copiar",1500)}));

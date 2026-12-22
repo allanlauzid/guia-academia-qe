@@ -23,7 +23,7 @@ import {mountDialogs} from './dialogs.mjs';
 const $ = id => document.getElementById(id);
 const main = $('main');
 const NAV = [
-  ['home', 'Início', 'home'], ['academy', 'Academia QE', 'academy'], ['acervo', 'Acervo dos alunos', 'library'], ['guia', 'Guia QA', 'guide'],
+  ['home', 'Início', 'home'], ['academy', 'Academia QE', 'academy'], ['guia', 'Guia QA', 'guide'], ['acervo', 'Acervo dos alunos', 'library'], ['academy/tutoriais', 'Tutoriais', 'play'],
   ['review', 'Revisar', 'review'], ['minigames', 'Minigames', 'game'], ['study', 'Meu estudo', 'user'], ['apostila', 'Minha apostila', 'book'], ['bolso', 'Resumos de Bolso', 'pocket'], ['help', 'Ajuda', 'help']];
 const MOBILE = {home: 'Início', academy: 'Academia', guia: 'Guia QA', review: 'Revisar'};
 
@@ -32,7 +32,7 @@ function buildNav() {
   const side = $('nav'), mob = $('mobile');
   side.replaceChildren(); mob.replaceChildren();
   NAV.forEach(([id, label, ic], i) => {
-    if (i === 4) side.append(h('hr', {class: 'nav-sep'}));
+    if (i === 5) side.append(h('hr', {class: 'nav-sep'}));
     side.append(h('a', {href: '#' + id, 'data-route': id, class: 'nav-item'}, icon(ic), h('span', {}, label), id === 'review' ? h('span', {class: 'nav-count', 'data-due': '', hidden: true}) : null));
     if (MOBILE[id]) mob.append(h('a', {href: '#' + id, 'data-route': id}, h('span', {class: 'mob-ic'}, icon(ic, 22), id === 'review' ? h('span', {class: 'mob-dot', 'data-due': '', hidden: true}) : null), h('span', {}, MOBILE[id])));
   });
@@ -135,7 +135,7 @@ function render() {
   const area = base === 'academy' && a === 'tutoriais' ? 'tutoriais' : AREA_OF(base);
   document.documentElement.dataset.area = area;
   const chip = $('area-chip'); if (chip) { const [t, ic] = AREAS[area]; chip.replaceChildren(icon(ic, 16), h('span', {}, t)); chip.hidden = area === 'neutro'; }
-  const navKey = base.startsWith('guia') || base === 'glossario' ? 'guia' : ['adaptive', 'practice', 'minigames'].includes(base) ? 'review' : base;
+  const navKey = base === 'academy' && a === 'tutoriais' ? 'academy/tutoriais' : base.startsWith('guia') || base === 'glossario' ? 'guia' : ['adaptive', 'practice', 'minigames'].includes(base) ? 'review' : base;
   // nos minigames, o menu lateral marca "Minigames" e o menu de baixo do celular continua marcando "Revisar"
   document.querySelectorAll('[data-route]').forEach(n => {
     const key = base === 'minigames' && n.closest('#nav') ? 'minigames' : navKey;
@@ -420,6 +420,43 @@ async function loadSheet() {
     return {...v, live: true};
   } finally { clearTimeout(t); }
 }
+/* Ordenação do Acervo: cada opção tem os dois sentidos; clicar de novo na opção marcada inverte. */
+const ACERVO_SORTS = [
+  {id: 'data', label: 'Data de upload', hints: ['Mais recentes primeiro', 'Mais antigos primeiro'], first: -1, val: x => x.date ? dayStart(x.date) : null},
+  {id: 'nome', label: 'Nome', hints: ['A a Z', 'Z a A'], first: 1, val: x => x.title || null},
+  {id: 'tipo', label: 'Tipo', hints: ['A a Z', 'Z a A'], first: 1, val: x => typeLabel(x) || null}];
+const collator = new Intl.Collator('pt-BR', {numeric: true, sensitivity: 'base'});
+/** Lista ordenada (cópia). Sem ordenação escolhida, mantém a ordem da planilha; quem não tem o dado fica sempre no fim; empate mantém a ordem original. */
+function sortAcervo(list, {id, flip}) {
+  const o = ACERVO_SORTS.find(s => s.id === id); if (!o) return list;
+  const dir = o.first * (flip ? -1 : 1);
+  return list.map(x => [o.val(x), x]).sort(([a], [b]) => a === null || b === null ? (a === null) - (b === null) : dir * (typeof a === 'number' ? a - b : collator.compare(a, b))).map(([, x]) => x);
+}
+/** Botão só com o ícone de ordenar, que abre o menu de opções. */
+function sortMenu(state, onChange) {
+  const btn = h('button', {type: 'button', class: 'icon-btn acv-sort-btn', 'aria-haspopup': 'menu', 'aria-expanded': 'false'}, icon('sort'));
+  const menu = h('div', {class: 'acv-sort-menu', role: 'menu', 'aria-label': 'Ordenar por', hidden: true});
+  const box = h('div', {class: 'acv-sort'}, btn, menu);
+  const paint = () => {
+    const cur = ACERVO_SORTS.find(o => o.id === state.id), t = cur ? `Ordenar (${cur.label}: ${cur.hints[+state.flip]})` : 'Ordenar';
+    btn.setAttribute('aria-label', t); btn.title = t; btn.classList.toggle('on', !!cur);
+    menu.replaceChildren(...ACERVO_SORTS.map(o => { const on = o === cur;
+      return h('button', {type: 'button', role: 'menuitemradio', 'aria-checked': String(on), tabindex: '-1', onclick: () => { state.flip = on && !state.flip; state.id = o.id; paint(); toggle(false); btn.focus(); onChange(); }},
+        h('span', {class: 'acv-sort-ck', 'aria-hidden': 'true'}, on ? icon('check', 16) : null), h('span', {}, o.label, h('small', {}, o.hints[on ? +state.flip : 0]))); }));
+  };
+  const outside = e => { if (!box.contains(e.target)) toggle(false); };
+  const toggle = open => { menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); document[open ? 'addEventListener' : 'removeEventListener']('pointerdown', outside);
+    if (open) (menu.querySelector('[aria-checked=true]') || menu.firstChild).focus(); };
+  btn.onclick = () => toggle(menu.hidden);
+  menu.addEventListener('keydown', e => {
+    const its = [...menu.children], i = its.indexOf(document.activeElement), n = its.length;
+    const to = {ArrowDown: (i + 1) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1}[e.key];
+    if (to !== undefined) { e.preventDefault(); its[to].focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); toggle(false); btn.focus(); }
+    else if (e.key === 'Tab') toggle(false);
+  });
+  paint(); return box;
+}
 function acervo() {
   const idx = S.acervo;
   const root = h('div', {class: 'page'});
@@ -438,7 +475,8 @@ function acervo() {
   const list = h('div', {class: 'example-grid'});
   const empty = h('div', {class: 'empty big'}, h('span', {class: 'empty-ic'}, icon('library', 28)), h('h2', {}, 'Nenhum material por aqui ainda'),
     h('p', {}, 'Quando alguém acrescentar um link na planilha, ele aparece nesta página.'));
-  root.append(h('div', {class: 'filters'}, q, cat, who, when_), list, empty);
+  const order = {id: '', flip: false};
+  root.append(h('div', {class: 'filters'}, q, sortMenu(order, () => draw()), cat, who, when_), list, empty);
   // filtro pelos tipos que existem na lista (na ordem da legenda), com a contagem de cada um
   const fillCats = () => { const cur = cat.value; const n = {}; items.forEach(x => { const t = typeOf(x); n[t] = (n[t] || 0) + 1; });
     cat.replaceChildren(h('option', {value: ''}, 'Todos os tipos'), ...[...Object.keys(TAGS), 'outro'].filter(t => n[t]).map(t => h('option', {value: t}, `${t === 'outro' ? 'Outros' : TAGS[t]} (${n[t]})`))); cat.value = n[cur] ? cur : ''; };
@@ -455,7 +493,7 @@ function acervo() {
   const draw = () => {
     list.replaceChildren();
     const shown = items.filter(x => { const t = typeOf(x); return norm([x.title, x.shared_by, x.category, x.description, x.host, typeLabel(x), ...(x.tags || [])].join(' ')).includes(norm(q.value)) && (!cat.value || t === cat.value) && (!who.value || norm(x.shared_by || '') === who.value) && inPeriod(x); });
-    shown.forEach(x => { const tl = typeLabel(x);
+    sortAcervo(shown, order).forEach(x => { const tl = typeLabel(x);
       const dt = x.date ? h('time', {class: 'acv-date', datetime: `${x.date.y}-${String(x.date.m).padStart(2, '0')}-${String(x.date.d).padStart(2, '0')}`, title: `Postado em ${String(x.date.d).padStart(2, '0')}/${String(x.date.m).padStart(2, '0')}/${x.date.y}`}, `${x.date.d} ${MESES[x.date.m - 1]}`) : null;
       list.append(h('article', {class: 'card acervo-card ' + toneClass(x)}, h('div', {class: 'acv-top'}, h('span', {class: 'acv-tag'}, tl), dt), h('h3', {}, x.title), h('p', {class: 'meta'}, [GUESSED.has(x.category) ? null : x.category, x.host, S.lessons.find(l => l.lesson_id === x.lesson_id)?.title].filter(Boolean).join(' · ')), x.description ? h('p', {}, x.description) : null,
         x.shared_by ? h('small', {class: 'muted'}, 'Compartilhado por ' + x.shared_by) : null, h('div', {class: 'chips'}, (x.tags || []).map(t => badge(t))),

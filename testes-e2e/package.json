@@ -1,0 +1,18 @@
+{
+  "name": "guia-academia-qe-testes-e2e",
+  "version": "1.0.0",
+  "description": "Testes de ponta a ponta do Guia Academia QE: Playwright + Cucumber (playwright-bdd), no formato das Aulas 08 e 09",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bddgen && playwright test",
+    "test:headed": "bddgen && playwright test --headed",
+    "test:ui": "bddgen && playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "http-server": "14.1.1",
+    "playwright-bdd": "9.2.1"
+  }
+}

@@ -8,6 +8,8 @@ Nenhum comando foi executado para escrever os capítulos; o capítulo 0 avisa is
 import html
 from pathlib import Path
 
+from tutorial_docs import docs_box
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'tutorial-playwright'
 E = html.escape
@@ -159,6 +161,6 @@ for i, (slug, title, desc, body) in enumerate(CH):
     write(f'{slug}.html', page)
 
 cards = ''.join(f'<li><a href="{s}.html" data-step="{s}"><span class="n">{i}</span><span><b>{E(t)}</b><br><span class="d">{E(d)}</span></span><span class="ok" aria-hidden="true"></span></a></li>' for i, (s, t, d, b) in enumerate(CH))
-index = f'{HEAD}\n<title>Automação web com Playwright</title>{THEME}{ASSETS}</head>\n<body>{top()}\n<main id="main" class="home"><p class="meta">Guia prático · Playwright 1.66 · JavaScript</p><h1>Automação web com Playwright</h1><p class="lead">Do zero até rodar testes, com a documentação oficial e o projeto da Aula 08. Um capítulo por vez.</p>\n<ol class="chapters">{cards}</ol></main></body></html>'
+index = f'{HEAD}\n<title>Automação web com Playwright</title>{THEME}{ASSETS}</head>\n<body>{top()}\n<main id="main" class="home"><p class="meta">Guia prático · Playwright 1.66 · JavaScript</p><h1>Automação web com Playwright</h1><p class="lead">Do zero até rodar testes, com a documentação oficial e o projeto da Aula 08. Um capítulo por vez.</p>\n{docs_box("tutorial-playwright")}\n<ol class="chapters">{cards}</ol></main></body></html>'
 write('index.html', index)
 print(f'{N} capítulos + índice em {OUT}')
