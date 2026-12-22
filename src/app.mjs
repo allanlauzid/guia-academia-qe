@@ -23,7 +23,7 @@ import {mountDialogs} from './dialogs.mjs';
 const $ = id => document.getElementById(id);
 const main = $('main');
 const NAV = [
-  ['home', 'Início', 'home'], ['academy', 'Academia QE', 'academy'], ['academy/tutoriais', 'Tutoriais', 'play'], ['acervo', 'Acervo dos alunos', 'library'], ['guia', 'Guia QA', 'guide'],
+  ['home', 'Início', 'home'], ['academy', 'Academia QE', 'academy'], ['guia', 'Guia QA', 'guide'], ['acervo', 'Acervo dos alunos', 'library'], ['academy/tutoriais', 'Tutoriais', 'play'],
   ['review', 'Revisar', 'review'], ['minigames', 'Minigames', 'game'], ['study', 'Meu estudo', 'user'], ['apostila', 'Minha apostila', 'book'], ['bolso', 'Resumos de Bolso', 'pocket'], ['help', 'Ajuda', 'help']];
 const MOBILE = {home: 'Início', academy: 'Academia', guia: 'Guia QA', review: 'Revisar'};
 
