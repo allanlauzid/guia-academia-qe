@@ -1,0 +1,140 @@
+{
+ "titulo": "Automação web com Playwright (Dia 3): asserções, cadastro com ctx, quebra e conserta e Git/GitHub",
+ "ideia": "Meta do dia: dominar asserções com expect, transportar dados com a mochila ctx, fechar o cadastro com sucesso e sem aceitar termos (7 passed), ler falhas no HTML Report e publicar o projeto no GitHub.",
+ "blocos": [
+  {
+   "h": "Recap Page Object e asserções com expect"
+  },
+  {
+   "b": [
+    "**Regra de ouro do POM:** a página faz (locators e ações) e o step confere (`expect()` fica sempre no step, nunca dentro de `pages/`).",
+    "**Auto-wait e await:** todas as asserções esperam até **10 s** (`playwright.config.js`) e exigem `await` — sem `await`, a conferência pode nem acontecer."
+   ]
+  },
+  {
+   "t": {
+    "head": [
+     "Asserção",
+     "O que confere"
+    ],
+    "rows": [
+     [
+      "toBeVisible()",
+      "O elemento aparece visível na tela (não oculto por CSS)"
+     ],
+     [
+      "toHaveText('exato')",
+      "Texto exatamente igual (case-sensitive; regex /texto/i ignora caixa)"
+     ],
+     [
+      "toContainText('parte')",
+      "O texto contém o trecho informado"
+     ],
+     [
+      "toHaveValue('valor')",
+      "Valor digitado dentro de input ou textarea"
+     ],
+     [
+      "toBeChecked()",
+      "Radio ou checkbox está marcado (só confere, não clica)"
+     ],
+     [
+      "not. na frente",
+      "Nega a asserção: not.toBeVisible() espera o modal sumir"
+     ]
+    ],
+    "w": [
+     4.8,
+     12.2
+    ]
+   }
+  },
+  {
+   "h": "Mochila ctx e massa fictícia única (LGPD)"
+  },
+  {
+   "b": [
+    "**Mochila ctx (`support/bdd.js`):** fixture criada com `base.extend` que começa vazia em cada cenário; o step `Quando` guarda `ctx.usuario = gerarUsuario()` e o `Então` lê `ctx.usuario.nome`.",
+    "**Massa única (`support/dados.js`):** usa `Date.now()` + `Math.floor(Math.random() * 100)` para gerar e-mail irrepetível e `numero.slice(-11)` para os 11 dígitos do CPF fictício.",
+    "**LGPD e `.env` × `ctx`:** o banco de treino é compartilhado — nunca use dados reais. `.env` guarda credenciais manuais fixas; `ctx` transporta dados gerados em tempo de execução."
+   ]
+  },
+  {
+   "c": {
+    "t": "support/bdd.js — criando a fixture ctx",
+    "x": "import { test as base, createBdd } from 'playwright-bdd';\n\nexport const test = base.extend({\n  ctx: async ({}, use) => { await use({}); },\n});\n\nexport const { Given, When, Then } = createBdd(test);"
+   }
+  },
+  {
+   "h": "CadastroPage, strict mode e Checkpoint 1"
+  },
+  {
+   "b": [
+    "**Três ações de formulário:** `fill()` para texto (Nome, CPF, E-mail), `check()` para radio e checkbox (Masculino, Termos) e `selectOption()` para lista suspensa (Estado).",
+    "**Modularização (controle remoto):** separar `preencher()` de `aceitarTermos()` permite testar cadastro feliz e cadastro sem aceitar os termos sem duplicar os 15 campos.",
+    "**HomePage e Checkpoint 1:** `HomePage.saudacao` usa `getByTestId('header-user-name')`; com `cadastro.feature` e `cadastro.steps.js`, a suíte fecha **6 passed**."
+   ]
+  },
+  {
+   "x": {
+    "t": "Erro de strict mode no campo Nome",
+    "x": "Sem { exact: true }, getByLabel('Nome') encontra Nome e Sobrenome (2 elementos) e falha. Use page.getByLabel('Nome', { exact: true }). Dica extra: getByText() não lê placeholder."
+   }
+  },
+  {
+   "h": "Ritual Quebra e Conserta e HTML Report"
+  },
+  {
+   "b": [
+    "**6 passos (cobrado no vídeo do desafio):** (1) quebrar uma coisa só (texto/botão, nunca sintaxe JS), (2) rodar com `--grep`, (3) ler o erro em voz alta, (4) abrir `npm run report`, (5) explicar e consertar, (6) rodar de novo e ver verde.",
+    "**Leitura do erro:** `Expected` (o que o teste esperava) × `Received` (o que a tela mostrou), `Timeout 10000ms`, stack trace (`steps/cadastro.steps.js:31`) e screenshot. `Ctrl + C` fecha o servidor do relatório."
+   ]
+  },
+  {
+   "h": "Cenário negativo, bddgen e boas práticas de massa"
+  },
+  {
+   "b": [
+    "**Cadastro sem aceitar termos:** 4 linhas novas na feature, 1 step novo sem `aceitarTermos()` e reuso de `vejo a mensagem {string}` em `comum.steps.js` → **7 passed**.",
+    "**Cenário negativo dá verde:** provar que o sistema bloqueia e mostra o aviso esperado significa teste `passed`, não `failed`.",
+    "**Faker e teardown:** Faker varia nomes/CPFs no `dados.js`; em projetos reais, limpa-se a massa no `teardown` (via API) e nunca se testa em produção."
+   ]
+  },
+  {
+   "x": {
+    "t": "Por que npx playwright test deu 'no tests found'?",
+    "x": "O Playwright não lê .feature sozinho. Use sempre npm test (que roda bddgen && playwright test) para regenerar .features-gen/ antes da execução."
+   }
+  },
+  {
+   "h": "Git, GitHub, README.md e .gitignore (Checkpoint 2)"
+  },
+  {
+   "b": [
+    "**Conceitos:** Git = histórico local; commit = save game; GitHub = nuvem; `git pull` baixa mudanças da equipe.",
+    "**`README.md` e `.gitignore`:** o `README.md` explica como instalar e rodar; o `.gitignore` **sobe** para o GitHub e mantém `node_modules/`, `.env`, `.features-gen/` e relatórios de fora."
+   ]
+  },
+  {
+   "c": {
+    "t": "Sequência de envio ao GitHub e conferência do histórico",
+    "x": "git init && git status   # confira: sem .env nem node_modules/\ngit add .\ngit commit -m \"Projeto da academia: login e cadastro\"\ngit remote add origin <URL_DO_SEU_REPOSITORIO>\ngit branch -M main && git push -u origin main\ngit log --oneline        # commits claros (evite 'final' ou 'ajustes')"
+   }
+  },
+  {
+   "x": {
+    "t": "Prévia do desafio e Aula 11",
+    "x": "Na Aula 11 entram testes de API com Playwright e os critérios do desafio (tela + API, repositório público com pelo menos 3 commits e vídeo de até 5 min com Quebra e Conserta; prazo no enunciado oficial)."
+   }
+  }
+ ],
+ "revisar": [
+  "No POM, a página faz ações e entrega locators; o expect() fica sempre no step.",
+  "Use toHaveValue() para inputs, toBeChecked() para radio/checkbox e not.toBeVisible() para modal fechado, sempre com await.",
+  "A mochila ctx (support/bdd.js) começa vazia em cada cenário e carrega ctx.usuario entre steps.",
+  "getByLabel('Nome', { exact: true }) evita strict mode violation com Sobrenome.",
+  "Cenário negativo bem validado termina passed (verde); use npm test para rodar bddgen antes.",
+  "No git status não podem aparecer .env nem node_modules/; use git log --oneline para conferir commits claros."
+ ],
+ "frase": "Com asserções precisas, mochila ctx, leitura calma do relatório HTML e histórico limpo no GitHub, sua automação ganha rastreabilidade de projeto real."
+}

@@ -89,6 +89,16 @@
    "capa": "resumos/resumo-de-bolso-aula-09.jpg",
    "paginas": 4,
    "kb": 14
+  },
+  {
+   "aula": 10,
+   "lesson_id": "qe-aula-10",
+   "data": "2026-12-21",
+   "titulo": "Automação web com Playwright (Dia 3): asserções, cadastro com ctx, quebra e conserta e Git/GitHub",
+   "pdf": "resumos/resumo-de-bolso-aula-10.pdf",
+   "capa": "resumos/resumo-de-bolso-aula-10.jpg",
+   "paginas": 4,
+   "kb": 15
   }
  ],
  "zip": "resumos/resumos-de-bolso.zip"

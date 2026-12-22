@@ -4953,6 +4953,556 @@
     "Sem ela, os steps não conseguem usar LoginPage ou HomePage",
     "Par natural de import em módulos ES"
    ]
+  },
+  {
+   "id": "f451",
+   "lesson": "qe-aula-10",
+   "palavra": "NOTTOBEVISIBLE",
+   "tema": "Asserções",
+   "dicas": [
+    "Confere se um componente desapareceu da tela após uma ação",
+    "Usada depois de clicar em Entendi para validar o fechamento do modal",
+    "Combina o modificador de negação com a checagem de visibilidade"
+   ]
+  },
+  {
+   "id": "f452",
+   "lesson": "qe-aula-10",
+   "palavra": "TOHAVETEXT",
+   "tema": "Asserções",
+   "dicas": [
+    "Exige correspondência integral do conteúdo exibido por um elemento",
+    "Diferencia maiúsculas e minúsculas quando recebe uma string comum",
+    "Validou o cumprimento no cabeçalho e a mensagem do modal de sucesso"
+   ]
+  },
+  {
+   "id": "f453",
+   "lesson": "qe-aula-10",
+   "palavra": "TOCONTAINTEXT",
+   "tema": "Asserções",
+   "dicas": [
+    "Confere se um elemento inclui apenas um trecho de uma frase maior",
+    "Útil quando a tela mistura texto fixo com dados dinâmicos",
+    "Mais flexível que a checagem de frase inteira"
+   ]
+  },
+  {
+   "id": "f454",
+   "lesson": "qe-aula-10",
+   "palavra": "TOHAVEVALUE",
+   "tema": "Asserções",
+   "dicas": [
+    "Verifica o conteúdo digitado dentro de um input ou textarea",
+    "Diferente das checagens de texto renderizado fora de caixas de entrada",
+    "Usada para conferir se o campo de primeiro nome recebeu Aluno"
+   ]
+  },
+  {
+   "id": "f455",
+   "lesson": "qe-aula-10",
+   "palavra": "TOBECHECKED",
+   "tema": "Asserções",
+   "dicas": [
+    "Confere se um botão de opção ou caixa de seleção está assinalado",
+    "Apenas observa o estado sem disparar nenhum clique na tela",
+    "Pode ser negada para provar que os termos continuam desmarcados"
+   ]
+  },
+  {
+   "id": "f456",
+   "lesson": "qe-aula-10",
+   "palavra": "LISTA SUSPENSA",
+   "tema": "Formulários",
+   "dicas": [
+    "Controle HTML do tipo select usado para escolher o estado do usuário",
+    "No Playwright, exige uma ação própria diferente de digitar ou marcar",
+    "No formulário de cadastro, recebeu o valor São Paulo"
+   ]
+  },
+  {
+   "id": "f457",
+   "lesson": "qe-aula-10",
+   "palavra": "EXACT TRUE",
+   "tema": "Locators",
+   "dicas": [
+    "Opção passada ao buscar rótulo para impedir casamento parcial",
+    "Resolveu a ambiguidade entre primeiro nome e segundo nome",
+    "Exige correspondência literal inclusive de caixa alta ou baixa"
+   ]
+  },
+  {
+   "id": "f458",
+   "lesson": "qe-aula-10",
+   "palavra": "MOCHILA",
+   "tema": "BDD e Contexto",
+   "dicas": [
+    "Metáfora usada na aula para transportar dados entre passos do cenário",
+    "Começa vazia em cada execução e evita chumbar valores no código",
+    "Carrega o usuário gerado no passo Quando até a conferência no Então"
+   ]
+  },
+  {
+   "id": "f459",
+   "lesson": "qe-aula-10",
+   "palavra": "BASE EXTEND",
+   "tema": "BDD e Contexto",
+   "dicas": [
+    "Chamada em support/bdd.js que cria uma fixture personalizada",
+    "Usa um apelido no import para evitar conflito com a constante exportada",
+    "Precisa ser repassada ao createBdd para funcionar nos passos"
+   ]
+  },
+  {
+   "id": "f460",
+   "lesson": "qe-aula-10",
+   "palavra": "GERARUSUARIO",
+   "tema": "Massa de dados",
+   "dicas": [
+    "Função em support/dados.js que devolve um objeto pronto de cadastro",
+    "Monta endereço eletrônico e documento diferentes a cada rodada",
+    "Evita erro de duplicidade ao repetir testes no banco compartilhado"
+   ]
+  },
+  {
+   "id": "f461",
+   "lesson": "qe-aula-10",
+   "palavra": "DATE NOW",
+   "tema": "JavaScript",
+   "dicas": [
+    "Retorna o relógio atual em milissegundos como número inteiro",
+    "Foi demonstrada no console do DevTools mudando a cada chamada",
+    "Garante que o endereço criado nunca se repita em execuções seguidas"
+   ]
+  },
+  {
+   "id": "f462",
+   "lesson": "qe-aula-10",
+   "palavra": "MATH RANDOM",
+   "tema": "JavaScript",
+   "dicas": [
+    "Devolve um número decimal sorteado entre zero e um",
+    "Multiplicada por cem e arredondada para baixo, gera de zero a noventa e nove",
+    "Soma aleatoriedade extra ao relógio em milissegundos"
+   ]
+  },
+  {
+   "id": "f463",
+   "lesson": "qe-aula-10",
+   "palavra": "MATH FLOOR",
+   "tema": "JavaScript",
+   "dicas": [
+    "Função numérica que arredonda valores decimais sempre para baixo",
+    "Transforma 4,99 em 4 ao gerar dígitos inteiros",
+    "Usada ao redor do sorteio de 0 a 99 na geração de massa"
+   ]
+  },
+  {
+   "id": "f464",
+   "lesson": "qe-aula-10",
+   "palavra": "SLICE",
+   "tema": "JavaScript",
+   "dicas": [
+    "Método de string que recorta um trecho específico de caracteres",
+    "Com índice negativo (-11), extrai os onze dígitos finais",
+    "Usado para formar o CPF fictício aceito pela plataforma"
+   ]
+  },
+  {
+   "id": "f465",
+   "lesson": "qe-aula-10",
+   "palavra": "CADASTROPAGE",
+   "tema": "Page Object",
+   "dicas": [
+    "Classe em pages/ que reúne vinte e um seletores do formulário",
+    "Separa abertura, preenchimento, aceite, envio e fechamento do modal",
+    "Quando criada na pasta errada em sala, quebrou o import do step"
+   ]
+  },
+  {
+   "id": "f466",
+   "lesson": "qe-aula-10",
+   "palavra": "SAUDACAO",
+   "tema": "Page Object",
+   "dicas": [
+    "Propriedade adicionada à HomePage usando header-user-name",
+    "Exibe 'Bem-vindo' seguido do primeiro nome no topo da plataforma",
+    "Se faltar no construtor, chega como undefined na conferência"
+   ]
+  },
+  {
+   "id": "f467",
+   "lesson": "qe-aula-10",
+   "palavra": "ACEITARTERMOS",
+   "tema": "Page Object",
+   "dicas": [
+    "Método isolado na classe de cadastro que marca a caixa obrigatória",
+    "Ficou fora do preenchimento geral para viabilizar o teste negativo",
+    "Foi omitido propositalmente no sétimo cenário da suíte"
+   ]
+  },
+  {
+   "id": "f468",
+   "lesson": "qe-aula-10",
+   "palavra": "INTERPOLACAO",
+   "tema": "JavaScript",
+   "dicas": [
+    "Inserção de variáveis diretamente dentro de uma string com crase",
+    "Usa a sintaxe cifrão e chaves para montar frases dinâmicas",
+    "Falha se a pessoa trocar a crase por aspas simples ou duplas"
+   ]
+  },
+  {
+   "id": "f469",
+   "lesson": "qe-aula-10",
+   "palavra": "DICA DE CAMPO",
+   "tema": "Locators",
+   "dicas": [
+    "Texto cinza interno exibido num input vazio antes da digitação",
+    "Teste ao vivo no Pick Locator mostrou que getByText não o encontra",
+    "Diferente do rótulo oficial associado à tag label"
+   ]
+  },
+  {
+   "id": "f470",
+   "lesson": "qe-aula-10",
+   "palavra": "GETBYPLACEHOLDER",
+   "tema": "Locators",
+   "dicas": [
+    "Estratégia do Playwright criada para localizar inputs pela dica interna",
+    "Alternativa quando um campo não possui rótulo acessível",
+    "Citada como complemento após a busca por texto visível falhar"
+   ]
+  },
+  {
+   "id": "f471",
+   "lesson": "qe-aula-10",
+   "palavra": "REGEX",
+   "tema": "Asserções",
+   "dicas": [
+    "Padrão entre barras usado para buscas flexíveis em textos",
+    "Com a letra i no final, permite ignorar maiúsculas e minúsculas",
+    "Respondida no chat quando perguntaram sobre caixa alta na asserção"
+   ]
+  },
+  {
+   "id": "f472",
+   "lesson": "qe-aula-10",
+   "palavra": "CASE SENSITIVE",
+   "tema": "Asserções",
+   "dicas": [
+    "Comportamento que trata letra maiúscula e minúscula como diferentes",
+    "Vale por padrão na conferência de texto exato do Playwright",
+    "Também se aplica ao filtro de tags e ao rótulo exato"
+   ]
+  },
+  {
+   "id": "f473",
+   "lesson": "qe-aula-10",
+   "palavra": "FALHA PROVOCADA",
+   "tema": "Diagnóstico",
+   "dicas": [
+    "Alteração controlada em uma asserção ou rótulo para treinar diagnóstico",
+    "Serve para praticar leitura de erro e relatório sem desespero",
+    "Será cobrada no vídeo do desafio com um caso inédito"
+   ]
+  },
+  {
+   "id": "f474",
+   "lesson": "qe-aula-10",
+   "palavra": "EXPECTED",
+   "tema": "Diagnóstico",
+   "dicas": [
+    "Linha do erro que mostra exatamente o valor pedido pelo script",
+    "Comparada lado a lado com o valor real capturado na tela",
+    "Apareceu com 'criada' na demonstração de quebra intencional"
+   ]
+  },
+  {
+   "id": "f475",
+   "lesson": "qe-aula-10",
+   "palavra": "RECEIVED",
+   "tema": "Diagnóstico",
+   "dicas": [
+    "Linha do erro que exibe o texto real mostrado pela aplicação",
+    "Ajuda a decidir se o problema está no site ou no código do teste",
+    "Apareceu com 'criado' na demonstração do modal de sucesso"
+   ]
+  },
+  {
+   "id": "f476",
+   "lesson": "qe-aula-10",
+   "palavra": "STACK TRACE",
+   "tema": "Diagnóstico",
+   "dicas": [
+    "Pilha de chamadas exibida no erro apontando arquivo e linha exatos",
+    "Mostrou o caminho até a linha 31 do arquivo de passos",
+    "Permite ir direto ao ponto da falha sem adivinhação"
+   ]
+  },
+  {
+   "id": "f477",
+   "lesson": "qe-aula-10",
+   "palavra": "HTML REPORT",
+   "tema": "Relatórios",
+   "dicas": [
+    "Página interativa aberta por npm run report no navegador",
+    "Agrupa contadores de sucesso, falhas, passos detalhados e print",
+    "Considerado pronto para apresentar evidências a um cliente"
+   ]
+  },
+  {
+   "id": "f478",
+   "lesson": "qe-aula-10",
+   "palavra": "SCREENSHOT",
+   "tema": "Relatórios",
+   "dicas": [
+    "Captura visual automática do momento exato em que o cenário falhou",
+    "Exibida dentro do detalhe do erro no relatório do Playwright",
+    "Mostrou o modal aberto provando que o texto da tela estava certo"
+   ]
+  },
+  {
+   "id": "f479",
+   "lesson": "qe-aula-10",
+   "palavra": "CTRL C",
+   "tema": "Terminal",
+   "dicas": [
+    "Atalho de teclado que interrompe um processo em execução no prompt",
+    "Usado para encerrar o servidor local após inspecionar o relatório",
+    "Sem ele, o terminal permanece ocupado sem aceitar novos comandos"
+   ]
+  },
+  {
+   "id": "f480",
+   "lesson": "qe-aula-10",
+   "palavra": "FAKER",
+   "tema": "Massa de dados",
+   "dicas": [
+    "Biblioteca popular para gerar nomes, endereços e CPFs variados",
+    "Sugerida após o intervalo para evoluir o gerador fixo da aula",
+    "Possui variante brasileira para documentos locais fictícios"
+   ]
+  },
+  {
+   "id": "f481",
+   "lesson": "qe-aula-10",
+   "palavra": "TEARDOWN",
+   "tema": "Ciclo de teste",
+   "dicas": [
+    "Rotina executada ao final dos testes para limpar registros criados",
+    "Em projetos reais, costuma apagar massa via requisição de API",
+    "Evita poluir o banco compartilhado de homologação"
+   ]
+  },
+  {
+   "id": "f482",
+   "lesson": "qe-aula-10",
+   "palavra": "BEFOREEACH",
+   "tema": "Ciclo de teste",
+   "dicas": [
+    "Gancho executado antes de cada teste para preparar ambiente ou massa",
+    "Complementa a etapa de limpeza que roda ao encerrar o cenário",
+    "Citado na discussão sobre organização de bases em projetos reais"
+   ]
+  },
+  {
+   "id": "f483",
+   "lesson": "qe-aula-10",
+   "palavra": "PRODUCAO",
+   "tema": "Boas práticas",
+   "dicas": [
+    "Ambiente real usado pelos clientes finais da empresa",
+    "Regra geral reforçada em sala: nunca rodar automação de escrita lá",
+    "Testes de cadastro devem apontar para bases isoladas de homologação"
+   ]
+  },
+  {
+   "id": "f484",
+   "lesson": "qe-aula-10",
+   "palavra": "FEATURESGEN",
+   "tema": "Playwright BDD",
+   "dicas": [
+    "Pasta oculta onde ficam os specs traduzidos dos cenários Gherkin",
+    "Fica desatualizada se você rodar o executor direto sem gerar antes",
+    "Listada entre os itens ignorados para não subir ao versionamento"
+   ]
+  },
+  {
+   "id": "f485",
+   "lesson": "qe-aula-10",
+   "palavra": "EXTENSION HOST",
+   "tema": "VS Code",
+   "dicas": [
+    "Processo interno do editor que roda plugins como o de Cucumber",
+    "Reiniciá-lo pela paleta de comandos limpa sublinhados amarelos atrasados",
+    "Evita precisar fechar e reabrir o editor inteiro"
+   ]
+  },
+  {
+   "id": "f486",
+   "lesson": "qe-aula-10",
+   "palavra": "BRANCH MAIN",
+   "tema": "Versionamento",
+   "dicas": [
+    "Ramo principal padrão criado localmente com a flag -M antes do envio",
+    "Na primeira publicação, foi ligada à nuvem com o parâmetro origin",
+    "Recebe os commits do projeto na linha do tempo principal"
+   ]
+  },
+  {
+   "id": "f487",
+   "lesson": "qe-aula-10",
+   "palavra": "SAVE GAME",
+   "tema": "Versionamento",
+   "dicas": [
+    "Analogia de videogame usada na aula para explicar cada commit",
+    "Marca um ponto seguro no histórico ao qual se pode retornar",
+    "Ajuda a entender por que gravar passos pequenos vale a pena"
+   ]
+  },
+  {
+   "id": "f488",
+   "lesson": "qe-aula-10",
+   "palavra": "README",
+   "tema": "Documentação",
+   "dicas": [
+    "Arquivo na raiz do repositório que explica como instalar e rodar",
+    "Escrito em Markdown e visualizável formatado no VS Code",
+    "Lista os cinco passos desde npm install até abrir o relatório"
+   ]
+  },
+  {
+   "id": "f489",
+   "lesson": "qe-aula-10",
+   "palavra": "OPEN PREVIEW",
+   "tema": "Documentação",
+   "dicas": [
+    "Botão do VS Code que exibe arquivos .md formatados com títulos e listas",
+    "Demonstração ao vivo para ler a documentação do projeto com conforto",
+    "Evita ler marcações cruas de asteriscos e cerquilhas no editor"
+   ]
+  },
+  {
+   "id": "f490",
+   "lesson": "qe-aula-10",
+   "palavra": "GIT CONFIG",
+   "tema": "Versionamento",
+   "dicas": [
+    "Comando inicial usado uma vez por computador para definir nome e e-mail",
+    "Usa a flag --global para gravar a identidade dos commits",
+    "Deve receber o mesmo endereço eletrônico da conta na nuvem"
+   ]
+  },
+  {
+   "id": "f491",
+   "lesson": "qe-aula-10",
+   "palavra": "GIT INIT",
+   "tema": "Comandos Git",
+   "dicas": [
+    "Comando que cria um repositório local novo numa pasta comum",
+    "Primeiro passo antes de checar pendências ou adicionar arquivos",
+    "Habilita o contador de controle de versão na barra lateral do editor"
+   ]
+  },
+  {
+   "id": "f492",
+   "lesson": "qe-aula-10",
+   "palavra": "GIT STATUS",
+   "tema": "Comandos Git",
+   "dicas": [
+    "Mostra quais arquivos foram criados, alterados ou preparados",
+    "Itens em vermelho apenas indicam novidades fora da área staged",
+    "Conferência obrigatória para garantir que .env ficou de fora"
+   ]
+  },
+  {
+   "id": "f493",
+   "lesson": "qe-aula-10",
+   "palavra": "STAGED CHANGES",
+   "tema": "Comandos Git",
+   "dicas": [
+    "Seção do painel Source Control onde entram arquivos prontos",
+    "Preenchida logo após executar o comando de adição no terminal",
+    "Define exatamente o pacote que será gravado no próximo ponto"
+   ]
+  },
+  {
+   "id": "f494",
+   "lesson": "qe-aula-10",
+   "palavra": "GIT ADD",
+   "tema": "Comandos Git",
+   "dicas": [
+    "Move arquivos modificados para a área de preparação local",
+    "Com ponto no final inclui tudo; com caminho, seleciona um arquivo",
+    "Etapa anterior obrigatória à gravação com mensagem"
+   ]
+  },
+  {
+   "id": "f495",
+   "lesson": "qe-aula-10",
+   "palavra": "GIT COMMIT",
+   "tema": "Comandos Git",
+   "dicas": [
+    "Grava as alterações preparadas no histórico local com uma mensagem",
+    "Usa a flag -m para descrever claramente o que mudou naquele passo",
+    "Ainda não envia nada para a nuvem até que o push seja rodado"
+   ]
+  },
+  {
+   "id": "f496",
+   "lesson": "qe-aula-10",
+   "palavra": "GIT REMOTE",
+   "tema": "Comandos Git",
+   "dicas": [
+    "Configura o endereço da nuvem ligado ao repositório local",
+    "Usa o apelido origin seguido da URL HTTPS do repositório",
+    "Feito uma única vez ao conectar o projeto pela primeira vez"
+   ]
+  },
+  {
+   "id": "f497",
+   "lesson": "qe-aula-10",
+   "palavra": "GIT PUSH",
+   "tema": "Comandos Git",
+   "dicas": [
+    "Envia os commits gravados localmente para o repositório na nuvem",
+    "Na primeira vez usa -u origin main; depois dispensa os extras",
+    "Pode abrir uma janela do navegador para autenticar a conta"
+   ]
+  },
+  {
+   "id": "f498",
+   "lesson": "qe-aula-10",
+   "palavra": "UPSTREAM",
+   "tema": "Comandos Git",
+   "dicas": [
+    "Vínculo entre a branch local main e a branch remota origin/main",
+    "Configurado pela opção -u na primeira publicação do projeto",
+    "Permite sincronizar depois usando comandos curtos sem parâmetros"
+   ]
+  },
+  {
+   "id": "f499",
+   "lesson": "qe-aula-10",
+   "palavra": "GIT PULL",
+   "tema": "Comandos Git",
+   "dicas": [
+    "Baixa para sua máquina as atualizações enviadas por colegas",
+    "Mescla mudanças remotas sem precisar reinstalar dependências à toa",
+    "Essencial antes de começar novas alterações num projeto em equipe"
+   ]
+  },
+  {
+   "id": "f500",
+   "lesson": "qe-aula-10",
+   "palavra": "GIT LOG ONELINE",
+   "tema": "Comandos Git",
+   "dicas": [
+    "Exibe o histórico resumido com código curto e mensagem por linha",
+    "Permite avaliar rapidamente se as descrições explicam o que mudou",
+    "Será conferido no desafio para validar pelo menos três gravações"
+   ]
   }
  ]
 }

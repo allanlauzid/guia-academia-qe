@@ -1268,6 +1268,62 @@
    "pt": "Limite de taxa (Rate limit)",
    "definition": "Código de status HTTP retornado quando um cliente ultrapassa o limite de requisições permitidas em determinado intervalo de tempo, comum em proteções de endpoints de login.",
    "example": "Disparar mais de ~8 logins em menos de 1 minuto pode retornar 429 temporariamente."
+  },
+  {
+   "id": 181,
+   "term": "Asserção (expect)",
+   "pt": "Conferência automática de resultado esperado no Playwright",
+   "definition": "Verificação que compara o estado real da tela com o esperado (como toBeVisible, toHaveText, toHaveValue, toBeChecked e .not), esperando automaticamente até o timeout configurado e exigindo await.",
+   "example": "await expect(homePage.saudacao).toHaveText(`Bem-vindo, ${ctx.usuario.nome}!`);"
+  },
+  {
+   "id": 182,
+   "term": "Mochila de contexto (ctx)",
+   "pt": "Fixture de contexto compartilhado entre steps do mesmo cenário",
+   "definition": "Objeto vazio criado em support/bdd.js (com base.extend) que vive apenas durante um cenário BDD, permitindo que um step guarde dados (ctx.usuario) e outro step os leia sem chumbá-los.",
+   "example": "ctx.usuario = gerarUsuario(); // usado depois em ctx.usuario.nome"
+  },
+  {
+   "id": 183,
+   "term": "Template literal (interpolação)",
+   "pt": "String com crase que embute variáveis em JavaScript",
+   "definition": "Texto delimitado por crases (`...`) que avalia expressões dentro de ${...}, evitando concatenações manuais em mensagens esperadas.",
+   "example": "`Usuário ${ctx.usuario.nome} ${ctx.usuario.sobrenome} criado com sucesso.`"
+  },
+  {
+   "id": 184,
+   "term": "Stack trace",
+   "pt": "Pilha de chamadas que indica arquivo e linha da falha",
+   "definition": "Lista de chamadas exibida no erro do terminal ou do relatório HTML apontando exatamente qual arquivo e qual linha dispararam a falha.",
+   "example": "at ..\\steps\\cadastro.steps.js:31"
+  },
+  {
+   "id": 185,
+   "term": "HTML Report (Playwright)",
+   "pt": "Relatório interativo em página web gerado após os testes",
+   "definition": "Interface aberta com npm run report que reúne contadores (Passed/Failed), passos executados, Expected × Received e screenshot do momento da falha.",
+   "example": "npm run report (encerrar com Ctrl + C)"
+  },
+  {
+   "id": 186,
+   "term": "Teardown",
+   "pt": "Etapa de limpeza após a execução do teste",
+   "definition": "Rotina executada ao final de um teste (muitas vezes via API) para apagar registros criados e evitar poluir a base de homologação.",
+   "example": "Chamar DELETE na API após concluir o cenário de cadastro."
+  },
+  {
+   "id": 187,
+   "term": "Staged Changes (Git)",
+   "pt": "Área de preparação antes de gravar um commit",
+   "definition": "Estado dos arquivos adicionados com git add que serão incluídos no próximo git commit -m.",
+   "example": "git add . move os arquivos de Changes para Staged Changes."
+  },
+  {
+   "id": 188,
+   "term": "Upstream (-u no Git)",
+   "pt": "Vínculo entre branch local e branch remota",
+   "definition": "Configuração feita na primeira publicação com git push -u origin main para que envios e buscas seguintes usem apenas git push ou git pull.",
+   "example": "git push -u origin main"
   }
  ]
 }

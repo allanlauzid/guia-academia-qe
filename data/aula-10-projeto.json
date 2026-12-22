@@ -1,0 +1,91 @@
+{
+ "project_name": "academia-playwright",
+ "default_file": "pages/CadastroPage.js",
+ "files": [
+  {
+   "path": "README.md",
+   "lang": "markdown",
+   "code": "# Academia de Automação: Playwright + Cucumber\n\nProjeto de automação web desenvolvido nas Aulas 08, 09 e 10 com **Playwright**, **playwright-bdd** (Gherkin em português) e **Page Object Model**.\n\n## Como rodar\n\n1. Instale as dependências: `npm install`\n2. Instale o navegador: `npx playwright install chromium`\n3. Copie o `.env.example` para `.env` e coloque o seu usuário fictício da plataforma\n4. Rode os testes: `npm test`\n5. Veja o relatório: `npm run report`\n\nPara ver o navegador abrindo: `npm run test:headed`\nPara rodar só uma tag: `npm test -- --grep \"@cadastro\"`\n"
+  },
+  {
+   "path": ".gitignore",
+   "lang": "text",
+   "code": "node_modules/\n.env\n.features-gen/\ntest-results/\nplaywright-report/\n"
+  },
+  {
+   "path": ".env.example",
+   "lang": "text",
+   "code": "# Copie este arquivo para .env e preencha com seu usuário fictício da plataforma.\n# O arquivo .env está no .gitignore e NUNCA sobe para o GitHub.\nUSUARIO_EMAIL=aluno.teste@example.com\nUSUARIO_SENHA=SEU_TOKEN\n"
+  },
+  {
+   "path": "features/acesso.feature",
+   "lang": "gherkin",
+   "code": "# language: pt\n@acesso\nFuncionalidade: Acesso à plataforma Testa aí QA\n  Como visitante\n  Quero abrir a página inicial\n  Para visualizar a tela de login\n\n  Cenário: Abrir a tela de login\n    Dado que acesso a plataforma\n    Então vejo o título \"Testa aí QA - Plataforma de Teste\"\n    E vejo o botão \"Entrar\"\n"
+  },
+  {
+   "path": "features/login.feature",
+   "lang": "gherkin",
+   "code": "# language: pt\n@login\nFuncionalidade: Login na plataforma\n  Como usuário cadastrado\n  Quero fazer login\n  Para acessar a página inicial\n\n  Contexto:\n    Dado que acesso a plataforma\n\n  Cenário: Login com sucesso\n    Quando faço login com credenciais válidas\n    Então vejo a página inicial da plataforma\n\n  Esquema do Cenário: Login inválido (<situacao>)\n    Quando faço login com e-mail \"<email>\" e senha \"<senha>\"\n    Então vejo a mensagem \"<mensagem>\"\n\n    Exemplos:\n      | situacao     | email                    | senha      | mensagem                     |\n      | senha errada | aluno.teste@example.com  | Senha999!  | E-mail ou senha inválidos.   |\n      | e-mail vazio |                          | Senha@123  | Informe e-mail e senha.      |\n      | senha vazia  | aluno.teste@example.com  |            | Informe e-mail e senha.      |\n"
+  },
+  {
+   "path": "features/cadastro.feature",
+   "lang": "gherkin",
+   "code": "# language: pt\n@cadastro\nFuncionalidade: Cadastro de usuário\n  Como visitante da plataforma\n  Quero criar o meu usuário\n  Para acessar os módulos de prática\n\n  Contexto:\n    Dado que acesso a plataforma\n    E abro o formulário de cadastro\n\n  Cenário: Cadastro com sucesso\n    Quando preencho o cadastro com dados válidos\n    E envio o cadastro\n    Então vejo a confirmação do cadastro com o meu nome\n    E fecho a confirmação do cadastro\n    E vejo a saudação com o meu nome\n\n  Cenário: Cadastro sem aceitar os termos\n    Quando preencho o cadastro sem aceitar os termos\n    E envio o cadastro\n    Então vejo a mensagem \"Você precisa aceitar os termos para cadastrar.\"\n"
+  },
+  {
+   "path": "pages/LoginPage.js",
+   "lang": "javascript",
+   "code": "export class LoginPage {\n  constructor(page) {\n    this.page = page;\n    this.campoEmail = page.getByLabel('E-mail');\n    this.campoSenha = page.getByLabel('Senha');\n    this.botaoEntrar = page.getByRole('button', { name: 'Entrar' });\n  }\n\n  async acessar() {\n    await this.page.goto('/');\n  }\n\n  async fazerLogin(email, senha) {\n    await this.campoEmail.fill(email);\n    await this.campoSenha.fill(senha);\n    await this.botaoEntrar.click();\n  }\n}\n"
+  },
+  {
+   "path": "pages/HomePage.js",
+   "lang": "javascript",
+   "code": "export class HomePage {\n  constructor(page) {\n    this.page = page;\n    this.titulo = page.getByRole('heading', { name: 'Bem-vindo ao Testa aí QA' });\n    this.saudacao = page.getByTestId('header-user-name');\n  }\n}\n"
+  },
+  {
+   "path": "pages/CadastroPage.js",
+   "lang": "javascript",
+   "code": "export class CadastroPage {\n  constructor(page) {\n    this.page = page;\n    this.botaoAbaCadastro = page.getByRole('button', { name: 'Cadastro' });\n    this.campoNome = page.getByLabel('Nome', { exact: true });\n    this.campoSobrenome = page.getByLabel('Sobrenome');\n    this.campoCpf = page.getByLabel('CPF');\n    this.campoNascimento = page.getByLabel('Data de nascimento');\n    this.campoTelefone = page.getByLabel('Telefone');\n    this.opcaoMasculino = page.getByLabel('Masculino');\n    this.opcaoSenhor = page.getByLabel('Quero ser chamado de Sr.');\n    this.campoCep = page.getByLabel('CEP');\n    this.campoRua = page.getByLabel('Rua');\n    this.campoNumero = page.getByLabel('Número');\n    this.campoComplemento = page.getByLabel('Complemento');\n    this.campoBairro = page.getByLabel('Bairro');\n    this.campoCidade = page.getByLabel('Cidade');\n    this.seletorEstado = page.getByLabel('Estado');\n    this.caixaTermos = page.getByLabel('Aceito participar dos fluxos de teste da plataforma');\n    this.campoEmail = page.getByLabel('E-mail');\n    this.campoSenha = page.getByLabel('Senha');\n    this.botaoCriar = page.getByRole('button', { name: 'Criar usuário' });\n    this.mensagemConfirmacao = page.getByTestId('success-modal-message');\n    this.botaoEntendi = page.getByRole('button', { name: 'Entendi' });\n  }\n\n  async abrir() {\n    await this.botaoAbaCadastro.click();\n  }\n\n  async preencher(usuario) {\n    await this.campoNome.fill(usuario.nome);\n    await this.campoSobrenome.fill(usuario.sobrenome);\n    await this.campoCpf.fill(usuario.cpf);\n    await this.campoNascimento.fill(usuario.dataNascimento);\n    await this.campoTelefone.fill(usuario.telefone);\n    await this.opcaoMasculino.check();\n    await this.opcaoSenhor.check();\n    await this.campoCep.fill(usuario.cep);\n    await this.campoRua.fill(usuario.rua);\n    await this.campoNumero.fill(usuario.numero);\n    await this.campoComplemento.fill(usuario.complemento);\n    await this.campoBairro.fill(usuario.bairro);\n    await this.campoCidade.fill(usuario.cidade);\n    await this.seletorEstado.selectOption(usuario.estado);\n    await this.campoEmail.fill(usuario.email);\n    await this.campoSenha.fill(usuario.senha);\n  }\n\n  async aceitarTermos() {\n    await this.caixaTermos.check();\n  }\n\n  async enviar() {\n    await this.botaoCriar.click();\n  }\n\n  async fecharConfirmacao() {\n    await this.botaoEntendi.click();\n  }\n}\n"
+  },
+  {
+   "path": "steps/acesso.steps.js",
+   "lang": "javascript",
+   "code": "import { expect } from '@playwright/test';\nimport { Given, Then } from '../support/bdd.js';\nimport { LoginPage } from '../pages/LoginPage.js';\n\nGiven('que acesso a plataforma', async ({ page }) => {\n  const loginPage = new LoginPage(page);\n  await loginPage.acessar();\n});\n\nThen('vejo o título {string}', async ({ page }, titulo) => {\n  await expect(page.getByRole('heading', { name: titulo })).toBeVisible();\n});\n\nThen('vejo o botão {string}', async ({ page }, nome) => {\n  await expect(page.getByRole('button', { name: nome })).toBeVisible();\n});\n"
+  },
+  {
+   "path": "steps/login.steps.js",
+   "lang": "javascript",
+   "code": "import { expect } from '@playwright/test';\nimport { When, Then } from '../support/bdd.js';\nimport { LoginPage } from '../pages/LoginPage.js';\nimport { HomePage } from '../pages/HomePage.js';\n\nWhen('faço login com credenciais válidas', async ({ page }) => {\n  const loginPage = new LoginPage(page);\n  await loginPage.fazerLogin(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);\n});\n\nWhen('faço login com e-mail {string} e senha {string}', async ({ page }, email, senha) => {\n  const loginPage = new LoginPage(page);\n  await loginPage.fazerLogin(email, senha);\n});\n\nThen('vejo a página inicial da plataforma', async ({ page }) => {\n  const homePage = new HomePage(page);\n  await expect(homePage.titulo).toBeVisible();\n});\n"
+  },
+  {
+   "path": "steps/comum.steps.js",
+   "lang": "javascript",
+   "code": "import { expect } from '@playwright/test';\nimport { Then } from '../support/bdd.js';\nimport { HomePage } from '../pages/HomePage.js';\n\nThen('vejo a mensagem {string}', async ({ page }, mensagem) => {\n  await expect(page.getByText(mensagem)).toBeVisible();\n});\n\nThen('vejo a saudação com o meu nome', async ({ page, ctx }) => {\n  const homePage = new HomePage(page);\n  await expect(homePage.saudacao).toHaveText(`Bem-vindo, ${ctx.usuario.nome}!`);\n});\n"
+  },
+  {
+   "path": "steps/cadastro.steps.js",
+   "lang": "javascript",
+   "code": "import { expect } from '@playwright/test';\nimport { Given, When, Then } from '../support/bdd.js';\nimport { CadastroPage } from '../pages/CadastroPage.js';\nimport { gerarUsuario } from '../support/dados.js';\n\nGiven('abro o formulário de cadastro', async ({ page }) => {\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.abrir();\n});\n\nWhen('preencho o cadastro com dados válidos', async ({ page, ctx }) => {\n  ctx.usuario = gerarUsuario();\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.preencher(ctx.usuario);\n  await cadastroPage.aceitarTermos();\n});\n\nWhen('preencho o cadastro sem aceitar os termos', async ({ page, ctx }) => {\n  ctx.usuario = gerarUsuario();\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.preencher(ctx.usuario);\n});\n\nWhen('envio o cadastro', async ({ page }) => {\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.enviar();\n});\n\nThen('vejo a confirmação do cadastro com o meu nome', async ({ page, ctx }) => {\n  const cadastroPage = new CadastroPage(page);\n  await expect(cadastroPage.mensagemConfirmacao).toHaveText(\n    `Usuário ${ctx.usuario.nome} ${ctx.usuario.sobrenome} criado com sucesso no banco Neon.`,\n  );\n});\n\nThen('fecho a confirmação do cadastro', async ({ page }) => {\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.fecharConfirmacao();\n  await expect(cadastroPage.mensagemConfirmacao).not.toBeVisible();\n});\n"
+  },
+  {
+   "path": "support/bdd.js",
+   "lang": "javascript",
+   "code": "import { test as base, createBdd } from 'playwright-bdd';\n\n// \"ctx\" é a mochila do cenário: um step guarda dados nela e outro step usa.\n// Cada cenário começa com uma mochila nova e vazia.\nexport const test = base.extend({\n  ctx: async ({}, use) => {\n    await use({});\n  },\n});\n\nexport const { Given, When, Then } = createBdd(test);\n"
+  },
+  {
+   "path": "support/dados.js",
+   "lang": "javascript",
+   "code": "// Gera os dados de um usuário fictício e único (nunca use dados reais!)\nexport function gerarUsuario() {\n  const numero = `${Date.now()}${Math.floor(Math.random() * 100)}`;\n\n  return {\n    nome: 'Aluno',\n    sobrenome: 'Academia',\n    email: `academia.${numero}@example.com`,\n    senha: 'Senha@123',\n    cpf: numero.slice(-11),\n    dataNascimento: '2000-01-15',\n    telefone: '11000000000',\n    cep: '01001000',\n    rua: 'Rua da Academia',\n    numero: '100',\n    complemento: 'Sala 1',\n    bairro: 'Centro',\n    cidade: 'São Paulo',\n    estado: 'São Paulo',\n  };\n}\n"
+  },
+  {
+   "path": "package.json",
+   "lang": "json",
+   "code": "{\n  \"name\": \"academia-playwright\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"test\": \"bddgen && playwright test\",\n    \"test:headed\": \"bddgen && playwright test --headed\",\n    \"test:debug\": \"bddgen && playwright test --debug\",\n    \"test:ui\": \"bddgen && playwright test --ui\",\n    \"report\": \"playwright show-report\"\n  },\n  \"devDependencies\": {\n    \"@playwright/test\": \"1.66.0\",\n    \"playwright-bdd\": \"9.2.1\"\n  }\n}\n"
+  },
+  {
+   "path": "playwright.config.js",
+   "lang": "javascript",
+   "code": "import { defineConfig } from '@playwright/test';\nimport { defineBddConfig } from 'playwright-bdd';\n\ntry {\n  process.loadEnvFile();\n} catch {\n  // Sem .env: testes que não precisam de login rodam normalmente\n}\n\nconst testDir = defineBddConfig({\n  features: 'features/**/*.feature',\n  steps: ['steps/**/*.js', 'support/**/*.js'],\n  language: 'pt',\n});\n\nexport default defineConfig({\n  testDir,\n  workers: 2,\n  timeout: 60_000,\n  expect: { timeout: 10_000 },\n  reporter: [['list'], ['html', { open: 'never', noCopyPrompt: true }]],\n  use: {\n    baseURL: 'https://projeto-front-automacao.vercel.app',\n    actionTimeout: 20_000,\n    trace: 'retain-on-failure',\n    screenshot: 'only-on-failure',\n  },\n});\n"
+  }
+ ]
+}

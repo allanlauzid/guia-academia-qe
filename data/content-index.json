@@ -63,15 +63,22 @@
       "date": "2026-12-18",
       "path": "data/aula-09.json",
       "visibility": "approved"
+    },
+    {
+      "id": "qe-aula-10",
+      "title": "Automação web com Playwright (Dia 3): asserções, cadastro com ctx, quebra e conserta e Git/GitHub",
+      "date": "2026-12-21",
+      "path": "data/aula-10.json",
+      "visibility": "approved"
     }
   ],
   "contributions": [],
   "links": [],
   "upcoming": [
     {
-      "n": 10,
-      "date": "2026-12-21",
-      "title": "Playwright: cadastro, asserções e Git/GitHub"
+      "n": 11,
+      "date": "2026-12-22",
+      "title": "Playwright: testes de API e desafio individual"
     }
   ]
 }

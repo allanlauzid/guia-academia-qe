@@ -26209,6 +26209,2538 @@
    "lesson": "qe-aula-09",
    "kind": "vf",
    "difficulty": 2
+  },
+  {
+   "id": "aq357",
+   "concept_id": "pom-expect-in-step",
+   "question": "No padrão Page Object Model reforçado na Aula 10, onde devem ficar as verificações com expect()?",
+   "options": [
+    "No construtor da classe de página, junto dos locators",
+    "Dentro dos métodos de ação da classe, logo após o fill",
+    "Nos arquivos de steps, especialmente nos passos Então",
+    "Nas linhas do arquivo .feature, logo abaixo do Contexto"
+   ],
+   "correct_index": 2,
+   "explanation": "A regra de ouro do POM é clara: a página faz ações e entrega locators; o step confere com expect().",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq358",
+   "concept_id": "pom-modular-methods",
+   "question": "Por que a CadastroPage separou preencher(usuario) e aceitarTermos() em dois métodos distintos?",
+   "options": [
+    "Para reaproveitar preencher() também no cenário sem termos",
+    "Porque o Playwright proíbe usar fill() e check() no mesmo bloco",
+    "Para obrigar cada step a instanciar duas classes separadas",
+    "Porque o checkbox de termos só funciona dentro de comum.steps"
+   ],
+   "correct_index": 0,
+   "explanation": "Modularizar ações (analogia do controle remoto) permite testar o cadastro feliz e o negativo sem duplicar campos.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq359",
+   "concept_id": "expect-to-be-visible",
+   "question": "O que a asserção toBeVisible() garante além de o elemento existir no código HTML da página?",
+   "options": [
+    "Garante que o elemento possui um atributo data-testid válido",
+    "Garante que o texto interno do campo está escrito em maiúsculas",
+    "Garante que o navegador está executando no modo com janela",
+    "Garante que o elemento aparece visível na tela ao usuário"
+   ],
+   "correct_index": 3,
+   "explanation": "toBeVisible() evita falsos positivos quando um elemento está no DOM mas oculto por CSS.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq360",
+   "concept_id": "expect-to-have-text",
+   "question": "O que acontece se um teste usa toHaveText('Bem-vindo, Aluno!') mas a tela exibe 'Bem-vindo, Aluno' sem exclamação?",
+   "options": [
+    "O teste passa, pois toHaveText() ignora pontuação no final",
+    "O teste falha, pois toHaveText() exige correspondência exata",
+    "O teste passa, pois toHaveText() compara apenas a primeira palavra",
+    "O Playwright corrige o texto na tela e continua a execução"
+   ],
+   "correct_index": 1,
+   "explanation": "toHaveText() compara o texto completo com rigor (inclusive pontuação e maiúsculas/minúsculas).",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq361",
+   "concept_id": "expect-to-contain-text",
+   "question": "Quando faz sentido escolher toContainText() em vez de toHaveText() numa validação?",
+   "options": [
+    "Quando é preciso conferir o valor digitado dentro de um input",
+    "Quando se quer verificar se uma caixa de seleção está marcada",
+    "Quando basta conferir um trecho dentro de uma mensagem maior",
+    "Quando é necessário garantir que o elemento sumiu da tela"
+   ],
+   "correct_index": 2,
+   "explanation": "toContainText() funciona como busca parcial (substring), útil para mensagens longas ou com trechos variáveis.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 1
+  },
+  {
+   "id": "aq362",
+   "concept_id": "expect-to-have-value",
+   "question": "Qual asserção do Playwright confere o texto que foi digitado dentro de um campo input ou textarea?",
+   "options": [
+    "toHaveValue('valor'), específica para campos de entrada",
+    "toHaveText('valor esperado'), que lê qualquer atributo HTML",
+    "toBeChecked('valor esperado'), voltado a campos preenchidos",
+    "toBeVisible('valor esperado'), que valida o conteúdo digitado"
+   ],
+   "correct_index": 0,
+   "explanation": "toHaveText() lê texto renderizado; para valores digitados em input e textarea usa-se toHaveValue().",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq363",
+   "concept_id": "expect-to-be-checked",
+   "question": "Qual é a diferença prática entre chamar caixaTermos.check() e chamar expect(caixaTermos).toBeChecked()?",
+   "options": [
+    "check() apenas lê o estado; toBeChecked() clica para marcar",
+    "Os dois clicam no checkbox, mas toBeChecked() espera 10 segundos",
+    "check() serve só para listas; toBeChecked() serve só para botões",
+    "check() marca o campo na tela; toBeChecked() só confere o estado"
+   ],
+   "correct_index": 3,
+   "explanation": "check() é ação da Page; toBeChecked() é asserção do step que valida se o radio/checkbox está marcado.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq364",
+   "concept_id": "expect-not-negation",
+   "question": "Por que chamar toHaveText() e, depois de fechar o modal, chamar not.toBeVisible() no mesmo locator não se contradiz?",
+   "options": [
+    "Porque not.toBeVisible() desativa a conferência feita na linha anterior",
+    "Porque com await as asserções rodam em fila, uma após a outra",
+    "Porque o Playwright ignora o primeiro expect quando existe um .not",
+    "Porque o modal fecha sozinho antes de o teste ler a mensagem"
+   ],
+   "correct_index": 1,
+   "explanation": "Com await, cada conferência aguarda sua condição em sequência: primeiro o texto aparece, depois o modal desaparece.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq365",
+   "concept_id": "expect-await-timeout",
+   "question": "Qual risco ocorre ao esquecer a palavra await antes de expect(homePage.saudacao).toHaveText(...)?",
+   "options": [
+    "O Playwright dobra o tempo limite padrão de 10 s para 20 s",
+    "O arquivo .env deixa de ser carregado pelo playwright.config.js",
+    "A conferência pode nem concluir antes de o passo encerrar",
+    "O navegador fecha antes mesmo de abrir a página de login"
+   ],
+   "correct_index": 2,
+   "explanation": "Asserções de locator são assíncronas; sem await, o step pode terminar antes de a checagem rodar.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq366",
+   "concept_id": "context-backpack-ctx",
+   "question": "Como funciona a mochila de contexto (ctx) quando a suíte executa dois cenários seguidos?",
+   "options": [
+    "Cada cenário recebe uma mochila nova e vazia, sem vazamento",
+    "O segundo cenário herda automaticamente o usuário do primeiro",
+    "A mochila grava os dados no arquivo .env ao fim de cada cenário",
+    "Todos os cenários compartilham o mesmo objeto global na memória"
+   ],
+   "correct_index": 0,
+   "explanation": "A fixture ctx vive apenas durante um cenário, garantindo isolamento completo entre os testes.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq367",
+   "concept_id": "playwright-bdd-test-extend",
+   "question": "Em support/bdd.js, um aluno definiu export const test = base.extend({ ctx: ... }), mas escreveu createBdd() sem argumento. O que acontece?",
+   "options": [
+    "O playwright-bdd passa a ignorar o idioma português nas features",
+    "O comando npm test deixa de gerar a pasta .features-gen na raiz",
+    "Todos os locators do projeto perdem o auto-wait de 10 segundos",
+    "Os steps não recebem a fixture ctx, que chega como undefined"
+   ],
+   "correct_index": 3,
+   "explanation": "Sem passar o test estendido em createBdd(test), a fixture customizada ctx não é injetada nos steps.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq368",
+   "concept_id": "dynamic-test-data-generator",
+   "question": "Por que o projeto usa gerarUsuario() em support/dados.js em vez de cadastrar sempre o mesmo e-mail fixo?",
+   "options": [
+    "Porque o Playwright não consegue digitar e-mails escritos em texto",
+    "Porque a plataforma rejeita e-mails repetidos nas execuções",
+    "Porque o arquivo .gitignore bloqueia qualquer e-mail fixo no código",
+    "Porque o Gherkin só aceita cenários com números aleatórios"
+   ],
+   "correct_index": 1,
+   "explanation": "O e-mail funciona como chave única na plataforma; gerar um novo a cada rodada mantém o teste repetível.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 1
+  },
+  {
+   "id": "aq369",
+   "concept_id": "date-now-random-slice",
+   "question": "Na função gerarUsuario(), o que faz a expressão numero.slice(-11) usada no campo cpf?",
+   "options": [
+    "Remove os últimos 11 caracteres e devolve só o início do texto",
+    "Subtrai 11 milissegundos do valor devolvido por Date.now()",
+    "Recorta os últimos 11 dígitos da string gerada para o CPF",
+    "Valida os dígitos verificadores oficiais de um CPF brasileiro"
+   ],
+   "correct_index": 2,
+   "explanation": "Em JavaScript, slice com índice negativo conta de trás para frente, pegando os 11 dígitos finais.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq370",
+   "concept_id": "shared-db-lgpd-synthetic-data",
+   "question": "Por que nunca se deve colocar CPF, telefone ou e-mail reais em support/dados.js na plataforma de prática?",
+   "options": [
+    "Porque o banco é compartilhado e expor dados reais fere a LGPD",
+    "Porque a plataforma só aceita cadastros feitos com nomes em inglês",
+    "Porque o Playwright apaga automaticamente qualquer dado real",
+    "Porque o arquivo dados.js precisa ficar dentro do .gitignore"
+   ],
+   "correct_index": 0,
+   "explanation": "Em bancos compartilhados de treino e homologação, toda massa de teste deve ser estritamente fictícia.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "fund",
+   "lesson": "qe-aula-10",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq371",
+   "concept_id": "form-actions-fill-check-select",
+   "question": "Para preencher Nome, marcar Masculino e escolher São Paulo na lista Estado, quais ações do Playwright são usadas?",
+   "options": [
+    "click() para Nome, fill() para Masculino e check() para Estado",
+    "fill() para Nome, selectOption() para Masculino e check() para Estado",
+    "check() para Nome, fill() para Masculino e selectOption() para Estado",
+    "fill() para Nome, check() para Masculino e selectOption() para Estado"
+   ],
+   "correct_index": 3,
+   "explanation": "Cada tipo de controle tem sua ação: fill() em texto, check() em radio/checkbox e selectOption() em select.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq372",
+   "concept_id": "strict-mode-exact-true",
+   "question": "Ao rodar o cadastro, o terminal exibe: strict mode violation: getByLabel('Nome') resolved to 2 elements. Qual é a correção recomendada?",
+   "options": [
+    "Trocar getByLabel('Nome') por getByText('Seu nome') no step",
+    "Usar page.getByLabel('Nome', { exact: true }) no construtor",
+    "Desativar o strict mode no package.json antes de rodar o teste",
+    "Apagar o locator do campo Sobrenome dentro da CadastroPage"
+   ],
+   "correct_index": 1,
+   "explanation": "Sem exact: true, 'Nome' casa parcialmente com 'Sobrenome'; exact: true exige o rótulo exato.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq373",
+   "concept_id": "cadastro-page-locators",
+   "question": "Onde ficam declarados os locators da tela de cadastro na arquitetura construída na Aula 10?",
+   "options": [
+    "No topo do arquivo features/cadastro.feature abaixo da tag",
+    "Dentro da função gerarUsuario() em support/dados.js",
+    "No constructor(page) da classe CadastroPage em pages/",
+    "No bloco scripts do arquivo package.json na raiz do projeto"
+   ],
+   "correct_index": 2,
+   "explanation": "Seguindo o POM, todos os locators da tela ficam centralizados no construtor de pages/CadastroPage.js.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq374",
+   "concept_id": "get-by-text-vs-placeholder",
+   "question": "No Pick Locator, testar getByText('Seu sobrenome') não encontra o campo de sobrenome. Por quê?",
+   "options": [
+    "Porque 'Seu sobrenome' é placeholder, não texto visível no DOM",
+    "Porque o campo de sobrenome só existe depois de clicar em Entrar",
+    "Porque getByText() não aceita espaços em branco dentro do texto",
+    "Porque o Pick Locator só funciona com seletores CSS com #id"
+   ],
+   "correct_index": 0,
+   "explanation": "getByText() busca texto renderizado no DOM; para campos usa-se getByLabel() ou getByPlaceholder().",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq375",
+   "concept_id": "template-string-interpolation",
+   "question": "Um step usa toHaveText('Bem-vindo, ${ctx.usuario.nome}!') com aspas simples e falha. Qual foi o erro?",
+   "options": [
+    "A variável ctx.usuario.nome só funciona dentro de features",
+    "O método toHaveText() não aceita exclamação no fim da frase",
+    "O objeto ctx precisa ser convertido em JSON antes do expect",
+    "Aspas simples tratam ${...} como texto; falta usar crase"
+   ],
+   "correct_index": 3,
+   "explanation": "Em JavaScript, apenas template strings delimitadas por crase (`...`) interpolam variáveis.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq376",
+   "concept_id": "homepage-saudacao-testid",
+   "question": "Ao rodar o cadastro, surge erro indicando que expect recebeu undefined em homePage.saudacao. Qual é a causa provável?",
+   "options": [
+    "Faltou instalar o navegador Chromium com npx playwright install",
+    "Faltou declarar this.saudacao no construtor de pages/HomePage.js",
+    "Faltou adicionar a pasta pages/ dentro do arquivo .gitignore",
+    "Faltou colocar a tag @login no topo de features/cadastro.feature"
+   ],
+   "correct_index": 1,
+   "explanation": "Sem this.saudacao = page.getByTestId('header-user-name') no construtor, a propriedade vale undefined.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq377",
+   "concept_id": "cadastro-feature-contexto",
+   "question": "Em features/cadastro.feature, o que o bloco Contexto faz quando existem dois cenários no arquivo?",
+   "options": [
+    "Executa os passos de preparo apenas antes do primeiro cenário",
+    "Substitui a necessidade de escrever passos Então nos cenários",
+    "Executa acesso e abertura do formulário antes de cada cenário",
+    "Envia os dados do usuário automaticamente para o arquivo .env"
+   ],
+   "correct_index": 2,
+   "explanation": "O Contexto (Background) roda antes de cada cenário da feature, evitando repetir pré-condições.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "agile",
+   "lesson": "qe-aula-10",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq378",
+   "concept_id": "gherkin-pt-vscode-extension",
+   "question": "Um step já existe em cadastro.steps.js e roda sem erro, mas continua sublinhado de amarelo na .feature. Como atualizar o VS Code?",
+   "options": [
+    "Executar Developer: Restart Extension Host no VS Code",
+    "Apagar a pasta node_modules e reinstalar o Node.js no computador",
+    "Trocar # language: pt por # language: en no topo da feature",
+    "Remover todos os comentários do arquivo playwright.config.js"
+   ],
+   "correct_index": 0,
+   "explanation": "O sublinhado amarelo atrasado é cache da extensão Cucumber; reiniciar o Extension Host resolve.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq379",
+   "concept_id": "ritual-quebra-e-conserta",
+   "question": "Ao gravar o Ritual Quebra e Conserta no desafio, qual tipo de quebra deve ser evitada?",
+   "options": [
+    "Trocar uma palavra do texto esperado dentro de um expect()",
+    "Alterar o nome esperado de um botão mapeado na Page",
+    "Mudar o código de status esperado numa validação de resposta",
+    "Quebrar a sintaxe JS de modo que o teste nem execute"
+   ],
+   "correct_index": 3,
+   "explanation": "A quebra precisa deixar o teste rodar e falhar em asserção/locator, produzindo Expected × Received.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "bugs",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq380",
+   "concept_id": "playwright-html-report",
+   "question": "Após abrir o relatório HTML com npm run report, o terminal fica ocupado esperando conexões. Como liberá-lo?",
+   "options": [
+    "Executando npm install numa segunda aba para reiniciar o projeto",
+    "Pressionando Ctrl + C no terminal para encerrar o servidor local",
+    "Apagando manualmente a pasta playwright-report pelo explorador",
+    "Rodando git commit para fechar o navegador automaticamente"
+   ],
+   "correct_index": 1,
+   "explanation": "O relatório HTML sobe um servidor local; Ctrl + C encerra o processo e devolve o prompt.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 1
+  },
+  {
+   "id": "aq381",
+   "concept_id": "expected-vs-received-diff",
+   "question": "No erro do relatório HTML, Expected mostra '...criada...' e Received mostra '...criado...'. O que isso indica?",
+   "options": [
+    "O servidor da plataforma caiu durante os 10 segundos de espera",
+    "O locator data-testid não encontrou nenhum elemento na página",
+    "O texto esperado no teste diverge do texto exibido na tela",
+    "O arquivo .env está com a senha trocada pelo endereço de e-mail"
+   ],
+   "correct_index": 2,
+   "explanation": "Expected é o que o teste pediu; Received é o que apareceu na tela — compará-los mostra onde está o erro.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq382",
+   "concept_id": "stack-trace-file-line",
+   "question": "Para que serve a linha 'at ..\\steps\\cadastro.steps.js:31' exibida abaixo do erro no Playwright?",
+   "options": [
+    "Indica o arquivo exato e a linha do código onde a falha ocorreu",
+    "Mostra a versão instalada da biblioteca playwright-bdd no projeto",
+    "Indica quantos segundos o navegador levou para abrir a página",
+    "Lista todos os arquivos ignorados pelo .gitignore na execução"
+   ],
+   "correct_index": 0,
+   "explanation": "Essa linha é o stack trace (pilha de chamadas), apontando o local exato da falha.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq383",
+   "concept_id": "env-vs-ctx-purpose",
+   "question": "Se você quiser cadastrar um usuário e fazer login com ele logo em seguida no mesmo cenário, onde guardar o e-mail criado?",
+   "options": [
+    "Sobrescrevendo o arquivo .env a cada execução do cenário",
+    "Escrevendo o e-mail gerado diretamente no arquivo .env.example",
+    "Salvando o e-mail dentro do arquivo .gitignore na raiz",
+    "Na mochila ctx, nunca gravando dinamicamente no arquivo .env"
+   ],
+   "correct_index": 3,
+   "explanation": ".env é preenchido manualmente com credenciais fixas; dados gerados no cenário viajam na mochila ctx.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq384",
+   "concept_id": "negative-scenario-must-pass",
+   "question": "O cenário 'Cadastro sem aceitar os termos' verifica que a mensagem de aviso aparece. Qual resultado indica que o teste teve sucesso?",
+   "options": [
+    "failed (vermelho), pois o usuário não conseguiu criar a conta",
+    "passed (verde), pois a validação do bloqueio se confirmou",
+    "skipped (amarelo), pois cenários negativos não são executados",
+    "timeout (10000ms), pois o modal de sucesso nunca aparece"
+   ],
+   "correct_index": 1,
+   "explanation": "Cenários de exceção devem terminar verdes (passed) quando o sistema bloqueia corretamente e exibe a mensagem.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "techniques",
+   "lesson": "qe-aula-10",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq385",
+   "concept_id": "npm-test-vs-npx-playwright",
+   "question": "Após criar um cenário novo na .feature, rodar npx playwright test direto retornou 'no tests found'. Por que npm test funcionou?",
+   "options": [
+    "Porque npx playwright test só executa arquivos escritos em Python",
+    "Porque npm test ignora as tags @cadastro escritas nas features",
+    "Porque npm test executa bddgen antes para atualizar .features-gen/",
+    "Porque npx playwright test desativa o arquivo playwright.config.js"
+   ],
+   "correct_index": 2,
+   "explanation": "O Playwright não lê .feature sozinho; o script npm test encadeia bddgen && playwright test.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq386",
+   "concept_id": "git-log-oneline-messages",
+   "question": "Entre as mensagens de commit abaixo exibidas em git log --oneline, qual segue a boa prática ensinada na aula?",
+   "options": [
+    "Adiciona o cenário sem termos",
+    "final da aula de hoje no projeto",
+    "ajustes feitos no codigo ontem",
+    "alteracoes gerais no codigo hoje"
+   ],
+   "correct_index": 0,
+   "explanation": "Commits pequenos e frequentes com mensagens específicas dizem claramente o que mudou no projeto.",
+   "source": "síntese da Aula 10 (Playwright Dia 3)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "xq46",
+   "concept_id": "test-data-teardown-api",
+   "question": "Num projeto corporativo, a suíte automatizada cria dezenas de cadastros por dia e começou a poluir a base de homologação. Qual abordagem combina boas práticas de teste e massa de dados?",
+   "options": [
+    "Manter execução fora de produção e limpar a massa no teardown via API",
+    "Rodar os cadastros direto em produção onde o banco tem mais espaço",
+    "Desativar o gerador de e-mails únicos e aceitar falhas de duplicidade",
+    "Gravar todos os usuários criados no .env para apagar manualmente no mês"
+   ],
+   "correct_index": 0,
+   "explanation": "Nunca se testa escrita em produção; em projetos reais, a limpeza (teardown) costuma ser automatizada via API.",
+   "source": "questão avançada da Aula 10",
+   "module": "lifecycle",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "xq47",
+   "concept_id": "shared-step-reuse-comum",
+   "question": "Ao adicionar o cenário sem aceitar os termos, a equipe reutilizou 'vejo a mensagem {string}' de comum.steps.js em vez de duplicá-lo em cadastro.steps.js. Qual erro isso evita?",
+   "options": [
+    "Evita que o Playwright exija { exact: true } no campo Nome",
+    "Evita que o git status mostre a pasta node_modules como nova",
+    "Evita que o bddgen traduza as palavras Dado, Quando e Então",
+    "Evita conflito de steps duplicados no BDD"
+   ],
+   "correct_index": 3,
+   "explanation": "Duplicar a mesma frase de step em dois arquivos gera erro de ambiguidade no BDD; steps genéricos vivem em comum.steps.js.",
+   "source": "questão avançada da Aula 10",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "xq48",
+   "concept_id": "gitignore-security-rules",
+   "question": "Um colega notou que o arquivo .gitignore apareceu no repositório do GitHub e ficou preocupado achando que era um vazamento. Qual explicação está correta?",
+   "options": [
+    "O .gitignore precisa ser apagado do GitHub e colocado dentro do .env",
+    "O .gitignore deve subir; ele protege o que está listado dentro dele",
+    "O .gitignore só funciona localmente se nunca for incluído no commit",
+    "Se o .gitignore subiu, o GitHub expôs automaticamente a pasta node_modules"
+   ],
+   "correct_index": 1,
+   "explanation": "O próprio .gitignore faz parte do projeto versionado; quem fica de fora são os itens listados nele (.env, node_modules/).",
+   "source": "questão avançada da Aula 10",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "xq49",
+   "concept_id": "git-remote-branch-push-u",
+   "question": "Na primeira publicação do projeto foi usado git push -u origin main, mas no segundo commit bastou rodar git push. Por quê?",
+   "options": [
+    "O GitHub passou a enviar commits automaticamente sem precisar de push",
+    "O comando git commit -m já executa o push após a primeira configuração",
+    "O -u vinculou a branch local main à remota origin/main (upstream)",
+    "O -u desativou a verificação de autenticação da conta no navegador"
+   ],
+   "correct_index": 2,
+   "explanation": "-u (--set-upstream) cria o vínculo padrão entre a branch local e a remota para os próximos git push e git pull.",
+   "source": "questão avançada da Aula 10",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1232",
+   "concept_id": "pom-expect-in-step",
+   "question": "No Page Object Model, a classe da página guarda locators e ações, enquanto o expect() fica no arquivo de steps.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A regra central é: a página faz e o step confere.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1233",
+   "concept_id": "pom-expect-in-step",
+   "question": "No Page Object Model, o expect() deve ficar dentro do constructor da classe da página.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O constructor guarda locators; as asserções com expect() ficam nos steps.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1234",
+   "concept_id": "pom-expect-in-step",
+   "question": "Na arquitetura da aula, a classe de página executa o expect() interno para que o step fique vazio.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A página entrega o locator e o step executa o expect().",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1235",
+   "concept_id": "pom-modular-methods",
+   "question": "Separar preencher() e aceitarTermos() em métodos distintos permite testar cenários com e sem aceite de termos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A modularização evita duplicar o preenchimento dos 15 campos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1236",
+   "concept_id": "pom-modular-methods",
+   "question": "Colocar o aceite de termos dentro do método preencher() facilita testar o cadastro sem aceitar os termos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Misturar tudo num único método impede pular o aceite no cenário negativo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1237",
+   "concept_id": "pom-modular-methods",
+   "question": "A analogia do controle remoto explica que trocar a pilha exige substituir o controle inteiro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A analogia mostra o oposto: responsabilidades separadas permitem trocar uma parte sem refazer tudo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1238",
+   "concept_id": "expect-to-be-visible",
+   "question": "A asserção toBeVisible() verifica se o elemento está visível para o usuário na tela, não oculto por CSS.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O Playwright checa visibilidade real para evitar falsos positivos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1239",
+   "concept_id": "expect-to-be-visible",
+   "question": "Se uma tag existe no HTML mas está oculta por CSS, toBeVisible() considera o elemento visível e passa.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Elementos ocultos por CSS falham em toBeVisible().",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1240",
+   "concept_id": "expect-to-be-visible",
+   "question": "toBeVisible() serve para conferir o texto digitado dentro de um input de formulário.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. toBeVisible() confere visibilidade na tela; valor de input usa toHaveValue().",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1241",
+   "concept_id": "expect-to-have-text",
+   "question": "toHaveText() exige que o texto do elemento seja exatamente igual ao texto esperado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Faltar uma letra ou pontuação faz toHaveText() falhar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1242",
+   "concept_id": "expect-to-have-text",
+   "question": "toHaveText() ignora diferenças entre letras maiúsculas e minúsculas quando recebe uma string comum.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Com string comum, toHaveText() é case-sensitive; para ignorar caixa usa-se regex /texto/i.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1243",
+   "concept_id": "expect-to-have-text",
+   "question": "Para ignorar maiúsculas e minúsculas no toHaveText(), pode-se passar uma expressão regular com a flag i.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por exemplo, toHaveText(/texto/i) ou toHaveText(/^texto$/i).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1244",
+   "concept_id": "expect-to-contain-text",
+   "question": "toContainText() verifica se o texto do elemento contém o trecho informado, sem exigir a frase completa.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Funciona como uma verificação parcial (substring).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1245",
+   "concept_id": "expect-to-contain-text",
+   "question": "toContainText('Bem-vindo') falha se o elemento exibir 'Bem-vindo, Aluno!'.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Como 'Bem-vindo' faz parte do texto exibido, toContainText() passa.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1246",
+   "concept_id": "expect-to-contain-text",
+   "question": "Usar toContainText('Bem-vindo') valida o nome exato do usuário cadastrado no cabeçalho.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Esse trecho ignora o nome; para conferir o nome completo usa-se toHaveText() com ctx.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1247",
+   "concept_id": "expect-to-have-value",
+   "question": "toHaveValue() valida o valor preenchido dentro de campos editáveis como input e textarea.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. É a asserção própria para conteúdo digitado em formulários.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1248",
+   "concept_id": "expect-to-have-value",
+   "question": "Para conferir o que foi digitado dentro de um input de texto, a asserção correta é toHaveText().",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Para campos input e textarea usa-se toHaveValue().",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1249",
+   "concept_id": "expect-to-have-value",
+   "question": "await expect(cadastroPage.campoNome).toHaveValue('Aluno') clica no campo e digita 'Aluno' automaticamente.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. toHaveValue() apenas confere o valor atual do input; quem digita é fill().",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1250",
+   "concept_id": "expect-to-be-checked",
+   "question": "toBeChecked() verifica se um radio button ou checkbox está marcado, sem clicar nele.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. É uma asserção de conferência, não uma ação de clique.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1251",
+   "concept_id": "expect-to-be-checked",
+   "question": "Chamar expect(caixaTermos).toBeChecked() marca automaticamente a caixa de termos se ela estiver desmarcada.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Quem marca é a ação check(); toBeChecked() apenas verifica e falha se não estiver marcado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1252",
+   "concept_id": "expect-to-be-checked",
+   "question": "O modificador .not é incompatível com toBeChecked() no Playwright.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Pode-se usar expect(locator).not.toBeChecked() para validar um checkbox desmarcado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1253",
+   "concept_id": "expect-not-negation",
+   "question": "O modificador .not inverte qualquer asserção do Playwright, como em not.toBeVisible().",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ele aguarda até que a condição negada seja verdadeira.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1254",
+   "concept_id": "expect-not-negation",
+   "question": "Usar toContainText() e depois not.toBeVisible() sobre o mesmo modal gera erro de contradição imediato.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Com await, o Playwright executa em fila: primeiro valida a exibição, depois aguarda desaparecer.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1255",
+   "concept_id": "expect-not-negation",
+   "question": "Em cadastro.steps.js, not.toBeVisible() confirma que o modal de sucesso sumiu após clicar em Entendi.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Garante que o fechamento do modal realmente concluiu.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1256",
+   "concept_id": "expect-await-timeout",
+   "question": "Todas as asserções de locator do Playwright precisam de await e aguardam até 10 s no projeto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O limite de 10 000 ms está configurado em playwright.config.js.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1257",
+   "concept_id": "expect-await-timeout",
+   "question": "Se o await for omitido antes de expect(), o Playwright adiciona await automaticamente em tempo de execução.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Sem await, a conferência pode nem terminar antes de o step encerrar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1258",
+   "concept_id": "expect-await-timeout",
+   "question": "O timeout padrão de expect do projeto (10 s) é definido em expect: { timeout: 10_000 } no playwright.config.js.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Esse limite vale para todas as asserções assíncronas de locator.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1259",
+   "concept_id": "context-backpack-ctx",
+   "question": "A mochila de contexto (ctx) permite guardar dados num step e lê-los em outro step do mesmo cenário.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por exemplo, guardar ctx.usuario no Quando e ler ctx.usuario.nome no Então.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1260",
+   "concept_id": "context-backpack-ctx",
+   "question": "Os dados guardados em ctx durante o primeiro cenário permanecem preenchidos quando o segundo cenário começa.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Cada cenário começa com uma mochila ctx nova e vazia.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1261",
+   "concept_id": "context-backpack-ctx",
+   "question": "Para acessar a mochila ctx num step, é obrigatório importá-la com import { ctx } from '../support/dados.js'.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A mochila chega como fixture nos parâmetros do step: async ({ page, ctx }) => ...",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1262",
+   "concept_id": "playwright-bdd-test-extend",
+   "question": "Em support/bdd.js, import { test as base } cria um apelido para evitar conflito com export const test.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Assim é possível chamar base.extend(...) e exportar o novo test.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1263",
+   "concept_id": "playwright-bdd-test-extend",
+   "question": "Em support/bdd.js, createBdd() funciona da mesma forma com ou sem o argumento test.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Sem passar test em createBdd(test), a fixture ctx não fica disponível nos steps.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1264",
+   "concept_id": "playwright-bdd-test-extend",
+   "question": "Na fixture ctx: async ({}, use) => { await use({}); }, a função use({}) entrega o objeto vazio ao cenário.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Esse é o padrão do Playwright para disponibilizar fixtures por teste.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1265",
+   "concept_id": "dynamic-test-data-generator",
+   "question": "A função gerarUsuario() em support/dados.js devolve um objeto pronto com nome, e-mail, senha, CPF e endereço.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Centraliza toda a massa fictícia necessária para o cadastro.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1266",
+   "concept_id": "dynamic-test-data-generator",
+   "question": "Usar um e-mail fixo no teste de cadastro funciona em todas as execuções repetidas na plataforma.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A plataforma bloqueia e-mail duplicado, fazendo o teste falhar a partir da segunda execução.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1267",
+   "concept_id": "dynamic-test-data-generator",
+   "question": "A função gerarUsuario() grava automaticamente o usuário gerado dentro do arquivo .env.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. gerarUsuario() devolve um objeto em memória que o step guarda na mochila ctx.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1268",
+   "concept_id": "date-now-random-slice",
+   "question": "Date.now() retorna o timestamp atual em milissegundos, mudando a cada execução do teste.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Foi demonstrado no console do DevTools.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1269",
+   "concept_id": "date-now-random-slice",
+   "question": "Math.floor(Math.random() * 100) arredonda o número sorteado para cima, gerando inteiros de 1 a 100.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Math.floor() arredonda para baixo, gerando inteiros de 0 a 99.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1270",
+   "concept_id": "date-now-random-slice",
+   "question": "Em JavaScript, numero.slice(-11) extrai os primeiros 11 caracteres a partir do começo da string.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Índices negativos no slice() contam de trás para frente, pegando os últimos 11 dígitos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1271",
+   "concept_id": "shared-db-lgpd-synthetic-data",
+   "question": "Como o banco da plataforma de prática é compartilhado, todos os dados em support/dados.js devem ser fictícios.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Evita expor dados pessoais reais e segue princípios de LGPD.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1272",
+   "concept_id": "shared-db-lgpd-synthetic-data",
+   "question": "Colocar o próprio CPF real em dados.js é seguro desde que o arquivo fique no projeto local.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Os dados enviados pelo teste ficam gravados no banco compartilhado da plataforma.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1273",
+   "concept_id": "shared-db-lgpd-synthetic-data",
+   "question": "A plataforma de prática consulta a Receita Federal para validar se o CPF cadastrado pertence a uma pessoa real.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A plataforma aceita 11 dígitos numéricos fictícios, por isso numero.slice(-11) funciona.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1274",
+   "concept_id": "form-actions-fill-check-select",
+   "question": "No formulário de cadastro, campos de texto como Nome e CPF são preenchidos com o método fill().",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. fill() limpa e digita o texto no campo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1275",
+   "concept_id": "form-actions-fill-check-select",
+   "question": "Para escolher 'São Paulo' numa lista suspensa (select), o método usado na CadastroPage é fill().",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Para listas suspensas usa-se selectOption().",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1276",
+   "concept_id": "form-actions-fill-check-select",
+   "question": "Radio buttons (como Masculino) e checkboxes (como Termos) usam o método check().",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. check() garante que a opção fique marcada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1277",
+   "concept_id": "strict-mode-exact-true",
+   "question": "getByLabel('Nome') sem opções encontra dois campos (Nome e Sobrenome) e dispara strict mode violation.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O Playwright não adivinha qual dos dois elementos usar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1278",
+   "concept_id": "strict-mode-exact-true",
+   "question": "A opção { exact: true } em getByLabel('Nome', { exact: true }) ignora diferença entre 'Nome' e 'nome'.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Foi testado ao vivo: com exact: true, 'nome' minúsculo não encontra o rótulo 'Nome'.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1279",
+   "concept_id": "strict-mode-exact-true",
+   "question": "O mesmo problema de strict mode ocorre em sistemas reais com pares como 'Nome completo' e 'Nome completo da mãe'.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Passar { exact: true } resolve a ambiguidade de rótulo parcial.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1280",
+   "concept_id": "cadastro-page-locators",
+   "question": "pages/CadastroPage.js combina getByRole, getByLabel e getByTestId conforme o tipo de elemento.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Usa getByRole para botões, getByLabel para campos e getByTestId para o modal.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1281",
+   "concept_id": "cadastro-page-locators",
+   "question": "Criar o arquivo CadastroPage.js dentro da pasta support/ funciona sem alterar os imports de cadastro.steps.js.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Foi um erro real em sala: cadastro.steps.js importa de ../pages/CadastroPage.js.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1282",
+   "concept_id": "cadastro-page-locators",
+   "question": "O locator da mensagem do modal de sucesso em CadastroPage.js usa seletor CSS frágil com classe visual.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ele usa page.getByTestId('success-modal-message'), um identificador estável para testes.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1283",
+   "concept_id": "get-by-text-vs-placeholder",
+   "question": "O locator getByText() não captura o texto de dica definido no atributo placeholder de um input.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Confirmado ao vivo no Pick Locator com 'Seu sobrenome'.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1284",
+   "concept_id": "get-by-text-vs-placeholder",
+   "question": "getByText('Seu sobrenome') encontra o campo cujo atributo placeholder é 'Seu sobrenome'.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. getByText() não lê placeholders; para isso existe getByPlaceholder() ou getByLabel().",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1285",
+   "concept_id": "get-by-text-vs-placeholder",
+   "question": "Quando um campo possui tag label associada, getByLabel() é preferível ao placeholder por refletir o rótulo acessível.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Segue a ordem de preferência de locators ensinada no módulo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1286",
+   "concept_id": "template-string-interpolation",
+   "question": "Strings delimitadas por crase (`...`) permitem interpolar variáveis com ${ctx.usuario.nome}.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. São chamadas de template literals em JavaScript.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1287",
+   "concept_id": "template-string-interpolation",
+   "question": "Aspas duplas (\"...\") interpolam ${ctx.usuario.nome} da mesma maneira que crases em JavaScript.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Aspas simples ou duplas tratam ${ctx.usuario.nome} como texto literal.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1288",
+   "concept_id": "template-string-interpolation",
+   "question": "Na confirmação do cadastro, o texto esperado valida fixamente o nome 'Visitante' sem consultar ctx.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O texto esperado interpola ${ctx.usuario.nome} e ${ctx.usuario.sobrenome} dinamicamente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1289",
+   "concept_id": "homepage-saudacao-testid",
+   "question": "A propriedade this.saudacao em HomePage.js usa page.getByTestId('header-user-name').",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O data-testid funciona como um identificador único do elemento.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1290",
+   "concept_id": "homepage-saudacao-testid",
+   "question": "Se this.saudacao não for declarado em HomePage.js, o Playwright procura automaticamente pelo cabeçalho.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Sem a declaração no construtor, homePage.saudacao vale undefined e o expect falha.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1291",
+   "concept_id": "homepage-saudacao-testid",
+   "question": "O passo 'vejo a saudação com o meu nome' fica dentro de pages/HomePage.js junto do construtor.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ele é um step Then definido em steps/comum.steps.js que instancia HomePage.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1292",
+   "concept_id": "cadastro-feature-contexto",
+   "question": "Em features/cadastro.feature, o Contexto acessa a plataforma e abre o formulário de cadastro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Esses dois passos rodam antes de cada cenário da feature.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1293",
+   "concept_id": "cadastro-feature-contexto",
+   "question": "As linhas de história de usuário (Como/Quero/Para) no topo da feature precisam ter steps correspondentes em JS.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Elas são documentação legível da funcionalidade e não se ligam a código.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1294",
+   "concept_id": "cadastro-feature-contexto",
+   "question": "A tag @cadastro serve para esconder os cenários de cadastro quando o comando npm test é executado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Tags organizam a suíte e permitem filtrar a execução com --grep \"@cadastro\".",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1295",
+   "concept_id": "cadastro-steps-lifecycle",
+   "question": "No Checkpoint 1 da Aula 10, a suíte completa passa de 5 para 6 cenários verdes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Soma 1 acesso + 4 login + 1 cadastro com sucesso.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1296",
+   "concept_id": "cadastro-steps-lifecycle",
+   "question": "Os arquivos de steps só funcionam no playwright-bdd se terminarem obrigatoriamente com .steps.js.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O sufixo .steps.js é uma convenção de organização; playwright.config.js lê steps/**/*.js.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1297",
+   "concept_id": "cadastro-steps-lifecycle",
+   "question": "Instanciar new CadastroPage(page) dentro de cada step é necessário na estrutura da aula porque page chega como parâmetro do step.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Foi explicado em sala que page só existe no escopo da função do step.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1298",
+   "concept_id": "gherkin-pt-vscode-extension",
+   "question": "A tradução das palavras Dado, Quando e Então vem da biblioteca playwright-bdd em node_modules.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ativada pela configuração language: 'pt' e por # language: pt.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1299",
+   "concept_id": "gherkin-pt-vscode-extension",
+   "question": "Quando uma frase na .feature aparece sublinhada de amarelo no VS Code, o teste está proibido de executar.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O sublinhado pode ser apenas atraso da extensão; o teste roda normalmente pelo terminal.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1300",
+   "concept_id": "gherkin-pt-vscode-extension",
+   "question": "Rodar Developer: Restart Extension Host no VS Code recarrega a extensão Cucumber e limpa sublinhados atrasados.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Foi demonstrado ao vivo na aula após criar o novo step.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1301",
+   "concept_id": "ritual-quebra-e-conserta",
+   "question": "O Ritual Quebra e Conserta tem 6 passos: quebrar, rodar, ler o erro, abrir relatório, explicar/consertar e rodar de novo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Essa sequência será praticada também no vídeo do desafio.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1302",
+   "concept_id": "ritual-quebra-e-conserta",
+   "question": "No desafio final, é recomendado repetir exatamente a mesma quebra ('criado' para 'criada') feita na aula.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A aula orientou explicitamente escolher uma quebra diferente da demonstrada em sala.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1303",
+   "concept_id": "ritual-quebra-e-conserta",
+   "question": "Um teste automatizado pode quebrar tanto por um bug real no sistema quanto por uma mudança legítima na interface.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ler o erro ajuda a distinguir bug na aplicação de ajuste no script.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1304",
+   "concept_id": "playwright-html-report",
+   "question": "O comando npm run report abre o relatório HTML do Playwright com lista de testes, detalhes e screenshot.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Está configurado no package.json como playwright show-report.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1305",
+   "concept_id": "playwright-html-report",
+   "question": "O relatório HTML do Playwright mostra apenas o texto do erro, sem exibir os passos anteriores nem print da tela.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ele mostra cada passo (fill, click), o diff do erro e o screenshot da falha.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1306",
+   "concept_id": "playwright-html-report",
+   "question": "Após abrir o relatório com npm run report, o servidor local se fecha sozinho em dois segundos liberando o terminal.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O servidor permanece ativo até o usuário pressionar Ctrl + C no terminal.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1307",
+   "concept_id": "expected-vs-received-diff",
+   "question": "No detalhe do erro, Expected indica o que o teste esperava e Received indica o que a tela mostrou.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O destaque colorido aponta exatamente os caracteres que diferem.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1308",
+   "concept_id": "expected-vs-received-diff",
+   "question": "Timeout: 10000ms no erro significa que o teste falhou instantaneamente sem esperar o elemento.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. 10000ms indica que o Playwright tentou validar repetidamente por 10 segundos antes de falhar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1309",
+   "concept_id": "expected-vs-received-diff",
+   "question": "Quando Expected difere de Received por um erro de digitação no código do teste, o defeito está no script e não no site.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por isso o QA compara o que a tela realmente mostrou antes de abrir um bug.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1310",
+   "concept_id": "stack-trace-file-line",
+   "question": "O stack trace mostra a pilha de chamadas com o arquivo e a linha exata onde a falha aconteceu.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ex.: at ..\\steps\\cadastro.steps.js:31.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1311",
+   "concept_id": "stack-trace-file-line",
+   "question": "Em projetos maiores, o stack trace exibe apenas o nome do arquivo .feature, ocultando os arquivos JavaScript.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ele mostra toda a pilha de chamadas em JavaScript (step, action, arquivo e linha).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1312",
+   "concept_id": "stack-trace-file-line",
+   "question": "O stack trace do Playwright aparece no relatório HTML para listar as dependências instaladas em node_modules.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O stack trace mostra a pilha de chamadas com o arquivo e a linha exata da falha.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1313",
+   "concept_id": "faker-synthetic-library",
+   "question": "A biblioteca Faker pode ser usada dentro de dados.js para variar nomes, sobrenomes e CPFs fictícios a cada execução.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Complementa o gerador para deixar a massa ainda mais diversificada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1314",
+   "concept_id": "faker-synthetic-library",
+   "question": "Adotar a biblioteca Faker dispensa o uso de um módulo como support/dados.js.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O módulo de suporte continua organizando a montagem do objeto de usuário.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1315",
+   "concept_id": "faker-synthetic-library",
+   "question": "Existem extensões brasileiras do Faker capazes de gerar CPFs fictícios com formato brasileiro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Citado na discussão pós-intervalo como opção para evoluir o gerador.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1316",
+   "concept_id": "test-data-teardown-api",
+   "question": "Em projetos reais, é boa prática limpar a massa criada pelos testes ao final (teardown), muitas vezes via API.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Evita poluir a base de homologação com cadastros acumulados.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "lifecycle",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1317",
+   "concept_id": "test-data-teardown-api",
+   "question": "É uma prática aceitável rodar testes automatizados de cadastro direto no ambiente de produção do cliente.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Testes de escrita rodam em ambiente de teste/homologação, jamais em produção.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "lifecycle",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1318",
+   "concept_id": "test-data-teardown-api",
+   "question": "Hooks como beforeEach podem preparar ambiente ou massa antes de cada teste, enquanto o teardown faz a limpeza.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Mantém os testes previsíveis e a base organizada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "lifecycle",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1319",
+   "concept_id": "env-vs-ctx-purpose",
+   "question": "O arquivo .env é preenchido manualmente para credenciais de login, não atualizado automaticamente pelo teste de cadastro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Para usar o cadastro recém-feito num login seguinte, usa-se a mochila ctx.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1320",
+   "concept_id": "env-vs-ctx-purpose",
+   "question": "Ao baixar um zip novo do projeto, o arquivo .env já vem preenchido pronto para o teste de login passar.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O .env fica fora do zip e do Git; é preciso copiar .env.example para .env e preencher.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1321",
+   "concept_id": "env-vs-ctx-purpose",
+   "question": "Rodar um cenário de login com --debug permite enxergar se o campo de senha está recebendo o e-mail por engano.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Foi exatamente assim que um erro real de login foi diagnosticado em sala.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1322",
+   "concept_id": "negative-scenario-must-pass",
+   "question": "Um cenário negativo (como cadastro sem aceitar termos) deve terminar verde (passed) quando a mensagem de aviso aparece.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O teste confirma que a regra de bloqueio funcionou como especificado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "techniques",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1323",
+   "concept_id": "negative-scenario-must-pass",
+   "question": "Se o cenário 'Cadastro sem aceitar os termos' terminar passed, significa que o usuário conseguiu se cadastrar sem aceitar.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Terminar passed significa que a mensagem de bloqueio esperada apareceu na tela.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "techniques",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1324",
+   "concept_id": "negative-scenario-must-pass",
+   "question": "No Checkpoint 2, somando o cenário sem aceitar termos, a suíte fecha com 7 cenários passando.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. 1 acesso + 4 login + 2 cadastro = 7 passed.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "techniques",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1325",
+   "concept_id": "shared-step-reuse-comum",
+   "question": "O passo 'vejo a mensagem {string}' em comum.steps.js foi reaproveitado tanto no login quanto no cadastro sem termos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Steps genéricos evitam duplicação entre funcionalidades.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1326",
+   "concept_id": "shared-step-reuse-comum",
+   "question": "O passo 'preencho o cadastro sem aceitar os termos' foi colocado em comum.steps.js por ser genérico para todas as telas.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ele é específico da tela de cadastro e ficou em steps/cadastro.steps.js.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1327",
+   "concept_id": "shared-step-reuse-comum",
+   "question": "No passo 'vejo a mensagem {string}', o valor da variável mensagem vem do arquivo .env na raiz.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O texto entre aspas vem da própria linha da feature em Gherkin.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1328",
+   "concept_id": "npm-test-vs-npx-playwright",
+   "question": "O comando npm test executa bddgen antes de playwright test, transformando as .feature em specs em .features-gen/.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Sem o bddgen, mudanças nas features não chegam ao Playwright.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1329",
+   "concept_id": "npm-test-vs-npx-playwright",
+   "question": "O Playwright lê e executa arquivos .feature diretamente, dispensando o uso do bddgen.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Nativamente o Playwright não lê Gherkin; o bddgen faz essa geração.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1330",
+   "concept_id": "npm-test-vs-npx-playwright",
+   "question": "Para filtrar por tag usando a forma curta -g no npm test, usa-se um hífen (-g) e não dois (--g).",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Usa-se --grep (dois hífens) ou -g (um hífen) após o separador --.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1331",
+   "concept_id": "git-github-save-game",
+   "question": "Git é a ferramenta local de histórico de versões e GitHub é a plataforma na nuvem que hospeda o repositório.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Cada commit funciona como um 'save game' do projeto.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1332",
+   "concept_id": "git-github-save-game",
+   "question": "git config --global user.email pode usar qualquer endereço inventado, sem relação com a conta do GitHub.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Deve-se configurar o e-mail vinculado à conta do GitHub para associar os commits.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1333",
+   "concept_id": "git-github-save-game",
+   "question": "O Git guarda a versão mais recente do arquivo, apagando quem fez alterações anteriores.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O Git mantém todo o histórico: quem mudou, quando mudou e o que foi alterado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1334",
+   "concept_id": "readme-markdown-documentation",
+   "question": "O arquivo README.md fica na raiz do repositório e documenta em Markdown como instalar e rodar o projeto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. É a porta de entrada para qualquer pessoa que abrir o repositório.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1335",
+   "concept_id": "readme-markdown-documentation",
+   "question": "O VS Code não consegue exibir a pré-visualização formatada de arquivos Markdown (.md).",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O recurso Open Preview exibe títulos, listas e links formatados direto no VS Code.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1336",
+   "concept_id": "readme-markdown-documentation",
+   "question": "No desafio, recomenda-se um README.md objetivo e claro em vez de um texto genérico enorme sem revisão.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A documentação deve refletir fielmente os passos reais do projeto.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1337",
+   "concept_id": "gitignore-security-rules",
+   "question": "Antes de fazer git add . e commit, deve-se confirmar no git status que .env e node_modules/ não aparecem.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Segredos e dependências pesadas nunca sobem para o GitHub.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1338",
+   "concept_id": "gitignore-security-rules",
+   "question": "O arquivo .gitignore deve ser bloqueado para não subir ao repositório remoto no GitHub.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O .gitignore sobe ao repositório; os itens listados dentro dele é que ficam de fora.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1339",
+   "concept_id": "gitignore-security-rules",
+   "question": "As pastas .features-gen/ e playwright-report/ precisam ser enviadas ao GitHub para os testes funcionarem.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Elas são geradas automaticamente na execução e ficam listadas no .gitignore.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1340",
+   "concept_id": "git-init-status-add-commit",
+   "question": "git init inicializa um repositório Git local na pasta do projeto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. É o primeiro comando quando a pasta ainda não é versionada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1341",
+   "concept_id": "git-init-status-add-commit",
+   "question": "Os arquivos listados em vermelho no git status indicam erros de sintaxe que impedem o commit.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Vermelho no git status indica apenas arquivos novos ou modificados ainda fora da área staged.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1342",
+   "concept_id": "git-init-status-add-commit",
+   "question": "git add . move as alterações de Changes para Staged Changes, preparando-as para o próximo commit.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Só o que está em staged entra no commit.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1343",
+   "concept_id": "git-init-status-add-commit",
+   "question": "Executar git commit -m já envia automaticamente o código local para o GitHub.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O commit grava apenas no histórico local; quem envia para o GitHub é o git push.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1344",
+   "concept_id": "git-remote-branch-push-u",
+   "question": "git remote add origin <URL> aponta o repositório local para o repositório remoto criado no GitHub.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Sem esse vínculo, o Git não sabe para qual URL enviar o push.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1345",
+   "concept_id": "git-remote-branch-push-u",
+   "question": "Ao criar o repositório academia-playwright no GitHub para receber o projeto local, deve-se marcar README e .gitignore prontos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Como o projeto local já tem ambos, cria-se o repositório vazio para evitar conflito no primeiro push.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1346",
+   "concept_id": "git-remote-branch-push-u",
+   "question": "git branch -M main garante que a branch local principal se chame main antes do primeiro push.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Alinha o nome local com a branch padrão do GitHub.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1347",
+   "concept_id": "git-log-oneline-messages",
+   "question": "git log --oneline lista o histórico mostrando o código curto e a mensagem de cada commit em uma linha.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Facilita conferir rapidamente a evolução do projeto.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1348",
+   "concept_id": "git-log-oneline-messages",
+   "question": "Mensagens curtas como 'final' ou 'ajustes' são consideradas boas práticas para o histórico do Git.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. São vagas demais e não informam o que realmente mudou.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1349",
+   "concept_id": "git-log-oneline-messages",
+   "question": "No desafio individual, o histórico de commits será avaliado e pede pelo menos três commits claros.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Commits pequenos e frequentes mostram a evolução real do trabalho.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1350",
+   "concept_id": "git-pull-sync-team",
+   "question": "git pull baixa para sua máquina local as alterações enviadas por colegas na branch remota.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Mantém o projeto sincronizado em equipe.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1351",
+   "concept_id": "git-pull-sync-team",
+   "question": "Toda vez que alguém faz git pull das alterações de um colega, é obrigatório rodar npm install novamente.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Só é preciso rodar npm install se houver mudanças nas dependências em package.json.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-10",
+   "kind": "vf",
+   "difficulty": 3
   }
  ],
  "cards": [
@@ -29195,6 +31727,306 @@
    "term": "this.page na Page · this.page ReferenceError",
    "module": "automation",
    "lesson": "qe-aula-09"
+  },
+  {
+   "id": "a10-f-pom-expect-in-step",
+   "concept_id": "pom-expect-in-step",
+   "front": "Onde deve ficar o expect() no Page Object Model?",
+   "back": "No arquivo de steps (geralmente no passo Então). A classe de página só executa ações e entrega locators.",
+   "example": "await expect(homePage.titulo).toBeVisible();",
+   "term": "Separação de responsabilidades: página faz, step confere · POM separation: page acts, step asserts",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-pom-modular-methods",
+   "concept_id": "pom-modular-methods",
+   "front": "Por que separar preencher() de aceitarTermos() na CadastroPage?",
+   "back": "Para reutilizar preencher() no cenário feliz e no cenário negativo sem duplicar os 15 campos (analogia do controle remoto).",
+   "example": "cadastroPage.preencher(ctx.usuario); sem chamar aceitarTermos()",
+   "term": "Modularização de ações no Page Object · Modular Page Object methods",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-expect-to-be-visible",
+   "concept_id": "expect-to-be-visible",
+   "front": "O que toBeVisible() garante além de o elemento estar no HTML?",
+   "back": "Garante que o elemento aparece visível na tela para o usuário, não oculto por CSS.",
+   "example": "await expect(page.getByText(mensagem)).toBeVisible();",
+   "term": "Asserção toBeVisible() · toBeVisible() assertion",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-expect-to-have-text",
+   "concept_id": "expect-to-have-text",
+   "front": "Como funciona a comparação de texto em toHaveText()?",
+   "back": "Exige texto exato e diferencia maiúsculas/minúsculas (case-sensitive); para ignorar caixa, use regex /texto/i.",
+   "example": "await expect(homePage.saudacao).toHaveText(`Bem-vindo, ${ctx.usuario.nome}!`);",
+   "term": "Asserção toHaveText() · toHaveText() assertion",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-expect-to-contain-text",
+   "concept_id": "expect-to-contain-text",
+   "front": "Quando usar toContainText() em vez de toHaveText()?",
+   "back": "Quando basta confirmar que o elemento contém um trecho do texto, sem exigir a frase completa.",
+   "example": "await expect(cadastroPage.mensagemConfirmacao).toContainText('criado com sucesso');",
+   "term": "Asserção toContainText() · toContainText() assertion",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-expect-to-have-value",
+   "concept_id": "expect-to-have-value",
+   "front": "Qual asserção valida o conteúdo digitado dentro de um input?",
+   "back": "toHaveValue('valor'), específica para campos editáveis (input e textarea).",
+   "example": "await expect(cadastroPage.campoNome).toHaveValue('Aluno');",
+   "term": "Asserção toHaveValue() · toHaveValue() assertion",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-expect-to-be-checked",
+   "concept_id": "expect-to-be-checked",
+   "front": "toBeChecked() marca o checkbox ou apenas confere o estado?",
+   "back": "Apenas confere se o radio ou checkbox está marcado; quem marca é a ação check().",
+   "example": "await expect(cadastroPage.caixaTermos).toBeChecked();",
+   "term": "Asserção toBeChecked() · toBeChecked() assertion",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-expect-not-negation",
+   "concept_id": "expect-not-negation",
+   "front": "Como confirmar que um modal desapareceu da tela no Playwright?",
+   "back": "Negando a asserção com .not: await expect(locator).not.toBeVisible().",
+   "example": "await expect(cadastroPage.mensagemConfirmacao).not.toBeVisible();",
+   "term": "Negação de asserções com .not · Assertion negation with .not",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-expect-await-timeout",
+   "concept_id": "expect-await-timeout",
+   "front": "Por que o await é obrigatório antes de cada expect()?",
+   "back": "Porque a asserção espera até 10 s de forma assíncrona; sem await, o step pode encerrar sem validar.",
+   "example": "await expect(homePage.titulo).toBeVisible();",
+   "term": "Obrigatoriedade do await e auto-wait de 10 s · Mandatory await and 10 s auto-wait",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-context-backpack-ctx",
+   "concept_id": "context-backpack-ctx",
+   "front": "Para que serve a mochila de contexto (ctx) nos cenários BDD?",
+   "back": "Transporta dados gerados num step (como ctx.usuario) para outros steps do mesmo cenário, começando vazia em cada cenário.",
+   "example": "ctx.usuario = gerarUsuario(); // lido depois em ctx.usuario.nome",
+   "term": "Mochila de contexto (ctx) em BDD · BDD scenario context fixture (ctx)",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-playwright-bdd-test-extend",
+   "concept_id": "playwright-bdd-test-extend",
+   "front": "Como support/bdd.js cria a fixture ctx?",
+   "back": "Importa test as base, estende com base.extend({ ctx: async ({}, use) => await use({}) }) e passa test para createBdd(test).",
+   "example": "export const { Given, When, Then } = createBdd(test);",
+   "term": "Extensão de fixture com base.extend() em support/bdd.js · Custom fixture with base.extend() in support/bdd.js",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-dynamic-test-data-generator",
+   "concept_id": "dynamic-test-data-generator",
+   "front": "Por que criar support/dados.js com gerarUsuario()?",
+   "back": "Para gerar um usuário fictício com e-mail e CPF únicos a cada execução, evitando erro de e-mail já cadastrado.",
+   "example": "const usuario = gerarUsuario();",
+   "term": "Gerador de usuário fictício único (support/dados.js) · Unique synthetic user generator (support/dados.js)",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-date-now-random-slice",
+   "concept_id": "date-now-random-slice",
+   "front": "O que faz numero.slice(-11) na geração do CPF fictício?",
+   "back": "Recorta os últimos 11 dígitos do número aleatório formado por Date.now() e Math.random().",
+   "example": "cpf: numero.slice(-11)",
+   "term": "Timestamp Date.now(), Math.random() e slice(-11) · Date.now(), Math.random() and slice(-11)",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-shared-db-lgpd-synthetic-data",
+   "concept_id": "shared-db-lgpd-synthetic-data",
+   "front": "Por que nunca usar CPF ou e-mail reais na plataforma de prática?",
+   "back": "Porque o banco é compartilhado por toda a turma e usar dados pessoais reais fere a LGPD.",
+   "example": "email: `academia.${numero}@example.com`",
+   "term": "Dados fictícios obrigatórios em banco compartilhado (LGPD) · Synthetic data in shared test database (LGPD)",
+   "module": "fund",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-form-actions-fill-check-select",
+   "concept_id": "form-actions-fill-check-select",
+   "front": "Quais 3 ações cobrem texto, radio/checkbox e lista suspensa?",
+   "back": "fill() para texto, check() para radio e checkbox, e selectOption() para lista suspensa (select).",
+   "example": "await this.seletorEstado.selectOption(usuario.estado);",
+   "term": "Três ações de formulário: fill(), check() e selectOption() · Form actions: fill(), check() and selectOption()",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-strict-mode-exact-true",
+   "concept_id": "strict-mode-exact-true",
+   "front": "Por que getByLabel('Nome') falha e como { exact: true } resolve?",
+   "back": "Porque casa parcialmente com Nome e Sobrenome (2 elementos — strict mode violation); { exact: true } exige o texto exato.",
+   "example": "this.campoNome = page.getByLabel('Nome', { exact: true });",
+   "term": "Erro de strict mode e opção { exact: true } · Strict mode violation and { exact: true }",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-get-by-text-vs-placeholder",
+   "concept_id": "get-by-text-vs-placeholder",
+   "front": "getByText() consegue localizar o texto de placeholder de um input?",
+   "back": "Não; getByText() busca texto visível no DOM. Para campos, use getByLabel() ou getByPlaceholder().",
+   "example": "page.getByLabel('Sobrenome')",
+   "term": "getByText() não captura placeholder · getByText() does not match placeholder",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-template-string-interpolation",
+   "concept_id": "template-string-interpolation",
+   "front": "Qual delimitador permite interpolar ${ctx.usuario.nome} em JS?",
+   "back": "Crase (`...`), formando uma template string; aspas simples ou duplas não interpolam.",
+   "example": "`Bem-vindo, ${ctx.usuario.nome}!`",
+   "term": "Interpolação de strings com crase (`...${var}...`) · Template literal string interpolation",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-homepage-saudacao-testid",
+   "concept_id": "homepage-saudacao-testid",
+   "front": "Qual locator foi adicionado à HomePage para validar a saudação?",
+   "back": "this.saudacao = page.getByTestId('header-user-name') no constructor(page).",
+   "example": "await expect(homePage.saudacao).toHaveText(...)",
+   "term": "Locator de saudação com getByTestId('header-user-name') · Header greeting locator with getByTestId",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-gherkin-pt-vscode-extension",
+   "concept_id": "gherkin-pt-vscode-extension",
+   "front": "Como limpar sublinhados amarelos atrasados na .feature no VS Code?",
+   "back": "Abrir a paleta de comandos (Ctrl+Shift+P) e rodar Developer: Restart Extension Host.",
+   "example": "Ctrl+Shift+P → Developer: Restart Extension Host",
+   "term": "Tradução Gherkin PT e Restart Extension Host no VS Code · Gherkin PT translation and VS Code Restart Extension Host",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-ritual-quebra-e-conserta",
+   "concept_id": "ritual-quebra-e-conserta",
+   "front": "Quais são os 6 passos do Ritual Quebra e Conserta?",
+   "back": "1 Quebrar uma coisa só · 2 Rodar · 3 Ler o erro · 4 Abrir relatório · 5 Explicar e consertar · 6 Rodar e ver verde.",
+   "example": "Trocar 'criado' por 'criada', diagnosticar e voltar ao verde.",
+   "term": "Ritual Quebra e Conserta (6 passos) · Break-and-fix diagnostic ritual",
+   "module": "bugs",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-playwright-html-report",
+   "concept_id": "playwright-html-report",
+   "front": "Como abrir e como fechar o relatório HTML do Playwright?",
+   "back": "Abra com npm run report e encerre o servidor local no terminal com Ctrl + C.",
+   "example": "npm run report",
+   "term": "Relatório HTML do Playwright (npm run report) · Playwright HTML Report",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-expected-vs-received-diff",
+   "concept_id": "expected-vs-received-diff",
+   "front": "O que mostram Expected, Received e Timeout no detalhe do erro?",
+   "back": "Expected = esperado pelo teste; Received = exibido na tela; Timeout = tempo aguardado (10000ms).",
+   "example": "Expected: '...criada...' × Received: '...criado...'",
+   "term": "Leitura de Expected × Received e timeout no erro · Reading Expected vs Received and timeout",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-stack-trace-file-line",
+   "concept_id": "stack-trace-file-line",
+   "front": "O que indica a linha 'at ..\\steps\\cadastro.steps.js:31'?",
+   "back": "É o stack trace: aponta exatamente o arquivo e a linha do código onde a falha aconteceu.",
+   "example": "Abrir cadastro.steps.js na linha 31.",
+   "term": "Stack trace: pilha de chamadas com arquivo e linha · Stack trace with file and line number",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-test-data-teardown-api",
+   "concept_id": "test-data-teardown-api",
+   "front": "Como projetos reais evitam poluir o banco com cadastros de teste?",
+   "back": "Executando fora de produção e limpando os registros ao final (teardown), muitas vezes via API.",
+   "example": "DELETE /users/:id no teardown",
+   "term": "Limpeza de massa de dados (teardown) e regra de não testar em produção · Test data teardown and never testing in production",
+   "module": "lifecycle",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-env-vs-ctx-purpose",
+   "concept_id": "env-vs-ctx-purpose",
+   "front": "Qual a diferença de uso entre .env e mochila ctx?",
+   "back": ".env guarda credenciais manuais fixas de login; ctx transporta dados temporários gerados durante o cenário.",
+   "example": "process.env.USUARIO_EMAIL × ctx.usuario.email",
+   "term": "Diferença entre .env e mochila ctx · .env file vs ctx fixture",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-negative-scenario-must-pass",
+   "concept_id": "negative-scenario-must-pass",
+   "front": "Cenário negativo (sem aceitar termos) deve dar passed ou failed?",
+   "back": "passed (verde): comprova que o sistema bloqueou o envio e mostrou a mensagem de aviso esperada.",
+   "example": "7 passed no Checkpoint 2",
+   "term": "Cenário negativo (exceção) deve terminar verde (passed) · Negative scenario must pass",
+   "module": "techniques",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-npm-test-vs-npx-playwright",
+   "concept_id": "npm-test-vs-npx-playwright",
+   "front": "Por que preferir npm test a npx playwright test após editar uma feature?",
+   "back": "Porque npm test roda bddgen && playwright test; rodar só playwright test pula o bddgen e usa código antigo.",
+   "example": "npm test -- --grep \"@cadastro\"",
+   "term": "Por que npm test roda bddgen antes do Playwright · Why npm test runs bddgen before Playwright",
+   "module": "automation",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-gitignore-security-rules",
+   "concept_id": "gitignore-security-rules",
+   "front": "O .gitignore sobe para o GitHub? O que ele protege?",
+   "back": "Sim, o .gitignore sobe; ele mantém fora do repositório tudo que lista dentro dele (.env, node_modules/, relatórios).",
+   "example": "git status não pode mostrar .env nem node_modules/",
+   "term": ".gitignore protegendo .env e node_modules/ · .gitignore excluding .env and node_modules/",
+   "module": "management",
+   "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a10-f-git-remote-branch-push-u",
+   "concept_id": "git-remote-branch-push-u",
+   "front": "Para que serve o -u em git push -u origin main?",
+   "back": "Define o upstream ligando a branch local main à remota origin/main; depois basta rodar git push.",
+   "example": "git push -u origin main → depois só git push",
+   "term": "Conexão com o GitHub: remote add, branch -M main e push -u · Connecting to GitHub: remote add, branch -M main and push -u",
+   "module": "management",
+   "lesson": "qe-aula-10"
   }
  ]
 }

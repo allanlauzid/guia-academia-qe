@@ -3,6 +3,21 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões do app seguem [SemVer](https://semver.org/lang/pt-BR/).
 A versão do conteúdo didático é separada (aparece em "Sobre o aplicativo" e nos PDFs) e muda sem exigir nova versão do app.
 
+## [0.10.2] - 2026-12-22
+
+### Added
+- **Aula 10** (`data/aula-10.json`, 21/12/2026 — Automação web com Playwright, Dia 3): 13 seções (155 min), 40 conceitos inéditos, 46 perguntas abertas (100% dos conceitos e dúvidas da turma), 16 exemplos, 10 ferramentas, 6 exercícios, 10 competências e aba **"Preparar para a próxima aula"** (conferência dos 7 cenários verdes, GitHub, treino de Quebra e Conserta e revisão HTTP para a Aula 11).
+- **Simulador de IDE da Aula 10** (`data/aula-10-projeto.json`, gerado por `tools/gen_ide_projects.py`): projeto completo `academia-playwright` do Dia 3 com 17 arquivos (`README.md`, `.gitignore`, `.env.example`, `support/bdd.js`, `support/dados.js`, `pages/CadastroPage.js`, `pages/HomePage.js`, `features/cadastro.feature`, `steps/cadastro.steps.js` e `steps/comum.steps.js`), com e-mails padronizados em `@example.com`.
+- **Wizard Prática da Aula 10** (`tools/gen_pratica.py`): 11 passos fiéis à prática da sala + 1 passo extra (segundo commit usando apenas `git push`).
+- **Quiz da Aula 10** (`tools/gen_quiz.py`): 10 perguntas (não houve Kahoot ao vivo; itens marcados com `*` vermelho indicando síntese do Guia a partir dos slides, perguntas de sala e erros depurados).
+- **Resumo de Bolso da Aula 10** (`resumos/resumo-de-bolso-aula-10.pdf`, capa `resumos/resumo-de-bolso-aula-10.jpg`, 4 páginas — 2 de conteúdo + 2 de quiz/gabarito, catálogo e `resumos-de-bolso.zip` atualizados).
+- **Revisão e Glossário** (`data/review.json`, `data/glossary.json`): +30 objetivas (`aq357`–`aq386`, 7 de dificuldade 3), +4 difíceis (`xq46`–`xq49`), +120 V/F (`vf1232`–`vf1351`, 50% verdadeiras, 24 difíceis), +30 flashcards com frente em pergunta e +8 termos novos no glossário (`181`–`188`).
+- **Minigames** (`data/minigames.json`): +50 palavras inéditas na Forca (`f451`–`f500`) para o Dia 10 (10 fases × 5 palavras).
+- **Painel de conceitos** (`data/concept-map.json`, agente nº 31): atualizado para 166 conceitos (+10 da Aula 10: 3 aplicados, 1 parcial e 6 planejados; 30 conceitos específicos da aula ficam de fora).
+
+### Changed
+- `data/content-index.json`: Aula 10 adicionada em `lessons` e `upcoming` atualizado para a Aula 11 (22/12/2026 — Playwright: testes de API e desafio individual).
+
 ## [0.10.1] - 2026-12-19
 
 ### Added

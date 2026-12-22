@@ -1,0 +1,2785 @@
+{
+ "schema_version": "2.0",
+ "lesson_id": "qe-aula-10",
+ "number": 10,
+ "title": "Automação web com Playwright (Dia 3): asserções, cadastro com ctx, quebra e conserta e Git/GitHub",
+ "date": "2026-12-21",
+ "visibility": "approved",
+ "duration_label": "≈ 2 h 40 min de aula",
+ "overview": "Décima aula da Academia e terceiro encontro de automação web com Playwright + Cucumber em JavaScript: revisão de Page Object Model (a página faz, o step confere), asserções com expect (toBeVisible, toHaveText, toContainText, toHaveValue, toBeChecked e .not) com await e auto-wait de 10 s, mochila de contexto ctx em support/bdd.js, geração de massa fictícia única em support/dados.js (LGPD), formulário de cadastro com fill/check/selectOption e resolução de strict mode com { exact: true }, CadastroPage, HomePage.saudacao e Checkpoint 1 (6 passed), Ritual Quebra e Conserta com HTML Report (npm run report), cenário negativo sem aceitar os termos (7 passed) e versionamento completo com Git, README.md, .gitignore, GitHub e git log --oneline (Checkpoint 2).",
+ "objectives": [
+  "Explicar a divisão de responsabilidades no Page Object Model entre ações na página e asserções com expect() nos steps.",
+  "Aplicar toBeVisible(), toHaveText(), toContainText(), toHaveValue(), toBeChecked() e .not sempre com await.",
+  "Configurar a fixture de contexto ctx em support/bdd.js para compartilhar dados entre steps de um mesmo cenário.",
+  "Gerar massa fictícia única em support/dados.js com Date.now(), Math.random() e slice(-11) sem usar dados reais.",
+  "Mapear formulários completos combinando fill(), check() e selectOption() em pages/CadastroPage.js.",
+  "Diagnosticar e corrigir strict mode violation usando { exact: true } no locator de rótulo ambíguo.",
+  "Executar o Ritual Quebra e Conserta e interpretar Expected × Received, timeout, stack trace e screenshot no npm run report.",
+  "Construir cenário negativo (cadastro sem aceitar termos) reaproveitando steps de comum.steps.js com resultado passed.",
+  "Diferenciar a execução de npm test (com bddgen) de npx playwright test isolado.",
+  "Versionar e publicar o projeto no GitHub com README.md, .gitignore protegendo .env e node_modules/, e commits claros no git log --oneline."
+ ],
+ "prerequisites": [
+  "Aula 09: projeto academia-playwright com login em Page Object Model (LoginPage e HomePage), .env configurado e 5 cenários passando.",
+  "Conta gratuita criada no GitHub e Git instalado na máquina local."
+ ],
+ "sections": [
+  {
+   "id": "s01",
+   "title": "Abertura e mapa da aula",
+   "minutes": 8,
+   "summary": "Terceiro dia da disciplina de Playwright: asserções com expect, mochila ctx, cadastro completo com Page Object, ritual Quebra e Conserta, cenário negativo e publicação no GitHub.",
+   "concepts": [],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A décima aula da Academia (Dia 3 de Playwright) fechou o ciclo de automação web do projeto **academia-playwright**. A turma saiu de 5 cenários (acesso e login) para **7 cenários verdes**, incluindo o cadastro completo com massa fictícia única, o cenário de exceção sem aceitar os termos, a leitura de falhas no relatório HTML e o versionamento completo do projeto no **GitHub**."
+    },
+    {
+     "type": "list",
+     "origin": "complemento",
+     "title": "Mapa da aula",
+     "items": [
+      "**Recap Page Object:** a página faz, o step confere — onde fica o `expect()`.",
+      "**Asserções com `expect`:** `toBeVisible`, `toHaveText`, `toContainText`, `toHaveValue`, `toBeChecked`, `.not`, `await` e timeout de 10 s.",
+      "**Mochila `ctx` e dados dinâmicos:** `support/bdd.js` (`base.extend`) e `support/dados.js` (`Date.now()`, `Math.random()`, `slice(-11)`, LGPD).",
+      "**Cadastro com sucesso (Checkpoint 1):** `fill`, `check`, `selectOption`, `CadastroPage.js`, erro de strict mode (`exact: true`), `HomePage.saudacao`, `cadastro.feature` e `cadastro.steps.js` (`6 passed`).",
+      "**Ritual Quebra e Conserta:** 6 passos de diagnóstico, `npm run report`, `Expected × Received`, stack trace e screenshot.",
+      "**Massa, Faker, limpeza e cenário negativo:** cadastro sem aceitar termos (`7 passed`) e papel do `bddgen`.",
+      "**Git e GitHub (Checkpoint 2):** `README.md`, `.gitignore`, `git init/status/add/commit/push -u` e `git log --oneline`."
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "complemento",
+     "tone": "note",
+     "title": "Como ler esta aula",
+     "text": "Todo o código desta aula parte do projeto do Dia 2 (`dia2-fim`). Os trechos com selo **Aula** vieram da demonstração e dos slides; os blocos **Complemento** trazem notas técnicas extras e precisões para evitar pegadinhas comuns."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Recap de Page Object: a página faz, o step confere",
+   "minutes": 10,
+   "summary": "Revisão da regra central do Page Object Model: a classe de página concentra locators e ações; o arquivo de steps faz as verificações com expect().",
+   "concepts": [
+    "pom-expect-in-step",
+    "pom-modular-methods"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Antes de criar a tela de cadastro, a turma recapitulou o padrão **Page Object Model (POM)** construído no Dia 2. A regra de ouro é direta: **a página faz, o step confere**. A classe em `pages/` guarda o mapeamento dos elementos (locators) e os métodos de ação (`acessar`, `fazerLogin`); o arquivo em `steps/` chama esses métodos e executa o `expect()`."
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Onde fica cada responsabilidade no POM",
+     "left": {
+      "label": "Evite (tudo misturado)",
+      "items": [
+       "Colocar expect() dentro de LoginPage.js ou CadastroPage.js",
+       "Espalhar page.getByLabel() solto em vários arquivos de steps",
+       "Criar um método gigante que mistura preencher e aceitar termos"
+      ]
+     },
+     "right": {
+      "label": "Padrão da aula (separado e modular)",
+      "items": [
+       "Page guarda locators no constructor e métodos de ação (abrir, preencher, enviar)",
+       "Step instancia a Page, chama ações e faz o expect() no passo Então",
+       "Ações opcionais (como aceitarTermos) ficam em método próprio para reuso"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "key",
+     "title": "Analogia do controle remoto",
+     "text": "Separar responsabilidades em métodos pequenos funciona como um controle remoto: para trocar a pilha, você abre a tampinha e troca só a pilha, sem substituir o controle inteiro. Separar `preencher()` de `aceitarTermos()` permite testar tanto o cadastro válido quanto o cadastro sem aceitar os termos."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Asserções com expect, timeout e await",
+   "minutes": 14,
+   "summary": "As seis principais asserções do Playwright (toBeVisible, toHaveText, toContainText, toHaveValue, toBeChecked e .not), auto-wait de 10 segundos e uso obrigatório de await.",
+   "concepts": [
+    "expect-to-be-visible",
+    "expect-to-have-text",
+    "expect-to-contain-text",
+    "expect-to-have-value",
+    "expect-to-be-checked",
+    "expect-not-negation",
+    "expect-await-timeout"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A **asserção** (`expect`) é a conferência que diz se o resultado real da tela bate com o resultado esperado pelo teste. No Playwright, todas as asserções de locator esperam automaticamente até o limite configurado em `playwright.config.js` (**10 segundos** no projeto) e exigem `await` na frente."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Seis asserções essenciais do Playwright",
+     "head": [
+      "Asserção",
+      "O que confere",
+      "Quando usar"
+     ],
+     "rows": [
+      [
+       "toBeVisible()",
+       "O elemento aparece visível na tela",
+       "Títulos, mensagens, botões e componentes renderizados"
+      ],
+      [
+       "toHaveText('texto inteiro')",
+       "O texto é exatamente igual (case-sensitive)",
+       "Saudação com nome ou mensagem exata de confirmação"
+      ],
+      [
+       "toContainText('parte')",
+       "O texto contém um trecho esperado",
+       "Mensagens longas ou com partes dinâmicas"
+      ],
+      [
+       "toHaveValue('valor')",
+       "O valor preenchido dentro de input ou textarea",
+       "Conferir o que foi digitado num campo de formulário"
+      ],
+      [
+       "toBeChecked()",
+       "Radio ou checkbox está marcado",
+       "Validar seleção de gênero ou aceite de termos (não clica)"
+      ],
+      [
+       "not. na frente",
+       "Nega qualquer asserção acima",
+       "Confirmar que modal sumiu (not.toBeVisible()) ou item desmarcado"
+      ]
+     ]
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "Exemplos de asserções em fila (com await)",
+     "code": "await expect(cadastroPage.campoNome).toHaveValue('Aluno');\nawait expect(cadastroPage.caixaTermos).toBeChecked();\nawait expect(cadastroPage.mensagemConfirmacao).toContainText('criado com sucesso');\nawait expect(cadastroPage.mensagemConfirmacao).not.toBeVisible();"
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "warn",
+     "title": "Por que toContainText seguido de not.toBeVisible não se contradiz?",
+     "text": "Por causa do `await`, cada linha só começa depois que a anterior termina. Primeiro o teste espera a mensagem aparecer com o trecho esperado; na linha seguinte, aguarda essa mesma mensagem desaparecer (por exemplo, após fechar o modal ou após um toast sumir). **Sem `await`, a conferência pode nem acontecer.**"
+    },
+    {
+     "type": "callout",
+     "origin": "complemento",
+     "tone": "note",
+     "title": "Complemento: maiúsculas e regex em toHaveText()",
+     "text": "Por padrão, `toHaveText('texto')` diferencia maiúsculas de minúsculas (case-sensitive). Quando precisar ignorar a caixa, o Playwright aceita expressão regular: `toHaveText(/texto/i)` (contém ignorando caixa) ou `toHaveText(/^texto$/i)` (texto inteiro ignorando caixa)."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Mochila de contexto ctx e massa fictícia em support/dados.js",
+   "minutes": 14,
+   "summary": "Como transportar dados entre steps de um mesmo cenário com a fixture ctx em support/bdd.js e gerar usuários fictícios únicos em support/dados.js.",
+   "concepts": [
+    "context-backpack-ctx",
+    "playwright-bdd-test-extend",
+    "dynamic-test-data-generator",
+    "date-now-random-slice",
+    "shared-db-lgpd-synthetic-data"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "No cadastro automatizado, um passo (`Quando`) gera o usuário fictício e preenche o formulário, e um passo posterior (`Então`) precisa conferir se o nome daquele mesmo usuário apareceu na confirmação e na saudação. Para levar dados de um step ao outro sem chumbá-los no código, o projeto cria a **mochila de contexto (`ctx`)** em `support/bdd.js`."
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Ciclo de vida da mochila ctx em cada cenário",
+     "items": [
+      {
+       "t": "1. Cenário começa",
+       "d": "A fixture ctx entrega um objeto vazio {} exclusivo para aquele cenário."
+      },
+      {
+       "t": "2. Step que preenche",
+       "d": "Gera o usuário fictício e guarda na mochila: ctx.usuario = gerarUsuario()."
+      },
+      {
+       "t": "3. Step que confere",
+       "d": "Lê ctx.usuario.nome e ctx.usuario.sobrenome para validar a tela."
+      },
+      {
+       "t": "4. Próximo cenário",
+       "d": "Recebe uma mochila nova e vazia, garantindo isolamento entre testes."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "support/bdd.js — criando a fixture ctx",
+     "code": "import { test as base, createBdd } from 'playwright-bdd';\n\n// \"ctx\" é a mochila do cenário: um step guarda dados nela e outro step usa.\n// Cada cenário começa com uma mochila nova e vazia.\nexport const test = base.extend({\n  ctx: async ({}, use) => {\n    await use({});\n  },\n});\n\nexport const { Given, When, Then } = createBdd(test);"
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "support/dados.js — gerando usuário fictício e único",
+     "code": "// Gera os dados de um usuário fictício e único (nunca use dados reais!)\nexport function gerarUsuario() {\n  const numero = `${Date.now()}${Math.floor(Math.random() * 100)}`;\n\n  return {\n    nome: 'Aluno',\n    sobrenome: 'Academia',\n    email: `academia.${numero}@example.com`,\n    senha: 'Senha@123',\n    cpf: numero.slice(-11),\n    dataNascimento: '2000-01-15',\n    telefone: '11000000000',\n    cep: '01001000',\n    rua: 'Rua da Academia',\n    numero: '100',\n    complemento: 'Sala 1',\n    bairro: 'Centro',\n    cidade: 'São Paulo',\n    estado: 'São Paulo',\n  };\n}"
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Como o número único funciona no JavaScript",
+     "items": [
+      {
+       "t": "Date.now()",
+       "d": "Devolve o timestamp atual em milissegundos — muda a cada execução e impede e-mail repetido."
+      },
+      {
+       "t": "Math.floor(Math.random() * 100)",
+       "d": "Sorteia um inteiro de `0` a `99` (arredondado para baixo) para evitar colisão até no mesmo milissegundo."
+      },
+      {
+       "t": "numero.slice(-11)",
+       "d": "O índice negativo corta os **últimos 11 dígitos** da string para formar o CPF fictício aceito pela plataforma."
+      },
+      {
+       "t": "test as base",
+       "d": "Apelido (alias) no `import` para poder declarar `export const test = base.extend(...)` sem conflito de nome."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "warn",
+     "title": "Atenção à LGPD e ao createBdd(test)",
+     "text": "O banco da plataforma de prática é compartilhado por toda a turma: **nunca coloque CPF, telefone ou e-mail reais** no gerador. Outro erro frequente visto em sala: esquecer de passar `test` dentro de `createBdd(test)` em `support/bdd.js` — sem isso, `ctx` chega `undefined` nos steps."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Formulário de cadastro, CadastroPage e strict mode",
+   "minutes": 16,
+   "summary": "As três ações de formulário (fill, check, selectOption), o mapeamento completo em pages/CadastroPage.js e como { exact: true } resolve o erro de strict mode violation.",
+   "concepts": [
+    "form-actions-fill-check-select",
+    "strict-mode-exact-true",
+    "cadastro-page-locators",
+    "get-by-text-vs-placeholder",
+    "template-string-interpolation"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A aba **Cadastro** da plataforma de prática reúne três tipos de campo e cada um pede uma ação própria no Playwright: `fill()` para campos de texto (Nome, CPF, E-mail), `check()` para radio buttons e caixas de seleção (Masculino, forma de tratamento e Termos) e `selectOption()` para listas suspensas (`Estado`)."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "pages/CadastroPage.js — construtor com locators e métodos modulares",
+     "code": "export class CadastroPage {\n  constructor(page) {\n    this.page = page;\n    this.botaoAbaCadastro = page.getByRole('button', { name: 'Cadastro' });\n    this.campoNome = page.getByLabel('Nome', { exact: true });\n    this.campoSobrenome = page.getByLabel('Sobrenome');\n    this.campoCpf = page.getByLabel('CPF');\n    this.campoNascimento = page.getByLabel('Data de nascimento');\n    this.campoTelefone = page.getByLabel('Telefone');\n    this.opcaoMasculino = page.getByLabel('Masculino');\n    this.opcaoSenhor = page.getByLabel('Quero ser chamado de Sr.');\n    this.campoCep = page.getByLabel('CEP');\n    this.campoRua = page.getByLabel('Rua');\n    this.campoNumero = page.getByLabel('Número');\n    this.campoComplemento = page.getByLabel('Complemento');\n    this.campoBairro = page.getByLabel('Bairro');\n    this.campoCidade = page.getByLabel('Cidade');\n    this.seletorEstado = page.getByLabel('Estado');\n    this.caixaTermos = page.getByLabel('Aceito participar dos fluxos de teste da plataforma');\n    this.campoEmail = page.getByLabel('E-mail');\n    this.campoSenha = page.getByLabel('Senha');\n    this.botaoCriar = page.getByRole('button', { name: 'Criar usuário' });\n    this.mensagemConfirmacao = page.getByTestId('success-modal-message');\n    this.botaoEntendi = page.getByRole('button', { name: 'Entendi' });\n  }\n\n  async abrir() {\n    await this.botaoAbaCadastro.click();\n  }\n\n  async preencher(usuario) {\n    await this.campoNome.fill(usuario.nome);\n    await this.campoSobrenome.fill(usuario.sobrenome);\n    await this.campoCpf.fill(usuario.cpf);\n    await this.campoNascimento.fill(usuario.dataNascimento);\n    await this.campoTelefone.fill(usuario.telefone);\n    await this.opcaoMasculino.check();\n    await this.opcaoSenhor.check();\n    await this.campoCep.fill(usuario.cep);\n    await this.campoRua.fill(usuario.rua);\n    await this.campoNumero.fill(usuario.numero);\n    await this.campoComplemento.fill(usuario.complemento);\n    await this.campoBairro.fill(usuario.bairro);\n    await this.campoCidade.fill(usuario.cidade);\n    await this.seletorEstado.selectOption(usuario.estado);\n    await this.campoEmail.fill(usuario.email);\n    await this.campoSenha.fill(usuario.senha);\n  }\n\n  async aceitarTermos() {\n    await this.caixaTermos.check();\n  }\n\n  async enviar() {\n    await this.botaoCriar.click();\n  }\n\n  async fecharConfirmacao() {\n    await this.botaoEntendi.click();\n  }\n}"
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "warn",
+     "title": "O erro do strict mode no campo Nome",
+     "text": "Sem `{ exact: true }`, `page.getByLabel('Nome')` faz busca parcial e encontra **2 elementos**: **Nome** e **Sobrenome**. O Playwright interrompe com `Error: strict mode violation: getByLabel('Nome') resolved to 2 elements` porque se recusa a adivinhar qual campo preencher. Passar `{ exact: true }` exige o rótulo exato (inclusive respeitando maiúsculas e minúsculas)."
+    },
+    {
+     "type": "callout",
+     "origin": "complemento",
+     "tone": "note",
+     "title": "Complemento: getByText() não lê placeholder",
+     "text": "Em teste ao vivo no Pick Locator, confirmou-se que `getByText('Seu sobrenome')` não encontra o texto de dica (`placeholder`) dentro do campo. Para rótulo acima do campo, prefira `getByLabel()`; quando só houver placeholder, o Playwright oferece `getByPlaceholder()`."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "HomePage.saudacao, cadastro.feature e cadastro.steps.js (Checkpoint 1)",
+   "minutes": 16,
+   "summary": "Refatoração de HomePage.js e comum.steps.js para validar a saudação dinâmica, criação de features/cadastro.feature e steps/cadastro.steps.js até o Checkpoint 1 (6 passed).",
+   "concepts": [
+    "homepage-saudacao-testid",
+    "cadastro-feature-contexto",
+    "cadastro-steps-lifecycle",
+    "gherkin-pt-vscode-extension"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Para validar que o usuário recém-cadastrado entrou logado na plataforma, `HomePage.js` ganhou o locator `this.saudacao = page.getByTestId('header-user-name')` e `steps/comum.steps.js` passou a oferecer o passo `Then('vejo a saudação com o meu nome', ...)` lendo `ctx.usuario.nome` com interpolação de string (crase)."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "gherkin",
+     "title": "features/cadastro.feature — Contexto e primeiro cenário",
+     "code": "# language: pt\n@cadastro\nFuncionalidade: Cadastro de usuário\n  Como visitante da plataforma\n  Quero criar o meu usuário\n  Para acessar os módulos de prática\n\n  Contexto:\n    Dado que acesso a plataforma\n    E abro o formulário de cadastro\n\n  Cenário: Cadastro com sucesso\n    Quando preencho o cadastro com dados válidos\n    E envio o cadastro\n    Então vejo a confirmação do cadastro com o meu nome\n    E fecho a confirmação do cadastro\n    E vejo a saudação com o meu nome"
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "steps/cadastro.steps.js — abrir, preencher, enviar, conferir e fechar modal",
+     "code": "import { expect } from '@playwright/test';\nimport { Given, When, Then } from '../support/bdd.js';\nimport { CadastroPage } from '../pages/CadastroPage.js';\nimport { gerarUsuario } from '../support/dados.js';\n\nGiven('abro o formulário de cadastro', async ({ page }) => {\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.abrir();\n});\n\nWhen('preencho o cadastro com dados válidos', async ({ page, ctx }) => {\n  ctx.usuario = gerarUsuario();\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.preencher(ctx.usuario);\n  await cadastroPage.aceitarTermos();\n});\n\nWhen('envio o cadastro', async ({ page }) => {\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.enviar();\n});\n\nThen('vejo a confirmação do cadastro com o meu nome', async ({ page, ctx }) => {\n  const cadastroPage = new CadastroPage(page);\n  await expect(cadastroPage.mensagemConfirmacao).toHaveText(\n    `Usuário ${ctx.usuario.nome} ${ctx.usuario.sobrenome} criado com sucesso no banco Neon.`,\n  );\n});\n\nThen('fecho a confirmação do cadastro', async ({ page }) => {\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.fecharConfirmacao();\n  await expect(cadastroPage.mensagemConfirmacao).not.toBeVisible();\n});"
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "bash",
+     "title": "Checkpoint 1 — rodando só @cadastro e depois a suíte inteira",
+     "code": "npm test -- --grep \"@cadastro\"\n# 1 passed\n\nnpm test\n# 6 passed"
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "note",
+     "title": "Sublinhado amarelo na .feature e erros comuns no Checkpoint 1",
+     "text": "Se a extensão Cucumber continuar sublinhando de amarelo um step que você já criou, abra a paleta (`Ctrl+Shift+P`) e rode **Developer: Restart Extension Host**. Outros três problemas resolvidos ao vivo: baixar zip novo sem rodar `npm install`, criar `CadastroPage.js` dentro de `support/` em vez de `pages/`, e esquecer `this.saudacao` no construtor de `HomePage.js`."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Ritual Quebra e Conserta e leitura do HTML Report",
+   "minutes": 14,
+   "summary": "Os 6 passos do ritual Quebra e Conserta (cobrado no vídeo do desafio) e como diagnosticar falhas pelo terminal e pelo npm run report (Expected × Received, stack trace e screenshot).",
+   "concepts": [
+    "ritual-quebra-e-conserta",
+    "playwright-html-report",
+    "expected-vs-received-diff",
+    "stack-trace-file-line"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Um teste pode quebrar por dois motivos legítimos: um **bug real** no sistema ou uma **alteração na aplicação** que o teste ainda não acompanhou. Saber ler a falha com calma — sem desespero — é uma habilidade central de QA, treinada com o **Ritual Quebra e Conserta**."
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Os 6 passos do Ritual Quebra e Conserta",
+     "items": [
+      {
+       "t": "1. Quebrar uma coisa só",
+       "d": "Altere um texto esperado (ex.: criado para criada), um rótulo de botão ou um status — nunca quebre a sintaxe a ponto de o teste nem rodar."
+      },
+      {
+       "t": "2. Rodar com a tag",
+       "d": "Execute npm test -- --grep \"@cadastro\" e veja o teste ficar vermelho (Failed 1)."
+      },
+      {
+       "t": "3. Ler o erro em voz alta",
+       "d": "Identifique qual step falhou, o valor Expected (esperado), o Received (recebido na tela), o arquivo e a linha."
+      },
+      {
+       "t": "4. Abrir o relatório HTML",
+       "d": "Rode npm run report, clique no cenário vermelho e confira o detalhe do erro, o passo exato e o print da tela."
+      },
+      {
+       "t": "5. Explicar e consertar",
+       "d": "Explique com suas palavras se o problema está no teste ou na aplicação, desfaça a quebra e feche o servidor do relatório com Ctrl + C."
+      },
+      {
+       "t": "6. Rodar de novo e ver verde",
+       "d": "Execute o teste novamente e confirme o resultado passed."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "text",
+     "title": "Exemplo de detalhe do erro no relatório HTML",
+     "code": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('success-modal-message')\nExpected: \"Usuário Aluno Academia criada com sucesso no banco Neon.\"\nReceived: \"Usuário Aluno Academia criado com sucesso no banco Neon.\"\nTimeout:  10000ms\n\nat ..\\steps\\cadastro.steps.js:31"
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "key",
+     "title": "Como ler esse bloco em 10 segundos",
+     "text": "**Expected** é o que o seu código esperava; **Received** é o que o site mostrou; a letra colorida marca a diferença exata (`a` × `o`); **Timeout 10000ms** indica que o Playwright tentou por 10 s; e o **stack trace** (`steps\\cadastro.steps.js:31`) aponta exatamente o arquivo e a linha."
+    },
+    {
+     "type": "callout",
+     "origin": "istqb",
+     "tone": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Relatar falhas com evidência objetiva (esperado × obtido, passos executados e print de tela) conversa indiretamente com gestão e relato de defeitos no CTFL v4.0.1 (5.5; p. 56–57 da v4.0.1)."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Massa de dados, Faker, limpeza (teardown) e depuração com --debug",
+   "minutes": 10,
+   "summary": "Discussão pós-intervalo sobre .env × ctx, evolução da massa com Faker, limpeza de dados em projetos reais e uso do --debug para achar erros sutis.",
+   "concepts": [
+    "faker-synthetic-library",
+    "test-data-teardown-api",
+    "env-vs-ctx-purpose"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Na volta do intervalo, a turma aprofundou dúvidas práticas de projeto real: como encadear cadastro e login sem tocar no `.env`, como variar ainda mais os dados fictícios e como evitar poluir o banco de testes."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Decisões práticas de massa de dados",
+     "items": [
+      {
+       "t": ".env × mochila ctx",
+       "d": "O `.env` é preenchido manualmente com credenciais fixas de login. Para cadastrar um usuário e logar com ele em seguida no mesmo cenário, transporte e-mail e senha pela mochila `ctx`."
+      },
+      {
+       "t": "Biblioteca Faker",
+       "d": "Complementa o `dados.js` gerando nomes, sobrenomes, e-mails e CPFs diferentes a cada execução, em vez de repetir sempre `Aluno Academia`."
+      },
+      {
+       "t": "Preparo (beforeEach) e limpeza (teardown)",
+       "d": "Em projetos reais, a equipe prepara a massa antes do teste e limpa registros ao final (frequentemente via chamada DELETE de API) para não poluir o banco."
+      },
+      {
+       "t": "Nunca testar em produção",
+       "d": "Automação de cadastro e escrita roda sempre em ambiente de teste/homologação, jamais na base de produção do cliente."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "note",
+     "title": "Depuração real com --debug em sala",
+     "text": "Um cenário de login que parecia misteriosamente quebrado foi resolvido em segundos rodando com `--debug` passo a passo: ao ver o navegador digitando o e-mail dentro do campo de senha, ficou evidente que o código passava `usuario.email` nos dois argumentos."
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Cenário negativo: cadastro sem aceitar os termos e bddgen",
+   "minutes": 12,
+   "summary": "Criação do sétimo cenário (fluxo de exceção sem marcar os termos), reaproveitamento de comum.steps.js e explicação de por que npm test roda bddgen antes do Playwright.",
+   "concepts": [
+    "negative-scenario-must-pass",
+    "shared-step-reuse-comum",
+    "npm-test-vs-npx-playwright"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Como `preencher()` e `aceitarTermos()` foram separados na `CadastroPage`, criar o cenário de exceção exigiu apenas 4 linhas em `cadastro.feature` e 1 step novo em `cadastro.steps.js`. A conferência da mensagem de aviso reaproveitou o passo `vejo a mensagem {string}` que já existia em `steps/comum.steps.js`."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "gherkin",
+     "title": "Novo cenário em features/cadastro.feature",
+     "code": "  Cenário: Cadastro sem aceitar os termos\n    Quando preencho o cadastro sem aceitar os termos\n    E envio o cadastro\n    Então vejo a mensagem \"Você precisa aceitar os termos para cadastrar.\""
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "Novo step em steps/cadastro.steps.js (sem aceitarTermos)",
+     "code": "When('preencho o cadastro sem aceitar os termos', async ({ page, ctx }) => {\n  ctx.usuario = gerarUsuario();\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.preencher(ctx.usuario);\n});"
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "key",
+     "title": "Cenário negativo também precisa dar VERDE (passed)",
+     "text": "Testar um fluxo de exceção não significa esperar um teste vermelho. O objetivo é confirmar que o sistema bloqueia o cadastro e exibe a mensagem esperada — quando isso acontece, o cenário termina **verde (`passed`)**."
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "warn",
+     "title": "Por que npx playwright test deu 'no tests found'?",
+     "text": "O Playwright não interpreta `.feature` sozinho. Quando você roda `npm test`, o `package.json` executa `npx bddgen && npx playwright test`: primeiro traduz as features para `.features-gen/`, depois executa os testes. Rodar `npx playwright test` direto pula o `bddgen` e executa código antigo."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Git e GitHub: versionamento, README.md e .gitignore",
+   "minutes": 14,
+   "summary": "Conceitos de Git, commit e GitHub, configuração inicial de identidade, documentação em README.md e proteção de arquivos sensíveis no .gitignore.",
+   "concepts": [
+    "git-github-save-game",
+    "readme-markdown-documentation",
+    "gitignore-security-rules"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Na parte final da aula, o projeto saiu da máquina local para a nuvem com **Git** e **GitHub**. O Git funciona como um histórico completo (o que mudou, quando e quem mudou); cada **commit** é um \"save game\" ao qual você pode voltar; e o **GitHub** guarda a cópia segura na internet com link para compartilhar o projeto."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "bash",
+     "title": "Configuração inicial do Git (uma vez por computador)",
+     "code": "git config --global user.name \"Seu Nome\"\ngit config --global user.email \"seu.email@example.com\""
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "text",
+     "title": "README.md (na raiz do projeto) e .gitignore",
+     "code": "# README.md\n## Como rodar\n1. Instale as dependências: `npm install`\n2. Instale o navegador: `npx playwright install chromium`\n3. Copie o `.env.example` para `.env` e coloque o seu usuário do site\n4. Rode os testes: `npm test`\n5. Veja o relatório: `npm run report`\n\n# .gitignore (sobe para o GitHub e protege o que está listado dentro dele)\nnode_modules/\n.env\n.features-gen/\ntest-results/\nplaywright-report/"
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "warn",
+     "title": "Regra de ouro antes do commit",
+     "text": "No `git status` **não** podem aparecer `node_modules/` nem `.env`. O próprio arquivo `.gitignore` **sobe** para o GitHub — quem fica de fora são os arquivos e pastas listados dentro dele."
+    },
+    {
+     "type": "callout",
+     "origin": "complemento",
+     "tone": "note",
+     "title": "Complemento: GitHub e outras plataformas",
+     "text": "Além do GitHub (escolhido na Academia pela gratuidade e popularidade), equipes também usam GitLab (que possui plano gratuito e planos corporativos pagos) e Azure DevOps — todos falando os mesmos comandos básicos de Git."
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Primeiro commit, push para o GitHub e git log (Checkpoint 2)",
+   "minutes": 14,
+   "summary": "Inicialização do repositório local, fluxo add/commit/push -u origin main, sincronização com git pull, boas mensagens de commit e Checkpoint 2 (7 passed + GitHub).",
+   "concepts": [
+    "git-init-status-add-commit",
+    "git-remote-branch-push-u",
+    "git-log-oneline-messages",
+    "git-pull-sync-team"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Com o `README.md` criado e o `.gitignore` conferido, o projeto foi versionado localmente, ligado a um repositório novo no GitHub (`academia-playwright`) e enviado para a nuvem. No VS Code, o painel **Source Control** mostra as mudanças passando de **Changes** para **Staged Changes** quando rodamos `git add .`."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "bash",
+     "title": "Sequência do primeiro envio e dos envios seguintes",
+     "code": "# 1. Repositório local e primeiro commit\ngit init\ngit status\ngit add .\ngit commit -m \"Projeto da academia: login e cadastro\"\n\n# 2. Ligar ao repositório criado no GitHub (primeira vez)\ngit remote add origin <URL_DO_SEU_REPOSITORIO>\ngit branch -M main\ngit push -u origin main\n\n# 3. Commits seguintes (depois que o upstream -u já foi ligado)\ngit add .\ngit commit -m \"Adiciona instrucoes no README\"\ngit push\n\n# 4. Conferir o histórico de commits\ngit log --oneline"
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Boas × más mensagens no git log --oneline",
+     "head": [
+      "Mensagem do commit",
+      "Ajuda a entender?",
+      "Motivo"
+     ],
+     "rows": [
+      [
+       "Projeto da academia: login e cadastro",
+       "Sim",
+       "Diz claramente o que entrou no projeto"
+      ],
+      [
+       "Adiciona o cenário de cadastro sem termos",
+       "Sim",
+       "Explica exatamente o que mudou naquele passo"
+      ],
+      [
+       "final",
+       "Não",
+       "Não informa nada sobre a mudança"
+      ],
+      [
+       "ajustes",
+       "Não",
+       "Vago demais para quem lê o histórico"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "key",
+     "title": "Checkpoint 2 concluído",
+     "text": "`npm test` fecha com **7 passed** (`acesso.feature`: 1; `login.feature`: 4; `cadastro.feature`: 2) e o repositório no GitHub exibe o código e o `README.md` **sem** `node_modules/` e **sem** `.env`. Para trabalhar em equipe, `git pull` traz as atualizações dos colegas para sua máquina."
+    },
+    {
+     "type": "callout",
+     "origin": "istqb",
+     "tone": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Controlar versões de scripts, features e documentação com histórico rastreável conecta-se indiretamente à gestão de configuração no CTFL v4.0.1 (5.3.2; p. 54 da v4.0.1)."
+    },
+    {
+     "type": "ide",
+     "origin": "aula",
+     "title": "Projeto completo da Aula 10 — academia-playwright (7 passed + README + .gitignore)",
+     "project_name": "academia-playwright",
+     "files_src": "data/aula-10-projeto.json",
+     "default_file": "pages/CadastroPage.js"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "Revisão ativa: perguntas de sala e pegadinhas do dia",
+   "minutes": 8,
+   "summary": "Síntese das perguntas feitas ao vivo em sala (não houve Kahoot nesta aula) e das principais armadilhas técnicas do Dia 3.",
+   "concepts": [],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Não houve Kahoot na Aula 10; a revisão aconteceu por perguntas diretas ao vivo e pela resolução de erros reais no terminal e no GitHub."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Perguntas de revisão e pegadinhas da aula",
+     "head": [
+      "Pergunta",
+      "Resposta",
+      "Por quê"
+     ],
+     "rows": [
+      [
+       "Onde fica o expect() no Page Object?",
+       "No arquivo de steps (passo Então)",
+       "A página só faz ações e entrega locators; o step confere"
+      ],
+      [
+       "Por que getByLabel('Nome') falha sem exact: true?",
+       "Casa com Nome e Sobrenome (strict mode)",
+       "O Playwright exige elemento único e não adivinha qual preencher"
+      ],
+      [
+       "Cenário sem aceitar termos deve dar failed?",
+       "Não: deve dar passed (verde)",
+       "Ele valida que o sistema bloqueia e exibe a mensagem esperada"
+      ],
+      [
+       "O arquivo .gitignore sobe para o GitHub?",
+       "Sim, o .gitignore sobe",
+       "Quem fica de fora são os itens listados dentro dele (.env, node_modules)"
+      ],
+      [
+       "Para que serve o -u no git push -u origin main?",
+       "Vincula a branch local à remota (upstream)",
+       "Permite usar apenas git push nos envios seguintes"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "warn",
+     "title": "A pegadinha mais comum do dia",
+     "text": "Rodar `npx playwright test` direto após editar uma `.feature` pula o `bddgen` e faz o Playwright executar código desatualizado ou responder `no tests found`. Prefira `npm test` (que roda `bddgen && playwright test`)."
+    },
+    {
+     "type": "practice-link",
+     "origin": "complemento",
+     "text": "Teste sua memória nas questões objetivas, V/F, flashcards e minigames desta aula."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "title": "Orientações do desafio e próximos passos (Aula 11)",
+   "minutes": 5,
+   "summary": "Prévia do desafio individual de automação (tela + API, vídeo de até 5 min com Quebra e Conserta e repositório público com pelo menos 3 commits) e tema da Aula 11.",
+   "concepts": [],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Ao final da aula, foram antecipadas as diretrizes gerais do **desafio individual** de automação (que será detalhado na Aula 11) e o assunto do próximo encontro."
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "O que foi antecipado sobre o desafio",
+     "items": [
+      "**Escopo:** cenários de tela e de API (a parte de API com Playwright será construída na Aula 11).",
+      "**Repositório novo e público no GitHub:** com **pelo menos 3 commits** claros no histórico (`git log --oneline`), `README.md` objetivo e **sem** `.env` ou `node_modules/`.",
+      "**Vídeo de até 5 minutos:** incluindo o **Ritual Quebra e Conserta** com uma quebra diferente da demonstrada em sala.",
+      "**Prazo e critérios de entrega:** confira os detalhes e o prazo no enunciado oficial da atividade."
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "note",
+     "title": "Próxima aula (Aula 11)",
+     "text": "Automação de testes de **API com Playwright** (cadastro e login via requisição) e apresentação completa dos critérios de avaliação do desafio."
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "pom-expect-in-step",
+   "pt": "Separação de responsabilidades: página faz, step confere",
+   "en": "POM separation: page acts, step asserts",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "No Page Object Model, a classe da página guarda locators e ações de interação, enquanto o arquivo de steps concentra as verificações com expect().",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Revise um arquivo de steps e confirme que todos os expect() estão nos passos Então, nunca dentro de pages/."
+   },
+   "taught": "Revisão na abertura da aula reforçando que o expect fica no step e a página apenas executa ações ou expõe o locator.",
+   "pitfall": "Colocar expect() dentro de métodos da classe de página, acoplando validação à camada de interação.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "pom-modular-methods",
+   "pt": "Modularização de ações no Page Object",
+   "en": "Modular Page Object methods",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Dividir um fluxo em métodos pequenos (como preencher() separado de aceitarTermos()) permite reutilizar a mesma página em cenários positivos e negativos.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Separe uma ação opcional (como aceitar termos) em método próprio na classe de página."
+   },
+   "taught": "Explicação com a analogia do controle remoto: para trocar a pilha não se troca o controle inteiro.",
+   "pitfall": "Agrupar todas as ações do formulário num único método monolítico que impede testar variações como não marcar os termos.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "expect-to-be-visible",
+   "pt": "Asserção toBeVisible()",
+   "en": "toBeVisible() assertion",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Verifica se o elemento mapeado pelo locator está visível para o usuário na tela, não apenas presente no HTML oculto por CSS.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Use expect(homePage.titulo).toBeVisible() após o login e observe o comportamento no relatório."
+   },
+   "taught": "Retomada da asserção mais usada nos cenários de login e mensagens, destacando que evita falsos positivos em elementos ocultos.",
+   "pitfall": "Achar que a existência da tag no HTML basta para toBeVisible() passar.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "expect-to-have-text",
+   "pt": "Asserção toHaveText()",
+   "en": "toHaveText() assertion",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Exige que o texto do elemento seja exatamente igual ao esperado, diferenciando maiúsculas e minúsculas por padrão.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Valide um cabeçalho com toHaveText() exato e teste o que acontece ao alterar uma única letra."
+   },
+   "taught": "Usada para validar a saudação do cabeçalho e a mensagem completa do modal de confirmação do cadastro.",
+   "pitfall": "Esquecer um ponto final ou letra maiúscula e achar que o site quebrou quando a divergência está no texto esperado.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "expect-to-contain-text",
+   "pt": "Asserção toContainText()",
+   "en": "toContainText() assertion",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Verifica se o elemento contém um trecho do texto esperado, útil quando há partes variáveis ou longas na mensagem.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Compare um teste usando toContainText('criado com sucesso') com outro usando toHaveText() com o texto completo."
+   },
+   "taught": "Comparada com toHaveText(): enquanto toHaveText exige correspondência total, toContainText aceita uma substring.",
+   "pitfall": "Usar toContainText() com um trecho genérico demais (como apenas 'Bem-vindo') quando era preciso confirmar também o nome do usuário.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "expect-to-have-value",
+   "pt": "Asserção toHaveValue()",
+   "en": "toHaveValue() assertion",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Confere o valor preenchido dentro de campos editáveis como input e textarea, onde toHaveText() não se aplica.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Preencha um campo de texto com fill() e valide o valor digitado com expect(campo).toHaveValue()."
+   },
+   "taught": "Demonstrada no slide de asserções para conferir se o campo Nome recebeu o texto esperado.",
+   "pitfall": "Tentar usar toHaveText() para ler o conteúdo digitado dentro de um input.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "expect-to-be-checked",
+   "pt": "Asserção toBeChecked()",
+   "en": "toBeChecked() assertion",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Verifica se um botão de opção (radio) ou caixa de seleção (checkbox) está marcado; apenas confere, sem clicar no elemento.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Após chamar caixaTermos.check(), valide o estado com await expect(caixaTermos).toBeChecked()."
+   },
+   "taught": "Apresentada na tabela de asserções para conferir marcação de opções como sexo e aceite de termos.",
+   "pitfall": "Confundir toBeChecked() (asserção de conferência) com check() (ação de marcar o campo).",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "expect-not-negation",
+   "pt": "Negação de asserções com .not",
+   "en": "Assertion negation with .not",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O modificador .not inverte qualquer asserção do Playwright (como not.toBeVisible() ou not.toBeChecked()) e aguarda até a condição se cumprir.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Clique no botão de fechar um modal e valide o desaparecimento com await expect(modal).not.toBeVisible()."
+   },
+   "taught": "Usado em cadastro.steps.js para confirmar que o modal de sucesso desapareceu após clicar no botão Entendi.",
+   "pitfall": "Achar que duas linhas seguidas (toContainText e depois not.toBeVisible) se contradizem, ignorando que await executa em fila.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "expect-await-timeout",
+   "pt": "Obrigatoriedade do await e auto-wait de 10 s",
+   "en": "Mandatory await and 10 s auto-wait",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Toda asserção assíncrona do Playwright precisa de await e espera automaticamente até o limite configurado (10 s no projeto) antes de falhar.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Verifique no playwright.config.js o valor do timeout de expect e confira se todos os expect() dos steps têm await."
+   },
+   "taught": "Destaque nos slides de asserções: sem await a conferência pode nem concluir antes de o passo terminar.",
+   "pitfall": "Esquecer o await antes de expect(...) e obter um teste verde que na verdade não esperou a validação.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "context-backpack-ctx",
+   "pt": "Mochila de contexto (ctx) em BDD",
+   "en": "BDD scenario context fixture (ctx)",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Objeto criado por cenário como fixture customizada para transportar dados gerados em um step (como o usuário cadastrado) até outro step (como a validação do nome).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Salve um valor em ctx no passo Quando e leia esse mesmo valor no passo Então do cenário."
+   },
+   "taught": "Introduzida como 'mochila ctx': um step guarda ctx.usuario e outro lê ctx.usuario.nome sem repetir nem chumbar valores.",
+   "pitfall": "Tentar reaproveitar o ctx de um cenário para outro, esquecendo que cada cenário começa com uma mochila nova e vazia.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "playwright-bdd-test-extend",
+   "pt": "Extensão de fixture com base.extend() em support/bdd.js",
+   "en": "Custom fixture with base.extend() in support/bdd.js",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Importa test com apelido base, estende com a fixture ctx (async ({}, use) => await use({})) e passa o novo test para createBdd(test).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Abra support/bdd.js e confira se createBdd(test) recebe a constante estendida com a fixture ctx."
+   },
+   "taught": "Refatoração de support/bdd.js explicando o apelido 'as base' para evitar conflito de nomes com export const test.",
+   "pitfall": "Esquecer de passar test dentro de createBdd(test) e receber ctx como undefined nos steps.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "dynamic-test-data-generator",
+   "pt": "Gerador de usuário fictício único (support/dados.js)",
+   "en": "Unique synthetic user generator (support/dados.js)",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Função gerarUsuario() que devolve um objeto completo de cadastro com e-mail e CPF únicos a cada execução, evitando erro de e-mail duplicado.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Chame gerarUsuario() duas vezes seguidas e confirme que os e-mails gerados são diferentes."
+   },
+   "taught": "Criação de support/dados.js para permitir rodar o teste de cadastro repetidas vezes sem colisão no banco compartilhado.",
+   "pitfall": "Usar um e-mail fixo no teste de cadastro e ver o teste passar na primeira vez e falhar em todas as execuções seguintes.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "date-now-random-slice",
+   "pt": "Timestamp Date.now(), Math.random() e slice(-11)",
+   "en": "Date.now(), Math.random() and slice(-11)",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Combina o relógio em milissegundos (Date.now()) com um número aleatório de 0 a 99 (Math.floor(Math.random() * 100)) e recorta os últimos 11 dígitos com slice(-11).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Execute Date.now() no console do navegador duas vezes e teste numero.slice(-11) numa string longa."
+   },
+   "taught": "Demonstração no console do DevTools mostrando como Date.now() muda a cada milissegundo e como slice negativo lê de trás para frente.",
+   "pitfall": "Usar slice(11) positivo em vez de slice(-11) e obter uma sequência menor que 11 dígitos.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "shared-db-lgpd-synthetic-data",
+   "pt": "Dados fictícios obrigatórios em banco compartilhado (LGPD)",
+   "en": "Synthetic data in shared test database (LGPD)",
+   "guide_section": "fund",
+   "ctfl_candidate": "1.3",
+   "editorial_explanation": "Em ambientes de treino e homologação compartilhados, todos os testes gravam na mesma base; usar dados reais expõe informações pessoais e viola boas práticas de privacidade.",
+   "istqb": {
+    "ctfl_sections": [
+     "1.3"
+    ],
+    "learning_objectives": [
+     "FL-1.3.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 17–18; relação indireta com boas práticas de contexto e responsabilidade em testes",
+    "practice": "Confira support/dados.js e valide que todos os campos usam valores claramente fictícios."
+   },
+   "taught": "Reforço no slide de dados gerados: o banco é compartilhado por toda a turma, então nunca se usa nome, CPF ou e-mail real.",
+   "pitfall": "Cadastrar CPF ou e-mail pessoal num teste automatizado que fica salvo no banco da plataforma ou no código.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "form-actions-fill-check-select",
+   "pt": "Três ações de formulário: fill(), check() e selectOption()",
+   "en": "Form actions: fill(), check() and selectOption()",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Cada tipo de controle HTML pede uma ação específica no Playwright: fill() para texto, check() para radio e checkbox, e selectOption() para lista suspensa (select).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Mapeie um formulário identificando quais campos usam fill(), quais usam check() e quais usam selectOption()."
+   },
+   "taught": "Mapeamento do formulário de cadastro dividindo os campos entre os três tipos de interação.",
+   "pitfall": "Tentar usar fill() num menu suspenso de Estado ou usar click() sem garantir estado marcado em checkbox.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "strict-mode-exact-true",
+   "pt": "Erro de strict mode e opção { exact: true }",
+   "en": "Strict mode violation and { exact: true }",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Por padrão, getByLabel('Nome') faz busca parcial e casa com 'Nome' e 'Sobrenome', gerando strict mode violation; { exact: true } exige correspondência exata do rótulo.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Teste getByLabel('Nome') com e sem { exact: true } no Pick Locator sobre o formulário de cadastro."
+   },
+   "taught": "Demonstração ao vivo no Codegen e no terminal com o erro 'resolved to 2 elements', resolvido adicionando { exact: true }.",
+   "pitfall": "Usar .first() sem entender por que o locator achou dois elementos, mascarando um seletor ambíguo.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "cadastro-page-locators",
+   "pt": "Mapeamento completo no construtor da CadastroPage",
+   "en": "Complete locators in CadastroPage constructor",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Todos os 21 locators da tela de cadastro ficam centralizados no constructor(page), priorizando getByLabel, getByRole e getByTestId.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Revise pages/CadastroPage.js e identifique qual estratégia de locator (Role, Label ou TestId) foi usada em cada elemento."
+   },
+   "taught": "Construção de pages/CadastroPage.js com locators de todos os campos, botão Criar usuário, modal success-modal-message e botão Entendi.",
+   "pitfall": "Espalhar seletores soltos dentro de steps/cadastro.steps.js, dificultando a manutenção quando um rótulo mudar.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "get-by-text-vs-placeholder",
+   "pt": "getByText() não captura placeholder",
+   "en": "getByText() does not match placeholder",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O locator getByText() procura texto visível no DOM, não o atributo placeholder de um campo; para rótulo usa-se getByLabel() e para placeholder existe getByPlaceholder().",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Compare no DevTools o texto da tag label com o atributo placeholder de um campo de formulário."
+   },
+   "taught": "Teste ao vivo no Pick Locator respondendo à dúvida da turma sobre tentar localizar 'Seu sobrenome' com getByText().",
+   "pitfall": "Tentar localizar um input usando getByText() com o texto cinza de dica do campo.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "template-string-interpolation",
+   "pt": "Interpolação de strings com crase (`...${var}...`)",
+   "en": "Template literal string interpolation",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Em JavaScript, strings delimitadas por crase permitem embutir expressões como ${ctx.usuario.nome} diretamente no texto esperado da asserção.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Escreva uma string com crase combinando texto fixo e duas propriedades de um objeto."
+   },
+   "taught": "Usada em comum.steps.js (saudação) e em cadastro.steps.js (mensagem do modal) para montar o texto esperado dinamicamente.",
+   "pitfall": "Usar aspas simples ou duplas no lugar de crase e fazer o teste procurar literalmente pelos caracteres ${ctx.usuario.nome}.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "homepage-saudacao-testid",
+   "pt": "Locator de saudação com getByTestId('header-user-name')",
+   "en": "Header greeting locator with getByTestId",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Adição da propriedade this.saudacao na HomePage usando data-testid ('CPF do elemento'), garantindo seletor estável para validar o nome do usuário logado.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Inspecione o cabeçalho pós-login e verifique o atributo data-testid='header-user-name'."
+   },
+   "taught": "Refatoração de pages/HomePage.js e uso em steps/comum.steps.js para validar 'Bem-vindo, Aluno!'.",
+   "pitfall": "Usar homePage.saudacao no step sem tê-lo declarado no construtor da HomePage, recebendo erro de undefined.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "cadastro-feature-contexto",
+   "pt": "Feature de cadastro com Contexto compartilhado",
+   "en": "Registration feature with shared Background",
+   "guide_section": "agile",
+   "ctfl_candidate": "4.5.2",
+   "editorial_explanation": "O bloco Contexto em features/cadastro.feature executa 'acesso a plataforma' e 'abro o formulário de cadastro' antes de cada cenário do arquivo.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.2"
+    ],
+    "learning_objectives": [
+     "FL-4.5.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 45–46; relação indireta com escrita de critérios de aceite em BDD/Gherkin",
+    "practice": "Adicione um segundo cenário em cadastro.feature e verifique que o Contexto roda automaticamente antes dele."
+   },
+   "taught": "Criação de features/cadastro.feature com tag @cadastro e história de usuário no topo.",
+   "pitfall": "Repetir os passos de abrir a plataforma e clicar na aba Cadastro em todo cenário novo do arquivo.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "cadastro-steps-lifecycle",
+   "pt": "Fluxo completo de cadastro em cadastro.steps.js",
+   "en": "Full registration step lifecycle",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Os steps orquestram abrir formulário, gerar e guardar ctx.usuario, preencher, aceitar termos, enviar, validar texto do modal, fechar e confirmar not.toBeVisible().",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Rode npm test -- --grep \"@cadastro\" e acompanhe cada step passando na ordem definida na feature."
+   },
+   "taught": "Divisão explicada em dois slides (1/2 abrir/preencher/enviar; 2/2 confirmar e fechar modal) fechando o Checkpoint 1 com 6 passed.",
+   "pitfall": "Esquecer de salvar o retorno de gerarUsuario() em ctx.usuario e perder o nome/sobrenome no step de confirmação.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "gherkin-pt-vscode-extension",
+   "pt": "Tradução Gherkin PT e Restart Extension Host no VS Code",
+   "en": "Gherkin PT translation and VS Code Restart Extension Host",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "As palavras Dado/Quando/Então são reconhecidas pelo playwright-bdd via # language: pt e playwright.config.js; sublinhados amarelos atrasados no VS Code somem reiniciando as extensões.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Use Ctrl+Shift+P → Developer: Restart Extension Host se um step já criado continuar sublinhado de amarelo."
+   },
+   "taught": "Esclarecimento de dúvidas da turma sobre onde fica a tradução (node_modules) e uso de Developer: Restart Extension Host.",
+   "pitfall": "Editar arquivos dentro de node_modules ou achar que um sublinhado amarelo atrasado impede o teste de rodar.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "ritual-quebra-e-conserta",
+   "pt": "Ritual Quebra e Conserta (6 passos)",
+   "en": "Break-and-fix diagnostic ritual",
+   "guide_section": "bugs",
+   "ctfl_candidate": "5.5",
+   "editorial_explanation": "Prática guiada de provocar uma falha controlada no teste, rodar, ler o erro em voz alta, abrir o relatório, explicar a causa com palavras próprias, consertar e ver verde.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 56–57; relação indireta com análise de falhas e relato objetivo de defeitos",
+    "practice": "Altere um texto esperado no teste, rode com --grep, leia Expected × Received no relatório, corrija e confirme o verde."
+   },
+   "taught": "Apresentado em 6 passos e destacado como prática obrigatória no vídeo do desafio final (com quebra diferente da aula).",
+   "pitfall": "Provocar erro de sintaxe (como apagar const) em que o teste nem chega a executar, em vez de quebrar uma expectativa ou locator.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "playwright-html-report",
+   "pt": "Relatório HTML do Playwright (npm run report)",
+   "en": "Playwright HTML Report",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Interface web gerada pelo Playwright com contagem de Passed/Failed, passos detalhados, erro colorido, screenshot da falha e botão para inspecionar cada ação.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Rode npm run report após uma execução, navegue pelos passos de um cenário e feche o servidor com Ctrl + C."
+   },
+   "taught": "Execução de npm run report após a falha provocada ('criado' × 'criada' / remoção de 'Neon'), encerrando o servidor local com Ctrl + C.",
+   "pitfall": "Esquecer de pressionar Ctrl + C no terminal após abrir o relatório e ficar com o terminal travado para novos comandos.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "expected-vs-received-diff",
+   "pt": "Leitura de Expected × Received e timeout no erro",
+   "en": "Reading Expected vs Received and timeout",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O bloco de erro do Playwright mostra exatamente o que o teste esperava (Expected), o que apareceu na tela (Received), a letra divergente em destaque e o tempo esperado (10000ms).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Diante de uma falha de asserção, leia primeiro Expected, depois Received e só então abra o arquivo na linha indicada."
+   },
+   "taught": "Leitura ao vivo do erro de asserção no modal de sucesso, diferenciando erro no teste de bug real na aplicação.",
+   "pitfall": "Copiar o erro inteiro para uma IA antes de ler as três linhas principais (Expected, Received e arquivo:linha).",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "stack-trace-file-line",
+   "pt": "Stack trace: pilha de chamadas com arquivo e linha",
+   "en": "Stack trace with file and line number",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Indica o caminho exato de chamadas (por exemplo, steps/cadastro.steps.js:31) que levou à falha, permitindo ir direto ao ponto do código sem adivinhação.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Localize a linha 'at ...' num erro do terminal e abra exatamente o arquivo e a linha apontados."
+   },
+   "taught": "Explicação do trecho 'at ..\\steps\\cadastro.steps.js:31' no detalhe do erro do relatório HTML.",
+   "pitfall": "Ignorar o número da linha no stack trace e sair alterando vários arquivos ao mesmo tempo.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "faker-synthetic-library",
+   "pt": "Biblioteca Faker para massa de dados variada",
+   "en": "Faker library for varied synthetic test data",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Biblioteca JavaScript (e variantes brasileiras) que gera nomes, sobrenomes, e-mails e CPFs fictícios diferentes a cada execução, complementando arquivos como dados.js.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Pesquise como gerar nome completo e e-mail fictício com @faker-js/faker para evoluir um módulo dados.js."
+   },
+   "taught": "Recomendada após o intervalo em resposta à dúvida da turma sobre variar nome e sobrenome em vez de manter 'Aluno Academia'.",
+   "pitfall": "Achar que usar Faker elimina a necessidade de centralizar a geração de massa num módulo de suporte como dados.js.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "test-data-teardown-api",
+   "pt": "Limpeza de massa de dados (teardown) e regra de não testar em produção",
+   "en": "Test data teardown and never testing in production",
+   "guide_section": "lifecycle",
+   "ctfl_candidate": "2.2.1",
+   "editorial_explanation": "Em projetos reais, testes automatizados preparam a massa antes (beforeEach) e limpam os registros criados ao final (teardown), muitas vezes via requisição de API, sempre em ambiente de teste.",
+   "istqb": {
+    "ctfl_sections": [
+     "2.2.1"
+    ],
+    "learning_objectives": [
+     "FL-2.2.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 28–29; relação indireta com ambiente de teste e preparação/limpeza de dados",
+    "practice": "Descreva como você limparia um usuário criado por teste de interface usando uma chamada DELETE de API no teardown."
+   },
+   "taught": "Discussão após o intervalo sobre evitar poluição do banco do cliente e por que nunca se roda automação de cadastro direto em produção.",
+   "pitfall": "Deixar testes criando milhares de registros em ambiente compartilhado sem estratégia de limpeza ou apontar testes para produção.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "env-vs-ctx-purpose",
+   "pt": "Diferença entre .env e mochila ctx",
+   "en": ".env file vs ctx fixture",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O arquivo .env guarda credenciais fixas preenchidas manualmente para cenários de login; a mochila ctx guarda dados temporários gerados em tempo de execução durante um cenário.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Explique em uma frase quando um dado pertence ao .env e quando pertence à mochila ctx."
+   },
+   "taught": "Resposta à dúvida da turma: um teste de cadastro não grava no .env; para encadear cadastro e login no mesmo cenário usa-se ctx.",
+   "pitfall": "Tentar sobrescrever o arquivo .env durante a execução do teste automatizado.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "negative-scenario-must-pass",
+   "pt": "Cenário negativo (exceção) deve terminar verde (passed)",
+   "en": "Negative scenario must pass",
+   "guide_section": "techniques",
+   "ctfl_candidate": "4.2.1",
+   "editorial_explanation": "Testar um fluxo de exceção (como enviar cadastro sem aceitar os termos) valida que o sistema bloqueia a ação e exibe a mensagem correta; se isso acontece, o teste passa.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.2.1"
+    ],
+    "learning_objectives": [
+     "FL-4.2.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 39; relação indireta com partições válidas e inválidas (fluxo feliz × exceção)",
+    "practice": "Rode o cenário sem aceitar os termos e confira que a mensagem de aviso aparece e o resultado é passed."
+   },
+   "taught": "Criação do cenário 'Cadastro sem aceitar os termos' e reforço enfático de que cenário de erro bem validado dá passed, não failed.",
+   "pitfall": "Achar que um cenário negativo precisa dar vermelho (failed) para provar que o cadastro foi bloqueado.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "shared-step-reuse-comum",
+   "pt": "Reaproveitamento de steps genéricos em comum.steps.js",
+   "en": "Reusing generic steps in comum.steps.js",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Steps que servem a várias telas (como 'vejo a mensagem {string}') ficam em comum.steps.js para serem usados em login e cadastro sem duplicar código.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Identifique na feature de cadastro quais steps vêm de comum.steps.js e quais vêm de cadastro.steps.js."
+   },
+   "taught": "No cenário sem aceitar os termos, apenas o step de preencher sem termos foi criado em cadastro.steps.js; a validação da mensagem já existia em comum.steps.js.",
+   "pitfall": "Duplicar a definição do mesmo step em dois arquivos diferentes, causando conflito de step duplicado no BDD.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "npm-test-vs-npx-playwright",
+   "pt": "Por que npm test roda bddgen antes do Playwright",
+   "en": "Why npm test runs bddgen before Playwright",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O Playwright não lê arquivos .feature diretamente; o script npm test executa npx bddgen && npx playwright test para gerar os arquivos em .features-gen/ antes de rodar.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Abra package.json, leia o script 'test' e observe o encadeamento de bddgen com playwright test."
+   },
+   "taught": "Diagnóstico de erro 'no tests found' quando um aluno rodou npx playwright test direto sem regenerar .features-gen/.",
+   "pitfall": "Editar uma .feature ou adicionar uma tag nova e rodar npx playwright test sem rodar bddgen antes.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "git-github-save-game",
+   "pt": "Git (histórico local), commit (save game) e GitHub (nuvem)",
+   "en": "Git, commit and GitHub",
+   "guide_section": "management",
+   "ctfl_candidate": "5.3.2",
+   "editorial_explanation": "Git registra cada versão do projeto localmente (o que mudou, quando e quem mudou), cada commit é um ponto de salvamento e o GitHub hospeda a cópia remota na nuvem.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.3.2"
+    ],
+    "learning_objectives": [
+     "FL-5.3.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 54; relação indireta com gestão de configuração e controle de versão",
+    "practice": "Configure seu nome e o e-mail da conta do GitHub com git config --global no terminal."
+   },
+   "taught": "Introdução visual com a analogia de save game e linha do tempo, além de git config --global user.name e user.email.",
+   "pitfall": "Confundir Git (ferramenta local de versionamento) com GitHub (serviço de hospedagem remota).",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "readme-markdown-documentation",
+   "pt": "README.md em Markdown como porta de entrada do projeto",
+   "en": "README.md documentation in Markdown",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Arquivo na raiz do repositório que explica em Markdown como instalar dependências, configurar o .env, rodar os testes e abrir o relatório HTML.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Crie o README.md na raiz do projeto e visualize a formatação usando o Preview de Markdown do VS Code."
+   },
+   "taught": "Criação de README.md com os 5 passos de 'Como rodar' e demonstração do Open Preview no VS Code.",
+   "pitfall": "Subir um repositório sem README.md ou colar um texto genérico enorme gerado sem revisar o que o projeto realmente faz.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "gitignore-security-rules",
+   "pt": ".gitignore protegendo .env e node_modules/",
+   "en": ".gitignore excluding .env and node_modules/",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O arquivo .gitignore sobe para o repositório e instrui o Git a ignorar pastas pesadas (node_modules/, playwright-report/, .features-gen/) e segredos locais (.env).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Rode git status antes de todo commit e confirme que .env e node_modules/ não aparecem na lista."
+   },
+   "taught": "Conferência no git status garantindo que nem node_modules nem .env aparecem antes do git add . e esclarecimento de que o próprio .gitignore deve ser versionado.",
+   "pitfall": "Comitar o arquivo .env com credenciais ou subir milhares de arquivos de node_modules para o GitHub.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "git-init-status-add-commit",
+   "pt": "Ciclo local: git init, git status, git add . e git commit -m",
+   "en": "Local Git cycle: init, status, add and commit",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "git init cria o repositório local, git status mostra pendências, git add . move alterações de Changes para Staged Changes e git commit -m grava o ponto no histórico local.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Edite o README.md, acompanhe a mudança com git status, prepare com git add . e grave com git commit -m."
+   },
+   "taught": "Execução guiada no terminal acompanhando o contador de arquivos no painel Source Control do VS Code.",
+   "pitfall": "Achar que o vermelho no git status é erro ou achar que git commit já enviou o código para o GitHub.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "git-remote-branch-push-u",
+   "pt": "Conexão com o GitHub: remote add, branch -M main e push -u",
+   "en": "Connecting to GitHub: remote add, branch -M main and push -u",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "git remote add origin vincula o repositório local à URL do GitHub, git branch -M main define a branch principal e git push -u origin main envia e associa a branch (upstream).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Após o primeiro git push -u origin main, faça um segundo commit e envie usando apenas git push."
+   },
+   "taught": "Publicação ao vivo do projeto no GitHub com explicação do -u (--set-upstream) para que os envios seguintes usem apenas git push.",
+   "pitfall": "Tentar rodar git push antes de configurar o remote origin ou sem autenticar a conta no navegador.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "git-log-oneline-messages",
+   "pt": "Histórico limpo com git log --oneline e boas mensagens",
+   "en": "Clean commit history with git log --oneline",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O comando git log --oneline exibe um commit por linha (código curto + mensagem); mensagens claras explicam o que mudou, ao contrário de textos vagos como 'final' ou 'ajustes'.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Rode git log --oneline no terminal e verifique se cada linha explica claramente o que mudou naquele passo."
+   },
+   "taught": "Slide 'O histórico com git log' mostrando exemplos bons e ruins e alertando que o histórico de commits conta no desafio.",
+   "pitfall": "Fazer um único commit gigante no fim do projeto com a mensagem 'final' ou 'ajustes'.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "git-pull-sync-team",
+   "pt": "Sincronização em equipe com git pull",
+   "en": "Team synchronization with git pull",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "git pull baixa para a máquina local os commits enviados por colegas na branch remota, mantendo o código atualizado sem precisar reinstalar tudo (salvo novas dependências).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação com Playwright, JavaScript ou Git",
+    "practice": "Descreva a diferença entre git push (enviar seus commits) e git pull (trazer commits do repositório remoto)."
+   },
+   "taught": "Explicação de trabalho em dupla/equipe: um colega sobe a correção com push e o outro traz com git pull.",
+   "pitfall": "Começar a trabalhar em código desatualizado sem rodar git pull antes ou achar que todo pull exige npm install.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 1
+  }
+ ],
+ "questions": [
+  {
+   "id": "a10-q01",
+   "concept_id": "pom-expect-in-step",
+   "question": "No Page Object Model, onde deve ficar o expect()?",
+   "answer": "No arquivo de steps (geralmente nos passos Então); a classe de página apenas executa ações e expõe locators.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q02",
+   "concept_id": "pom-modular-methods",
+   "question": "Por que separar preencher() e aceitarTermos() em métodos diferentes na CadastroPage?",
+   "answer": "Para poder reutilizar preencher() tanto no cenário feliz quanto no cenário negativo sem aceitar os termos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q03",
+   "concept_id": "expect-to-be-visible",
+   "question": "O que a asserção toBeVisible() garante além de o elemento existir no HTML?",
+   "answer": "Garante que o elemento está efetivamente visível na tela para o usuário, não oculto por CSS.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q04",
+   "concept_id": "expect-to-have-text",
+   "question": "Qual a principal característica da asserção toHaveText()?",
+   "answer": "Exige que o texto do elemento seja exatamente igual ao esperado, diferenciando maiúsculas e minúsculas por padrão.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q05",
+   "concept_id": "expect-to-contain-text",
+   "question": "Quando usar toContainText() em vez de toHaveText()?",
+   "answer": "Quando basta verificar que o elemento contém um trecho específico do texto, sem exigir a frase inteira.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q06",
+   "concept_id": "expect-to-have-value",
+   "question": "Qual asserção confere o conteúdo digitado dentro de um campo input ou textarea?",
+   "answer": "toHaveValue('valor esperado'), pois toHaveText() não lê o valor digitado em inputs.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q07",
+   "concept_id": "expect-to-be-checked",
+   "question": "A asserção toBeChecked() marca o checkbox ou apenas confere o estado?",
+   "answer": "Apenas confere se o radio ou checkbox está marcado; a ação de marcar é feita por check().",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q08",
+   "concept_id": "expect-not-negation",
+   "question": "Como validar que um modal de confirmação desapareceu da tela após clicar em Entendi?",
+   "answer": "Usando o modificador .not: await expect(cadastroPage.mensagemConfirmacao).not.toBeVisible().",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q09",
+   "concept_id": "expect-await-timeout",
+   "question": "O que pode acontecer se você esquecer o await antes de um expect() do Playwright?",
+   "answer": "A conferência pode nem terminar antes de o step encerrar, gerando um falso positivo; com await, ela espera até 10 s.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q10",
+   "concept_id": "context-backpack-ctx",
+   "question": "Qual é a função da mochila de contexto (ctx) nos cenários BDD?",
+   "answer": "Transportar dados gerados em um step (como ctx.usuario) para outro step do mesmo cenário, começando vazia em cada cenário.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q11",
+   "concept_id": "playwright-bdd-test-extend",
+   "question": "Por que support/bdd.js importa test as base e chama createBdd(test)?",
+   "answer": "Usa o apelido base para estender o test com a fixture ctx sem conflito de nome e entrega esse test estendido ao createBdd.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q12",
+   "concept_id": "dynamic-test-data-generator",
+   "question": "Por que o projeto usa support/dados.js com gerarUsuario() em vez de e-mail fixo?",
+   "answer": "Porque a plataforma rejeita e-mails duplicados; gerarUsuario() cria um usuário fictício com e-mail único a cada execução.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q13",
+   "concept_id": "date-now-random-slice",
+   "question": "Para que serve numero.slice(-11) na geração do CPF fictício em dados.js?",
+   "answer": "Corta os últimos 11 dígitos do número aleatório gerado com Date.now() e Math.random().",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q14",
+   "concept_id": "shared-db-lgpd-synthetic-data",
+   "question": "Por que nunca se deve usar CPF ou e-mail real nos testes de cadastro da plataforma?",
+   "answer": "Porque o banco de testes é compartilhado por todos os alunos e dados reais violam boas práticas de privacidade (LGPD).",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q15",
+   "concept_id": "form-actions-fill-check-select",
+   "question": "Quais ações do Playwright correspondem a campo de texto, radio/checkbox e lista suspensa?",
+   "answer": "fill() para texto, check() para radio e checkbox, e selectOption() para lista suspensa (select).",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q16",
+   "concept_id": "strict-mode-exact-true",
+   "question": "Por que page.getByLabel('Nome') dispara strict mode violation no cadastro e como resolver?",
+   "answer": "Porque casa parcialmente com Nome e Sobrenome (2 elementos); resolve-se com page.getByLabel('Nome', { exact: true }).",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q17",
+   "concept_id": "cadastro-page-locators",
+   "question": "Onde ficam declarados os locators da tela de cadastro na arquitetura da aula?",
+   "answer": "No constructor(page) da classe CadastroPage em pages/CadastroPage.js.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q18",
+   "concept_id": "get-by-text-vs-placeholder",
+   "question": "O locator getByText() encontra o texto de placeholder de um campo?",
+   "answer": "Não; getByText() busca texto visível no DOM. Para campos, usa-se getByLabel() ou getByPlaceholder().",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q19",
+   "concept_id": "template-string-interpolation",
+   "question": "Por que usar crase (`...`) na string esperada com ${ctx.usuario.nome}?",
+   "answer": "Porque apenas strings com crase (template literals) interpolam variáveis em JavaScript.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q20",
+   "concept_id": "homepage-saudacao-testid",
+   "question": "Qual estratégia de locator foi usada em HomePage.saudacao e o que acontece se ela faltar?",
+   "answer": "getByTestId('header-user-name'); se faltar no construtor, o step recebe undefined e o expect falha.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q21",
+   "concept_id": "cadastro-feature-contexto",
+   "question": "O que faz o bloco Contexto em features/cadastro.feature?",
+   "answer": "Executa automaticamente 'acesso a plataforma' e 'abro o formulário de cadastro' antes de cada cenário do arquivo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q22",
+   "concept_id": "cadastro-steps-lifecycle",
+   "question": "Quantos cenários passam no Checkpoint 1 ao rodar npm test?",
+   "answer": "6 cenários (1 de acesso, 4 de login e 1 de cadastro com sucesso).",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q23",
+   "concept_id": "gherkin-pt-vscode-extension",
+   "question": "Como atualizar o VS Code quando um step já criado continua sublinhado de amarelo na .feature?",
+   "answer": "Abrir a paleta de comandos (Ctrl+Shift+P) e executar Developer: Restart Extension Host.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q24",
+   "concept_id": "ritual-quebra-e-conserta",
+   "question": "Quais são os 6 passos do Ritual Quebra e Conserta?",
+   "answer": "Quebrar uma coisa só, rodar com a tag, ler o erro em voz alta, abrir o relatório, explicar e consertar, e rodar de novo para ver verde.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q25",
+   "concept_id": "playwright-html-report",
+   "question": "Qual comando abre o relatório HTML do Playwright e qual atalho fecha o servidor no terminal?",
+   "answer": "npm run report abre o relatório no navegador; Ctrl + C encerra o servidor no terminal.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q26",
+   "concept_id": "expected-vs-received-diff",
+   "question": "No detalhe de erro do Playwright, o que significam Expected e Received?",
+   "answer": "Expected é o valor que o teste esperava; Received é o valor real exibido na tela.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q27",
+   "concept_id": "stack-trace-file-line",
+   "question": "Para que serve a linha 'at ..\\steps\\cadastro.steps.js:31' no relatório de erro?",
+   "answer": "É o stack trace: indica exatamente o arquivo e a linha do código onde a falha ocorreu.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q28",
+   "concept_id": "faker-synthetic-library",
+   "question": "Como a biblioteca Faker pode complementar o arquivo support/dados.js?",
+   "answer": "Gerando nomes, sobrenomes, e-mails e CPFs fictícios diferentes a cada execução em vez de valores fixos.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q29",
+   "concept_id": "test-data-teardown-api",
+   "question": "Como projetos reais evitam poluir o banco de testes com cadastros automatizados?",
+   "answer": "Rodando em ambiente de teste (nunca em produção) e limpando a massa no teardown, muitas vezes via API.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q30",
+   "concept_id": "env-vs-ctx-purpose",
+   "question": "Um teste de cadastro deve gravar o usuário recém-criado dentro do arquivo .env?",
+   "answer": "Não; .env guarda credenciais manuais fixas. Para encadear cadastro e login no mesmo cenário usa-se a mochila ctx.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q31",
+   "concept_id": "negative-scenario-must-pass",
+   "question": "O cenário 'Cadastro sem aceitar os termos' deve terminar failed ou passed?",
+   "answer": "Deve terminar passed (verde), pois comprova que a aplicação bloqueia o envio e exibe a mensagem esperada.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q32",
+   "concept_id": "shared-step-reuse-comum",
+   "question": "Por que o cenário sem aceitar os termos não precisou criar um step novo para validar a mensagem?",
+   "answer": "Porque reaproveitou o step genérico 'vejo a mensagem {string}' já definido em steps/comum.steps.js.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q33",
+   "concept_id": "npm-test-vs-npx-playwright",
+   "question": "Por que rodar npx playwright test direto pode dar 'no tests found' após criar um cenário novo?",
+   "answer": "Porque pula o npx bddgen, responsável por gerar os testes a partir das .feature; npm test roda os dois em sequência.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q34",
+   "concept_id": "git-github-save-game",
+   "question": "Qual a diferença entre Git, commit e GitHub?",
+   "answer": "Git é o controle de versão local, commit é cada ponto de salvamento (save game) e GitHub é a hospedagem remota na nuvem.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q35",
+   "concept_id": "readme-markdown-documentation",
+   "question": "O que deve constar no README.md na raiz de um projeto de automação?",
+   "answer": "Instruções claras de como instalar dependências, configurar o .env, rodar os testes e abrir o relatório.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q36",
+   "concept_id": "gitignore-security-rules",
+   "question": "O arquivo .gitignore vai para o GitHub? Quais arquivos ele impede de subir?",
+   "answer": "Sim, o .gitignore sobe; ele impede que pastas e segredos listados dentro dele (como node_modules/ e .env) sejam enviados.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q37",
+   "concept_id": "git-init-status-add-commit",
+   "question": "Qual é a diferença entre git add . e git commit -m?",
+   "answer": "git add . prepara os arquivos alterados na área staged; git commit -m grava esse pacote no histórico local com uma mensagem.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q38",
+   "concept_id": "git-remote-branch-push-u",
+   "question": "Para que serve a opção -u em git push -u origin main?",
+   "answer": "Define o upstream (vínculo entre a branch local main e a remota origin/main), permitindo usar apenas git push depois.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q39",
+   "concept_id": "git-log-oneline-messages",
+   "question": "O que exibe o comando git log --oneline e o que torna uma mensagem de commit boa?",
+   "answer": "Exibe um commit por linha (código curto e mensagem); uma boa mensagem diz claramente o que mudou, sem termos vagos como 'ajustes'.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q40",
+   "concept_id": "git-pull-sync-team",
+   "question": "Quando usar git pull num projeto com mais pessoas e ele exige rodar npm install sempre?",
+   "answer": "Usa-se git pull para baixar atualizações dos colegas; só precisa de npm install se package.json mudar.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q41",
+   "concept_id": "expect-to-have-text",
+   "question": "Como fazer toHaveText() ignorar letras maiúsculas e minúsculas?",
+   "answer": "Passando uma expressão regular com a flag i, como /texto/i ou /^texto$/i.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q42",
+   "concept_id": "playwright-bdd-test-extend",
+   "question": "O que acontece se createBdd() for chamado sem o argumento test em support/bdd.js?",
+   "answer": "Os steps não enxergam a fixture customizada ctx, gerando erro ao tentar gravar ctx.usuario.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q43",
+   "concept_id": "ritual-quebra-e-conserta",
+   "question": "Posso quebrar a sintaxe do JavaScript (ex.: apagar const) para fazer o Ritual Quebra e Conserta?",
+   "answer": "Não; a quebra deve deixar o teste executar e falhar numa asserção ou locator, mostrando Expected × Received.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q44",
+   "concept_id": "npm-test-vs-npx-playwright",
+   "question": "Qual a diferença entre passar --grep e -g ao filtrar uma tag no npm test?",
+   "answer": "--grep usa dois hífens (npm test -- --grep \"@cadastro\"); a forma curta usa um hífen (npm test -- -g \"@cadastro\").",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q45",
+   "concept_id": "git-init-status-add-commit",
+   "question": "Os arquivos em vermelho no git status indicam erro no projeto?",
+   "answer": "Não; indicam apenas arquivos novos ou modificados que ainda não foram adicionados com git add.",
+   "origin": "aula"
+  },
+  {
+   "id": "a10-q46",
+   "concept_id": "git-remote-branch-push-u",
+   "question": "O que fazer se o VS Code não abrir a janela de autenticação na primeira tentativa de git push?",
+   "answer": "Confirmar o e-mail configurado no git config, repetir o comando git push ou reiniciar o VS Code para abrir o login no navegador.",
+   "origin": "aula"
+  }
+ ],
+ "examples": [
+  {
+   "concept_id": "pom-expect-in-step",
+   "title": "A página faz, o step confere",
+   "summary": "LoginPage.fazerLogin() executa fill e click; login.steps.js executa await expect(homePage.titulo).toBeVisible().",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "expect-to-have-text",
+   "title": "Saudação exata com crase",
+   "summary": "await expect(homePage.saudacao).toHaveText(`Bem-vindo, ${ctx.usuario.nome}!`) confere exatamente o nome cadastrado.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "expect-not-negation",
+   "title": "Modal aparece e depois some",
+   "summary": "Primeiro toHaveText() valida a confirmação; após fecharConfirmacao(), not.toBeVisible() espera o modal desaparecer.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "context-backpack-ctx",
+   "title": "Mochila ctx levando nome e sobrenome",
+   "summary": "O passo Quando grava ctx.usuario = gerarUsuario() e o passo Então lê ctx.usuario.nome e ctx.usuario.sobrenome.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "date-now-random-slice",
+   "title": "E-mail e CPF únicos por milissegundo",
+   "summary": "Date.now() combinado com Math.floor(Math.random() * 100) gera academia.<numero>@example.com e CPF com slice(-11).",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "form-actions-fill-check-select",
+   "title": "Três ações no mesmo formulário",
+   "summary": "fill() em Nome/CPF/E-mail, check() em Masculino/Sr./Termos e selectOption('São Paulo') na lista Estado.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "strict-mode-exact-true",
+   "title": "Nome × Sobrenome no strict mode",
+   "summary": "getByLabel('Nome') encontra 2 campos e falha; getByLabel('Nome', { exact: true }) seleciona apenas o campo Nome.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "get-by-text-vs-placeholder",
+   "title": "Pick Locator testando placeholder",
+   "summary": "getByText('Seu sobrenome') não encontra o input porque 'Seu sobrenome' é placeholder, não texto visível no DOM.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "pom-modular-methods",
+   "title": "Analogia do controle remoto",
+   "summary": "Separar preencher() e aceitarTermos() permite testar o cadastro sem aceitar os termos sem duplicar os 15 campos.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "ritual-quebra-e-conserta",
+   "title": "Quebra controlada: criado → criada",
+   "summary": "Trocar uma letra no texto esperado faz o teste falhar com Expected 'criada' × Received 'criado' na linha 31.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "playwright-html-report",
+   "title": "Relatório HTML com screenshot da falha",
+   "summary": "npm run report abre a lista de testes; clicar no cenário vermelho mostra cada fill(), o diff colorido e o print do modal.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "env-vs-ctx-purpose",
+   "title": "Erro de login descoberto com --debug",
+   "summary": "Rodar passo a passo no Playwright Inspector revelou que o campo de senha estava recebendo usuario.email por engano.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "negative-scenario-must-pass",
+   "title": "Cadastro sem aceitar termos dando verde",
+   "summary": "O 7º cenário pula aceitarTermos(), clica em Criar usuário e valida 'Você precisa aceitar os termos para cadastrar.' com passed.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "npm-test-vs-npx-playwright",
+   "title": "Tag nova só aparece após bddgen",
+   "summary": "Rodar npx playwright test direto retornou 'no tests found'; rodar npm test executou bddgen antes e encontrou o cenário.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "gitignore-security-rules",
+   "title": "git status limpo sem .env e node_modules",
+   "summary": "Antes do git add ., o painel Source Control listou 21 arquivos do projeto, deixando .env e node_modules de fora.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "git-log-oneline-messages",
+   "title": "Dois commits claros no histórico",
+   "summary": "git log --oneline exibiu 'Projeto da academia: login e cadastro' e o segundo commit atualizando o README.md.",
+   "origin": "aula"
+  }
+ ],
+ "tools": [
+  {
+   "name": "Playwright Test (expect)",
+   "context": "Asserções assíncronas com auto-wait de 10 s (toBeVisible, toHaveText, toContainText, toHaveValue, toBeChecked e .not)."
+  },
+  {
+   "name": "playwright-bdd (base.extend / bddgen)",
+   "context": "Criação da fixture ctx em support/bdd.js e compilação das features em português para .features-gen/."
+  },
+  {
+   "name": "Playwright HTML Report",
+   "context": "Relatório interativo aberto com npm run report mostrando Expected × Received, stack trace e screenshot."
+  },
+  {
+   "name": "Playwright Codegen e Pick Locator",
+   "context": "Teste ao vivo de locators (exact: true em Nome, getByRole, getByTestId e teste de placeholder)."
+  },
+  {
+   "name": "Playwright Inspector (--debug)",
+   "context": "Execução passo a passo para acompanhar preenchimento do cadastro e diagnosticar erro de credencial no login."
+  },
+  {
+   "name": "DevTools (aba Console)",
+   "context": "Execução rápida de Date.now() em JavaScript para demonstrar geração de timestamp único."
+  },
+  {
+   "name": "Git (CLI)",
+   "context": "Versionamento local com config, init, status, add, commit, remote, branch, push -u, pull e log --oneline."
+  },
+  {
+   "name": "GitHub",
+   "context": "Hospedagem remota do repositório academia-playwright e conferência visual do README.md e dos arquivos enviados."
+  },
+  {
+   "name": "VS Code (Source Control e Preview Markdown)",
+   "context": "Visualização de Changes → Staged Changes, preview do README.md e Restart Extension Host."
+  },
+  {
+   "name": "Faker (referência)",
+   "context": "Biblioteca citada após o intervalo para randomizar nomes, sobrenomes e CPFs fictícios em massa de teste."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ex1",
+   "level": 1,
+   "title": "Escolher a asserção certa para cada verificação",
+   "concepts": [
+    "expect-to-be-visible",
+    "expect-to-have-text",
+    "expect-to-have-value",
+    "expect-to-be-checked",
+    "expect-not-negation"
+   ],
+   "prompt": "Associe cada necessidade à asserção correta do Playwright:\n1) Confirmar que o campo Nome está preenchido com 'Aluno'.\n2) Confirmar que a caixa de termos está marcada.\n3) Confirmar que a saudação mostra exatamente 'Bem-vindo, Aluno!'.\n4) Confirmar que o modal de sucesso sumiu após clicar em Entendi.",
+   "answer": "1) await expect(campoNome).toHaveValue('Aluno');\n2) await expect(caixaTermos).toBeChecked();\n3) await expect(homePage.saudacao).toHaveText('Bem-vindo, Aluno!');\n4) await expect(mensagemConfirmacao).not.toBeVisible();"
+  },
+  {
+   "id": "ex2",
+   "level": 1,
+   "title": "Corrigir strict mode violation no formulário",
+   "concepts": [
+    "strict-mode-exact-true",
+    "form-actions-fill-check-select"
+   ],
+   "prompt": "Ao rodar o cadastro, o Playwright falhou com:\nError: strict mode violation: getByLabel('Nome') resolved to 2 elements.\nExplique por que o erro aconteceu e escreva a linha corrigida para o locator do campo Nome.",
+   "answer": "Sem exact: true, getByLabel('Nome') faz busca parcial e casa tanto com 'Nome' quanto com 'Sobrenome'.\nCorreção:\nthis.campoNome = page.getByLabel('Nome', { exact: true });"
+  },
+  {
+   "id": "ex3",
+   "level": 2,
+   "title": "Rastrear a mochila ctx entre dois steps",
+   "concepts": [
+    "context-backpack-ctx",
+    "playwright-bdd-test-extend",
+    "dynamic-test-data-generator"
+   ],
+   "prompt": "Um colega criou support/bdd.js com a fixture ctx, mas ao rodar o teste recebeu erro dizendo que ctx é undefined.\nListe as duas causas mais prováveis e mostre como o step Quando grava o usuário e o step Então lê o nome.",
+   "answer": "Causas comuns:\n1) Esquecer de passar test em createBdd(test) dentro de support/bdd.js.\n2) Esquecer de receber ctx nos parâmetros do step: async ({ page, ctx }) => { ... }.\nUso:\n- No Quando: ctx.usuario = gerarUsuario();\n- No Então: await expect(homePage.saudacao).toHaveText(`Bem-vindo, ${ctx.usuario.nome}!`);"
+  },
+  {
+   "id": "ex4",
+   "level": 2,
+   "title": "Executar o Ritual Quebra e Conserta",
+   "concepts": [
+    "ritual-quebra-e-conserta",
+    "playwright-html-report",
+    "expected-vs-received-diff",
+    "stack-trace-file-line"
+   ],
+   "prompt": "Você alterou 'Criar usuário' para 'Criar conta' em pages/CadastroPage.js e rodou npm test -- --grep \"@cadastro\".\nDescreva os 4 passos seguintes para diagnosticar, evidenciar no relatório e devolver o teste ao verde.",
+   "answer": "1) Ler o erro no terminal identificando que o botão 'Criar conta' não foi encontrado após o timeout e observar arquivo e linha no stack trace.\n2) Rodar npm run report, clicar no cenário vermelho e conferir o passo que falhou e o print da tela.\n3) Fechar o servidor do relatório com Ctrl + C, explicar que o nome esperado do botão no Page Object divergia da tela e corrigir para 'Criar usuário'.\n4) Rodar npm test -- --grep \"@cadastro\" novamente e confirmar 1 passed."
+  },
+  {
+   "id": "ex5",
+   "level": 2,
+   "title": "Validar um cenário negativo sem duplicar steps",
+   "concepts": [
+    "negative-scenario-must-pass",
+    "shared-step-reuse-comum",
+    "pom-modular-methods",
+    "npm-test-vs-npx-playwright"
+   ],
+   "prompt": "Você adicionou o cenário 'Cadastro sem aceitar os termos' em features/cadastro.feature.\n1) Por que ele deve terminar passed e não failed?\n2) Qual comando rodar para garantir que o novo cenário seja reconhecido pelo Playwright?",
+   "answer": "1) Porque o cenário valida a regra de negócio de bloqueio: se o sistema exibe 'Você precisa aceitar os termos para cadastrar.', o comportamento esperado foi cumprido (passed).\n2) npm test (ou npm test -- --grep \"@cadastro\"), pois executa npx bddgen antes do npx playwright test."
+  },
+  {
+   "id": "ex6",
+   "level": 3,
+   "title": "Publicar o projeto no GitHub com histórico limpo e seguro",
+   "concepts": [
+    "gitignore-security-rules",
+    "git-init-status-add-commit",
+    "git-remote-branch-push-u",
+    "git-log-oneline-messages"
+   ],
+   "prompt": "Monte a sequência completa de comandos para inicializar o Git no projeto, conferir que segredos e dependências estão fora, fazer o primeiro commit, publicar na branch main do GitHub e verificar o histórico em uma linha por commit.",
+   "answer": "1) Conferir .gitignore (com node_modules/ e .env) e rodar:\n   git init\n   git status\n2) Confirmar que .env e node_modules/ não aparecem, então:\n   git add .\n   git commit -m \"Projeto da academia: login e cadastro\"\n3) Conectar ao repositório remoto e enviar:\n   git remote add origin <URL_DO_SEU_REPOSITORIO>\n   git branch -M main\n   git push -u origin main\n4) Conferir o histórico:\n   git log --oneline"
+  }
+ ],
+ "competencies": [
+  {
+   "id": "c1",
+   "text": "Separo ações e locators na classe de página e concentro as verificações com expect() nos steps."
+  },
+  {
+   "id": "c2",
+   "text": "Escolho a asserção adequada (toBeVisible, toHaveText, toContainText, toHaveValue, toBeChecked e .not) sempre usando await."
+  },
+  {
+   "id": "c3",
+   "text": "Configuro a mochila de contexto ctx em support/bdd.js para transportar dados entre steps do mesmo cenário."
+  },
+  {
+   "id": "c4",
+   "text": "Gero usuários fictícios únicos em support/dados.js usando Date.now(), Math.random() e slice(-11), respeitando a LGPD."
+  },
+  {
+   "id": "c5",
+   "text": "Automatizo formulários completos combinando fill(), check() e selectOption() em um Page Object modular."
+  },
+  {
+   "id": "c6",
+   "text": "Resolvo erros de strict mode violation usando { exact: true } ou locators mais específicos."
+  },
+  {
+   "id": "c7",
+   "text": "Aplico o Ritual Quebra e Conserta e interpreto Expected × Received, timeout, stack trace e screenshot no npm run report."
+  },
+  {
+   "id": "c8",
+   "text": "Escrevo cenários negativos (fluxos de exceção) reaproveitando steps de comum.steps.js e validando resultado passed."
+  },
+  {
+   "id": "c9",
+   "text": "Versiono o projeto com Git e GitHub protegendo .env e node_modules/ pelo .gitignore e documentando no README.md."
+  },
+  {
+   "id": "c10",
+   "text": "Mantenho commits pequenos e claros verificáveis com git log --oneline."
+  }
+ ],
+ "next_topics": [
+  "Aula 11 (ter 22/12): Automação de testes de API com Playwright (cadastro e login via requisição) e detalhamento do desafio final",
+  "Desafio individual: testes de tela e API, repositório público novo no GitHub (mínimo 3 commits) e vídeo de até 5 min com Quebra e Conserta (prazo: confira no enunciado oficial)"
+ ],
+ "ctfl_status": "official_sections_checked",
+ "source_status": "Caderno de estudos organizado a partir do material-fonte e da transcrição da aula de 21/12/2026, revisados fora do repositório, com conferência dos 21 slides e complementos técnicos identificados.",
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional ou precisão técnica do caderno; “ISTQB” = conexão indireta com o syllabus CTFL v4.0.1 (inglês), com seção e página conferidas. Síntese com palavras próprias, sem nomes de pessoas ou e-mails reais no repositório. Ferramentas específicas (Playwright, Node.js, playwright-bdd, Git/GitHub) não integram o CTFL v4.0.1; por isso os conceitos marcam relação “nenhuma” ou “indireta” com honestidade.",
+ "prep": {
+  "title": "Conferir os 7 testes verdes, o GitHub e revisar HTTP",
+  "for": "Para a Aula 11 · ter 22/12 · Playwright: testes de API e desafio individual",
+  "summary": [
+   "Asserções com `expect` (`toBeVisible`, `toHaveText`, `toContainText`, `toHaveValue`, `toBeChecked`, `.not`) sempre com `await`.",
+   "Mochila `ctx` em `support/bdd.js` e massa fictícia única em `support/dados.js`.",
+   "Cadastro completo (`CadastroPage.js`, `{ exact: true }`, cenário sem aceitar termos) fechando **7 passed**.",
+   "Ritual Quebra e Conserta com `npm run report` e projeto publicado no GitHub com `README.md`, `.gitignore` e `git log --oneline`."
+  ],
+  "intro": "Reserve **10 a 15 minutos** antes da Aula 11. No próximo encontro entraremos em **testes de API com Playwright** (cadastro e login via requisição) e no detalhamento do desafio individual.",
+  "steps": [
+   {
+    "id": "suite-7-passed",
+    "title": "Confirme os 7 cenários verdes na sua máquina",
+    "text": "Na pasta `academia-playwright`, execute a suíte completa e confirme que acesso (1), login (4) e cadastro (2) passam sem falhas.",
+    "code": "npm test",
+    "check": "O terminal exibe **7 passed**."
+   },
+   {
+    "id": "github-check",
+    "title": "Confira o repositório no GitHub",
+    "text": "Abra o repositório `academia-playwright` no navegador e confirme que o `README.md` está legível e que **nem `node_modules/` nem `.env`** foram enviados.",
+    "code": "git status\ngit log --oneline",
+    "check": "`git status` limpo (`nothing to commit, working tree clean`) e commits claros no `git log --oneline`."
+   },
+   {
+    "id": "treino-quebra",
+    "title": "Treine o Ritual Quebra e Conserta uma vez",
+    "text": "Altere uma letra de uma asserção ou rótulo, rode com `--grep`, abra o relatório HTML (`npm run report`), leia `Expected` × `Received` e depois conserte e rode de novo.",
+    "code": "npm test -- --grep \"@cadastro\"\nnpm run report",
+    "check": "Você consegue apontar o arquivo, a linha e a causa da falha antes de desfazer a alteração e ver **passed** novamente.",
+    "note": "No vídeo do desafio final (até 5 min), use uma quebra diferente da demonstrada na aula."
+   },
+   {
+    "id": "revisao-api",
+    "title": "Revise status HTTP e JSON da Aula 05",
+    "text": "Na Aula 11 faremos cadastro e login via API usando Playwright. Relembre os códigos `200`, `201`, `400` e `401` e a estrutura de requisição com JSON.",
+    "link": {
+     "href": "#academy/qe-aula-05",
+     "text": "Abrir o caderno da Aula 05 (Testes de API)"
+    },
+    "check": "Você distingue método HTTP, URL, corpo JSON e status code de resposta."
+   }
+  ],
+  "done": "Tudo pronto para a Aula 11 (API com Playwright e lançamento do desafio individual).",
+  "help": [
+   {
+    "q": "Rodei npx playwright test e deu 'no tests found'",
+    "a": "Use `npm test` (ou rode `npx bddgen` antes), pois o Playwright precisa que o `bddgen` gere `.features-gen/`."
+   },
+   {
+    "q": "O terminal ficou travado depois do npm run report",
+    "a": "Pressione `Ctrl + C` no terminal para encerrar o servidor local do relatório HTML."
+   }
+  ]
+ },
+ "quiz": {
+  "intro": "Quiz da Aula 10 (não houve Kahoot ao vivo; perguntas montadas a partir dos slides, perguntas de sala e erros depurados).",
+  "items": [
+   {
+    "q": "No padrão Page Object Model reforçado na aula, onde deve ficar o expect()?",
+    "opts": [
+     {
+      "t": "Dentro do constructor da classe da página da aplicação",
+      "inv": true
+     },
+     {
+      "t": "Dentro dos métodos de ação da classe da página",
+      "inv": true
+     },
+     {
+      "t": "No arquivo de steps (geralmente no passo Então)",
+      "ok": true
+     },
+     {
+      "t": "Diretamente nas linhas da feature escrita em Gherkin",
+      "inv": true
+     }
+    ],
+    "why": "A regra de ouro é: a página faz as ações e entrega o locator; o step confere com expect().",
+    "src": "tela",
+    "inv": true,
+    "id": "q01"
+   },
+   {
+    "q": "Qual asserção confere o texto digitado dentro de um campo input ou textarea?",
+    "opts": [
+     {
+      "t": "toHaveValue('valor esperado')",
+      "ok": true
+     },
+     {
+      "t": "toHaveText('valor esperado')",
+      "inv": true
+     },
+     {
+      "t": "toContainText('valor esperado')",
+      "inv": true
+     },
+     {
+      "t": "toBeChecked('valor esperado')",
+      "inv": true
+     }
+    ],
+    "why": "toHaveText() e toContainText() leem texto renderizado; para valor digitado em input/textarea usa-se toHaveValue().",
+    "src": "tela",
+    "inv": true,
+    "id": "q02"
+   },
+   {
+    "q": "Por que o campo Nome em CadastroPage.js precisou de { exact: true } no getByLabel?",
+    "opts": [
+     {
+      "t": "Porque getByLabel só funciona quando recebe o objeto exact no final",
+      "inv": true
+     },
+     {
+      "t": "Porque o campo Nome fica dentro de um modal oculto na tela",
+      "inv": true
+     },
+     {
+      "t": "Porque o Playwright ignora letras maiúsculas sem essa opção",
+      "inv": true
+     },
+     {
+      "t": "Porque getByLabel('Nome') casa com Nome e Sobrenome (2 campos)",
+      "ok": true
+     }
+    ],
+    "why": "Sem { exact: true }, o Playwright acusa strict mode violation por encontrar Nome e Sobrenome.",
+    "src": "tela",
+    "inv": true,
+    "id": "q03"
+   },
+   {
+    "q": "Qual é o papel da mochila de contexto (ctx) configurada em support/bdd.js?",
+    "opts": [
+     {
+      "t": "Salvar o e-mail e a senha do usuário cadastrado dentro do .env",
+      "inv": true
+     },
+     {
+      "t": "Transportar dados entre steps do mesmo cenário, começando vazia",
+      "ok": true
+     },
+     {
+      "t": "Manter o mesmo usuário salvo entre todos os cenários da suíte",
+      "inv": true
+     },
+     {
+      "t": "Substituir o arquivo package.json na hora de rodar o bddgen",
+      "inv": true
+     }
+    ],
+    "why": "A fixture ctx vive apenas durante um cenário: o step Quando grava ctx.usuario e o step Então lê de lá.",
+    "src": "tela",
+    "inv": true,
+    "id": "q04"
+   },
+   {
+    "q": "Em um cenário negativo (como cadastro sem aceitar os termos), o teste deve terminar failed (vermelho) para provar que o sistema bloqueou o envio.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "Cenário negativo bem validado termina passed (verde): ele comprova que a aplicação bloqueia a ação e exibe a mensagem esperada.",
+    "src": "fala",
+    "inv": true,
+    "id": "q05"
+   },
+   {
+    "q": "Qual combinação liga corretamente cada tipo de campo do formulário à ação do Playwright?",
+    "opts": [
+     {
+      "t": "Texto: check() · Radio/checkbox: selectOption() · Lista: fill()",
+      "inv": true
+     },
+     {
+      "t": "Texto: fill() · Radio/checkbox: selectOption() · Lista: check()",
+      "inv": true
+     },
+     {
+      "t": "Texto: fill() · Radio/checkbox: check() · Lista: selectOption()",
+      "ok": true
+     },
+     {
+      "t": "Texto: click() · Radio/checkbox: fill() · Lista: toBeChecked()",
+      "inv": true
+     }
+    ],
+    "why": "fill() preenche texto, check() marca radio/checkbox e selectOption() escolhe opção em lista suspensa.",
+    "src": "tela",
+    "inv": true,
+    "id": "q06"
+   },
+   {
+    "q": "No Ritual Quebra e Conserta, o que indica a linha \"at ..\\steps\\cadastro.steps.js:31\" no erro?",
+    "opts": [
+     {
+      "t": "O stack trace com o arquivo exato e a linha onde a falha ocorreu",
+      "ok": true
+     },
+     {
+      "t": "A quantidade de milissegundos que o Playwright aguardou no teste",
+      "inv": true
+     },
+     {
+      "t": "O comando que fecha o servidor local do relatório HTML no terminal",
+      "inv": true
+     },
+     {
+      "t": "O número total de cenários executados naquela rodada da suíte",
+      "inv": true
+     }
+    ],
+    "why": "O stack trace aponta exatamente o arquivo e a linha da falha, facilitando o diagnóstico junto de Expected × Received.",
+    "src": "tela",
+    "inv": true,
+    "id": "q07"
+   },
+   {
+    "q": "Por que rodar npx playwright test direto após criar um cenário novo pode retornar \"no tests found\"?",
+    "opts": [
+     {
+      "t": "Porque o Playwright bloqueia execuções que não usam --headed no terminal",
+      "inv": true
+     },
+     {
+      "t": "Porque o .gitignore impede o Playwright de ler a pasta features do projeto",
+      "inv": true
+     },
+     {
+      "t": "Porque a tag precisa ficar dentro do arquivo support/dados.js do cenário",
+      "inv": true
+     },
+     {
+      "t": "Porque pula o npx bddgen, que gera .features-gen/",
+      "ok": true
+     }
+    ],
+    "why": "O script npm test executa bddgen && playwright test em sequência; rodar só playwright test pula a geração dos specs.",
+    "src": "fala",
+    "inv": true,
+    "id": "q08"
+   },
+   {
+    "q": "O arquivo .gitignore deve subir para o GitHub; o que fica de fora do repositório são os arquivos e pastas listados dentro dele (como .env e node_modules/).",
+    "opts": [
+     {
+      "t": "Verdadeiro",
+      "ok": true
+     },
+     {
+      "t": "Falso"
+     }
+    ],
+    "why": "Versionar o .gitignore garante que toda a equipe mantenha .env, node_modules/ e relatórios fora do repositório.",
+    "src": "fala",
+    "inv": true,
+    "id": "q09"
+   },
+   {
+    "q": "Para que serve a opção -u no comando git push -u origin main?",
+    "opts": [
+     {
+      "t": "Apagar o histórico antigo de commits antes de enviar o código novo",
+      "inv": true
+     },
+     {
+      "t": "Vincular a branch local à remota (upstream)",
+      "ok": true
+     },
+     {
+      "t": "Ignorar automaticamente o arquivo .env e a pasta node_modules local",
+      "inv": true
+     },
+     {
+      "t": "Listar todos os commits do repositório em uma linha cada no terminal",
+      "inv": true
+     }
+    ],
+    "why": "-u (--set-upstream) associa a branch local à branch remota origin/main; nos envios seguintes basta rodar git push.",
+    "src": "fala",
+    "inv": true,
+    "id": "q10"
+   }
+  ]
+ },
+ "pratica": {
+  "title": "Prática da aula 10: cadastro com ctx, quebra e conserta e Git/GitHub",
+  "intro": "Você vai evoluir o projeto do Dia 2 (5 passed) para 7 cenários verdes: criar a mochila ctx, o gerador de usuário fictício, a CadastroPage, os dois cenários de cadastro (feliz e sem aceitar termos), praticar o Ritual Quebra e Conserta no HTML Report e subir o projeto para o GitHub.",
+  "steps": [
+   {
+    "id": "p1",
+    "ic": "🎒",
+    "t": "Criar a mochila de contexto ctx em support/bdd.js",
+    "do": [
+     "Abra support/bdd.js no projeto academia-playwright.",
+     "Substitua o conteúdo pelo código que estende test como base e cria a fixture ctx.",
+     "Confirme que a última linha chama createBdd(test) passando o test estendido."
+    ],
+    "res": "support/bdd.js pronto para entregar ctx vazio a cada cenário.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "support/bdd.js",
+      "text": "import { test as base, createBdd } from 'playwright-bdd';\n\nexport const test = base.extend({\n  ctx: async ({}, use) => {\n    await use({});\n  },\n});\n\nexport const { Given, When, Then } = createBdd(test);"
+     }
+    ],
+    "tip": "Se esquecer de passar test dentro de createBdd(test), ctx chega undefined nos steps."
+   },
+   {
+    "id": "p2",
+    "ic": "🧪",
+    "t": "Criar o gerador de massa fictícia em support/dados.js",
+    "do": [
+     "Crie o arquivo support/dados.js.",
+     "Cole a função gerarUsuario() que usa Date.now(), Math.random() e slice(-11).",
+     "Use sempre dados fictícios: o banco da plataforma é compartilhado por toda a turma (LGPD)."
+    ],
+    "res": "support/dados.js gera um e-mail e um CPF fictícios únicos a cada execução.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "support/dados.js",
+      "text": "export function gerarUsuario() {\n  const numero = `${Date.now()}${Math.floor(Math.random() * 100)}`;\n\n  return {\n    nome: 'Aluno',\n    sobrenome: 'Academia',\n    email: `academia.${numero}@example.com`,\n    senha: 'Senha@123',\n    cpf: numero.slice(-11),\n    dataNascimento: '2000-01-15',\n    telefone: '11000000000',\n    cep: '01001000',\n    rua: 'Rua da Academia',\n    numero: '100',\n    complemento: 'Sala 1',\n    bairro: 'Centro',\n    cidade: 'São Paulo',\n    estado: 'São Paulo',\n  };\n}"
+     }
+    ],
+    "tip": "O e-mail foi padronizado com @example.com pela regra do guia (em aula usou-se @teste.com)."
+   },
+   {
+    "id": "p3",
+    "ic": "📄",
+    "t": "Criar pages/CadastroPage.js com fill, check e selectOption",
+    "do": [
+     "Crie pages/CadastroPage.js dentro da pasta pages/ (não dentro de support/).",
+     "Repare no { exact: true } do campo Nome: sem ele, getByLabel(\"Nome\") casa também com Sobrenome e dá strict mode violation.",
+     "Note que preencher() e aceitarTermos() ficam separados para permitir o cenário negativo depois."
+    ],
+    "res": "Classe CadastroPage criada com os 21 locators e 5 métodos modulares.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "pages/CadastroPage.js",
+      "text": "export class CadastroPage {\n  constructor(page) {\n    this.page = page;\n    this.botaoAbaCadastro = page.getByRole('button', { name: 'Cadastro' });\n    this.campoNome = page.getByLabel('Nome', { exact: true });\n    this.campoSobrenome = page.getByLabel('Sobrenome');\n    this.campoCpf = page.getByLabel('CPF');\n    this.campoNascimento = page.getByLabel('Data de nascimento');\n    this.campoTelefone = page.getByLabel('Telefone');\n    this.opcaoMasculino = page.getByLabel('Masculino');\n    this.opcaoSenhor = page.getByLabel('Quero ser chamado de Sr.');\n    this.campoCep = page.getByLabel('CEP');\n    this.campoRua = page.getByLabel('Rua');\n    this.campoNumero = page.getByLabel('Número');\n    this.campoComplemento = page.getByLabel('Complemento');\n    this.campoBairro = page.getByLabel('Bairro');\n    this.campoCidade = page.getByLabel('Cidade');\n    this.seletorEstado = page.getByLabel('Estado');\n    this.caixaTermos = page.getByLabel('Aceito participar dos fluxos de teste da plataforma');\n    this.campoEmail = page.getByLabel('E-mail');\n    this.campoSenha = page.getByLabel('Senha');\n    this.botaoCriar = page.getByRole('button', { name: 'Criar usuário' });\n    this.mensagemConfirmacao = page.getByTestId('success-modal-message');\n    this.botaoEntendi = page.getByRole('button', { name: 'Entendi' });\n  }\n  async abrir() { await this.botaoAbaCadastro.click(); }\n  async preencher(u) {\n    await this.campoNome.fill(u.nome);\n    await this.campoSobrenome.fill(u.sobrenome);\n    await this.campoCpf.fill(u.cpf);\n    await this.campoNascimento.fill(u.dataNascimento);\n    await this.campoTelefone.fill(u.telefone);\n    await this.opcaoMasculino.check();\n    await this.opcaoSenhor.check();\n    await this.campoCep.fill(u.cep);\n    await this.campoRua.fill(u.rua);\n    await this.campoNumero.fill(u.numero);\n    await this.campoComplemento.fill(u.complemento);\n    await this.campoBairro.fill(u.bairro);\n    await this.campoCidade.fill(u.cidade);\n    await this.seletorEstado.selectOption(u.estado);\n    await this.campoEmail.fill(u.email);\n    await this.campoSenha.fill(u.senha);\n  }\n  async aceitarTermos() { await this.caixaTermos.check(); }\n  async enviar() { await this.botaoCriar.click(); }\n  async fecharConfirmacao() { await this.botaoEntendi.click(); }\n}"
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "ic": "🏠",
+    "t": "Adicionar saudacao na HomePage e step em comum.steps.js",
+    "do": [
+     "Em pages/HomePage.js, adicione this.saudacao = page.getByTestId(\"header-user-name\").",
+     "Em steps/comum.steps.js, acrescente o step Then(\"vejo a saudação com o meu nome\", ...) lendo ctx.usuario.nome."
+    ],
+    "res": "HomePage e comum.steps.js prontos para validar a saudação dinâmica.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "pages/HomePage.js",
+      "text": "export class HomePage {\n  constructor(page) {\n    this.page = page;\n    this.titulo = page.getByRole('heading', { name: 'Bem-vindo ao Testa aí QA' });\n    this.saudacao = page.getByTestId('header-user-name');\n  }\n}"
+     },
+     {
+      "k": "copy",
+      "label": "steps/comum.steps.js",
+      "text": "import { expect } from '@playwright/test';\nimport { Then } from '../support/bdd.js';\nimport { HomePage } from '../pages/HomePage.js';\n\nThen('vejo a mensagem {string}', async ({ page }, mensagem) => {\n  await expect(page.getByText(mensagem)).toBeVisible();\n});\n\nThen('vejo a saudação com o meu nome', async ({ page, ctx }) => {\n  const homePage = new HomePage(page);\n  await expect(homePage.saudacao).toHaveText(`Bem-vindo, ${ctx.usuario.nome}!`);\n});"
+     }
+    ],
+    "tip": "Use crase (`) na string para a interpolação ${ctx.usuario.nome} funcionar."
+   },
+   {
+    "id": "p5",
+    "ic": "📝",
+    "t": "Criar features/cadastro.feature e steps/cadastro.steps.js",
+    "do": [
+     "Crie features/cadastro.feature com Contexto e o cenário Cadastro com sucesso.",
+     "Crie steps/cadastro.steps.js ligando abrir, preencher com ctx.usuario, aceitarTermos, enviar, conferir modal e fechar com not.toBeVisible()."
+    ],
+    "res": "Feature e steps do cadastro feliz criados.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "features/cadastro.feature",
+      "text": "# language: pt\n@cadastro\nFuncionalidade: Cadastro de usuário\n  Como visitante da plataforma\n  Quero criar o meu usuário\n  Para acessar os módulos de prática\n\n  Contexto:\n    Dado que acesso a plataforma\n    E abro o formulário de cadastro\n\n  Cenário: Cadastro com sucesso\n    Quando preencho o cadastro com dados válidos\n    E envio o cadastro\n    Então vejo a confirmação do cadastro com o meu nome\n    E fecho a confirmação do cadastro\n    E vejo a saudação com o meu nome"
+     },
+     {
+      "k": "copy",
+      "label": "steps/cadastro.steps.js",
+      "text": "import { expect } from '@playwright/test';\nimport { Given, When, Then } from '../support/bdd.js';\nimport { CadastroPage } from '../pages/CadastroPage.js';\nimport { gerarUsuario } from '../support/dados.js';\n\nGiven('abro o formulário de cadastro', async ({ page }) => {\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.abrir();\n});\n\nWhen('preencho o cadastro com dados válidos', async ({ page, ctx }) => {\n  ctx.usuario = gerarUsuario();\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.preencher(ctx.usuario);\n  await cadastroPage.aceitarTermos();\n});\n\nWhen('envio o cadastro', async ({ page }) => {\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.enviar();\n});\n\nThen('vejo a confirmação do cadastro com o meu nome', async ({ page, ctx }) => {\n  const cadastroPage = new CadastroPage(page);\n  await expect(cadastroPage.mensagemConfirmacao).toHaveText(\n    `Usuário ${ctx.usuario.nome} ${ctx.usuario.sobrenome} criado com sucesso no banco Neon.`,\n  );\n});\n\nThen('fecho a confirmação do cadastro', async ({ page }) => {\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.fecharConfirmacao();\n  await expect(cadastroPage.mensagemConfirmacao).not.toBeVisible();\n});"
+     }
+    ],
+    "tip": "Se a extensão Cucumber continuar sublinhando de amarelo, rode Ctrl+Shift+P → Developer: Restart Extension Host."
+   },
+   {
+    "id": "p6",
+    "ic": "🟢",
+    "t": "Rodar Checkpoint 1 (6 cenários verdes)",
+    "do": [
+     "Rode primeiro só a tag @cadastro.",
+     "Depois rode npm test para conferir a suíte inteira.",
+     "Se quiser assistir campo a campo, rode com --debug."
+    ],
+    "res": "1 passed no @cadastro e 6 passed no npm test.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npm test -- --grep \"@cadastro\"\nnpm test"
+     }
+    ]
+   },
+   {
+    "id": "p7",
+    "ic": "🔧",
+    "t": "Praticar o Ritual Quebra e Conserta + HTML Report",
+    "do": [
+     "Em steps/cadastro.steps.js, troque \"criado\" por \"criada\" (uma coisa só).",
+     "Rode npm test -- --grep \"@cadastro\" e veja o vermelho.",
+     "Leia Expected × Received e o arquivo:linha em voz alta.",
+     "Rode npm run report, clique no cenário vermelho e veja o print da tela.",
+     "Aperte Ctrl + C no terminal para fechar o relatório, volte para \"criado\" e rode de novo."
+    ],
+    "res": "Você viu a falha no relatório HTML, explicou a causa e devolveu o teste ao verde.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npm test -- --grep \"@cadastro\"\nnpm run report\n# Ctrl + C para fechar o servidor do relatório"
+     },
+     {
+      "k": "view",
+      "label": "6 passos do ritual",
+      "text": "1. Quebrar uma coisa só (nunca quebre a sintaxe JS)\n2. Rodar com a tag e ver vermelho\n3. Ler o erro: step, Expected × Received, arquivo e linha\n4. Abrir npm run report e conferir detalhe + screenshot\n5. Explicar a causa com suas palavras e consertar\n6. Rodar de novo e ver verde"
+     }
+    ],
+    "tip": "No vídeo do desafio final (até 5 min), use uma quebra diferente da demonstrada em aula."
+   },
+   {
+    "id": "p8",
+    "ic": "🚫",
+    "t": "Adicionar o cenário negativo: sem aceitar os termos",
+    "do": [
+     "Em features/cadastro.feature, adicione o cenário \"Cadastro sem aceitar os termos\".",
+     "Em steps/cadastro.steps.js, adicione o step que preenche sem chamar aceitarTermos().",
+     "Repare que \"vejo a mensagem {string}\" já vem pronto de steps/comum.steps.js.",
+     "Rode npm test e confirme 7 passed (cenário negativo também dá verde!)."
+    ],
+    "res": "7 passed no terminal.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "novo cenário em features/cadastro.feature",
+      "text": "  Cenário: Cadastro sem aceitar os termos\n    Quando preencho o cadastro sem aceitar os termos\n    E envio o cadastro\n    Então vejo a mensagem \"Você precisa aceitar os termos para cadastrar.\""
+     },
+     {
+      "k": "copy",
+      "label": "novo step em steps/cadastro.steps.js",
+      "text": "When('preencho o cadastro sem aceitar os termos', async ({ page, ctx }) => {\n  ctx.usuario = gerarUsuario();\n  const cadastroPage = new CadastroPage(page);\n  await cadastroPage.preencher(ctx.usuario);\n});"
+     },
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npm test"
+     }
+    ],
+    "tip": "Sempre use npm test (que roda bddgen && playwright test) após editar uma feature."
+   },
+   {
+    "id": "p9",
+    "ic": "📖",
+    "t": "Criar README.md e conferir o .gitignore",
+    "do": [
+     "Crie o arquivo README.md na raiz do projeto (tudo maiúsculo, .md minúsculo).",
+     "Confira se .gitignore lista node_modules/, .env, .features-gen/, test-results/ e playwright-report/.",
+     "Visualize o README formatado no VS Code com Open Preview."
+    ],
+    "res": "README.md criado e .gitignore conferido.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "README.md",
+      "text": "## Como rodar\n\n1. Instale as dependências: `npm install`\n2. Instale o navegador: `npx playwright install chromium`\n3. Copie o `.env.example` para `.env` e coloque o seu usuário do site\n4. Rode os testes: `npm test`\n5. Veja o relatório: `npm run report`\n\nPara ver o navegador abrindo: `npm run test:headed`\nPara rodar só uma tag: `npm test -- --grep \"@login\"`"
+     },
+     {
+      "k": "view",
+      "label": ".gitignore",
+      "text": "node_modules/\n.env\n.features-gen/\ntest-results/\nplaywright-report/"
+     }
+    ]
+   },
+   {
+    "id": "p10",
+    "ic": "💾",
+    "t": "Configurar o Git e fazer o primeiro commit local",
+    "do": [
+     "Se ainda não configurou neste PC, rode git config --global com seu nome e o e-mail da conta do GitHub.",
+     "Inicialize o repositório com git init e confira git status.",
+     "Confirme que .env e node_modules/ NÃO aparecem no git status.",
+     "Execute git add . e git commit -m \"Projeto da academia: login e cadastro\"."
+    ],
+    "res": "Primeiro commit gravado localmente e sem arquivos sensíveis.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "git config --global user.name \"Seu Nome\"\ngit config --global user.email \"seu.email@example.com\"\ngit init\ngit status\ngit add .\ngit commit -m \"Projeto da academia: login e cadastro\""
+     }
+    ],
+    "tip": "O vermelho no git status não é erro: apenas mostra arquivos novos ainda não adicionados."
+   },
+   {
+    "id": "p11",
+    "ic": "☁️",
+    "t": "Criar repositório no GitHub e publicar (Checkpoint 2)",
+    "do": [
+     "No GitHub, clique em Repositories → New, nomeie academia-playwright (sem README nem .gitignore prontos) e clique em Create repository.",
+     "Copie a URL HTTPS do repositório e rode git remote add origin, git branch -M main e git push -u origin main.",
+     "Autentique no navegador quando solicitado, atualize a página do GitHub (F5) e confira git log --oneline."
+    ],
+    "res": "Checkpoint 2 concluído: código no GitHub sem .env/node_modules e 7 passed.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "git remote add origin <URL_DO_SEU_REPOSITORIO>\ngit branch -M main\ngit push -u origin main\ngit log --oneline"
+     }
+    ],
+    "tip": "No desafio final, o repositório deverá ser público e ter pelo menos 3 commits com mensagens claras."
+   },
+   {
+    "id": "p12",
+    "ic": "🧪",
+    "t": "Extra: fazer um segundo commit e enviar só com git push",
+    "do": [
+     "Adicione uma linha de resumo no topo do README.md.",
+     "Rode git status, git add README.md, git commit -m \"Adiciona resumo no README\" e apenas git push (sem -u).",
+     "Rode git log --oneline e veja as duas linhas do histórico."
+    ],
+    "res": "Segundo commit publicado no GitHub usando apenas git push.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "git status\ngit add README.md\ngit commit -m \"Adiciona resumo no README\"\ngit push\ngit log --oneline"
+     }
+    ],
+    "tip": "Este passo extra consolida o ciclo de commits pequenos e frequentes.",
+    "extra": true
+   }
+  ]
+ },
+ "bolso": {
+  "pdf": "resumos/resumo-de-bolso-aula-10.pdf",
+  "capa": "resumos/resumo-de-bolso-aula-10.jpg",
+  "paginas": 4
+ }
+}

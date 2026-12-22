@@ -112,9 +112,20 @@ nome de pessoa ou solução de desafio avaliado.
 | `Contexto:`, `Esquema do Cenário` e `steps/comum.steps.js` (s07–s08) | Estrutura planejada para a suíte BDD do próprio site. | Planejado (Fase 5) |
 | Page Object Model com `LoginPage` e `HomePage` (s09–s10) | Modelo de organização de páginas planejado para a automação E2E do site. | Planejado (Fase 5) |
 
-## Painel de conceitos (v0.10.1)
+## Aula 10 · 21/12 · Automação web com Playwright (Dia 3)
 
-**No site:** `#conceitos`, aberto pelo botão "Painel de conceitos" no "Sobre o aplicativo". Mostra os 156 conceitos das aulas 01 a 09 que algum agente aplica (64 aplicados, 13 em parte e 79 só planejados). Conceitos sem agente, como definições e teoria, ficam de fora.
+**No site:** caderno com 13 seções (155 min), 40 conceitos inéditos, 46 perguntas, 16 exemplos, 10 ferramentas, 6 exercícios, 10 competências, simulador de IDE (`academia-playwright`, 17 arquivos), Wizard Prática (11 passos + 1 extra), Quiz (10 itens com `*` vermelho), Preparar (Aula 11), Resumo de Bolso (4 páginas + capa), 154 itens de revisão, 30 flashcards, 50 palavras da Forca e 8 termos no glossário.
+
+| O que a aula ensinou (seção) | Como o site aplica | Status |
+|---|---|---|
+| Dados fictícios obrigatórios (LGPD) e `.gitignore` protegendo `.env` e `node_modules/` (s04, s10) | Guarda de privacidade em `tools/build.py` e `validar_aula.py` bloqueiam telefones, e-mails fora de `@example.com`, nomes e segredos no repositório. | Aplicado |
+| `README.md` em Markdown como porta de entrada do projeto (s10) | `README.md`, `RELATORIO.md`, `CHANGELOG.md` e `docs/` documentam o projeto e acompanham cada versão. | Aplicado |
+| Strict mode e `{ exact: true }` (s05) | `tools/smoke.py` usa locators únicos e semânticos nas verificações automatizadas. | Parcial (smoke ativo; suíte BDD Fase 5) |
+| POM modular, mochila `ctx`, reuso em `comum.steps.js`, `bddgen` e HTML Report (s02, s04, s07, s09) | Estrutura planejada para a suíte Playwright + BDD do Laboratório de QA. | Planejado (Fase 5) |
+
+## Painel de conceitos (v0.10.2)
+
+**No site:** `#conceitos`, aberto pelo botão "Painel de conceitos" no "Sobre o aplicativo". Mostra os 166 conceitos das aulas 01 a 10 que algum agente aplica (67 aplicados, 14 em parte e 85 só planejados). Conceitos sem agente, como definições e teoria, ficam de fora.
 
 | O que o painel faz | Como funciona | Status |
 |---|---|---|
@@ -132,3 +143,4 @@ nome de pessoa ou solução de desafio avaliado.
 |---|---|---|
 | v0.10.0 (linha de base) | 18/12/2026 | Primeira versão. Aulas 01 a 08. Aplicados: guarda de privacidade, smoke com axe, contraste, selos de origem, quiz com asterisco, Resumo de Bolso curado, Laboratório de QA (v1) com o pacote de 31 agentes para download (`/criar-guia`, a partir do material-fonte, cria o site do zero). Plano de teste, API, Playwright e painel ainda por vir (Fases 4 e 5). |
 | v0.10.1 | 19/12/2026 | Aula 09 (Playwright Dia 2): caderno (12 seções, 40 conceitos, 46 perguntas), simulador de IDE (`dia2-fim`, 14 arquivos), Quiz (10 perguntas), Preparar (GitHub + Checkpoint 2), Resumo de Bolso + capa, revisão (`aq327`–`aq356`, `xq42`–`xq45`, `vf1112`–`vf1231`, 30 cards), Forca (`f401`–`f450`) e 8 termos no glossário. Painel de conceitos (`#conceitos`): tela inicial e quadro com 156 conceitos que algum agente aplica, em colunas por aula, tela travada sem rolagem da página, paginação por botões e arraste, aba ao lado da coluna com árvore de arquivos e trechos reais de código. Agente v2.0 (entrada por material-fonte, pasta `00_PROJETOS`) e v2.1 (perfis de processamento e agente nº 31, mantenedor do painel). |
+| v0.10.2 | 22/12/2026 | Aula 10 (Playwright Dia 3): caderno (13 seções, 155 min, 40 conceitos, 46 perguntas), simulador de IDE (17 arquivos), Wizard Prática (11 passos + 1 extra), Quiz (10 perguntas), Preparar (Aula 11), Resumo de Bolso + capa, revisão (`aq357`–`aq386`, `xq46`–`xq49`, `vf1232`–`vf1351`, 30 cards), Forca (`f451`–`f500`), 8 termos no glossário (`181`–`188`) e Painel de conceitos atualizado para 166 conceitos (10 aulas). |
