@@ -31,12 +31,24 @@ function projectBlock() {
   return box;
 }
 
+// Link do repositório em caixa de texto (corta com "..." se não couber) e botão Copy no fim.
+function repoBox() {
+  const input = h('input', {class: 'field', id: 'about-repo', type: 'text', readonly: '', value: REPO, title: REPO});
+  const copy = h('button', {class: 'btn ghost', type: 'button', 'aria-label': 'Copy: copiar o link do repositório', onclick: async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(REPO); } catch { input.select(); try { ok = document.execCommand('copy'); } catch { ok = false; } copy.focus(); }
+    toast(ok ? 'Link do repositório copiado' : 'Não foi possível copiar', ok ? undefined : 'err');
+  }}, 'Copy');
+  return h('div', {class: 'about-repo'}, h('label', {for: 'about-repo'}, 'Repositório do projeto'), h('div', {class: 'about-repo-row'}, input, copy));
+}
+
 export function openAbout() {
   const b = S.build || {}, u = updateState();
   const rows = (list) => h('dl', {class: 'about-dl'}, list.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, v ?? '—')]));
   const status = h('p', {class: 'about-status', role: 'status'}, h('span', {class: 'status-dot ' + (u.waiting ? 'warn' : 'ok')}), u.label);
   const d = h('dialog', {class: 'dlg about', 'aria-labelledby': 'about-t'},
-    h('div', {class: 'about-head'}, h('span', {class: 'mark', 'aria-hidden': 'true'}, 'QE'), h('div', {}, h('h2', {id: 'about-t'}, 'Guia Academia QE'), h('p', {class: 'muted'}, 'Material independente de estudo. Sem vínculo oficial com a Accenture ou o ISTQB.'))),
+    h('div', {class: 'about-head'}, h('span', {class: 'mark', 'aria-hidden': 'true'}, 'QE'), h('div', {}, h('h2', {id: 'about-t', tabindex: '-1', autofocus: ''}, 'Guia Academia QE'), h('p', {class: 'muted'}, 'Material independente de estudo. Sem vínculo oficial com a Accenture ou o ISTQB.'))),
+    repoBox(),
     rows([['Versão carregada', 'v' + (b.app_version || '?')], ['Conteúdo didático', b.content_version], ['Esta versão foi gerada em', local(b.built_at)], ['Concepção do projeto', day(b.created_at)]]),
     status,
     projectBlock(),
