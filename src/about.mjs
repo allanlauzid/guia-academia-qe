@@ -31,15 +31,15 @@ function projectBlock() {
   return box;
 }
 
-// Link do repositório em caixa de texto (corta com "..." se não couber) e botão Copy no fim.
+// Link do repositório clicável, dentro de uma caixa (corta com "..." se não couber) e botão Copy no fim.
 function repoBox() {
-  const input = h('input', {class: 'field', id: 'about-repo', type: 'text', readonly: '', value: REPO, title: REPO});
+  const link = h('a', {class: 'field', id: 'about-repo', href: REPO, target: '_blank', rel: 'noopener', title: REPO, 'aria-label': `${REPO} (abre em nova aba)`}, REPO);
   const copy = h('button', {class: 'btn ghost', type: 'button', 'aria-label': 'Copy: copiar o link do repositório', onclick: async () => {
     let ok = true;
-    try { await navigator.clipboard.writeText(REPO); } catch { input.select(); try { ok = document.execCommand('copy'); } catch { ok = false; } copy.focus(); }
+    try { await navigator.clipboard.writeText(REPO); } catch { const a = h('textarea', {style: {position: 'fixed', top: '0', opacity: '0'}}); a.value = REPO; copy.after(a); a.select(); try { ok = document.execCommand('copy'); } catch { ok = false; } a.remove(); copy.focus(); }
     toast(ok ? 'Link do repositório copiado' : 'Não foi possível copiar', ok ? undefined : 'err');
   }}, 'Copy');
-  return h('div', {class: 'about-repo'}, h('label', {for: 'about-repo'}, 'Repositório do projeto'), h('div', {class: 'about-repo-row'}, input, copy));
+  return h('div', {class: 'about-repo'}, h('span', {class: 'about-repo-t'}, 'Repositório do projeto'), h('div', {class: 'about-repo-row'}, link, copy));
 }
 
 export function openAbout() {

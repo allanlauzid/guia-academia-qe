@@ -8,6 +8,8 @@ Os conteúdos vêm das documentações oficiais consultadas em 18/12/2026; coman
 import html
 from pathlib import Path
 
+from tutorial_docs import docs_box
+
 ROOT = Path(__file__).resolve().parent.parent
 E = html.escape
 NE = '<span class="tag">não executado</span>'
@@ -43,7 +45,7 @@ def build(slug, tid, title, kicker, intro, chapters):
             + ('<a class="btn primary" href="' + nxt[0] + '.html" rel="next" data-done="' + s + '">Próximo: ' + E(nxt[1]) + '</a>' if nxt else '<a class="btn primary" href="../index.html#academy/tutoriais" data-done="' + s + '">Voltar aos tutoriais</a>') + '</nav>')
         w(s + '.html', head + '\n<title>' + E(t) + ' · ' + E(title) + '</title>' + theme + assets + '</head>\n<body>' + top() + '\n<div class="layout">' + side(s) + '\n<main id="main"><p class="meta">Capítulo ' + str(i) + '</p><h1>' + E(t) + '</h1>' + body + pager + '</main></div></body></html>')
     cards = ''.join('<li><a href="' + s + '.html" data-step="' + s + '"><span class="n">' + str(i) + '</span><span><b>' + E(t) + '</b><br><span class="d">' + E(d) + '</span></span><span class="ok" aria-hidden="true"></span></a></li>' for i, (s, t, d, b) in enumerate(chapters))
-    w('index.html', head + '\n<title>' + E(title) + '</title>' + theme + assets + '</head>\n<body>' + top() + '\n<main id="main" class="home"><p class="meta">' + E(kicker) + '</p><h1>' + E(title) + '</h1><p class="lead">' + intro + '</p>\n<ol class="chapters">' + cards + '</ol></main></body></html>')
+    w('index.html', head + '\n<title>' + E(title) + '</title>' + theme + assets + '</head>\n<body>' + top() + '\n<main id="main" class="home"><p class="meta">' + E(kicker) + '</p><h1>' + E(title) + '</h1><p class="lead">' + intro + '</p>\n' + docs_box(slug) + '\n<ol class="chapters">' + cards + '</ol></main></body></html>')
     print(slug, n, 'capítulos')
 
 def start(base, extra=''):

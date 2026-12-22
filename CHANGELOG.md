@@ -7,7 +7,8 @@ A versão do conteúdo didático é separada (aparece em "Sobre o aplicativo" e 
 
 ### Added
 - **Ordenar o Acervo dos alunos**: botão com o ícone de ordenar ao lado da busca, com as opções data de upload, nome e tipo (clicar de novo na opção marcada inverte a ordem).
-- **Link do repositório no "Sobre o aplicativo"**, em caixa de texto acima da versão carregada, com botão **Copy**.
+- **Link do repositório no "Sobre o aplicativo"**, clicável, dentro de uma caixa acima da versão carregada, com botão **Copy**.
+- **Documentação oficial no topo de cada tutorial**: aviso "Baseado na documentação oficial", com os links clicáveis dentro de uma caixa e botão **Copiar** (`tools/tutorial_docs.py`).
 - Botão **Tutoriais** no menu lateral, abaixo de Acervo dos alunos (ordem: Início, Academia QE, Guia QA, Acervo dos alunos, Tutoriais), que abre direto a página de tutoriais (no celular, fica em **Mais**).
 - **Aula 09** (`data/aula-09.json`, 18/12/2026 — Automação web com Playwright, Dia 2): 12 seções (157 min), 40 conceitos inéditos, 46 perguntas abertas (100% dos conceitos e dúvidas da turma), 16 exemplos, 9 ferramentas, 6 exercícios, 10 competências e aba **"Preparar para a próxima aula"** (conta gratuita no GitHub, confirmação do Git e Checkpoint 2 com `5 passed`).
 - **Simulador de IDE da Aula 09** (`data/aula-09-projeto.json`, gerado por `tools/gen_ide_projects.py`): os 14 arquivos do snapshot `dia2-fim` (12 idênticos; `.env.example` e `features/login.feature` só com os e-mails trocados por `@example.com`; o `package-lock.json` ficou de fora) (com `pages/LoginPage.js`, `pages/HomePage.js`, `steps/comum.steps.js`, `features/login.feature` e `.env.example`), com e-mails padronizados em `@example.com`.

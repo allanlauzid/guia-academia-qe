@@ -889,12 +889,12 @@ dialog.has-x{position:fixed}
 .dlg-x{position:absolute;top:10px;right:10px;width:36px;height:36px;z-index:2}
 dialog.has-x>h2:first-child{padding-right:40px}
 
-/* Sobre: link do repositório em caixa de texto, com botão Copy */
+/* Sobre: link do repositório dentro de uma caixa, com botão Copy */
 #about-t:focus{outline:none}
 .about-repo{margin:10px 0 14px}
-.about-repo label{display:block;margin-bottom:6px;font-size:14px;color:var(--muted)}
+.about-repo-t{display:block;margin-bottom:6px;font-size:14px;color:var(--muted)}
 .about-repo-row{display:flex;gap:8px;align-items:center}
-.about-repo-row .field{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.about-repo-row .field{flex:1;display:block;color:var(--primary);text-decoration:underline;text-underline-offset:3px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .about-repo-row .btn{flex:none}
 
 /* Acervo: botão de ordenar (só o ícone) e menu de opções */
