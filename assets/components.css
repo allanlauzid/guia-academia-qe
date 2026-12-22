@@ -896,3 +896,15 @@ dialog.has-x>h2:first-child{padding-right:40px}
 .about-repo-row{display:flex;gap:8px;align-items:center}
 .about-repo-row .field{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .about-repo-row .btn{flex:none}
+
+/* Acervo: botão de ordenar (só o ícone) e menu de opções */
+.acv-sort{position:relative;flex:none}
+.acv-sort-btn{width:46px;height:46px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface)}
+.acv-sort-btn.on{border-color:var(--primary);color:var(--primary)}
+.acv-sort-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:30;width:250px;max-width:80vw;padding:6px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-3)}
+.acv-sort-menu[hidden]{display:none}
+.acv-sort-menu button{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:6px 10px;border:0;border-radius:8px;background:transparent;color:inherit;text-align:left;font-weight:650;cursor:pointer}
+.acv-sort-menu button:hover,.acv-sort-menu button:focus-visible{background:color-mix(in srgb,var(--primary) 12%,transparent)}
+.acv-sort-menu small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.acv-sort-ck{flex:none;width:16px;height:16px;color:var(--primary)}
+@media (min-width:768px){.filters:has(.acv-sort) select.field{flex-basis:200px}}

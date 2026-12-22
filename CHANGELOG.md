@@ -6,6 +6,7 @@ A versão do conteúdo didático é separada (aparece em "Sobre o aplicativo" e 
 ## [0.10.1] - 2026-12-19
 
 ### Added
+- **Ordenar o Acervo dos alunos**: botão com o ícone de ordenar ao lado da busca, com as opções data de upload, nome e tipo (clicar de novo na opção marcada inverte a ordem).
 - **Link do repositório no "Sobre o aplicativo"**, em caixa de texto acima da versão carregada, com botão **Copy**.
 - Botão **Tutoriais** no menu lateral, abaixo de Acervo dos alunos (ordem: Início, Academia QE, Guia QA, Acervo dos alunos, Tutoriais), que abre direto a página de tutoriais (no celular, fica em **Mais**).
 - **Aula 09** (`data/aula-09.json`, 18/12/2026 — Automação web com Playwright, Dia 2): 12 seções (157 min), 40 conceitos inéditos, 46 perguntas abertas (100% dos conceitos e dúvidas da turma), 16 exemplos, 9 ferramentas, 6 exercícios, 10 competências e aba **"Preparar para a próxima aula"** (conta gratuita no GitHub, confirmação do Git e Checkpoint 2 com `5 passed`).
