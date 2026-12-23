@@ -15,7 +15,7 @@
   .set-card{min-height:88px}
   .mg-cta{margin:2px 0 18px}
 }
-@media (max-width:760px) and (prefers-reduced-motion:reduce){html:not(.gm){scroll-snap-type:none}}
+
 
 /* ==========================================================================
    0.6.2 · Espaço e toque (auditoria mobile-frontend-master)
@@ -41,13 +41,7 @@
   .topbar .search-btn{justify-content:flex-start;padding:0 12px;gap:8px}
   .topbar .search-btn>span{display:block;font-size:14.5px}
 }
-@media (max-width:900px) and (prefers-reduced-motion:reduce){
-  .topbar{transition:opacity var(--t-fast) linear,transform 0s}
-  html.hide-top .topbar{opacity:0;transition:opacity var(--t-fast) linear,transform 0s linear var(--t-fast)}
-  .tabs-wrap,.mtoc{transition:none}
-  .mobile{transition:opacity var(--t-fast) linear,transform 0s}
-  html.hide-top .mobile{opacity:0;transition:opacity var(--t-fast) linear,transform 0s linear var(--t-fast)}
-}
+
 
 /* Celular deitado (tela baixa): menu de baixo compacto, ícone e nome lado a lado; abas da aula rolam com a página. */
 @media (max-width:900px) and (max-height:500px) and (orientation:landscape){
@@ -118,7 +112,7 @@
 .mini-check.just input:checked + .box{animation:pop var(--t) var(--spring)}
 /* Central de Minigames: cartões entram em sequência (50 ms entre eles), sem bloquear o toque */
 .mg-card{animation:fadeUp var(--t) var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 50ms)}
-@media (prefers-reduced-motion:reduce){.mg-card{animation:none}.mini-check.just input:checked + .box{animation:none}}
+
 
 /* ==========================================================================
    Áreas seguras laterais (iPhone deitado com o app instalado: viewport-fit=cover)

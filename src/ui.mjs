@@ -4,7 +4,8 @@
   const orig = Element.prototype.append;
   Element.prototype.append = function (...kids) { return orig.apply(this, kids.flat(Infinity).filter(k => k != null && k !== false)); };
 }
-export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Decisão do projeto (22/12/2026): as animações do site funcionam sempre, mesmo com "reduzir movimento" ligado no aparelho.
+export const reduced = () => false;
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const norm = s => String(s ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 

@@ -53,7 +53,7 @@ h3{font-size:17px;line-height:1.3;letter-spacing:-.01em;font-weight:600}
 h4{font-size:14.5px;font-weight:650}
 p{margin:0 0 .9em;text-wrap:pretty}
 a{color:var(--primary);text-decoration-thickness:1px;text-underline-offset:3px}
-code{font-family:var(--mono);font-size:.88em;background:var(--surface-2);padding:.1em .35em;border-radius:5px}
+code{font-family:var(--mono);font-size:.88em;overflow-wrap:break-word;background:var(--surface-2);padding:.1em .35em;border-radius:5px}
 .kbd-ctrlk::before{content:"Ctrl K"} /* texto por CSS: o atalho é anunciado por aria-keyshortcuts, não entra no nome do botão */
 kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--muted);background:var(--surface)}
 hr{border:0;border-top:1px solid var(--line-2)}
@@ -776,20 +776,7 @@ dialog::backdrop{background:rgba(18,14,30,.42);animation:fade var(--t) ease}
 }
 @media (max-width:360px){ .mob-ic{width:44px} .brand-t{font-size:15px} }
 
-/* ---------- Movimento reduzido ---------- */
-@media (prefers-reduced-motion:reduce){
-  /* Sem deslocamento espacial; fades curtos preservam o retorno de estado. */
-  *,*::before,*::after{animation-delay:0ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}
-  @keyframes fadeUp{from{opacity:0}} @keyframes vtIn{from{opacity:0}} @keyframes vtOut{to{opacity:0}}
-  @keyframes sheetIn{from{opacity:0}} @keyframes sheetOut{to{opacity:0}} @keyframes sheetUp{from{opacity:0}} @keyframes sheetDown{to{opacity:0}}
-  @keyframes dialogIn{from{opacity:0}} @keyframes toastIn{from{opacity:0}} @keyframes toastOut{to{opacity:0}}
-  @keyframes dealIn{from{opacity:0}} @keyframes dealOut{to{opacity:0}} @keyframes shake{from,to{transform:none}} @keyframes pop{from,to{transform:none}}
-  @keyframes slideDown{from{opacity:0}} @keyframes trackIn{from{opacity:.3}} @keyframes trackFill{from{opacity:.3}}
-  .flashcard .face{transition:opacity 200ms ease;transform:none!important}
-  .flashcard .back{opacity:0} .flashcard.flipped .back{opacity:1} .flashcard.flipped .front{opacity:0}
-  .btn:active,.chip:active,.grade:hover,.opt:hover,.map-item:hover,.principle:hover,.mod:hover,.concept-card:hover,.set-card:hover,a.card:hover{transform:none!important}
-  .sk{animation:none}
-}
+
 @media (forced-colors:active){ .bar>span,.ring-fill{forced-color-adjust:none} .btn,.chip,.card{border:1px solid CanvasText} }
 @media print{ .topbar,.side,.mobile,.tabs-wrap,.nb-foot,.toc,.mtoc,.read-progress,.toasts{display:none!important} .shell{display:block} [data-reveal]{opacity:1;transform:none} .page{padding:0} body{background:#fff;color:#000} }
 }

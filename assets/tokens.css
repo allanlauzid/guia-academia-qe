@@ -23,5 +23,5 @@
 /* Tema escuro: --ctx-accent-active é claro, então a mistura acima ficaria cinza médio; a barra "versão nova" usa um tom escuro fixo. */
 :root[data-theme=dark]{--hero:#1E1B2E}
 /* Cores funcionais universais: não mudam com o ambiente (definidas em app.css: --ok, --warn, --err, --info). */
-@media (prefers-reduced-motion:no-preference){.topbar,.side .nav-item,.btn.primary,.area-chip{transition:background-color .25s,color .25s,border-color .25s}}
+@media all{.topbar,.side .nav-item,.btn.primary,.area-chip{transition:background-color .25s,color .25s,border-color .25s}}
 }

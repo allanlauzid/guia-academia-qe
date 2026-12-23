@@ -201,7 +201,7 @@
   .env-tile-in{font-size:13px;line-height:1.22}
   .env-tile-in small{display:none}
 }
-@media (prefers-reduced-motion:reduce){.env-tile,.env-tile-ic,.env-tile-d{transition:none;animation:none}}
+
 
 /* 0.6.3 · Flashcards: lista com todos os cartões (Ver todos) */
 .flash-wrap .quiz-top{margin-bottom:8px}
@@ -278,7 +278,7 @@
 .acervo-card.tag-md::before,.acervo-card.soft.s-md::before{background:linear-gradient(90deg,var(--tone-line),#FFF3B0,var(--tone-line));background-size:200% 100%}
 .acervo-card.tag-md .acv-tag,.acv-tag.t-md{box-shadow:0 0 0 0 rgba(242,183,5,.7)}
 /* dourado que pisca, devagar (ciclo de 2,4 s, sem flash rápido) */
-@media (prefers-reduced-motion:no-preference){
+@media all{
   .acervo-card.tag-md::before,.acervo-card.soft.s-md::before{animation:acv-gold-shine 2.4s ease-in-out infinite}
   .acervo-card.tag-md .acv-tag,.acv-tag.t-md{animation:acv-gold-blink 2.4s ease-in-out infinite}
 }
@@ -352,7 +352,7 @@
   44%{transform:translateY(-26px) scale(1.2) rotate(-12deg);opacity:1;animation-timing-function:cubic-bezier(.55,0,.9,.4)}
   100%{transform:translateY(90px) scale(0) rotate(170deg);opacity:0}}
 html.gm .tts-ui,html.gm .tts-ruler,html.gm .tts-layer{display:none}
-@media (prefers-reduced-motion:reduce){.tts-ui{transition:none}.tts-fab[data-state=reading],.tts-ui.entering .tts-fab,.tts-ui.leaving .tts-fab{animation:none}}
+
 @media print{.tts-ui,.tts-ruler,.tts-layer{display:none!important}}
 
 /* ---------- Tamanho do texto (lupa da barra; src/app.mjs) ---------- */
@@ -377,7 +377,7 @@ html[data-tz] #main :is(h1,h2,h3,h4):not(:is(p,ul,ol,dl,table,details,nav) *){zo
 .tz-row{display:flex;align-items:center;gap:12px;cursor:default}
 .tz-inline{display:inline-flex;align-items:center;gap:2px;margin-left:auto}
 @media (pointer:coarse){.tz-a,.tz-val{height:44px}.tz-a{width:44px}}
-@media (prefers-reduced-motion:reduce){.tz-pop,.tz-pop.out{animation:none}}
+
 @media print{html[data-tz] #main *{zoom:1!important}}
 .tool-card{margin-bottom:28px}
 
@@ -470,7 +470,7 @@ html[data-tz] #main :is(h1,h2,h3,h4):not(:is(p,ul,ol,dl,table,details,nav) *){zo
 .mock-mark{width:1.2em;text-align:center}
 .mock-row.on .mock-mark{color:#6FCFA2}.mock-row.off .mock-mark{color:#F2909C}
 .mock-l{flex:1}.mock-v{color:#B8B5CC}
-@media (prefers-reduced-motion:reduce){.wiz-card.in-next,.wiz-card.in-prev{animation:none}.tabs a.tab-prep .ico{transition:none}}
+
 @media (max-width:640px){.wiz{padding:14px}.wiz-nav .btn{flex:1}}
 @media print{.tab-prep,.wiz-nav,.wiz-dots{display:none!important}}
 
@@ -487,7 +487,7 @@ html[data-tz] #main :is(h1,h2,h3,h4):not(:is(p,ul,ol,dl,table,details,nav) *){zo
 .day-dot.on b{box-shadow:0 0 0 4px var(--accent)}
 .tl-item{scroll-margin-top:calc(var(--topbar) + 96px)}
 .tut-list{display:grid;gap:4px}
-@media (prefers-reduced-motion:reduce){.day-dot b{transition:none}.day-dot:hover b{transform:none}}
+
 @media (max-width:640px){.day-dot{min-width:44px}.day-dot b{width:36px;height:36px}}
 @media print{.day-nav{display:none!important}}
 
@@ -536,7 +536,7 @@ html[data-theme="dark"] .q-star,[data-theme="dark"] .q-star{color:#ff6b78}
 .q-end{padding:1.1rem}
 .q-end h3:focus{outline:none}
 @media (max-width:560px){.q-opts,.q-opts.n2{grid-template-columns:1fr}.q-text{font-size:1.08rem}}
-@media (prefers-reduced-motion:reduce){.q-opt,.q-bar i{transition:none}}
+
 
 /* ===== Resumo em palavras-chave da Visão geral (v0.10.0) ===== */
 .kw-card{margin-bottom:1.1rem}
@@ -566,7 +566,7 @@ a.kw:focus-visible{outline:3px solid var(--focus,#0b57d0);outline-offset:2px}
 .track.lg li.done .trk-n{color:var(--primary-ink,#fff)}
 .track.lg li:has(a:hover),.track.lg li:has(a:focus-visible),.track.lg li.hot{height:46px;box-shadow:0 6px 14px color-mix(in srgb,var(--primary) 25%,transparent)}
 .track.lg li:has(a:hover) .trk-n,.track.lg li:has(a:focus-visible) .trk-n,.track.lg li.hot .trk-n{font-size:22px;transform:translateY(-6px)}
-@media (prefers-reduced-motion:reduce){.track.lg li,.trk-n{transition:none}}
+
 
 @media (min-width:1181px){.notebook{grid-template-columns:300px minmax(0,1fr);gap:40px}}
 .toc a,.mtoc a{font-size:16px;line-height:1.4;align-items:center;gap:12px;padding:8px 10px}
@@ -613,7 +613,7 @@ a.kw:focus-visible{outline:3px solid var(--focus,#0b57d0);outline-offset:2px}
 .bolso-dlg-capa img{width:100%;max-width:440px;height:auto;border:1px solid var(--line,#DADCE5);border-radius:10px}
 .bolso-dlg-foot{margin:0;font-size:.9rem}
 @media (max-width:560px){.bolso-grid{grid-template-columns:repeat(3,1fr);gap:1.2rem .5rem}.bolso-ic{width:72px;height:72px;border-radius:18px}.bolso-ic b{font-size:26px}.bolso-nome{font-size:12.5px}.bolso-dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}}
-@media (prefers-reduced-motion:reduce){.bolso-ic{transition:none}}
+
 
 /* Alvos de toque com pelo menos 24 px (WCAG 2.2, 2.5.8), achados pelo axe */
 .kw-more{min-height:36px;padding:.45rem .9rem}
@@ -761,7 +761,7 @@ a.kw:focus-visible{outline:3px solid var(--focus,#0b57d0);outline-offset:2px}
 /* Colunas: sem barra de rolagem; setas animadas no fim e no início da lista */
 .cm-page .cm-list{scrollbar-width:none}
 .cm-page .cm-list::-webkit-scrollbar{display:none;width:0;height:0}
-@media (prefers-reduced-motion:reduce){.cm-more,.cm-mb{transition:none!important}}
+
 .cm-more{flex:none;height:0;opacity:0;overflow:hidden;padding:0;margin:0;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;touch-action:none;pointer-events:none;transition:height .28s ease,opacity .22s ease}
 .cm-more.on{height:var(--cm-ch);opacity:1;pointer-events:auto}
 .cm-mb{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;transform:scale(.55);transition:transform .28s ease,border-color .15s}
@@ -850,7 +850,7 @@ html.cm-notop .topbar{display:none}
   .pw-left h2{font-size:1.25em}.pw-ic{width:40px;height:40px;font-size:1.3em}
   .pw-top{padding:8px 12px 6px}.pw-foot{padding:8px 12px}.pw-nav{padding:0 12px}
 }
-@media (prefers-reduced-motion:reduce){.pw-bar i{transition:none}}
+
 @media print{.pw-dialog{display:none!important}}
 
 /* Cores por setor (19/12): Laboratório de QA em amarelo; os outros setores mantêm o fundo e mudam só o destaque (tokens.css). */
@@ -877,7 +877,7 @@ html[data-area=lab] main .btn.primary:focus-visible{outline:3px solid var(--ctx-
 .nb-wizard .nb-sec{margin-bottom:0;padding-bottom:12px;border-bottom:0}
 .nb-foot>.nb-next{margin-left:0}
 @media (max-width:900px){.nb-foot>.nb-next{flex:0 0 calc(50% - 5px);margin-left:auto}}
-@media (prefers-reduced-motion:reduce){.nb-menu-wrap,.nb-menu-btn .ico:last-child{transition:none}}
+
 /* Botões do caderno: Avançar discreto (cinza, texto e contorno roxos); marcar como estudada em cinza até ser clicado */
 .btn.nb-next{background:var(--surface-2);color:var(--primary);border-color:var(--primary)}
 .btn.nb-next:hover:not(:disabled){background:var(--accent);color:var(--accent-ink);box-shadow:none}

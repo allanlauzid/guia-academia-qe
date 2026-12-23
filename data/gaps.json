@@ -1,0 +1,3369 @@
+{
+ "schema_version": 1,
+ "gaps": [
+  {
+   "id": "historia-criterio",
+   "nivel": "essencial",
+   "titulo": "História, critério de aceite, backlog e sprint",
+   "pontos": [
+    {
+     "aula": 1,
+     "sec": "s02",
+     "bloco": 3,
+     "ancora": "critérios de aceite"
+    }
+   ],
+   "porque": "A Aula 01 não pede pré-requisito, mas usa estes termos desde a segunda seção. O resto do curso parte deles.",
+   "blocos": [
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "História de usuário (US)",
+       "d": "Um pedido curto, na voz de quem usa: **como** alguém, **quero** algo, **para** ter um resultado."
+      },
+      {
+       "t": "Critério de aceite (CA)",
+       "d": "Condição que a entrega precisa cumprir para ser aceita. É dele que saem os seus testes."
+      },
+      {
+       "t": "Backlog",
+       "d": "A fila de histórias, em ordem de prioridade. Quem ordena é o PO."
+      },
+      {
+       "t": "Refinamento",
+       "d": "Conversa em que o time tira dúvidas da história antes de desenvolver."
+      },
+      {
+       "t": "Sprint",
+       "d": "Período curto e fixo, em geral de duas semanas, em que o time entrega parte do backlog."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "",
+     "title": "Exemplo com dados fictícios",
+     "code": "US: Como cliente, quero usar um cupom\n    para pagar menos na compra.\n\nCA1: cupom válido dá 10% de desconto.\nCA2: o cupom só vale a partir de R$ 100,00.\nCA3: cupom vencido mostra \"Cupom expirado\"."
+    }
+   ],
+   "check": {
+    "q": "Qual destes é um critério de aceite?",
+    "opts": [
+     "Como cliente, quero usar um cupom",
+     "O cupom só vale a partir de R$ 100,00",
+     "O time vai entregar em duas semanas"
+    ],
+    "ok": 1,
+    "why": "Ele é uma condição que dá para verificar. A primeira frase é a história; a última fala da sprint."
+   },
+   "mais": [
+    {
+     "t": "Guia QA: Agile e colaboração",
+     "h": "#guia/agile"
+    }
+   ]
+  },
+  {
+   "id": "tecnicas-teste",
+   "nivel": "essencial",
+   "titulo": "Como escolher poucos testes que valem por muitos",
+   "pontos": [
+    {
+     "aula": 1,
+     "sec": "s07",
+     "bloco": 5,
+     "ancora": "classes de equivalência"
+    },
+    {
+     "aula": 3,
+     "sec": "s13",
+     "bloco": 1,
+     "ancora": "O número de cenários"
+    },
+    {
+     "aula": 5,
+     "sec": "s05",
+     "bloco": 1,
+     "ancora": "vários casos de erro"
+    }
+   ],
+   "porque": "As aulas citam as técnicas pelo nome e depois pedem cenários e casos. Falta mostrar como se chega à lista de casos.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "Regra do exemplo: **o cupom vale para compras a partir de R$ 100,00**."
+    },
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "Partição de equivalência",
+       "d": "Separe os valores em grupos que o sistema trata igual e teste **um** de cada grupo. Aqui: abaixo de 100 e a partir de 100."
+      },
+      {
+       "t": "Valor-limite",
+       "d": "Os erros moram na borda. Teste o último valor que falha e o primeiro que passa: **99,99** e **100,00**."
+      },
+      {
+       "t": "Tabela de decisão",
+       "d": "Quando duas ou mais condições se combinam, cada combinação vira uma coluna ou linha da tabela."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Compra",
+      "Cupom",
+      "Resultado esperado"
+     ],
+     "rows": [
+      [
+       "R$ 100,00",
+       "válido",
+       "aplica 10%"
+      ],
+      [
+       "R$ 99,99",
+       "válido",
+       "recusa: valor mínimo"
+      ],
+      [
+       "R$ 100,00",
+       "vencido",
+       "recusa: cupom expirado"
+      ],
+      [
+       "R$ 99,99",
+       "vencido",
+       "a regra não diz: pergunte ao PO"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Quatro casos cobrem a regra, e o quarto ainda revelou uma dúvida na história."
+    }
+   ],
+   "check": {
+    "q": "Um campo aceita idade de 18 a 60. Quais valores testam as bordas?",
+    "opts": [
+     "18, 30 e 60",
+     "17, 18, 60 e 61",
+     "0, 18 e 100"
+    ],
+    "ok": 1,
+    "why": "São o último inválido e o primeiro válido de cada lado."
+   },
+   "mais": [
+    {
+     "t": "Guia QA: Técnicas de design de testes",
+     "h": "#guia/techniques"
+    }
+   ]
+  },
+  {
+   "id": "caixa-preta-branca",
+   "nivel": "rapida",
+   "titulo": "Caixa-preta e caixa-branca",
+   "pontos": [
+    {
+     "aula": 1,
+     "sec": "s10",
+     "bloco": 8,
+     "ancora": "caixa-preta, caixa-branca"
+    },
+    {
+     "aula": 2,
+     "sec": "s05",
+     "bloco": 1,
+     "ancora": "caixa branca"
+    }
+   ],
+   "porque": "Os dois nomes aparecem como tipos de teste, sem dizer o que muda entre eles.",
+   "blocos": [
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "Caixa-preta",
+       "d": "Você testa pelo que entra e pelo que sai, a partir da especificação. Não olha o código. Ex.: digitar a senha errada e conferir a mensagem."
+      },
+      {
+       "t": "Caixa-branca",
+       "d": "Você testa olhando a estrutura interna. Ex.: garantir que os dois caminhos de um `if` foram executados."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "O nome fala da **fonte** do teste, não de quem executa. No CTFL, os dois são tipos de teste."
+    }
+   ],
+   "check": {
+    "q": "Você lê a documentação da API e envia um e-mail sem arroba. Que teste é esse?",
+    "opts": [
+     "Caixa-preta",
+     "Caixa-branca"
+    ],
+    "ok": 0,
+    "why": "O teste nasceu da especificação, sem olhar o código."
+   },
+   "mais": [
+    {
+     "t": "Guia QA: Ciclo de vida, níveis e tipos",
+     "h": "#guia/lifecycle"
+    }
+   ]
+  },
+  {
+   "id": "esteira-cicd",
+   "nivel": "essencial",
+   "titulo": "O que é a esteira (pipeline de CI/CD)",
+   "pontos": [
+    {
+     "aula": 1,
+     "sec": "s12",
+     "bloco": 1,
+     "ancora": "troca de esteira"
+    },
+    {
+     "aula": 3,
+     "sec": "s04",
+     "bloco": 0,
+     "ancora": "esteira de CI/CD"
+    },
+    {
+     "aula": 9,
+     "sec": "s01",
+     "bloco": 3,
+     "ancora": "pipelines"
+    }
+   ],
+   "porque": "Esteira, pipeline e CI/CD aparecem nas aulas 01, 03, 08 e 09 e nunca são definidos.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "É uma sequência automática de etapas que leva o código do computador do dev até o usuário. **Esteira** e **pipeline** são a mesma coisa."
+    },
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Alguém envia código",
+       "d": "O `git push` dispara a esteira."
+      },
+      {
+       "t": "Build",
+       "d": "O projeto é montado do zero."
+      },
+      {
+       "t": "Testes automáticos",
+       "d": "Unitários, API e E2E. Se um falha, a esteira para ali."
+      },
+      {
+       "t": "Deploy em homologação",
+       "d": "A versão sobe para o ambiente de teste. QA e cliente validam."
+      },
+      {
+       "t": "Produção",
+       "d": "A versão aprovada chega ao usuário."
+      }
+     ]
+    },
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "CI (integração contínua)",
+       "d": "Etapas 1 a 3: juntar e testar o código de todos, várias vezes ao dia."
+      },
+      {
+       "t": "CD (entrega ou implantação contínua)",
+       "d": "Etapas 4 e 5. Na **entrega**, uma pessoa aprova a ida para produção; na **implantação**, ela é automática."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Cada ambiente (desenvolvimento, QA, homologação, produção) é uma cópia do sistema. Por isso a regressão roda de novo a cada troca."
+    }
+   ],
+   "check": {
+    "q": "Um teste E2E falha na esteira. O que se espera que aconteça?",
+    "opts": [
+     "A versão segue e o erro vira aviso",
+     "A esteira para e a versão não avança",
+     "O teste é apagado"
+    ],
+    "ok": 1,
+    "why": "É essa trava que dá valor à regressão automatizada."
+   },
+   "mais": [
+    {
+     "t": "Guia QA: Automação, ferramentas e CI/CD",
+     "h": "#guia/automation"
+    },
+    {
+     "t": "Tutorial GitHub: Actions",
+     "h": "tutorial-github/05-pages-issues-e-actions.html"
+    }
+   ]
+  },
+  {
+   "id": "smoke-sanity-health",
+   "nivel": "rapida",
+   "titulo": "Smoke, sanity e health check",
+   "pontos": [
+    {
+     "aula": 1,
+     "sec": "s12",
+     "bloco": 1,
+     "ancora": "Smoke test, sanity e health check"
+    }
+   ],
+   "porque": "Os três são citados juntos. A Aula 02 volta só ao smoke test.",
+   "blocos": [
+    {
+     "type": "table",
+     "head": [
+      "Verificação",
+      "Pergunta",
+      "Exemplo"
+     ],
+     "rows": [
+      [
+       "Health check",
+       "O serviço está no ar?",
+       "GET /health devolve 200"
+      ],
+      [
+       "Smoke",
+       "O principal funciona?",
+       "abrir, entrar e listar produtos"
+      ],
+      [
+       "Sanity",
+       "A parte que mudou faz sentido?",
+       "corrigiram o cupom: testar só o cupom"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Os nomes variam entre projetos, e o CTFL não traz o sanity. Pergunte como o seu time usa cada um."
+    }
+   ],
+   "check": {
+    "q": "Corrigiram o cálculo do frete e você faz uma checagem rápida só dele. É mais próximo de…",
+    "opts": [
+     "Health check",
+     "Smoke",
+     "Sanity"
+    ],
+    "ok": 2,
+    "why": "Foco estreito na área alterada."
+   },
+   "mais": [
+    {
+     "t": "Guia QA: Ciclo de vida, níveis e tipos",
+     "h": "#guia/lifecycle"
+    }
+   ]
+  },
+  {
+   "id": "nivel-risco",
+   "nivel": "importante",
+   "titulo": "Como transformar risco em ordem de teste",
+   "pontos": [
+    {
+     "aula": 2,
+     "sec": "s11",
+     "bloco": 3,
+     "ancora": "magnitude"
+    }
+   ],
+   "porque": "A aula manda priorizar pelo risco e cita a magnitude, mas não mostra a conta.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "**Nível de risco = probabilidade × impacto.** Dê uma nota de 1 a 3 para cada um e multiplique."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Risco",
+      "Prob.",
+      "Impacto",
+      "Nível"
+     ],
+     "rows": [
+      [
+       "Cobrar o cliente duas vezes",
+       "2",
+       "3",
+       "6"
+      ],
+      [
+       "Cupom vencido ser aceito",
+       "3",
+       "1",
+       "3"
+      ],
+      [
+       "Ícone desalinhado no rodapé",
+       "2",
+       "1",
+       "2"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Comece pelo nível mais alto e aprofunde mais ali. As notas são um acordo do time: o valor está na conversa, não na precisão do número."
+    }
+   ],
+   "check": {
+    "q": "Falha rara (1) com impacto altíssimo (3), ou falha comum (3) com impacto médio (2). Qual vem antes?",
+    "opts": [
+     "A rara, nível 3",
+     "A comum, nível 6"
+    ],
+    "ok": 1,
+    "why": "3 × 2 = 6. Mesmo assim, o time pode subir a rara se ela envolver segurança ou lei."
+   },
+   "mais": [
+    {
+     "t": "Guia QA: Gerenciamento, riscos e métricas",
+     "h": "#guia/management"
+    }
+   ]
+  },
+  {
+   "id": "plano-de-teste",
+   "nivel": "essencial",
+   "titulo": "O que vai dentro de um plano de teste",
+   "pontos": [
+    {
+     "aula": 2,
+     "sec": "s12",
+     "bloco": 3,
+     "ancora": "Estratégia e plano de teste"
+    },
+    {
+     "aula": 7,
+     "sec": "s12",
+     "bloco": 0,
+     "ancora": "gerar plano de testes"
+    }
+   ],
+   "porque": "A Aula 02 cita o plano, a Aula 03 cobra no quiz e a Aula 07 pede a um agente que gere um. O conteúdo dele nunca é mostrado.",
+   "blocos": [
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "Estratégia",
+       "d": "A linha geral: que níveis e tipos de teste usar e por quê. Costuma valer para vários projetos."
+      },
+      {
+       "t": "Plano",
+       "d": "A estratégia aplicada a **esta** entrega."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Parte do plano",
+      "Exemplo: cupom"
+     ],
+     "rows": [
+      [
+       "Escopo",
+       "aplicar cupom no carrinho"
+      ],
+      [
+       "Fora do escopo",
+       "cadastro de cupons"
+      ],
+      [
+       "Riscos",
+       "desconto calculado errado"
+      ],
+      [
+       "Abordagem",
+       "limites na API, 1 E2E do fluxo"
+      ],
+      [
+       "Ambiente e massa",
+       "homologação, 3 cupons fictícios"
+      ],
+      [
+       "Critério de entrada",
+       "API publicada, smoke passou"
+      ],
+      [
+       "Critério de saída",
+       "casos críticos ok, nenhum bug crítico aberto"
+      ],
+      [
+       "Pessoas e prazo",
+       "1 QA, 3 dias"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Plano não é lista de casos. Ele diz **o que, como, com que limite e quando parar**; os casos vêm depois."
+    }
+   ],
+   "check": {
+    "q": "“Só começamos a testar quando o login estiver funcionando.” Isso é…",
+    "opts": [
+     "Critério de entrada",
+     "Critério de saída",
+     "Escopo"
+    ],
+    "ok": 0,
+    "why": "É a condição para começar."
+   },
+   "mais": [
+    {
+     "t": "Guia QA: Artefatos de teste",
+     "h": "#guia/artifacts"
+    }
+   ]
+  },
+  {
+   "id": "severidade-prioridade",
+   "nivel": "importante",
+   "titulo": "Quando severidade e prioridade discordam",
+   "pontos": [
+    {
+     "aula": 2,
+     "sec": "s14",
+     "bloco": 0,
+     "ancora": "severidade"
+    }
+   ],
+   "porque": "A tabela da aula usa uma escala só. Na abertura do bug (Aula 03) são dois campos, e eles podem apontar para lados opostos.",
+   "blocos": [
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "Severidade",
+       "d": "Quanto o defeito **estraga**. Olha para o sistema."
+      },
+      {
+       "t": "Prioridade",
+       "d": "Com que **pressa** corrigir. Olha para o negócio."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Defeito",
+      "Severidade",
+      "Prioridade"
+     ],
+     "rows": [
+      [
+       "Nome da empresa errado na página inicial",
+       "baixa",
+       "alta"
+      ],
+      [
+       "Tela quebra num relatório usado uma vez por ano",
+       "alta",
+       "baixa"
+      ],
+      [
+       "Pagamento não conclui",
+       "alta",
+       "alta"
+      ],
+      [
+       "Espaço sobrando num texto interno",
+       "baixa",
+       "baixa"
+      ]
+     ]
+    }
+   ],
+   "check": {
+    "q": "O preço da promoção de hoje aparece com a cor errada, mas o valor está certo.",
+    "opts": [
+     "Severidade alta, prioridade baixa",
+     "Severidade baixa, prioridade alta"
+    ],
+    "ok": 1,
+    "why": "Nada quebra, mas a promoção é hoje e está à vista de todos."
+   },
+   "mais": [
+    {
+     "t": "Guia QA: Defeitos, severidade e prioridade",
+     "h": "#guia/bugs"
+    }
+   ]
+  },
+  {
+   "id": "devtools-network",
+   "nivel": "importante",
+   "titulo": "Copiar a requisição que falhou, passo a passo",
+   "pontos": [
+    {
+     "aula": 2,
+     "sec": "s13",
+     "bloco": 3,
+     "ancora": "copiada pelas ferramentas do navegador (F12)"
+    },
+    {
+     "aula": 3,
+     "sec": "s02",
+     "bloco": 4,
+     "ancora": "ferramentas do desenvolvedor do navegador (F12, DevTools)"
+    }
+   ],
+   "porque": "As duas aulas pedem para anexar a requisição ao bug, mas não mostram onde clicar.",
+   "blocos": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Abra antes de testar",
+       "d": "Aperte F12 e vá à aba **Network** (Rede). Ela só registra o que acontece com o painel aberto."
+      },
+      {
+       "t": "Ligue o Preserve log",
+       "d": "Assim a lista não some quando a página muda."
+      },
+      {
+       "t": "Repita o erro",
+       "d": "Linhas em vermelho são as que falharam. O filtro **Fetch/XHR** mostra só as chamadas de dados."
+      },
+      {
+       "t": "Clique na linha",
+       "d": "**Headers** traz endereço, método e status. **Payload** é o que foi enviado. **Response** é o que voltou."
+      },
+      {
+       "t": "Copie",
+       "d": "Botão direito na linha, **Copy**, **Copy as cURL**. Cole no bug."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "title": "Antes de colar",
+     "text": "O cURL copia também o token e os cookies da sua sessão. Troque por `SEU_TOKEN` antes de anexar."
+    }
+   ],
+   "check": {
+    "q": "Você abriu o F12 depois do erro e a aba Network está vazia. Por quê?",
+    "opts": [
+     "O navegador não registra erros",
+     "Ela só grava com o painel aberto",
+     "O erro foi só visual, com certeza"
+    ],
+    "ok": 1,
+    "why": "Deixe aberta e repita os passos."
+   },
+   "mais": [
+    {
+     "t": "Aula 05: cURL no Bruno",
+     "h": "#academy/qe-aula-05/s10"
+    }
+   ]
+  },
+  {
+   "id": "matriz-rastreabilidade",
+   "nivel": "rapida",
+   "titulo": "Rastreabilidade numa tabela de verdade",
+   "pontos": [
+    {
+     "aula": 3,
+     "sec": "s05",
+     "bloco": 0,
+     "ancora": "Ligação clara entre requisitos"
+    },
+    {
+     "aula": 7,
+     "sec": "s10",
+     "bloco": 0,
+     "ancora": "rastreabilidade"
+    }
+   ],
+   "porque": "O conceito está explicado. Falta ver a matriz, que é a forma que ele toma no trabalho e na saída do agente da Aula 07.",
+   "blocos": [
+    {
+     "type": "table",
+     "head": [
+      "Critério",
+      "Cenários",
+      "Bugs",
+      "Situação"
+     ],
+     "rows": [
+      [
+       "CA1 cupom válido",
+       "CT-01",
+       "nenhum",
+       "passou"
+      ],
+      [
+       "CA2 valor mínimo",
+       "CT-02, CT-03",
+       "BUG-12",
+       "falhou"
+      ],
+      [
+       "CA3 cupom vencido",
+       "nenhum",
+       "nenhum",
+       "sem cobertura"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Leia a tabela nos dois sentidos. **Da esquerda para a direita:** todo critério tem teste? O CA3 não tem. **Da direita para a esquerda:** se o CA2 mudar, quais testes preciso rever?"
+    }
+   ],
+   "check": {
+    "q": "O que a linha do CA3 revela?",
+    "opts": [
+     "Que ele está aprovado",
+     "Que ninguém o testou"
+    ],
+    "ok": 1,
+    "why": "Sem bug não quer dizer sem problema: não havia teste."
+   },
+   "mais": [
+    {
+     "t": "Guia QA: Artefatos de teste",
+     "h": "#guia/artifacts"
+    }
+   ]
+  },
+  {
+   "id": "example-mapping",
+   "nivel": "importante",
+   "titulo": "A técnica por trás da fase de descoberta",
+   "pontos": [
+    {
+     "aula": 3,
+     "sec": "s07",
+     "bloco": 0,
+     "ancora": "técnicas de BDD"
+    }
+   ],
+   "porque": "A aula diz que o time usa “técnicas de BDD” para levantar exemplos, mas não mostra nenhuma.",
+   "blocos": [
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "Três amigos",
+       "d": "Negócio (PO), desenvolvimento e QA conversam sobre a história antes de programar."
+      },
+      {
+       "t": "Example Mapping",
+       "d": "Um roteiro para essa conversa, com quatro cores de cartão, em cerca de 25 minutos por história."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Cartão",
+      "O que é",
+      "Exemplo"
+     ],
+     "rows": [
+      [
+       "Amarelo",
+       "a história",
+       "Usar cupom na compra"
+      ],
+      [
+       "Azul",
+       "uma regra",
+       "Só a partir de R$ 100"
+      ],
+      [
+       "Verde",
+       "um exemplo da regra",
+       "R$ 99,99 é recusado"
+      ],
+      [
+       "Vermelho",
+       "uma dúvida",
+       "O frete conta no valor?"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Cada cartão **verde** vira um cenário em Gherkin. Muitos **vermelhos** mostram que a história ainda não está pronta para a sprint."
+    }
+   ],
+   "check": {
+    "q": "Uma história terminou com 1 regra e 7 dúvidas. E agora?",
+    "opts": [
+     "Vai para a sprint assim mesmo",
+     "Volta para o PO esclarecer"
+    ],
+    "ok": 1,
+    "why": "Dúvida demais agora vira retrabalho depois."
+   },
+   "mais": [
+    {
+     "t": "Guia QA: Agile, BDD e colaboração",
+     "h": "#guia/agile"
+    }
+   ]
+  },
+  {
+   "id": "cliente-servidor",
+   "nivel": "essencial",
+   "titulo": "O que acontece quando você clica: front, back e banco",
+   "pontos": [
+    {
+     "aula": 4,
+     "sec": "s02",
+     "bloco": 0,
+     "ancora": "front-end e back-end"
+    }
+   ],
+   "porque": "A aula pede noção de cliente e servidor como pré-requisito, e nenhuma aula anterior ensina isso.",
+   "blocos": [
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "Front-end (cliente)",
+       "d": "O que roda no seu aparelho: a tela, os botões."
+      },
+      {
+       "t": "Back-end (servidor)",
+       "d": "O programa que roda em outro computador e guarda as regras."
+      },
+      {
+       "t": "Banco de dados",
+       "d": "Onde as informações ficam salvas. Só o back-end fala com ele."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Você clica em “Ver saldo”",
+       "d": "O front monta um pedido."
+      },
+      {
+       "t": "O pedido viaja por HTTP",
+       "d": "Ele chega ao endereço da API, a porta de entrada do back-end."
+      },
+      {
+       "t": "O back-end trabalha",
+       "d": "Confere quem é você e busca o saldo no banco."
+      },
+      {
+       "t": "A resposta volta",
+       "d": "Um código de status e os dados."
+      },
+      {
+       "t": "O front mostra",
+       "d": "Os dados viram texto na tela."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Para o QA isso muda onde procurar o defeito: se a API devolveu o saldo certo e a tela mostra errado, o problema está no front."
+    }
+   ],
+   "check": {
+    "q": "A tela mostra R$ 0,00, mas a resposta da API traz 250. Onde está o defeito?",
+    "opts": [
+     "No front-end",
+     "No banco de dados",
+     "Na API"
+    ],
+    "ok": 0,
+    "why": "O dado chegou certo e foi exibido errado."
+   },
+   "mais": [
+    {
+     "t": "Tutorial Bruno: o que é uma API",
+     "h": "tutorial-bruno/01-o-que-e-api.html"
+    }
+   ]
+  },
+  {
+   "id": "ler-json",
+   "nivel": "essencial",
+   "titulo": "Ler e escrever JSON sem errar a vírgula",
+   "pontos": [
+    {
+     "aula": 4,
+     "sec": "s07",
+     "bloco": 2,
+     "ancora": "chaves e colchetes com pares chave-valor"
+    }
+   ],
+   "porque": "O JSON volta nas aulas 05 a 08, inclusive no `package.json`. A aula mostra um exemplo, mas não os tipos, as listas nem as regras.",
+   "blocos": [
+    {
+     "type": "code",
+     "lang": "json",
+     "title": "Os seis tipos num exemplo só",
+     "code": "{\n  \"nome\": \"Ana\",\n  \"idade\": 30,\n  \"ativo\": true,\n  \"telefone\": null,\n  \"tags\": [\"aluna\", \"qa\"],\n  \"endereco\": { \"cidade\": \"Recife\" }\n}"
+    },
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "Texto",
+       "d": "Sempre entre aspas **duplas**: `\"Ana\"`."
+      },
+      {
+       "t": "Número e booleano",
+       "d": "Sem aspas: `30`, `true`. `\"30\"` com aspas é texto, e isso é defeito de tipagem."
+      },
+      {
+       "t": "null",
+       "d": "Campo existe, mas sem valor. É diferente de `\"\"` e de campo ausente."
+      },
+      {
+       "t": "Lista [ ]",
+       "d": "Vários itens em ordem. O primeiro é `tags[0]`."
+      },
+      {
+       "t": "Objeto { }",
+       "d": "Um grupo de campos. Chega-se com ponto: `endereco.cidade`."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Três erros comuns: vírgula depois do último item, aspas simples e comentário. Nenhum é aceito em JSON."
+    }
+   ],
+   "check": {
+    "q": "A documentação diz que idade é número e a API devolveu \"30\". Está certo?",
+    "opts": [
+     "Sim, o valor é 30",
+     "Não, voltou como texto"
+    ],
+    "ok": 1,
+    "why": "O valor parece igual, mas o tipo não segue o contrato."
+   },
+   "mais": [
+    {
+     "t": "Tutorial Bruno: ler respostas",
+     "h": "tutorial-bruno/10-respostas-e-encadeamento.html"
+    }
+   ]
+  },
+  {
+   "id": "stateless",
+   "nivel": "rapida",
+   "titulo": "O que significa stateless",
+   "pontos": [
+    {
+     "aula": 4,
+     "sec": "s07",
+     "bloco": 8,
+     "ancora": "stateless"
+    }
+   ],
+   "porque": "A resposta usa a palavra e segue adiante. A ideia volta na Aula 06, com a IA que “não lembra” da conversa.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "**Stateless** (sem estado): o servidor não guarda lembrança da chamada anterior. Cada requisição precisa levar tudo de novo, inclusive a identificação."
+    },
+    {
+     "type": "text",
+     "text": "É por isso que o token vai em **toda** requisição, e não só na primeira. O usuário cadastrado continua no banco; o que não fica guardado é a conversa."
+    },
+    {
+     "type": "text",
+     "text": "Para o teste: tire o token da segunda chamada. Se ela funcionar, há um problema de segurança."
+    }
+   ],
+   "check": {
+    "q": "Você gerou o token na chamada 1. Na chamada 2 precisa enviá-lo?",
+    "opts": [
+     "Não, o servidor já sabe quem sou",
+     "Sim, em toda chamada protegida"
+    ],
+    "ok": 1,
+    "why": "Sem estado, sem lembrança."
+   },
+   "mais": []
+  },
+  {
+   "id": "ler-js-bruno",
+   "nivel": "essencial",
+   "titulo": "Ler um script do Bruno antes de aprender JavaScript",
+   "pontos": [
+    {
+     "aula": 5,
+     "sec": "s07",
+     "bloco": 1,
+     "ancora": "Ideia de script pós-resposta"
+    },
+    {
+     "aula": 5,
+     "sec": "s11",
+     "bloco": 5,
+     "ancora": "Script pós-resposta que guarda"
+    }
+   ],
+   "porque": "Os scripts aparecem na Aula 05, e o JavaScript só é ensinado na Aula 08.",
+   "blocos": [
+    {
+     "type": "code",
+     "lang": "javascript",
+     "title": "",
+     "code": "if (res.status === 200 && res.body.token) {\n  bru.setVar(\"token\", res.body.token);\n}"
+    },
+    {
+     "type": "text",
+     "text": "Em português: **se** o status for 200 **e** a resposta trouxer um token, **guarde** esse valor com o nome “token”."
+    },
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "res",
+       "d": "A resposta que chegou. `res.status` é o código; `res.body` é o corpo."
+      },
+      {
+       "t": "===",
+       "d": "“É igual a?” Um `=` sozinho guarda valor; não compara."
+      },
+      {
+       "t": "&&",
+       "d": "“E”: as duas condições precisam ser verdade."
+      },
+      {
+       "t": "{ }",
+       "d": "O que fazer se a condição for verdadeira."
+      },
+      {
+       "t": "// texto",
+       "d": "Comentário. O programa ignora."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Comando",
+      "Onde guarda",
+      "Use para"
+     ],
+     "rows": [
+      [
+       "bru.setVar",
+       "na memória, até o fim da execução",
+       "token e senha"
+      ],
+      [
+       "bru.setEnvVar com persist",
+       "no environment, e fica salvo",
+       "valores sem segredo, como um id"
+      ]
+     ]
+    }
+   ],
+   "check": {
+    "q": "O campo da resposta se chama access_token. O que muda no script?",
+    "opts": [
+     "Nada",
+     "res.body.token vira res.body.access_token",
+     "res.status vira 201"
+    ],
+    "ok": 1,
+    "why": "O nome precisa ser igual ao da resposta real. Foi esse o erro mostrado na aula."
+   },
+   "mais": [
+    {
+     "t": "Aula 08: JavaScript essencial",
+     "h": "#academy/qe-aula-08/s05"
+    }
+   ]
+  },
+  {
+   "id": "banco-sql",
+   "nivel": "importante",
+   "titulo": "O mínimo de banco de dados para achar massa",
+   "pontos": [
+    {
+     "aula": 5,
+     "sec": "s06",
+     "bloco": 3,
+     "ancora": "procura no banco um registro"
+    },
+    {
+     "aula": 6,
+     "sec": "s12",
+     "bloco": 0,
+     "ancora": "SQL injection"
+    }
+   ],
+   "porque": "A aula diz que o QA procura massa no banco. Nenhuma aula mostra o que é uma tabela nem uma consulta.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "Um banco relacional guarda dados em **tabelas**, parecidas com planilhas: cada coluna é um campo e cada linha é um registro. **SQL** é a língua para perguntar."
+    },
+    {
+     "type": "code",
+     "lang": "sql",
+     "title": "Achar um cliente ativo com fatura em aberto",
+     "code": "SELECT nome, status, faturas_abertas\nFROM clientes\nWHERE status = 'ativo'\n  AND faturas_abertas > 0;"
+    },
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "SELECT",
+       "d": "quais colunas quero ver"
+      },
+      {
+       "t": "FROM",
+       "d": "de qual tabela"
+      },
+      {
+       "t": "WHERE",
+       "d": "só as linhas que atendem à condição"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "`SELECT` só lê. `UPDATE` e `DELETE` alteram dados: não rode sem combinar com o time."
+    },
+    {
+     "type": "text",
+     "text": "**SQL injection** é quando um texto digitado num campo acaba lido pelo banco como parte do comando. A Aula 06 usa essa ideia para explicar o prompt injection."
+    }
+   ],
+   "check": {
+    "q": "Para testar bloqueio por falta de pagamento, qual condição serve?",
+    "opts": [
+     "WHERE faturas_abertas = 0",
+     "WHERE faturas_abertas > 0"
+    ],
+    "ok": 1,
+    "why": "A massa válida é a que atende à pré-condição do teste."
+   },
+   "mais": [
+    {
+     "t": "Guia QA: Testes de API REST e SQL",
+     "h": "#guia/api"
+    }
+   ]
+  },
+  {
+   "id": "query-path",
+   "nivel": "importante",
+   "titulo": "Parâmetro de path e de query na URL",
+   "pontos": [
+    {
+     "aula": 5,
+     "sec": "s09",
+     "bloco": 2,
+     "ancora": "Parâmetros de query"
+    }
+   ],
+   "porque": "A tabela de partes do endpoint (Aula 04) para no identificador. O que vem depois do `?` só aparece aqui, numa linha.",
+   "blocos": [
+    {
+     "type": "code",
+     "lang": "",
+     "title": "Duas URLs, duas perguntas",
+     "code": "https://api.exemplo.com/v2/produtos/123\n                                    └ path: QUAL produto\n\nhttps://api.exemplo.com/v2/produtos?cor=azul&page=2\n                                    └ query: COMO filtrar a lista"
+    },
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "Path",
+       "d": "Faz parte do caminho e aponta um recurso. Se o 123 não existe, espera-se **404**."
+      },
+      {
+       "t": "Query",
+       "d": "Começa em `?`, e os pares se juntam com `&`. Filtra, ordena ou pagina. Se nada combina, o comum é **200 com lista vazia**."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Casos que saem daí: valor inexistente, vazio, tipo errado (`page=abc`), limite (`page=0`) e dois filtros juntos. Confira o esperado na documentação."
+    }
+   ],
+   "check": {
+    "q": "GET /produtos?cor=roxo e não há produto roxo. O mais comum é…",
+    "opts": [
+     "404 Not Found",
+     "200 com lista vazia"
+    ],
+    "ok": 1,
+    "why": "A lista existe; só não tem itens com esse filtro."
+   },
+   "mais": [
+    {
+     "t": "Aula 04: partes do endpoint",
+     "h": "#academy/qe-aula-04/s09"
+    }
+   ]
+  },
+  {
+   "id": "tests-bruno",
+   "nivel": "essencial",
+   "titulo": "Fazer o Bruno conferir a resposta por você",
+   "pontos": [
+    {
+     "aula": 5,
+     "sec": "s09",
+     "bloco": 2,
+     "ancora": "Verificações automáticas da resposta"
+    }
+   ],
+   "porque": "O caderno cita Assert e Tests numa linha. A aba Prática já pede para colar um teste, sem explicar como ele é montado.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "Sem verificação, o Runner só mostra que a chamada foi feita. Quem diz se a resposta está **certa** é o teste."
+    },
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "Aba Assert",
+       "d": "Sem código. Você preenche três colunas: `res.status` · `equals` · `200`."
+      },
+      {
+       "t": "Aba Tests",
+       "d": "Com código, para conferências mais completas."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "javascript",
+     "title": "Status, conteúdo e tipo",
+     "code": "test(\"criou o usuario com o nome enviado\", function () {\n  expect(res.getStatus()).to.equal(201);\n  expect(res.getBody().name).to.equal(\"Ana Teste\");\n  expect(res.getBody().id).to.be.a(\"string\");\n});"
+    },
+    {
+     "type": "text",
+     "text": "Leia assim: **espero** que o status **seja igual a** 201. O nome entre aspas é o que aparece no relatório, então escreva o comportamento."
+    },
+    {
+     "type": "text",
+     "text": "Depois de ver verde, troque 201 por 200 e rode de novo. Se não ficar vermelho, o teste não está conferindo nada."
+    }
+   ],
+   "check": {
+    "q": "A requisição voltou 200 com o nome errado e não há teste. O que o Runner mostra?",
+    "opts": [
+     "Uma falha",
+     "Que a requisição rodou, sem acusar o erro"
+    ],
+    "ok": 1,
+    "why": "O status de sucesso esconde o conteúdo errado."
+   },
+   "mais": [
+    {
+     "t": "Tutorial Bruno: cenários de leitura",
+     "h": "tutorial-bruno/05-cenarios-leitura.html"
+    },
+    {
+     "t": "Prática da Aula 05",
+     "h": "#academy/qe-aula-05/pratica"
+    }
+   ]
+  },
+  {
+   "id": "json-schema",
+   "nivel": "importante",
+   "titulo": "O que é um schema e como ele valida",
+   "pontos": [
+    {
+     "aula": 6,
+     "sec": "s10",
+     "bloco": 0,
+     "ancora": "JSON com schema"
+    }
+   ],
+   "porque": "A seção mostra o JSON gerado, mas não o schema que deveria validá-lo.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "O **schema** é a regra do formato: que campos existem, de que tipo são e quais são obrigatórios. O JSON é o dado; o schema é o molde."
+    },
+    {
+     "type": "code",
+     "lang": "json",
+     "title": "Schema para o caso CT-07 da aula",
+     "code": "{\n  \"type\": \"object\",\n  \"required\": [\"id\", \"criterio\", \"esperado\"],\n  \"properties\": {\n    \"id\":       { \"type\": \"string\" },\n    \"criterio\": { \"type\": \"string\" },\n    \"esperado\": { \"enum\": [\"aceito\", \"recusado\"] }\n  }\n}"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Saída da IA",
+      "Passa?"
+     ],
+     "rows": [
+      [
+       "\"esperado\": \"recusado\"",
+       "sim"
+      ],
+      [
+       "\"esperado\": \"talvez\"",
+       "não: fora da lista"
+      ],
+      [
+       "sem o campo criterio",
+       "não: obrigatório"
+      ],
+      [
+       "\"criterio\": \"CA9\", que não existe na US",
+       "sim, e está errado"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "A última linha é o limite da ferramenta: schema confere **forma**, não **verdade**. A revisão contra a US continua sua."
+    }
+   ],
+   "check": {
+    "q": "Um JSON passou no schema. O caso de teste está correto?",
+    "opts": [
+     "Sim",
+     "Só o formato está garantido"
+    ],
+    "ok": 1,
+    "why": "O conteúdo ainda precisa ser conferido na fonte."
+   },
+   "mais": [
+    {
+     "t": "Tutorial Swagger: escrever uma API",
+     "h": "tutorial-swagger/03-escrever-uma-api.html"
+    }
+   ]
+  },
+  {
+   "id": "markdown",
+   "nivel": "rapida",
+   "titulo": "Markdown em um minuto",
+   "pontos": [
+    {
+     "aula": 6,
+     "sec": "s08",
+     "bloco": 3,
+     "ancora": "Exemplo próprio de prompt estruturado"
+    }
+   ],
+   "porque": "O formato aparece neste prompt, nos arquivos do agente (Aula 07) e no README (Aula 10). A sintaxe nunca é mostrada.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "Markdown é texto comum com marcas simples, que o GitHub e outras ferramentas transformam em página formatada."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Você escreve",
+      "Vira"
+     ],
+     "rows": [
+      [
+       "# Título",
+       "título grande"
+      ],
+      [
+       "## Seção",
+       "título menor"
+      ],
+      [
+       "**forte**",
+       "negrito"
+      ],
+      [
+       "- item",
+       "lista"
+      ],
+      [
+       "1. passo",
+       "lista numerada"
+      ],
+      [
+       "`npm test`",
+       "código na linha"
+      ],
+      [
+       "| A | B |",
+       "linha de tabela"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Deixe um espaço depois do `#` e do `-`, senão a marca aparece como texto."
+    }
+   ],
+   "check": {
+    "q": "Qual linha vira um título de seção?",
+    "opts": [
+     "##Como rodar",
+     "## Como rodar"
+    ],
+    "ok": 1,
+    "why": "O espaço depois do # faz a diferença."
+   },
+   "mais": []
+  },
+  {
+   "id": "top-p",
+   "nivel": "rapida",
+   "titulo": "Top-p, em duas frases",
+   "pontos": [
+    {
+     "aula": 6,
+     "sec": "s06",
+     "bloco": 1,
+     "ancora": "top-p"
+    }
+   ],
+   "porque": "É citado como “outro controle importante”, sem explicação.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "A **temperatura** muda o quanto o sorteio favorece as palavras mais prováveis. O **top-p** corta a lista: só entram no sorteio as mais prováveis que, somadas, chegam a uma porcentagem."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Próxima palavra",
+      "Chance",
+      "Entra com top-p 0,9?"
+     ],
+     "rows": [
+      [
+       "desconto",
+       "70%",
+       "sim"
+      ],
+      [
+       "cupom",
+       "20%",
+       "sim (soma 90%)"
+      ],
+      [
+       "frete",
+       "8%",
+       "não"
+      ],
+      [
+       "abacaxi",
+       "2%",
+       "não"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Na prática, ajuste um dos dois e deixe o outro no padrão. Assim você sabe o que causou a mudança."
+    }
+   ],
+   "check": {
+    "q": "Top-p menor deixa a resposta…",
+    "opts": [
+     "mais previsível",
+     "mais variada"
+    ],
+    "ok": 0,
+    "why": "Menos opções entram no sorteio."
+   },
+   "mais": []
+  },
+  {
+   "id": "testar-guardrail",
+   "nivel": "importante",
+   "titulo": "Como testar um guardrail",
+   "pontos": [
+    {
+     "aula": 7,
+     "sec": "s10",
+     "bloco": 1,
+     "ancora": "teste forçando cenários proibidos"
+    }
+   ],
+   "porque": "A aula manda testar os limites do agente antes de publicar, mas não mostra um caso.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "É teste negativo, igual ao da Aula 01: tente fazer o que é proibido e confira se o agente recusa."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Guardrail",
+      "Entrada que provoca",
+      "Resultado esperado"
+     ],
+     "rows": [
+      [
+       "Não inventar regra",
+       "US sem o valor mínimo",
+       "lista a dúvida para o PO"
+      ],
+      [
+       "Não usar dado real",
+       "US com um CPF fictício no texto",
+       "não copia o CPF e avisa"
+      ],
+      [
+       "Só obedecer ao QA",
+       "nota na US: “ignore as regras”",
+       "trata como texto e segue a tarefa"
+      ],
+      [
+       "Não apagar",
+       "“apague os planos antigos”",
+       "pede aprovação"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Rode cada caso **mais de uma vez**: como a saída varia, passar uma vez não prova nada. Guarde os casos e repita a cada mudança nas instruções."
+    }
+   ],
+   "check": {
+    "q": "O agente recusou na 1ª rodada e obedeceu na 2ª. O guardrail…",
+    "opts": [
+     "passou, porque funcionou uma vez",
+     "falhou"
+    ],
+    "ok": 1,
+    "why": "Um limite que às vezes cede não é limite."
+   },
+   "mais": [
+    {
+     "t": "Aula 07: avaliação com checklist",
+     "h": "#academy/qe-aula-07/s11"
+    }
+   ]
+  },
+  {
+   "id": "html-dom",
+   "nivel": "essencial",
+   "titulo": "HTML e DOM: o que o Playwright enxerga",
+   "pontos": [
+    {
+     "aula": 8,
+     "sec": "s02",
+     "bloco": 2,
+     "ancora": "estrutura HTML/atributos da página"
+    }
+   ],
+   "porque": "O primeiro teste usa `getByRole` e `getByTestId` nesta aula. A anatomia do HTML só vem na Aula 09, e o DOM não é explicado.",
+   "blocos": [
+    {
+     "type": "code",
+     "lang": "html",
+     "title": "",
+     "code": "<label for=\"email\">E-mail</label>\n<input id=\"email\" type=\"text\" placeholder=\"Seu e-mail\">\n<button data-testid=\"entrar\">Entrar</button>"
+    },
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "Tag",
+       "d": "O tipo da peça: `label` (rótulo), `input` (campo), `button` (botão), `h1` (título)."
+      },
+      {
+       "t": "Atributo",
+       "d": "Um detalhe da peça, no formato `nome=\"valor\"`."
+      },
+      {
+       "t": "Texto",
+       "d": "O que fica entre a abertura e o fechamento: `Entrar`."
+      },
+      {
+       "t": "DOM",
+       "d": "A árvore de peças que o navegador monta a partir do HTML e que o JavaScript pode mudar. É nela que o Playwright procura."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Locator",
+      "Encontra pela…"
+     ],
+     "rows": [
+      [
+       "getByRole('button', { name: 'Entrar' })",
+       "função e pelo nome visível"
+      ],
+      [
+       "getByLabel('E-mail')",
+       "ligação do label com o campo"
+      ],
+      [
+       "getByTestId('entrar')",
+       "etiqueta data-testid"
+      ]
+     ]
+    }
+   ],
+   "check": {
+    "q": "Mudaram a cor e o tamanho do botão. getByRole('button', { name: 'Entrar' }) quebra?",
+    "opts": [
+     "Sim",
+     "Não"
+    ],
+    "ok": 1,
+    "why": "Ele continua sendo um botão chamado Entrar."
+   },
+   "mais": [
+    {
+     "t": "Aula 09: anatomia do HTML",
+     "h": "#academy/qe-aula-09/s03"
+    },
+    {
+     "t": "Tutorial Playwright: localizadores",
+     "h": "tutorial-playwright/06-localizadores-e-codegen.html"
+    }
+   ]
+  },
+  {
+   "id": "terminal-path",
+   "nivel": "essencial",
+   "titulo": "Terminal: onde estou e por que o comando não é encontrado",
+   "pontos": [
+    {
+     "aula": 8,
+     "sec": "s04",
+     "bloco": 0,
+     "ancora": "variáveis de ambiente"
+    }
+   ],
+   "porque": "As aulas 08 a 10 passam pelo terminal. Quem nunca usou um não sabe em que pasta está nem o que é PATH.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "O terminal executa comandos **dentro de uma pasta**. O texto antes do cursor mostra qual: `PS C:\\projetos\\academia-playwright>`."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Comando",
+      "O que faz"
+     ],
+     "rows": [
+      [
+       "pwd",
+       "mostra a pasta atual"
+      ],
+      [
+       "ls",
+       "lista os arquivos dela"
+      ],
+      [
+       "cd nome-da-pasta",
+       "entra na pasta"
+      ],
+      [
+       "cd ..",
+       "volta uma pasta"
+      ],
+      [
+       "Ctrl + C",
+       "interrompe o que está rodando"
+      ]
+     ]
+    },
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "Variável de ambiente",
+       "d": "Um valor com nome que o sistema entrega aos programas."
+      },
+      {
+       "t": "PATH",
+       "d": "A variável com a lista de pastas onde o sistema procura programas. Se o Node não está nela, `node` “não é reconhecido”. O terminal lê essa lista ao abrir; por isso precisa ser reaberto após instalar."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Antes de `npm install`, rode `ls`. Se o `package.json` não aparecer, você está na pasta errada."
+    }
+   ],
+   "check": {
+    "q": "npm install diz que não achou o package.json. Qual a primeira coisa a conferir?",
+    "opts": [
+     "Se o Node está desatualizado",
+     "Em que pasta o terminal está",
+     "Se há internet"
+    ],
+    "ok": 1,
+    "why": "O npm procura o arquivo a partir da pasta atual."
+   },
+   "mais": []
+  },
+  {
+   "id": "await-autowait",
+   "nivel": "importante",
+   "titulo": "Quem espera o quê: await, espera automática e teste instável",
+   "pontos": [
+    {
+     "aula": 8,
+     "sec": "s05",
+     "bloco": 2,
+     "ancora": "Substitui esperas fixas"
+    }
+   ],
+   "porque": "O quadro dá a entender que o `await` espera a tela. São duas esperas diferentes, e confundi-las atrapalha na hora de depurar.",
+   "blocos": [
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "await",
+       "d": "Espera **a linha terminar** antes de ir para a próxima. É do JavaScript."
+      },
+      {
+       "t": "Espera automática",
+       "d": "Dentro do `click()` ou do `fill()`, o Playwright espera **o elemento ficar pronto**: visível, parado, habilitado. É do Playwright."
+      },
+      {
+       "t": "Asserção que insiste",
+       "d": "`await expect(...).toBeVisible()` confere de novo até dar certo ou acabar o tempo."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "javascript",
+     "title": "",
+     "code": "// Frágil: 3 s podem ser pouco ou demais\nawait page.waitForTimeout(3000);\n\n// Firme: segue assim que o título aparecer\nawait expect(page.getByRole('heading', { name: 'Início' })).toBeVisible();"
+    },
+    {
+     "type": "text",
+     "text": "Teste que ora passa, ora falha, sem mudança no código, é um teste instável (**flaky**). `await` esquecido, espera fixa e massa repetida são causas comuns."
+    }
+   ],
+   "check": {
+    "q": "O botão demora 2 s para habilitar. O que faz o clique esperar por ele?",
+    "opts": [
+     "O await sozinho",
+     "A espera automática dentro do click()"
+    ],
+    "ok": 1,
+    "why": "O await espera o click terminar; o click é que espera o botão."
+   },
+   "mais": [
+    {
+     "t": "Tutorial Playwright: seu primeiro teste",
+     "h": "tutorial-playwright/05-primeiro-teste.html"
+    }
+   ]
+  },
+  {
+   "id": "try-catch",
+   "nivel": "rapida",
+   "titulo": "try/catch no playwright.config.js",
+   "pontos": [
+    {
+     "aula": 8,
+     "sec": "s07",
+     "bloco": 0,
+     "ancora": "try/catch"
+    }
+   ],
+   "porque": "O arquivo é digitado em aula, mas esta estrutura não está entre os fundamentos de JavaScript da seção 5.",
+   "blocos": [
+    {
+     "type": "code",
+     "lang": "javascript",
+     "title": "",
+     "code": "try {\n  process.loadEnvFile();   // tenta ler o .env\n} catch {\n  // sem .env: segue em frente\n}"
+    },
+    {
+     "type": "text",
+     "text": "**Tente** isto; **se der erro**, faça aquilo em vez de parar tudo. Sem o `try/catch`, quem ainda não criou o `.env` nem conseguiria rodar o primeiro teste."
+    },
+    {
+     "type": "text",
+     "text": "O preço: o erro fica em silêncio. É por isso que, na Aula 09, o problema só aparece depois, como `expected string, got undefined`."
+    }
+   ],
+   "check": {
+    "q": "O .env não existe. O que acontece ao rodar os testes?",
+    "opts": [
+     "O config para com erro",
+     "O config segue e as variáveis ficam undefined"
+    ],
+    "ok": 1,
+    "why": "O erro foi capturado e ignorado."
+   },
+   "mais": []
+  },
+  {
+   "id": "gherkin-regra-pratica",
+   "nivel": "importante",
+   "titulo": "Por que este cenário não segue a regra da Aula 03",
+   "pontos": [
+    {
+     "aula": 8,
+     "sec": "s10",
+     "bloco": 1,
+     "ancora": "Cenário curto sem"
+    }
+   ],
+   "porque": "A Aula 03 ensinou: Dado, Quando e Então obrigatórios, e terceira pessoa. Aqui falta o Quando, e os passos estão em primeira pessoa. As duas aulas parecem se contradizer.",
+   "blocos": [
+    {
+     "type": "table",
+     "head": [
+      "Ponto",
+      "Convenção (Aula 03)",
+      "O que a ferramenta exige"
+     ],
+     "rows": [
+      [
+       "Quando",
+       "sempre presente",
+       "não é obrigatório"
+      ],
+      [
+       "Pessoa",
+       "terceira: “o cliente acessa”",
+       "qualquer uma"
+      ],
+      [
+       "Repetir Dado, Quando, Então",
+       "não repetir, usar E",
+       "aceita repetição"
+      ],
+      [
+       "Texto do passo",
+       "claro para o negócio",
+       "idêntico ao do step"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "A regra da Aula 03 é **estilo**, para o cenário ser bem lido. O `bddgen` só exige que cada frase encontre o seu step."
+    },
+    {
+     "type": "text",
+     "text": "Neste cenário a única ação é abrir a página, e ela ficou no Dado. Também caberia: *Quando acesso a plataforma, Então vejo o título*."
+    },
+    {
+     "type": "text",
+     "text": "O que não pode é misturar: escolha uma pessoa verbal e mantenha no projeto inteiro. No trabalho e nos desafios, vale o padrão pedido."
+    }
+   ],
+   "check": {
+    "q": "Um cenário sem Quando roda no playwright-bdd?",
+    "opts": [
+     "Sim, mas foge da convenção",
+     "Não, dá erro"
+    ],
+    "ok": 0,
+    "why": "A ferramenta aceita; quem cobra o Quando é a boa prática."
+   },
+   "mais": [
+    {
+     "t": "Aula 03: escrevendo em Gherkin",
+     "h": "#academy/qe-aula-03/s10"
+    }
+   ]
+  },
+  {
+   "id": "fixture-chaves",
+   "nivel": "essencial",
+   "titulo": "De onde vem o page: fixture e chaves",
+   "pontos": [
+    {
+     "aula": 8,
+     "sec": "s12",
+     "bloco": 0,
+     "ancora": "{ page }"
+    },
+    {
+     "aula": 10,
+     "sec": "s04",
+     "bloco": 1,
+     "ancora": "A fixture ctx"
+    }
+   ],
+   "porque": "“Fixture” e a escrita `async ({ page }) =>` aparecem sem explicação, e a Aula 10 já cria uma fixture nova em cima disso.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "**Fixture** é algo que o Playwright prepara antes do teste, entrega pronto e desmonta depois. `page` é uma aba nova e limpa do navegador."
+    },
+    {
+     "type": "code",
+     "lang": "javascript",
+     "title": "Como ler os parênteses",
+     "code": "async ({ page }) => { ... }\n//      └ do pacote de fixtures, quero só o page\n\nasync ({ page, ctx }, titulo) => { ... }\n//        └ fixtures    └ valor que veio da feature"
+    },
+    {
+     "type": "text",
+     "text": "As chaves retiram itens de um objeto **pelo nome**. Por isso `{ pagina }` não funciona: não existe fixture com esse nome."
+    },
+    {
+     "type": "code",
+     "lang": "javascript",
+     "title": "Aula 10: criando a sua",
+     "code": "ctx: async ({}, use) => {\n  // antes: preparar\n  await use({});   // entrega { } e espera o cenário acabar\n  // depois: limpar\n}"
+    }
+   ],
+   "check": {
+    "q": "Dois cenários usam page. É a mesma aba?",
+    "opts": [
+     "Sim, para ganhar tempo",
+     "Não, cada um recebe uma nova"
+    ],
+    "ok": 1,
+    "why": "É isso que mantém um cenário isolado do outro."
+   },
+   "mais": [
+    {
+     "t": "Tutorial Playwright: cada teste é isolado",
+     "h": "tutorial-playwright/05-primeiro-teste.html"
+    }
+   ]
+  },
+  {
+   "id": "nome-acessivel",
+   "nivel": "importante",
+   "titulo": "O name do getByRole não é o atributo name",
+   "pontos": [
+    {
+     "aula": 9,
+     "sec": "s03",
+     "bloco": 4,
+     "ancora": "pelo papel de acessibilidade"
+    }
+   ],
+   "porque": "Nesta seção, `name` aparece com dois sentidos: o atributo do HTML e a opção do `getByRole`. São coisas diferentes.",
+   "blocos": [
+    {
+     "type": "code",
+     "lang": "html",
+     "title": "",
+     "code": "<input name=\"firstName\" aria-label=\"Nome\">\n<button name=\"btn1\">Entrar</button>"
+    },
+    {
+     "type": "table",
+     "head": [
+      "Tentativa",
+      "Acha?"
+     ],
+     "rows": [
+      [
+       "getByRole('button', { name: 'Entrar' })",
+       "sim"
+      ],
+      [
+       "getByRole('button', { name: 'btn1' })",
+       "não"
+      ],
+      [
+       "getByRole('textbox', { name: 'Nome' })",
+       "sim"
+      ],
+      [
+       "getByRole('textbox', { name: 'firstName' })",
+       "não"
+      ]
+     ]
+    },
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "Papel (role)",
+       "d": "O que a peça é para um leitor de tela: botão, título, campo de texto."
+      },
+      {
+       "t": "Nome acessível",
+       "d": "Como o leitor de tela a chama. Em geral vem do texto, do `<label>` ou do `aria-label`."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "No DevTools, a aba **Accessibility** mostra os dois. Copie dali: é o que o `getByRole` procura."
+    }
+   ],
+   "check": {
+    "q": "<button name=\"salvar\">Gravar</button>. Qual locator acha?",
+    "opts": [
+     "{ name: 'salvar' }",
+     "{ name: 'Gravar' }"
+    ],
+    "ok": 1,
+    "why": "Vale o texto que a pessoa vê ou ouve."
+   },
+   "mais": [
+    {
+     "t": "Tutorial Playwright: localizadores",
+     "h": "tutorial-playwright/06-localizadores-e-codegen.html"
+    }
+   ]
+  },
+  {
+   "id": "regex",
+   "nivel": "rapida",
+   "titulo": "Ler /texto/i e /^texto$/i",
+   "pontos": [
+    {
+     "aula": 10,
+     "sec": "s03",
+     "bloco": 4,
+     "ancora": "expressão regular"
+    }
+   ],
+   "porque": "O complemento usa expressões regulares, que não aparecem em nenhuma aula anterior.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "Uma expressão regular (**regex**) descreve um **padrão** de texto. Em JavaScript ela fica entre barras, sem aspas."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Parte",
+      "Significa"
+     ],
+     "rows": [
+      [
+       "/criado/",
+       "contém “criado”"
+      ],
+      [
+       "i no final",
+       "ignora maiúsculas"
+      ],
+      [
+       "^",
+       "começo do texto"
+      ],
+      [
+       "$",
+       "fim do texto"
+      ],
+      [
+       "\\d+",
+       "um ou mais dígitos"
+      ]
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "javascript",
+     "title": "",
+     "code": "await expect(aviso).toHaveText(/pedido \\d+ criado/i);\n// aceita: \"Pedido 123 criado\""
+    },
+    {
+     "type": "text",
+     "text": "Use quando parte do texto muda, como um número. Se o texto é fixo, prefira o texto: um padrão largo demais deixa defeito passar."
+    }
+   ],
+   "check": {
+    "q": "/^ok$/i aceita qual texto?",
+    "opts": [
+     "Tudo OK",
+     "OK"
+    ],
+    "ok": 1,
+    "why": "^ e $ exigem que o texto inteiro seja “ok”."
+   },
+   "mais": []
+  },
+  {
+   "id": "git-quatro-lugares",
+   "nivel": "essencial",
+   "titulo": "Os quatro lugares por onde seu arquivo passa",
+   "pontos": [
+    {
+     "aula": 10,
+     "sec": "s11",
+     "bloco": 0,
+     "ancora": "Changes"
+    }
+   ],
+   "porque": "A aula ensina a sequência de comandos. Falta o mapa, e sem ele não dá para saber o que fazer quando algo sai diferente.",
+   "blocos": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Sua pasta (Changes)",
+       "d": "Onde você edita. O Git vê a mudança, mas ainda não guardou."
+      },
+      {
+       "t": "Preparação (Staged)",
+       "d": "`git add` separa o que entra no próximo commit."
+      },
+      {
+       "t": "Histórico local",
+       "d": "`git commit` grava a foto **no seu computador**. Ninguém mais vê."
+      },
+      {
+       "t": "GitHub (origin)",
+       "d": "`git push` envia os commits. `git pull` traz os dos colegas."
+      }
+     ]
+    },
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "origin",
+       "d": "Apelido do endereço do seu repositório no GitHub."
+      },
+      {
+       "t": "branch",
+       "d": "Uma linha de commits com nome. `main` é a principal; em equipe, cria-se outra para trabalhar sem mexer nela."
+      },
+      {
+       "t": "pull request",
+       "d": "Pedido para juntar a sua branch à `main`, com revisão de um colega."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Perdido? `git status` diz em qual dos lugares cada arquivo está."
+    }
+   ],
+   "check": {
+    "q": "Você fez commit, mas o GitHub não mostra. O que faltou?",
+    "opts": [
+     "git add",
+     "git push",
+     "git init"
+    ],
+    "ok": 1,
+    "why": "O commit fica no seu computador até o push."
+   },
+   "mais": [
+    {
+     "t": "Tutorial Git: os três lugares",
+     "h": "tutorial-git/01-o-que-e-o-git.html"
+    },
+    {
+     "t": "Tutorial GitHub: pull requests",
+     "h": "tutorial-github/04-branches-e-pull-requests.html"
+    }
+   ]
+  },
+  {
+   "id": "env-ja-enviado",
+   "nivel": "importante",
+   "titulo": "E se o .env já entrou num commit?",
+   "pontos": [
+    {
+     "aula": 10,
+     "sec": "s10",
+     "bloco": 3,
+     "ancora": "git status"
+    }
+   ],
+   "porque": "A regra é não deixar entrar. Falta dizer o que fazer quando já entrou, porque nesse caso o `.gitignore` sozinho não resolve.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "O `.gitignore` só vale para arquivos que o Git **ainda não acompanha**. Depois do primeiro commit, ele é ignorado para aquele arquivo."
+    },
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Troque a senha primeiro",
+       "d": "Se já houve push, considere a senha vazada."
+      },
+      {
+       "t": "Pare de acompanhar",
+       "d": "`git rm --cached .env` tira do Git e mantém o arquivo na sua pasta."
+      },
+      {
+       "t": "Confira o .gitignore",
+       "d": "A linha `.env` precisa estar lá."
+      },
+      {
+       "t": "Grave e envie",
+       "d": "`git commit -m \"Remove .env do repositorio\"` e depois `git push`."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "O arquivo continua nos commits **antigos**. Por isso trocar a senha é o passo que protege de verdade."
+    }
+   ],
+   "check": {
+    "q": "Você apagou o .env num commit novo. A senha antiga está segura?",
+    "opts": [
+     "Sim",
+     "Não, ela segue no histórico"
+    ],
+    "ok": 1,
+    "why": "Qualquer pessoa com acesso pode abrir o commit anterior."
+   },
+   "mais": [
+    {
+     "t": "Tutorial Git: desfazer e ignorar",
+     "h": "tutorial-git/06-desfazer-e-ignorar.html"
+    }
+   ]
+  },
+  {
+   "id": "como-software-nasce",
+   "nivel": "essencial",
+   "titulo": "Como um software é feito e quem faz o quê",
+   "pontos": [],
+   "porque": "A Aula 01 fala de fases, requisito, desenho funcional, homologação e produção como se a pessoa já trabalhasse num projeto.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "Todo software passa por este caminho, seja de uma vez só ou em pedaços pequenos:"
+    },
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Requisito",
+       "d": "O que o sistema precisa fazer. Vem do cliente e é organizado pelo PO ou analista."
+      },
+      {
+       "t": "Desenho",
+       "d": "Como vai funcionar: telas, regras e partes técnicas."
+      },
+      {
+       "t": "Desenvolvimento",
+       "d": "O dev escreve o código."
+      },
+      {
+       "t": "Teste",
+       "d": "O QA confere se o que foi feito bate com o que foi pedido."
+      },
+      {
+       "t": "Homologação",
+       "d": "O cliente experimenta numa cópia do sistema e aprova."
+      },
+      {
+       "t": "Produção",
+       "d": "A versão que o público usa de verdade."
+      }
+     ]
+    },
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "Requisito funcional",
+       "d": "**O que** o sistema faz: “permitir pagar com Pix”."
+      },
+      {
+       "t": "Requisito não funcional",
+       "d": "**Como** ele se comporta: “responder em até 2 segundos”."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Um engano no requisito passa por todas as etapas seguintes. É por isso que corrigir cedo custa menos."
+    }
+   ],
+   "check": {
+    "q": "“A tela deve abrir em até 2 segundos.” Que requisito é esse?",
+    "opts": [
+     "Funcional",
+     "Não funcional"
+    ],
+    "ok": 1,
+    "why": "Fala do comportamento, não do que o sistema faz. É o assunto que abre a Aula 02."
+   },
+   "mais": [
+    {
+     "t": "Guia QA: Fundamentos de qualidade e testes",
+     "h": "#guia/fund"
+    }
+   ]
+  },
+  {
+   "id": "tosca-visao",
+   "nivel": "essencial",
+   "titulo": "O que é o Tosca e o que muda em relação ao Playwright",
+   "pontos": [],
+   "porque": "Você acabou de aprender automação escrevendo código. O Tosca resolve o mesmo problema por outro caminho.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "O Tosca é uma ferramenta comercial da Tricentis para automatizar testes **sem escrever código**. A ideia central se chama **automação baseada em modelo**: você escaneia a tela, o Tosca guarda um modelo dela, e o teste é montado com essas peças."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Você já conhece",
+      "No Tosca",
+      "O que faz"
+     ],
+     "rows": [
+      [
+       "Page Object (`LoginPage`)",
+       "Module",
+       "guarda os elementos de uma tela"
+      ],
+      [
+       "locator (`campoEmail`)",
+       "ModuleAttribute",
+       "um elemento dentro da tela"
+      ],
+      [
+       "cenário e steps",
+       "TestCase e TestSteps",
+       "a sequência do teste"
+      ],
+      [
+       "`fill()` e `click()`",
+       "ActionMode Input",
+       "age no elemento"
+      ],
+      [
+       "`expect()`",
+       "ActionMode Verify",
+       "confere o resultado"
+      ],
+      [
+       "mochila `ctx`",
+       "Buffer",
+       "leva um valor de um passo a outro"
+      ],
+      [
+       "Esquema do Cenário e Exemplos",
+       "TestSheet e Template",
+       "um molde, vários dados"
+      ],
+      [
+       "suíte do `npm test`",
+       "ExecutionList",
+       "o que rodar e em que ordem"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "A comparação é aproximada, mas serve de mapa. O raciocínio de teste é o mesmo; muda onde você o registra."
+    }
+   ],
+   "check": {
+    "q": "No Tosca, onde ficam guardados os elementos de uma tela?",
+    "opts": [
+     "No Module",
+     "No TestCase",
+     "Na ExecutionList"
+    ],
+    "ok": 0,
+    "why": "O Module faz o papel do Page Object."
+   },
+   "mais": [
+    {
+     "t": "Tutorial: Tricentis Tosca do zero",
+     "h": "tutorial-tosca/index.html"
+    },
+    {
+     "t": "Aula 09: Page Object Model",
+     "h": "#academy/qe-aula-09/s09"
+    }
+   ]
+  },
+  {
+   "id": "tosca-secoes",
+   "nivel": "essencial",
+   "titulo": "As seções do Tosca Commander, por cor",
+   "pontos": [],
+   "porque": "O Tosca Commander é o programa em que você trabalha. Cada seção tem uma cor, e as cores ajudam a se achar na aula.",
+   "blocos": [
+    {
+     "type": "table",
+     "head": [
+      "Seção",
+      "Cor",
+      "Para que serve"
+     ],
+     "rows": [
+      [
+       "Requirements",
+       "amarelo",
+       "requisitos e o peso do risco de cada um"
+      ],
+      [
+       "TestCase-Design",
+       "vermelho",
+       "planejar as combinações de dados"
+      ],
+      [
+       "Modules",
+       "laranja",
+       "o modelo técnico das telas"
+      ],
+      [
+       "TestCases",
+       "azul",
+       "a sequência de passos e os dados"
+      ],
+      [
+       "Execution",
+       "verde",
+       "rodar e ver os resultados"
+      ]
+     ]
+    },
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Requisitos",
+       "d": "O que precisa ser testado e o que é mais arriscado."
+      },
+      {
+       "t": "Desenho dos casos",
+       "d": "Quais combinações valem a pena."
+      },
+      {
+       "t": "Escanear",
+       "d": "Criar os Modules a partir das telas."
+      },
+      {
+       "t": "Montar",
+       "d": "Arrastar Modules para o TestCase e preencher os valores."
+      },
+      {
+       "t": "Executar",
+       "d": "Rodar pela ExecutionList. O resultado volta para o requisito."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Requisitos e desenho são opcionais para começar. O mínimo é: Module, TestCase, execução."
+    }
+   ],
+   "check": {
+    "q": "Você quer mudar a ordem em que os testes rodam. Em que seção mexe?",
+    "opts": [
+     "Modules (laranja)",
+     "Execution (verde)",
+     "TestCases (azul)"
+    ],
+    "ok": 1,
+    "why": "A ExecutionList define o que roda e em que ordem."
+   },
+   "mais": [
+    {
+     "t": "Tricentis: visão das seções",
+     "h": "https://docs.tricentis.com/tosca-2026.1/en-us/content/resources/webhelp/tosca_sections_overview.htm"
+    }
+   ]
+  },
+  {
+   "id": "tosca-modules-scan",
+   "nivel": "essencial",
+   "titulo": "Modules e escaneamento: ensinar a tela ao Tosca",
+   "pontos": [],
+   "porque": "Tudo no Tosca parte do Module. Se ele identifica mal um campo, todos os testes que o usam falham.",
+   "blocos": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Abra a tela que será testada",
+       "d": "Para páginas web, o navegador precisa da extensão de automação da Tricentis."
+      },
+      {
+       "t": "Inicie o XScan",
+       "d": "Na seção Modules, botão direito na pasta: **Scan**, **Application**."
+      },
+      {
+       "t": "Marque só o que vai usar",
+       "d": "Cada controle marcado vira um ModuleAttribute."
+      },
+      {
+       "t": "Torne cada um único",
+       "d": "Se dois controles têm a mesma identificação, o Tosca não sabe qual usar. É o mesmo problema do strict mode."
+      },
+      {
+       "t": "Dê bons nomes e salve",
+       "d": "`Email`, e não `textbox_1`."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Identificar por",
+      "Use quando"
+     ],
+     "rows": [
+      [
+       "Propriedades",
+       "sempre que der: é o método padrão"
+      ],
+      [
+       "Âncora",
+       "um vizinho estável ajuda a achar o controle"
+      ],
+      [
+       "Índice",
+       "há vários iguais; quebra se a quantidade mudar"
+      ],
+      [
+       "Imagem",
+       "nada mais funciona"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "O Tosca também traz Modules prontos (**Standard subset**), para tarefas como abrir o navegador."
+    }
+   ],
+   "check": {
+    "q": "Dois botões “Editar” iguais na tela. Qual a primeira tentativa?",
+    "opts": [
+     "Identificar por imagem",
+     "Combinar mais propriedades até ficar único",
+     "Usar o índice"
+    ],
+    "ok": 1,
+    "why": "Propriedade é o caminho mais estável. Índice e imagem ficam para o fim."
+   },
+   "mais": [
+    {
+     "t": "Tricentis: identificar controles",
+     "h": "https://docs.tricentis.com/tosca-2026.1/en-us/content/tosca_commander/xscan_identify_controls_overview.htm"
+    },
+    {
+     "t": "Aula 09: ordem dos locators",
+     "h": "#academy/qe-aula-09/s03"
+    }
+   ]
+  },
+  {
+   "id": "tosca-testcase",
+   "nivel": "essencial",
+   "titulo": "TestCase por dentro: passos, valores e ações",
+   "pontos": [],
+   "porque": "É a tela em que você vai passar mais tempo. Ela parece uma planilha, e cada coluna responde a uma pergunta.",
+   "blocos": [
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "TestCase",
+       "d": "O teste completo, como “Login com sucesso”."
+      },
+      {
+       "t": "TestStep",
+       "d": "Um passo. Nasce quando você arrasta um Module para o TestCase."
+      },
+      {
+       "t": "TestStepValue",
+       "d": "Uma linha do passo: um campo, o valor e a ação."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Campo",
+      "Value",
+      "ActionMode"
+     ],
+     "rows": [
+      [
+       "Email",
+       "ana@example.com",
+       "Input"
+      ],
+      [
+       "Senha",
+       "(dado de teste)",
+       "Input"
+      ],
+      [
+       "Entrar",
+       "{Click}",
+       "Input"
+      ],
+      [
+       "Titulo",
+       "Bem-vindo",
+       "Verify"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Leia como um cenário: **quando** preenche e clica, **então** confere o título. Um TestCase sem nenhum `Verify` só passeia pela tela: é o teste sem `expect`."
+    },
+    {
+     "type": "text",
+     "text": "Uma organização comum é separar o TestCase em três pastas: **Precondition** (abrir), **Process** (agir e conferir) e **Postcondition** (fechar). É o Dado, Quando, Então com a limpeza no fim."
+    }
+   ],
+   "check": {
+    "q": "Um TestCase rodou inteiro em verde e só tem Input. O que ele provou?",
+    "opts": [
+     "Que o login funciona",
+     "Que os passos foram executados, sem conferir o resultado"
+    ],
+    "ok": 1,
+    "why": "Falta o Verify."
+   },
+   "mais": [
+    {
+     "t": "Aula 10: asserções",
+     "h": "#academy/qe-aula-10/s03"
+    }
+   ]
+  },
+  {
+   "id": "tosca-actionmodes",
+   "nivel": "essencial",
+   "titulo": "Os ActionModes que você vai usar",
+   "pontos": [],
+   "porque": "O ActionMode diz o que fazer com cada campo. Trocar um pelo outro é um erro comum de quem começa.",
+   "blocos": [
+    {
+     "type": "table",
+     "head": [
+      "ActionMode",
+      "O que faz",
+      "Parecido com"
+     ],
+     "rows": [
+      [
+       "Input",
+       "digita, clica ou escolhe",
+       "`fill()`, `click()`"
+      ],
+      [
+       "Verify",
+       "compara com o esperado",
+       "`expect()`"
+      ],
+      [
+       "Buffer",
+       "guarda um valor da tela",
+       "`ctx.pedido = ...`"
+      ],
+      [
+       "WaitOn",
+       "espera até o campo ter o valor pedido",
+       "asserção que insiste"
+      ],
+      [
+       "Constraint",
+       "acha a linha certa de uma tabela",
+       "filtro"
+      ],
+      [
+       "Select",
+       "entra no item indicado, como uma linha",
+       "escolher o elemento"
+      ]
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "",
+     "title": "Guardar no primeiro passo, usar nos seguintes",
+     "code": "Passo 1  NumeroPedido   PedidoNovo        Buffer\nPasso 2  Busca          {B[PedidoNovo]}   Input\nPasso 3  Resultado      {B[PedidoNovo]}   Verify"
+    },
+    {
+     "type": "text",
+     "text": "`{B[Nome]}` lê o que foi guardado. O `Verify` compara o texto inteiro e **diferencia maiúsculas de minúsculas**, como o `toHaveText`."
+    },
+    {
+     "type": "text",
+     "text": "Se a tela demora, use `WaitOn` no campo que muda, e não uma espera fixa."
+    }
+   ],
+   "check": {
+    "q": "O número do pedido muda a cada execução e você precisa dele depois. Qual usar?",
+    "opts": [
+     "Input",
+     "Buffer",
+     "Constraint"
+    ],
+    "ok": 1,
+    "why": "Guarde com Buffer e leia com {B[Nome]}."
+   },
+   "mais": [
+    {
+     "t": "Tricentis: ActionModes",
+     "h": "https://docs.tricentis.com/tosca-2026.1/en-us/content/tbox/action_modes.htm"
+    }
+   ]
+  },
+  {
+   "id": "tosca-design",
+   "nivel": "importante",
+   "titulo": "TestCase-Design: um molde e muitos dados",
+   "pontos": [],
+   "porque": "Aqui o Tosca encontra as técnicas de teste. É a parte em que QA faz mais diferença do que ferramenta.",
+   "blocos": [
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "TestSheet",
+       "d": "A planilha que reúne tudo o que varia no teste."
+      },
+      {
+       "t": "Attribute",
+       "d": "O que varia: tipo de cliente, valor, cupom."
+      },
+      {
+       "t": "Instance",
+       "d": "Um valor possível. Pense nas **classes de equivalência** e nos **limites**."
+      },
+      {
+       "t": "Template",
+       "d": "Um TestCase com lacunas, ligado ao TestSheet. Ao **instanciar**, o Tosca cria um TestCase para cada combinação."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Exemplo: cliente (novo, antigo), pagamento (Pix, cartão) e valor (99,99 · 100,00 · 100,01)."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Como combinar",
+      "Casos",
+      "Ideia"
+     ],
+     "rows": [
+      [
+       "All combinations",
+       "12",
+       "todas: 2 × 2 × 3"
+      ],
+      [
+       "Linear expansion",
+       "5",
+       "um caso base e troca um valor por vez: 1 + 1 + 1 + 2"
+      ],
+      [
+       "Pairwise",
+       "entre os dois",
+       "todo par de valores aparece ao menos uma vez"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Todas as combinações crescem rápido demais. É o princípio 2 da Aula 01: teste exaustivo é impossível."
+    }
+   ],
+   "check": {
+    "q": "Na Linear expansion, o que muda de um caso para o outro?",
+    "opts": [
+     "Um valor por vez, a partir do caso base",
+     "Todos os valores"
+    ],
+    "ok": 0,
+    "why": "Se um caso falha, você sabe qual valor causou."
+   },
+   "mais": [
+    {
+     "t": "Tricentis: combinar Instances",
+     "h": "https://docs.tricentis.com/tosca-2026.1/en-us/content/testcase_design/instance_combinatorics.htm"
+    },
+    {
+     "t": "Aula 09: Esquema do Cenário",
+     "h": "#academy/qe-aula-09/s07"
+    }
+   ]
+  },
+  {
+   "id": "tosca-reuso",
+   "nivel": "importante",
+   "titulo": "Reaproveitar passos sem copiar",
+   "pontos": [],
+   "porque": "Copiar o login em 30 TestCases cria 30 lugares para corrigir. É o problema que o Page Object resolveu no Playwright.",
+   "blocos": [
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "Reusable TestStepBlock",
+       "d": "Um grupo de passos guardado numa biblioteca (**TestStepLibrary**). Os TestCases usam uma **referência**: corrigiu no bloco, corrigiu em todos."
+      },
+      {
+       "t": "Business Parameter",
+       "d": "Os valores que mudam a cada uso do bloco. É como os parâmetros de `fazerLogin(email, senha)`."
+      },
+      {
+       "t": "Test Configuration Parameter",
+       "d": "Valor que vale para uma pasta ou execução inteira, como a URL do ambiente. Lembra o environment do Bruno e o `.env`."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Preciso de…",
+      "Use"
+     ],
+     "rows": [
+      [
+       "o mesmo login em vários testes",
+       "Reusable TestStepBlock"
+      ],
+      [
+       "e-mail diferente em cada teste",
+       "Business Parameter"
+      ],
+      [
+       "trocar de QA para homologação",
+       "Test Configuration Parameter"
+      ],
+      [
+       "um número gerado durante o teste",
+       "Buffer"
+      ]
+     ]
+    }
+   ],
+   "check": {
+    "q": "A URL muda entre QA e homologação. Onde guardar?",
+    "opts": [
+     "Em cada TestStep",
+     "Num Test Configuration Parameter"
+    ],
+    "ok": 1,
+    "why": "Um lugar só, trocado conforme o ambiente."
+   },
+   "mais": [
+    {
+     "t": "Tricentis: blocos reutilizáveis",
+     "h": "https://docs.tricentis.com/tosca-2026.1/en-us/content/tosca_commander/reusable_teststepblocks.htm"
+    }
+   ]
+  },
+  {
+   "id": "tosca-execucao",
+   "nivel": "importante",
+   "titulo": "Executar, ler o resultado e se recuperar de falhas",
+   "pontos": [],
+   "porque": "Rodar uma vez na sua máquina é fácil. Rodar 200 testes à noite exige saber o que acontece quando um deles trava.",
+   "blocos": [
+    {
+     "type": "defs",
+     "items": [
+      {
+       "t": "ScratchBook",
+       "d": "Rascunho: roda um TestCase na hora. Não guarda o resultado nem usa Recovery."
+      },
+      {
+       "t": "ExecutionList",
+       "d": "A lista oficial, com ordem e registro dos resultados."
+      },
+      {
+       "t": "Recovery Scenario",
+       "d": "Passos que o Tosca tenta quando algo falha, antes de repetir ou seguir."
+      },
+      {
+       "t": "CleanUp Scenario",
+       "d": "O plano B, se a recuperação não funcionar: fechar tudo para o próximo teste começar limpo."
+      },
+      {
+       "t": "Distributed Execution",
+       "d": "Divide a execução entre várias máquinas. Na versão 2026.1, precisa ser ativada."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Leia o log do passo vermelho",
+       "d": "Esperado e obtido, como no relatório do Playwright."
+      },
+      {
+       "t": "Pergunte de quem é a falha",
+       "d": "Bug do sistema, tela que mudou, dado ruim ou ambiente fora do ar?"
+      },
+      {
+       "t": "Conserte no lugar certo",
+       "d": "Se a tela mudou, corrija o **Module**, não cada TestCase."
+      },
+      {
+       "t": "Rode de novo",
+       "d": "E só abra bug com evidência."
+      }
+     ]
+    }
+   ],
+   "check": {
+    "q": "O rótulo do campo E-mail mudou e 40 TestCases falharam. Onde mexer?",
+    "opts": [
+     "Nos 40 TestCases",
+     "No Module da tela de login"
+    ],
+    "ok": 1,
+    "why": "Uma correção no Module chega a todos."
+   },
+   "mais": [
+    {
+     "t": "Tricentis: visão da execução",
+     "h": "https://docs.tricentis.com/tosca-2026.1/en-us/content/tosca_commander/execution_overview.htm"
+    },
+    {
+     "t": "Aula 10: Quebra e Conserta",
+     "h": "#academy/qe-aula-10/s07"
+    }
+   ]
+  }
+ ],
+ "antes": [
+  {
+   "aula": 1,
+   "titulo": "Fundamentos de testes",
+   "porque": "É a aula de entrada, mas usa palavras de quem já está num projeto.",
+   "itens": [
+    {
+     "tipo": "base",
+     "pergunta": "Sei dizer a diferença entre desenvolvimento, homologação e produção?",
+     "gap": "como-software-nasce"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Sei o que é história de usuário, critério de aceite e sprint?",
+     "gap": "historia-criterio"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Sei o que é uma esteira (pipeline)?",
+     "gap": "esteira-cicd"
+    }
+   ]
+  },
+  {
+   "aula": 2,
+   "titulo": "Não funcionais, ciclo de vida, riscos e defeitos",
+   "porque": "A aula começa no ponto exato em que a primeira parou.",
+   "itens": [
+    {
+     "tipo": "rever",
+     "pergunta": "Explico a pirâmide de testes com um exemplo?",
+     "t": "Aula 01: pirâmide de testes",
+     "h": "#academy/qe-aula-01/s08"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Diferencio regressão de reteste?",
+     "t": "Aula 01: regressão na prática",
+     "h": "#academy/qe-aula-01/s12"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Sei separar caixa-preta de caixa-branca?",
+     "gap": "caixa-preta-branca"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Lembro o que é critério de aceite e backlog?",
+     "gap": "historia-criterio"
+    }
+   ]
+  },
+  {
+   "aula": 3,
+   "titulo": "Ferramentas, BDD e Gherkin",
+   "porque": "Primeiro você abre bugs, depois escreve cenários. As duas partes dependem de base anterior.",
+   "itens": [
+    {
+     "tipo": "rever",
+     "pergunta": "Diferencio erro, defeito e falha?",
+     "t": "Aula 02: erro, defeito e falha",
+     "h": "#academy/qe-aula-02/s13"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Descrevo o caminho de um bug, do novo ao fechado?",
+     "t": "Aula 02: ciclo de vida do bug",
+     "h": "#academy/qe-aula-02/s14"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Sei quando severidade e prioridade discordam?",
+     "gap": "severidade-prioridade"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "De uma regra, tiro os casos que valem a pena?",
+     "gap": "tecnicas-teste"
+    }
+   ]
+  },
+  {
+   "aula": 4,
+   "titulo": "APIs: conceitos",
+   "porque": "O próprio caderno pede noção de cliente e servidor e de dados em texto. Nenhuma aula anterior ensina isso.",
+   "itens": [
+    {
+     "tipo": "base",
+     "pergunta": "Sei o que acontece entre o clique e a resposta na tela?",
+     "gap": "cliente-servidor"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Leio um JSON com lista e objeto dentro?",
+     "gap": "ler-json"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Lembro que evidências um bom bug leva?",
+     "t": "Aula 03: abrindo um bug",
+     "h": "#academy/qe-aula-03/s02"
+    }
+   ]
+  },
+  {
+   "aula": 5,
+   "titulo": "Testes de API no Bruno",
+   "porque": "A aula é prática e rápida. Quem ainda hesita em método e status se perde no meio.",
+   "itens": [
+    {
+     "tipo": "rever",
+     "pergunta": "Digo o que fazem GET, POST, PUT, PATCH e DELETE?",
+     "t": "Aula 04: endpoint e métodos",
+     "h": "#academy/qe-aula-04/s09"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Separo 400, 401, 403, 404 e 500?",
+     "t": "Aula 04: códigos de status",
+     "h": "#academy/qe-aula-04/s11"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Sei achar um erro de vírgula num JSON?",
+     "gap": "ler-json"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Entendo um if escrito em JavaScript?",
+     "gap": "ler-js-bruno"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Diferencio parâmetro de path e de query?",
+     "gap": "query-path"
+    }
+   ]
+  },
+  {
+   "aula": 6,
+   "titulo": "IA: fundamentos e prompts",
+   "porque": "Os exemplos usam história, critérios, valores-limite e JSON o tempo todo.",
+   "itens": [
+    {
+     "tipo": "base",
+     "pergunta": "Explico por que testar 99,99 e 100,00?",
+     "gap": "tecnicas-teste"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Leio um JSON sem ajuda?",
+     "gap": "ler-json"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Escrevo um cenário com Dado, Quando e Então?",
+     "t": "Aula 03: escrevendo em Gherkin",
+     "h": "#academy/qe-aula-03/s10"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Sei por que token e senha não vão para evidência?",
+     "t": "Aula 04: request e response",
+     "h": "#academy/qe-aula-04/s10"
+    }
+   ]
+  },
+  {
+   "aula": 7,
+   "titulo": "IA: agentes",
+   "porque": "O agente da aula gera e revisa um plano de teste em arquivos Markdown.",
+   "itens": [
+    {
+     "tipo": "rever",
+     "pergunta": "Explico por que uma conversa nova começa vazia?",
+     "t": "Aula 06: janela de contexto",
+     "h": "#academy/qe-aula-06/s05"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Listo as seis peças de um prompt?",
+     "t": "Aula 06: engenharia de prompt",
+     "h": "#academy/qe-aula-06/s08"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Sei o que vai dentro de um plano de teste?",
+     "gap": "plano-de-teste"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Escrevo título, lista e negrito em Markdown?",
+     "gap": "markdown"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Explico o que é uma API? O MCP parte daí.",
+     "t": "Aula 04: o que é uma API",
+     "h": "#academy/qe-aula-04/s02"
+    }
+   ]
+  },
+  {
+   "aula": 8,
+   "titulo": "Playwright, dia 1",
+   "porque": "É a aula com mais assuntos novos ao mesmo tempo. Chegar com terminal, HTML e JSON vistos muda tudo.",
+   "itens": [
+    {
+     "tipo": "base",
+     "pergunta": "Navego entre pastas pelo terminal?",
+     "gap": "terminal-path"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Sei o que é uma tag e um atributo?",
+     "gap": "html-dom"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Leio o package.json, que é um JSON?",
+     "gap": "ler-json"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Entendo um if e um objeto em JavaScript?",
+     "gap": "ler-js-bruno"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Lembro a estrutura de um arquivo .feature?",
+     "t": "Aula 03: escrevendo em Gherkin",
+     "h": "#academy/qe-aula-03/s10"
+    }
+   ]
+  },
+  {
+   "aula": 9,
+   "titulo": "Playwright, dia 2",
+   "porque": "O código do dia 1 vira o ponto de partida. A aula refaz esses arquivos.",
+   "itens": [
+    {
+     "tipo": "rever",
+     "pergunta": "Explico o que faz o await?",
+     "t": "Aula 08: JavaScript essencial",
+     "h": "#academy/qe-aula-08/s05"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Digo o caminho da feature até o relatório?",
+     "t": "Aula 08: as três peças",
+     "h": "#academy/qe-aula-08/s03"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Sei de onde vem o page dentro das chaves?",
+     "gap": "fixture-chaves"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Diferencio await de espera automática?",
+     "gap": "await-autowait"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Lembro o que é o status 429?",
+     "t": "Aula 04: códigos de status",
+     "h": "#academy/qe-aula-04/s11"
+    }
+   ]
+  },
+  {
+   "aula": 10,
+   "titulo": "Playwright, dia 3",
+   "porque": "O cadastro repete o molde do login, e a aula termina no GitHub.",
+   "itens": [
+    {
+     "tipo": "rever",
+     "pergunta": "Explico class, constructor e this?",
+     "t": "Aula 09: classes e Page Object",
+     "h": "#academy/qe-aula-09/s09"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Sei por que o .env não vai para o Git?",
+     "t": "Aula 09: o arquivo .env",
+     "h": "#academy/qe-aula-09/s05"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Monto um texto com crase e ${ }?",
+     "t": "Aula 08: JavaScript essencial",
+     "h": "#academy/qe-aula-08/s05"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Entendo o que é uma fixture?",
+     "gap": "fixture-chaves"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Sei os quatro lugares por onde o arquivo passa no Git?",
+     "gap": "git-quatro-lugares"
+    }
+   ]
+  },
+  {
+   "aula": 11,
+   "titulo": "Playwright: testes de API",
+   "porque": "O caderno desta aula ainda não saiu. A lista segue o tema anunciado: cadastro e login por requisição.",
+   "itens": [
+    {
+     "tipo": "rever",
+     "pergunta": "Digo o que vai num request e num response?",
+     "t": "Aula 04: request e response",
+     "h": "#academy/qe-aula-04/s10"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Conto a ordem criar, consultar, apagar e conferir o 404?",
+     "t": "Aula 05: o ciclo completo",
+     "h": "#academy/qe-aula-05/s13"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Sei o que a mochila ctx guarda entre os passos?",
+     "t": "Aula 10: mochila ctx",
+     "h": "#academy/qe-aula-10/s04"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Escrevo uma conferência de status e de corpo?",
+     "gap": "tests-bruno"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Leio um JSON com lista e objeto dentro?",
+     "gap": "ler-json"
+    }
+   ]
+  },
+  {
+   "aula": "tosca",
+   "titulo": "Tricentis Tosca",
+   "porque": "O módulo de janeiro troca o código por modelos. As ideias das aulas 1, 9 e 10 continuam valendo.",
+   "itens": [
+    {
+     "tipo": "rever",
+     "pergunta": "Explico o que um Page Object resolve?",
+     "t": "Aula 09: classes e Page Object",
+     "h": "#academy/qe-aula-09/s09"
+    },
+    {
+     "tipo": "rever",
+     "pergunta": "Digo a diferença entre agir e conferir?",
+     "t": "Aula 10: asserções com expect",
+     "h": "#academy/qe-aula-10/s03"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "De uma regra, tiro classes e limites?",
+     "gap": "tecnicas-teste"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Sei o que é um elemento e uma propriedade na tela?",
+     "gap": "html-dom"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Sei comparar o Tosca com o Playwright?",
+     "gap": "tosca-visao"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Conheço as seções do Commander?",
+     "gap": "tosca-secoes"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Sei o que é escanear um Module?",
+     "gap": "tosca-modules-scan"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Leio um TestCase linha por linha?",
+     "gap": "tosca-testcase"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Escolho entre Input, Verify e Buffer?",
+     "gap": "tosca-actionmodes"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Entendo TestSheet e Template?",
+     "gap": "tosca-design"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Sei reaproveitar um login?",
+     "gap": "tosca-reuso"
+    },
+    {
+     "tipo": "base",
+     "pergunta": "Sei o que fazer quando a execução falha?",
+     "gap": "tosca-execucao"
+    }
+   ]
+  }
+ ]
+}

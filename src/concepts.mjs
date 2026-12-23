@@ -39,7 +39,7 @@ function detailDialog(it) {
 }
 
 const compact = () => matchMedia('(max-width: 899px), (max-height: 640px)').matches;
-const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = () => false;  // animações sempre ligadas (ver reduced() em ui.mjs)
 
 // Paginação horizontal sem barra de rolagem: botões < >, arraste (mouse e toque), roda lateral e foco por teclado.
 function pager(vp, track, stage, onUi) {
@@ -289,7 +289,12 @@ export function viewConcepts() {
     const id = st.sel; st.sel = null; dropFly(); mark();
     if (refocus && id) { const c = chipEl(id); if (c) c.focus({preventScroll: true}); }
   }
-  root.addEventListener('keydown', e => { if (e.key === 'Escape' && st.sel && !document.querySelector('dialog[open]')) closeSel(true); });
+  // no documento, e não em root: depois de um clique fora do cartão o foco sai do quadro, e o Esc precisa continuar valendo
+  const onEsc = e => {
+    if (!root.isConnected) { document.removeEventListener('keydown', onEsc); return; }
+    if (e.key === 'Escape' && st.sel && !document.querySelector('dialog[open]')) closeSel(true);
+  };
+  document.addEventListener('keydown', onEsc);
 
   const boardView = h('div', {class: 'cm-boardview', hidden: true},
     h('header', {class: 'cm-head'}, h('h1', {}, 'Painel de conceitos'), count, pageInfo, h('button', {type: 'button', class: 'btn ghost sm cm-back', onclick: () => go('home')}, 'Voltar ao início')),

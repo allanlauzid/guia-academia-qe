@@ -6,6 +6,7 @@ import {exportButton} from './export.mjs';
 import {hasPrep, prepTab} from './prep.mjs';
 import {hasQuiz, quizTab} from './quiz.mjs';
 import {hasPratica, praticaTab} from './pratica.mjs';
+import {starSection, beforeButton} from './gaps.mjs';
 
 const TABS = [['visao', 'Visão geral'], ['caderno', 'Caderno'], ['conceitos', 'Conceitos'], ['perguntas', 'Perguntas'], ['praticar', 'Praticar'], ['exemplos', 'Exemplos']];
 // Aba extra, à esquerda de "Visão geral", só nas aulas com `prep` (o que preparar para a próxima aula). Nunca é a aba padrão.
@@ -57,6 +58,7 @@ export const TUTORIALS = [
   {id: 'agentes', logo: 'agentes', title: 'Agentes de IA', short: 'Agentes', desc: 'Como um agente decide, age e verifica o próprio trabalho, e qual é o seu papel nisso.', chips: ['6 capítulos'], href: 'tutorial-agentes/index.html'},
   {id: 'antigravity', logo: 'antigravity', title: 'Google Antigravity', short: 'Antigravity', desc: 'A plataforma de agentes do Google: formatos, plano de implementação, revisão e CLI.', chips: ['6 capítulos'], href: 'tutorial-antigravity/index.html'},
   {id: 'playwright', logo: 'playwright', title: 'Automação web com Playwright', short: 'Playwright', desc: 'Do zero ao primeiro teste, com a documentação oficial: instalação, locators, Codegen, depuração e o projeto Playwright + Cucumber da Aula 08.', chips: ['11 capítulos', 'Playwright 1.66'], href: 'tutorial-playwright/index.html'},
+  {id: 'tosca', logo: 'tosca', title: 'Tricentis Tosca do zero', short: 'Tosca', desc: 'Automação sem código para as aulas de janeiro: escanear telas, montar TestCases, combinar dados e executar, com a aplicação de treino da Tricentis.', chips: ['10 capítulos', 'Tosca 2026.1'], href: 'tutorial-tosca/index.html'},
 ];
 const logoImg = (t, cls = 'tut-logo') => h('span', {class: cls, 'aria-hidden': 'true'}, h('img', {src: `assets/logos/${t.logo}.svg`, alt: '', width: 28, height: 28, loading: 'lazy'}));
 
@@ -141,7 +143,13 @@ export function viewAcademy() {
   for (const s of SCHEDULE().filter(x => !S.lessons.some(l => l.number === x.n))) {
     const item = h('li', {class: 'tl-item upcoming', id: `aula-${s.n}`, 'data-reveal': ''}, h('div', {class: 'tl-dot'}, h('span', {}, String(s.n))),
       h('div', {class: 'card ghost-card'}, h('h2', {}, `Aula ${String(s.n).padStart(2, '0')} · ${s.title}`), h('p', {class: 'meta'}, fmtDate(s.date)), h('p', {class: 'muted'}, 'O caderno será publicado depois da aula.')));
+    beforeButton(s.n).then(b => b && item.querySelector('.card').append(b));
     tl.append(item); entries.push({n: s.n, date: s.date, title: s.title, el: item, upcoming: true});
+  }
+  if (!S.lessons.some(l => /tosca/i.test(l.title))) {
+    const jan = h('li', {class: 'tl-item upcoming', id: 'aula-tosca', 'data-reveal': ''}, h('div', {class: 'tl-dot'}, h('span', {}, '★')), h('div', {class: 'card ghost-card'}, h('h2', {}, 'Janeiro · Tricentis Tosca'), h('p', {class: 'muted'}, 'Material de revisão para estudar antes das aulas.')));
+    beforeButton('tosca').then(b => b && jan.querySelector('.card').append(b));
+    tl.append(jan);
   }
   root.append(tl);
   if (!S.lessons.length) root.append(h('div', {class: 'empty'}, h('h2', {}, 'Nenhuma aula publicada ainda'), h('p', {}, 'Os cadernos aparecem aqui depois de cada aula.')));
@@ -165,6 +173,7 @@ export function viewLesson(l, sub) {
     h('div', {class: 'page-actions'}, exportButton({kind: 'aula', id: l.lesson_id})),
     h('div', {class: 'hero-progress'}, h('p', {class: 'hero-sections-label'}, 'Seções de Cadernos'), sectionTrack(l, {cls: 'lg'}),
       h('p', {class: 'meta'}, h('strong', {'data-count': l.lesson_id}, String(st.studied)), ` de ${st.sections} seções estudadas · ${st.concepts} de ${st.conceptTotal} conceitos dominados · ${st.correct} de ${st.questionTotal} questões certas`))));
+  beforeButton(l.number).then(b => b && root.querySelector('.lesson-hero').append(b));
   const tabs = h('nav', {class: 'tabs', 'aria-label': 'Partes da aula'});
   for (const [id, label] of T) {
     const prep = id === 'preparar';
@@ -390,7 +399,7 @@ function renderSection(l, s, i) {
     h('h2', {id: 'h-' + s.id}, h('span', {class: 'nb-n', 'aria-hidden': 'true'}, String(i + 1)), s.title),
     h('p', {class: 'meta'}, `Seção ${i + 1} de ${l.sections.length} · ≈ ${s.minutes} min de aula`),
     h('p', {class: 'nb-summary'}, s.summary)));
-  for (const b of s.blocks) sec.append(block(b, l));
+  const blks = s.blocks.map(b => block(b, l)); sec.append(...blks); starSection(l, s, blks);
   if (s.concepts.length) sec.append(h('div', {class: 'nb-concepts'}, h('span', {class: 'muted small'}, 'Conceitos desta seção'),
     h('div', {class: 'chips'}, s.concepts.map(cid => { const c = l.concepts.find(x => x.id === cid); return c && h('button', {class: 'chip' + (isDone(K.concept(l, cid)) ? ' done' : ''), onclick: () => openConcept(l, cid)}, c.pt); }))));
   const btn = h('button', {class: 'btn ' + (isDone(key) ? 'done' : 'quiet'), disabled: !S.repo}, isDone(key) ? [icon('check', 16), 'Seção estudada'] : 'Marcar seção como estudada');

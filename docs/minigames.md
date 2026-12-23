@@ -55,4 +55,4 @@ Como o desafio usa o jogo de verdade: o tabuleiro grava o desafio pendente em `g
 - Os jogos ocupam a tela inteira e escondem a navegação do site; há botão de tela cheia (Android e PC; no iPhone, instalar o site na tela inicial abre sem barras).
 - A Forca pede o celular na horizontal (no Android, a tela cheia tenta travar a orientação).
 - Tepow Ran: deslizar para os lados troca de porta e para cima pula; tocar em cada metade da tela também troca de lado.
-- Som desligado por padrão; animações respeitam "reduzir movimento".
+- Som desligado por padrão; as animações funcionam sempre, mesmo com "reduzir movimento" ligado no aparelho.

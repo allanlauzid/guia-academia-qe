@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SHIP_DIRS = ['assets', 'data', 'src', 'tutorial-bruno', 'tutorial-playwright', 'tutorial-git', 'tutorial-github', 'tutorial-antigravity', 'tutorial-agentes', 'tutorial-gemini', 'tutorial-swagger', 'resumos']
+SHIP_DIRS = ['assets', 'data', 'src', 'tutorial-bruno', 'tutorial-playwright', 'tutorial-git', 'tutorial-github', 'tutorial-antigravity', 'tutorial-agentes', 'tutorial-gemini', 'tutorial-swagger', 'tutorial-tosca', 'resumos']
 SHIP_FILES = ['index.html', 'classico.html', 'legacy.html', 'manifest.webmanifest']
 GENERATED = {'data/build-info.json', 'sw.js'}
 TOOL_IDS = ['quiz', 'lab', 'cards', 'glossary', 'extraquiz', 'study']

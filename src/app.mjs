@@ -1,4 +1,5 @@
 // Guia Academia QE — shell, roteamento e telas gerais. Local First: todo progresso fica neste navegador.
+import {initGapToggle} from './gaps.mjs';
 import {viewBolso} from './bolso.mjs';
 import {viewLab} from './lab.mjs';
 import {viewConcepts} from './concepts.mjs';
@@ -163,6 +164,8 @@ const notFound = () => h('div', {class: 'page'}, h('h1', {}, 'Página não encon
 
 // Tabelas que aparecem depois (abas da aula, seções abertas, diálogos) também ganham o formato de cartão no celular.
 new MutationObserver(muts => { if (muts.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.tagName === 'TABLE' || n.querySelector?.('table'))))) stackTables(main); }).observe(main, {childList: true, subtree: true});
+
+initGapToggle($('gap-toggle'), main);
 
 /* ---------- Início ---------- */
 function nextLesson() { const today = new Date().toISOString().slice(0, 10); return (S.acervo?.upcoming || []).filter(u => u.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0] || null; }
@@ -768,7 +771,7 @@ addEventListener('scroll', onScroll, {passive: true});
   const show = () => { root.classList.remove('hide-top'); acc = 0; };
   addEventListener('scroll', () => {
     const y = scrollY, dy = y - lastY; lastY = y;
-    if (!narrow.matches || y < 120 || root.classList.contains('gm') || document.querySelector('dialog[open]')) return show();
+    if (!narrow.matches || y < 120 || root.classList.contains('gm') || root.classList.contains('gap-aviso') || document.querySelector('dialog[open]')) return show();
     if ((dy > 0) !== (acc > 0)) acc = 0;
     acc += dy;
     if (acc > 24) root.classList.add('hide-top'); else if (acc < -12) root.classList.remove('hide-top');

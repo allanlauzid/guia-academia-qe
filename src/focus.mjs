@@ -7,7 +7,7 @@ const KEY = 'guia-qa-focus', ZKEY = 'guia-qa-focus-zoom', RKEY = 'guia-qa-focus-
 const M = 28, RAD = 24, O = 80, S = 40, Z = .01, ZMIN = 110, ZMAX = 200;
 const root = document.documentElement;
 const ls = {get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }};
-const mq = {wide: matchMedia('(min-width:901px)'), ptr: matchMedia('(hover:hover) and (pointer:fine)'), more: matchMedia('(prefers-contrast:more)'), forced: matchMedia('(forced-colors:active)'), rm: matchMedia('(prefers-reduced-motion:reduce)'), rt: matchMedia('(prefers-reduced-transparency:reduce)')};
+const mq = {wide: matchMedia('(min-width:901px)'), ptr: matchMedia('(hover:hover) and (pointer:fine)'), more: matchMedia('(prefers-contrast:more)'), forced: matchMedia('(forced-colors:active)'), rm: matchMedia('not all'), rt: matchMedia('(prefers-reduced-transparency:reduce)')};
 const q = s => document.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (v !== false && v != null) n.setAttribute(k, v === true ? '' : v); } n.append(...kids.filter(Boolean)); return n; };
 const svg = (inner, size = 20) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', size); s.setAttribute('height', size); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'ico'); s.innerHTML = inner; return s; };

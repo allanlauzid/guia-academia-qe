@@ -1,0 +1,58 @@
+/* Estrelas roxas (conteúdo complementar) */
+.gap-star{display:inline-grid;place-items:center;width:28px;height:28px;margin:-6px 1px -6px -2px;padding:0;border:0;border-radius:50%;background:none;color:var(--gap);cursor:pointer;vertical-align:middle;position:relative}
+.gap-star::after{content:"";position:absolute;inset:-6px}
+.gap-star svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;transition:transform .18s}
+.gap-star:hover{background:var(--gap-soft)}.gap-star:hover svg{transform:scale(1.15)}
+.gap-star:focus-visible{outline:3px solid var(--gap);outline-offset:1px}
+.gap-star.done svg{fill:none}
+.gap-ref{text-decoration:underline dotted var(--gap);text-decoration-thickness:2px;text-underline-offset:4px}
+.gap-star.done+.gap-ref,.gap-star.done+* .gap-ref{text-decoration-color:transparent}
+:root{--gap:#A100FF;--gap-ink:#7500C0;--gap-soft:#F6EBFF}
+:root[data-theme=dark]{--gap:#BE82FF;--gap-ink:#D9B3FF;--gap-soft:#2E0B4D}
+.gap-kind{margin:0 0 4px!important;color:var(--gap-ink);font-size:14px;font-weight:600}
+.gap-sheet .sheet-body h3{font-size:17px;margin:0 0 6px}
+.gap-why{background:var(--gap-soft);padding:14px 16px;border-radius:12px}
+.gap-main{display:grid;gap:16px}.gap-main>*,.gap-main table{min-width:0}
+.gap-defs{display:grid;gap:10px;margin:0}.gap-defs dt{font-weight:700}.gap-defs dd{margin:0}
+.gap-steps{margin:0;padding-left:24px;display:grid;gap:8px}.gap-steps li::marker{font-weight:700;color:var(--gap-ink)}
+.gap-table{overflow-x:auto}.gap-table table{width:100%;border-collapse:collapse;font-size:15px}
+.gap-table th,.gap-table td{white-space:normal;overflow-wrap:break-word;text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+.gap-table thead th{color:var(--muted);font-weight:600}.gap-table code{overflow-wrap:anywhere}
+.gap-sheet pre.code{margin:0;font-size:13.5px;overflow-x:auto}
+.gap-warn{background:var(--warn-bg,#FFF4D6);padding:12px 14px;border-radius:12px}
+.gap-opts{display:grid;gap:8px;margin:10px 0}
+.gap-opt{min-height:44px;text-align:left;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.gap-opt:hover{border-color:var(--gap)}.gap-opt.ok{border-color:#0A7D45;box-shadow:inset 0 0 0 1px #0A7D45}.gap-opt.no{border-color:#C4314B;box-shadow:inset 0 0 0 1px #C4314B}
+@media print{.gap-star{display:none}.gap-ref{text-decoration:none}}
+.gap-before{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 18px 8px 14px;margin:14px 0 0;border:1.5px solid var(--gap);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.gap-before:hover{background:var(--gap-soft)}.gap-before:focus-visible{outline:3px solid var(--gap);outline-offset:2px}
+.gap-before svg{width:24px;height:24px;fill:var(--gap);flex:none}.gap-before strong,.gap-before small{display:block;line-height:1.3}.gap-before small{color:var(--muted);font-size:14px}
+.gap-sheet .sheet-body .gap-pre{list-style:none;padding:0;margin:12px 0 0}.gap-pre li{padding:14px 0;border-top:1px solid var(--line)}.gap-pre li>p{font-weight:600;margin:0 0 6px}
+.gap-pre li>div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.gap-go{flex:1 1 0;min-width:0;min-height:32px;padding:4px 0;border:0;background:none;color:var(--gap-ink);font:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.gap-tag{font-size:13px;font-weight:650;padding:2px 9px;border-radius:99px;background:var(--surface-2);color:var(--ink-2)}.gap-tag.base{background:var(--gap-soft);color:var(--gap-ink)}
+/* Estrelas desligadas por padrão; <html data-gaps="on"> liga */
+html:not([data-gaps=on]) .gap-star{display:none}
+html:not([data-gaps=on]) .gap-ref{text-decoration:none}
+html[data-gaps=on] .gap-star{animation:gapIn .45s cubic-bezier(.34,1.56,.64,1) both}
+.gap-toggle{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1.5px solid var(--gap);border-radius:var(--radius-sm,10px);background:var(--surface);color:var(--gap);cursor:pointer;animation:gapIn .45s cubic-bezier(.34,1.56,.64,1) both}
+.gap-toggle[hidden]{display:none}
+.gap-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:fill .2s}
+.gap-toggle[aria-pressed=true]{background:var(--gap-soft)}.gap-toggle[aria-pressed=true] svg{fill:currentColor}
+.gap-toggle:hover{background:var(--gap-soft)}.gap-toggle:focus-visible{outline:3px solid var(--gap);outline-offset:2px}
+.gap-hint{position:fixed;z-index:39;width:0;height:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;animation:gapHintIn .45s cubic-bezier(.34,1.56,.64,1) both}
+.gap-hint.cima{flex-direction:column-reverse;justify-content:flex-start}
+.gap-hint.baixo{z-index:41;--de:18px}.gap-hint.cima{--de:-18px}
+.gap-hint.out{animation:gapHintOut .4s ease-in both}
+.gap-hint-a{flex:none;animation:gapSeta .9s cubic-bezier(.45,0,.55,1) infinite alternate}
+.gap-hint-a svg{width:26px;height:34px;max-width:none;fill:var(--gap);stroke:var(--surface);stroke-width:1.5;stroke-linejoin:round;paint-order:stroke}
+.gap-hint-t{flex:none;white-space:nowrap;padding:7px 14px;border-radius:99px;background:var(--gap-ink);color:#fff;font-size:15px;font-weight:650;line-height:1.3;box-shadow:0 0 0 2px var(--surface),0 6px 18px rgba(40,0,70,.25)}
+.gap-hint.baixo .gap-hint-t{margin-top:12px}.gap-hint.cima .gap-hint-t{margin-bottom:12px}
+:root[data-theme=dark] .gap-hint-t{color:#1E0B33}
+@keyframes gapIn{from{opacity:0;transform:scale(.3) rotate(-40deg)}}
+@keyframes gapSeta{from{transform:translateY(calc(var(--de)*.8))}to{transform:none}}
+@keyframes gapHintIn{from{opacity:0;transform:translateY(var(--de)) scale(.8)}}
+@keyframes gapHintOut{to{opacity:0;transform:translateY(var(--de)) scale(.8)}}
+@media (max-width:900px){html.hide-top .gap-hint.baixo{opacity:0}}
+@media (max-width:760px){.gap-toggle{flex-basis:44px;width:44px;height:44px}}
+@media (max-width:430px){.has-gaps .topbar .search-btn{flex:0 0 44px;padding:0;justify-content:center}.has-gaps .topbar .search-btn>span{display:none}}
+@media print{.gap-hint,.gap-toggle{display:none!important}}

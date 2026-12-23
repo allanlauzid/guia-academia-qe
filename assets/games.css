@@ -165,10 +165,7 @@ html.gm main{padding:0!important;max-width:none!important}
 .strong{font-weight:700}
 .confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 
-@media (prefers-reduced-motion:reduce){
-  .mg-cta,.mg-cta::after,.mg-cta-ic,.kr-art span,.tp-art .runner,.gm-rotate-ic,.kr-dots li.now,.kr-timer.low>span{animation:none!important}
-  .gm-logo,.gm-intro,.kr-q,.kr-opt,.res-card,.gm-count.pop,.kr-plus{animation:none!important}
-}
+
 
 /* ---------- Tepow Ran ---------- */
 .gm-stage:has(.tp-wrap){padding:0;overflow:hidden}
@@ -384,9 +381,7 @@ html.gm main{padding:0!important;max-width:none!important}
 .mg-card:active{transform:translateY(3px)}
 .mg-play{box-shadow:0 4px 0 rgba(0,0,0,.25);border-radius:14px;font-weight:900}
 
-@media (prefers-reduced-motion:reduce){
-  .gm-root::after,.kr-q,.kr-secs.low,.res-star.pop{animation:none!important}
-}
+
 .tp-anchor{position:fixed;width:1px;height:1px;pointer-events:none}
 .gm-ic{flex:none}
 @media (max-width:520px){
@@ -479,7 +474,7 @@ html.gm main{padding:0!important;max-width:none!important}
 @keyframes ttRun{0%,18%{transform:none}25%{transform:translate(34px,-46px)}29%{transform:translate(34px,-36px)}31%{transform:translate(34px,-30px) scale(1.25,.7)}36%{transform:translate(34px,-60px) scale(.8,1.35)}44%,72%{transform:translate(34px,-260px) scale(.8,1.35)}80%{transform:translate(0,-6px) scale(.85,1.25)}83%{transform:translate(0,0) scale(1.25,.75)}88%,100%{transform:none}}
 @keyframes ttBtn{0%,8%,18%,100%{transform:none}11%,14%{transform:translateY(3px);box-shadow:0 1px 0 #B45309}}
 @keyframes ttHand{0%{transform:translate(30px,20px);opacity:0}6%{transform:translate(0,4px);opacity:1}11%,14%{transform:translate(0,10px)}20%{transform:translate(10px,30px);opacity:0}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.tp-spring,.tp-spring.tease,.tt-road,.tt-door,.tt-pad,.tt-runner,.tt-btn,.tt-hand{animation:none!important}.tt-door{left:60%}.tt-pad{opacity:1}}
+
 
 
 /* ---------- Trilhas e fases (0.9.0) ---------- */
@@ -534,7 +529,7 @@ html.gm main{padding:0!important;max-width:none!important}
 .res-card .tr-badge{color:#3B1A00}
 .res-card .tr-badge.plat{color:#1E0B45}
 @media (max-width:520px){.tr-path{grid-template-rows:repeat(var(--rows,2),78px)}.tr-node{width:52px;height:52px;font-size:19px}.tr-world{min-width:72px;padding:6px 10px}}
-@media (prefers-reduced-motion:reduce){.tr-node.open:not(.done){animation:none}}
+
 
 /* ---------- Supergame (0.9.0) ---------- */
 .mg-super{margin:8px 0 16px;flex-direction:row}
@@ -589,4 +584,4 @@ html.gm main{padding:0!important;max-width:none!important}
 .sg-legend li{display:flex;gap:10px;align-items:flex-start}
 .sg-legend .sg-ic{font-size:22px;width:28px;text-align:center}
 @media (max-width:520px){.sg-board{gap:4px;grid-template-rows:repeat(5,48px)}.sg-num{font-size:9px}.sg-die{width:66px;height:66px;padding:9px}}
-@media (prefers-reduced-motion:reduce){.sg-cell.cur{animation:none}}
+

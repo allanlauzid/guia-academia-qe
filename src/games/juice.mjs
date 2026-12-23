@@ -1,5 +1,5 @@
 // Efeitos de resposta dos minigames: pontos que voam até o placar, faíscas, tremor de tela, placar que rola e estrelas.
-// Tudo respeita "reduzir movimento" e a opção "Tremor da tela" (guardada no aparelho). O HUD nunca treme: só o palco.
+// Tudo respeita a opção "Tremor da tela" (guardada no aparelho). O HUD nunca treme: só o palco.
 import {reduced} from '../ui.mjs';
 
 const LS_SHAKE = 'guia-qa-mg-shake';

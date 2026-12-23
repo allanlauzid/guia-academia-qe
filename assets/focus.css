@@ -42,7 +42,7 @@
 .fx-zoom-menu .side{position:fixed;left:0;top:var(--topbar);width:var(--side);height:calc((100dvh - var(--topbar)) / var(--fxz));zoom:var(--fxz);z-index:100001;background:var(--surface,#fff);box-shadow:0 20px 60px rgba(40,38,74,.3);border-radius:0 18px 18px 0}
 .fx-zoom-menu #main{grid-column:2}
 /* leveza e acessibilidade */
-@media (prefers-reduced-motion:reduce){#fx-veil,#fx-amp,#fx-tag,#fx-ruler i{transition:none!important}}
+
 @media (prefers-contrast:more),(forced-colors:active),print,(max-width:900px){#fx-veil,#fx-amp,#fx-tag,#fx-bar,#fx-ruler,#fx-toggle{display:none!important}}
 .fx-on .toasts{z-index:100010}
 .fx-on .tts-ui{z-index:100008}
