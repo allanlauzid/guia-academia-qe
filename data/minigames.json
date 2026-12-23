@@ -5503,6 +5503,556 @@
     "Permite avaliar rapidamente se as descrições explicam o que mudou",
     "Será conferido no desafio para validar pelo menos três gravações"
    ]
+  },
+  {
+   "id": "f501",
+   "lesson": "qe-aula-11",
+   "palavra": "REQUEST",
+   "tema": "Playwright API",
+   "dicas": [
+    "Fixture nativa usada nos construtores das classes de API",
+    "Dispara chamadas HTTP diretas sem abrir nenhuma janela de navegador",
+    "Concatena automaticamente a baseURL definida na configuração"
+   ]
+  },
+  {
+   "id": "f502",
+   "lesson": "qe-aula-11",
+   "palavra": "USUARIOSAPI",
+   "tema": "Arquitetura API",
+   "dicas": [
+    "Classe criada na pasta api/ para cadastro e autenticação",
+    "Traduz propriedades em português de dados.js para inglês",
+    "Apenas executa as chamadas sem conter verificações internas"
+   ]
+  },
+  {
+   "id": "f503",
+   "lesson": "qe-aula-11",
+   "palavra": "CONTAAPI",
+   "tema": "Arquitetura API",
+   "dicas": [
+    "Segunda classe criada na pasta api/ voltada à carteira bancária",
+    "Possui um método autenticado e outro sem credencial Bearer",
+    "Acessa o endpoint /api/banking/account com método GET"
+   ]
+  },
+  {
+   "id": "f504",
+   "lesson": "qe-aula-11",
+   "palavra": "CRACHA",
+   "tema": "Autenticação",
+   "dicas": [
+    "Analogia usada na aula para explicar o papel do token de acesso",
+    "Você recebe no login e precisa apresentar em cada porta protegida",
+    "Sem apresentá-lo, o servidor devolve código 401"
+   ]
+  },
+  {
+   "id": "f505",
+   "lesson": "qe-aula-11",
+   "palavra": "ACCESSTOKEN",
+   "tema": "Autenticação",
+   "dicas": [
+    "Propriedade devolvida no JSON após o login bem-sucedido",
+    "Guardada em ctx.token para autenticar chamadas seguintes",
+    "Validada sem fixar texto por meio de checagem de valor preenchido"
+   ]
+  },
+  {
+   "id": "f506",
+   "lesson": "qe-aula-11",
+   "palavra": "AUTHORIZATION",
+   "tema": "Cabeçalhos HTTP",
+   "dicas": [
+    "Nome da chave de metadado que transporta a credencial de acesso",
+    "Recebe a palavra Bearer seguida de espaço e do token dinâmico",
+    "Omitido propositalmente no teste negativo de consulta bancária"
+   ]
+  },
+  {
+   "id": "f507",
+   "lesson": "qe-aula-11",
+   "palavra": "CONFLITO",
+   "tema": "Status HTTP",
+   "dicas": [
+    "Significado do código 409 devolvido ao repetir o mesmo e-mail",
+    "Indica que o recurso tentado já existe na base do servidor",
+    "Testado no segundo cenário de features/api.feature"
+   ]
+  },
+  {
+   "id": "f508",
+   "lesson": "qe-aula-11",
+   "palavra": "TRY IT OUT",
+   "tema": "Swagger",
+   "dicas": [
+    "Botão na documentação viva que libera editar e enviar o JSON",
+    "Usado ao vivo para provocar 400 sem complemento e 201 com sucesso",
+    "Permite explorar endpoints sem abrir Bruno nem VS Code"
+   ]
+  },
+  {
+   "id": "f509",
+   "lesson": "qe-aula-11",
+   "palavra": "AUTHORIZE",
+   "tema": "Swagger",
+   "dicas": [
+    "Botão com cadeado no topo de /docs para aplicar a credencial",
+    "Permite testar rotas protegidas direto na documentação interativa",
+    "Evita preencher cabeçalhos manualmente em cada chamada"
+   ]
+  },
+  {
+   "id": "f510",
+   "lesson": "qe-aula-11",
+   "palavra": "SERVERS",
+   "tema": "Swagger",
+   "dicas": [
+    "Bloco no topo de /docs que define o prefixo /api das rotas",
+    "Explica por que /login listado lá vira /api/login no código",
+    "Conferi-lo antes de codificar evita erros 404 bobos"
+   ]
+  },
+  {
+   "id": "f511",
+   "lesson": "qe-aula-11",
+   "palavra": "FIRSTNAME",
+   "tema": "Contrato JSON",
+   "dicas": [
+    "Chave em inglês exigida pelo endpoint de cadastro para o primeiro nome",
+    "Recebe o valor de usuario.nome vindo de support/dados.js",
+    "Exemplo da tradução de campos feita dentro da classe de API"
+   ]
+  },
+  {
+   "id": "f512",
+   "lesson": "qe-aula-11",
+   "palavra": "LASTNAME",
+   "tema": "Contrato JSON",
+   "dicas": [
+    "Chave em inglês exigida pela API para o sobrenome do usuário",
+    "Recebe o valor de usuario.sobrenome gerado na massa fictícia",
+    "Conferida diretamente no modelo exibido em /docs"
+   ]
+  },
+  {
+   "id": "f513",
+   "lesson": "qe-aula-11",
+   "palavra": "ZIPCODE",
+   "tema": "Contrato JSON",
+   "dicas": [
+    "Chave em inglês usada no corpo JSON para o código postal",
+    "Recebe o valor de usuario.cep de support/dados.js",
+    "Faz parte do bloco de endereço enviado em POST /api/users"
+   ]
+  },
+  {
+   "id": "f514",
+   "lesson": "qe-aula-11",
+   "palavra": "COMPLEMENT",
+   "tema": "Contrato JSON",
+   "dicas": [
+    "Campo obrigatório de endereço que gerou status 400 ao ser omitido",
+    "Preenchido ao vivo no Swagger para o cadastro retornar 201",
+    "Recebe a informação extra de endereço na classe de cadastro"
+   ]
+  },
+  {
+   "id": "f515",
+   "lesson": "qe-aula-11",
+   "palavra": "RESPOSTA JSON",
+   "tema": "Playwright API",
+   "dicas": [
+    "Chamada assíncrona que converte o corpo HTTP em objeto JS",
+    "Exige await na frente para resolver o resultado assíncrono",
+    "Devolve propriedades como message, token de acesso e account"
+   ]
+  },
+  {
+   "id": "f516",
+   "lesson": "qe-aula-11",
+   "palavra": "TOBETRUTHY",
+   "tema": "Asserções",
+   "dicas": [
+    "Asserção que passa para qualquer valor diferente de false, null, undefined ou vazio",
+    "Ideal para conferir que um token aleatório veio preenchido",
+    "Dispensa comparar o código secreto contra uma string fixa"
+   ]
+  },
+  {
+   "id": "f517",
+   "lesson": "qe-aula-11",
+   "palavra": "TOBEFALSY",
+   "tema": "Asserções",
+   "dicas": [
+    "Oposto da verificação de valor preenchido no Playwright Test",
+    "Passa quando o valor avaliado é false, null, undefined, zero ou vazio",
+    "Descoberta ao vivo no autocomplete após dúvida da turma"
+   ]
+  },
+  {
+   "id": "f518",
+   "lesson": "qe-aula-11",
+   "palavra": "FALSY",
+   "tema": "JavaScript",
+   "dicas": [
+    "Categoria de valores avaliados como falsos em contexto booleano",
+    "Inclui null, undefined, zero, false e string vazia",
+    "Termo explicado em sala ao detalhar a validação do token"
+   ]
+  },
+  {
+   "id": "f519",
+   "lesson": "qe-aula-11",
+   "palavra": "INTEIRO",
+   "tema": "Parâmetros BDD",
+   "dicas": [
+    "Tipo numérico capturado por {int} sem aspas na frase Gherkin",
+    "Usado para receber códigos como 201, 409, 200 e o valor 5000",
+    "Diferente de {string}, que exige aspas duplas no texto"
+   ]
+  },
+  {
+   "id": "f520",
+   "lesson": "qe-aula-11",
+   "palavra": "ACCOUNT BALANCE",
+   "tema": "Contrato JSON",
+   "dicas": [
+    "Caminho aninhado no JSON que guarda o valor monetário bancário",
+    "Inicia em 5000 para todo usuário recém-criado na plataforma",
+    "Validado com expect(...).toBe(valor) no quarto cenário da API"
+   ]
+  },
+  {
+   "id": "f521",
+   "lesson": "qe-aula-11",
+   "palavra": "SALDO",
+   "tema": "Domínio Bancário",
+   "dicas": [
+    "Valor financeiro inicial de cinco mil consultado no teste de conta",
+    "Alterado de 5000 para 5001 na demonstração de falha provocada",
+    "Lido dentro do objeto account retornado por GET /api/banking/account"
+   ]
+  },
+  {
+   "id": "f522",
+   "lesson": "qe-aula-11",
+   "palavra": "CONSULTAR",
+   "tema": "Métodos API",
+   "dicas": [
+    "Método da classe bancária que recebe o token como parâmetro",
+    "Envia o cabeçalho Bearer para obter o extrato e os dados bancários",
+    "Retorna status 200 quando chamado após o passo de login"
+   ]
+  },
+  {
+   "id": "f523",
+   "lesson": "qe-aula-11",
+   "palavra": "SEM TOKEN",
+   "tema": "Cenário Negativo",
+   "dicas": [
+    "Variação de consulta bancária que omite o cabeçalho de autenticação",
+    "Deve retornar status 401 e terminar verde na execução",
+    "Implementada em um método separado na classe bancária"
+   ]
+  },
+  {
+   "id": "f524",
+   "lesson": "qe-aula-11",
+   "palavra": "NTH CHILD",
+   "tema": "Seletores CSS",
+   "dicas": [
+    "Pseudo-classe posicional frágil frequentemente gerada pelo Record",
+    "Quebra facilmente quando um novo bloco HTML entra antes na página",
+    "Pista visual de que o seletor precisa ser refatorado"
+   ]
+  },
+  {
+   "id": "f525",
+   "lesson": "qe-aula-11",
+   "palavra": "HASTEXT",
+   "tema": "Locators",
+   "dicas": [
+    "Opção passada a page.locator() para filtrar um container por texto interno",
+    "Encontra o card mesmo estando o título dentro de uma tag h3 filha",
+    "Substitui índices posicionais frágeis em telas sem data-testid"
+   ]
+  },
+  {
+   "id": "f526",
+   "lesson": "qe-aula-11",
+   "palavra": "MODULE CARD",
+   "tema": "Locators",
+   "dicas": [
+    "Classe CSS dos blocos da tela inicial usada no exemplo sem data-testid",
+    "Combinada com filtro de texto antes de encadear o botão Acessar",
+    "Demonstrada ao vivo no DevTools com ponto na frente"
+   ]
+  },
+  {
+   "id": "f527",
+   "lesson": "qe-aula-11",
+   "palavra": "CERQUILHA",
+   "tema": "Seletores CSS",
+   "dicas": [
+    "Símbolo usado na frente do nome em page.locator() para indicar ID",
+    "Faz par com o ponto (.), que representa classe CSS",
+    "Também aparece no exemplo negativo de Gherkin com #btn-3"
+   ]
+  },
+  {
+   "id": "f528",
+   "lesson": "qe-aula-11",
+   "palavra": "WAITFORTIMEOUT",
+   "tema": "Boas Práticas",
+   "dicas": [
+    "Pausa manual rígida considerada anti-padrão em testes com Playwright",
+    "Trava o teste por segundos inteiros mesmo com a tela já pronta",
+    "Deve ser evitada confiando no auto-wait nativo da ferramenta"
+   ]
+  },
+  {
+   "id": "f529",
+   "lesson": "qe-aula-11",
+   "palavra": "ESPERA FIXA",
+   "tema": "Boas Práticas",
+   "dicas": [
+    "Prática desaconselhada no item 5 dos pilares da aula",
+    "Torna a suíte lenta e instável em vez de aguardar condições reais",
+    "Substituída por asserções com await e timeout automático"
+   ]
+  },
+  {
+   "id": "f530",
+   "lesson": "qe-aula-11",
+   "palavra": "LIMITE DE LOGIN",
+   "tema": "Rate Limit",
+   "dicas": [
+    "Proteção do site que restringe a oito tentativas seguidas por IP",
+    "Após atingir o teto, libera apenas uma tentativa a cada quinze segundos",
+    "Quando acionada, devolve status 429 sem indicar defeito no código"
+   ]
+  },
+  {
+   "id": "f531",
+   "lesson": "qe-aula-11",
+   "palavra": "BLOQUEIO IP",
+   "tema": "HTTP 429",
+   "dicas": [
+    "Mecanismo de controle de taxa de requisições por endereço de rede",
+    "Motivo de aguardar alguns minutos antes de gravar o vídeo",
+    "Pode ser contornado no dia a dia filtrando cenários com --grep"
+   ]
+  },
+  {
+   "id": "f532",
+   "lesson": "qe-aula-11",
+   "palavra": "CTRL SPACE",
+   "tema": "VS Code",
+   "dicas": [
+    "Atalho usado no caminho de um import para acionar o autocomplete",
+    "Revelou ao vivo que a pasta api/ estava fora da raiz do projeto",
+    "Ajuda a prevenir erros do tipo Cannot find module"
+   ]
+  },
+  {
+   "id": "f533",
+   "lesson": "qe-aula-11",
+   "palavra": "CTRL P",
+   "tema": "VS Code",
+   "dicas": [
+    "Atalho que abre a busca rápida e aceita arquivo:linha do erro",
+    "Colar steps/api.steps.js:59 nele posiciona o cursor direto na falha",
+    "Acelera muito a leitura do stack trace durante a depuração"
+   ]
+  },
+  {
+   "id": "f534",
+   "lesson": "qe-aula-11",
+   "palavra": "PILHA DE CHAMADAS",
+   "tema": "Diagnóstico",
+   "dicas": [
+    "Tradução em português para a sequência de arquivos mostrada no erro",
+    "Aponta tanto a linha do step quanto a linha do spec gerado",
+    "Inclui também o número da coluna do caractere onde o expect falhou"
+   ]
+  },
+  {
+   "id": "f535",
+   "lesson": "qe-aula-11",
+   "palavra": "PROMISE",
+   "tema": "JavaScript",
+   "dicas": [
+    "Objeto assíncrono retornado quando esquecemos o await em resposta.json()",
+    "Fazer .message sobre ela devolve undefined e quebra a validação",
+    "Resolvida corretamente assim que colocamos await antes da chamada"
+   ]
+  },
+  {
+   "id": "f536",
+   "lesson": "qe-aula-11",
+   "palavra": "ROTA RELATIVA",
+   "tema": "Configuração",
+   "dicas": [
+    "Caminho curto como /api/users concatenado à URL base do config",
+    "Evita repetir o domínio completo em cada método da classe",
+    "Permite apontar toda a suíte para outro ambiente num único lugar"
+   ]
+  },
+  {
+   "id": "f537",
+   "lesson": "qe-aula-11",
+   "palavra": "RELATORIO API",
+   "tema": "Relatórios",
+   "dicas": [
+    "Página HTML aberta por npm run report ou Ctrl + clique no link",
+    "Principal forma de inspecionar chamadas sem janela de navegador",
+    "Exibe cada POST, GET e verificação executados no cenário"
+   ]
+  },
+  {
+   "id": "f538",
+   "lesson": "qe-aula-11",
+   "palavra": "MATERIAL ICON",
+   "tema": "VS Code",
+   "dicas": [
+    "Extensão visual opcional citada na aula para melhorar ícones de arquivos",
+    "Diferencia visualmente pastas, specs, Cucumber e arquivos JS",
+    "Curiosidade prática que não altera o funcionamento dos testes"
+   ]
+  },
+  {
+   "id": "f539",
+   "lesson": "qe-aula-11",
+   "palavra": "CODIGO PROPRIO",
+   "tema": "Desafio",
+   "dicas": [
+    "Princípio de que os scripts e o README foram escritos por você",
+    "Comprovado pelo vídeo explicativo e pelo histórico de commits no Git",
+    "Proíbe ferramentas de IA escrevendo ou corrigindo o repositório"
+   ]
+  },
+  {
+   "id": "f540",
+   "lesson": "qe-aula-11",
+   "palavra": "RUBRICA",
+   "tema": "Avaliação",
+   "dicas": [
+    "Tabela de critérios que distribui dez pontos em quatro dimensões",
+    "Atribui quatro pontos aos cenários rodando verdes pela tag",
+    "Avaliada usando um usuário próprio no .env durante a correção"
+   ]
+  },
+  {
+   "id": "f541",
+   "lesson": "qe-aula-11",
+   "palavra": "CAMADAS API",
+   "tema": "Avaliação",
+   "dicas": [
+    "Organização separando pasta api/, features/ e steps/ sem misturar expect",
+    "Observa separação de responsabilidades e locators resilientes",
+    "Valoriza estrutura limpa e fácil de manter na suíte"
+   ]
+  },
+  {
+   "id": "f542",
+   "lesson": "qe-aula-11",
+   "palavra": "ELIMINATORIO",
+   "tema": "Avaliação",
+   "dicas": [
+    "Categoria de falha grave como não entregar repositório ou vídeo",
+    "Também se aplica a projeto que não instala com npm install",
+    "Evitado testando um clone limpo em aba anônima antes do envio"
+   ]
+  },
+  {
+   "id": "f543",
+   "lesson": "qe-aula-11",
+   "palavra": "GUIA ANONIMA",
+   "tema": "Entrega",
+   "dicas": [
+    "Modo do navegador usado para conferir se o repositório está público",
+    "Garante que quem corrige conseguirá clonar o código sem bloqueio",
+    "Conferência rápida recomendada antes de compartilhar o link"
+   ]
+  },
+  {
+   "id": "f544",
+   "lesson": "qe-aula-11",
+   "palavra": "EXPLORACAO MANUAL",
+   "tema": "Boas Práticas",
+   "dicas": [
+    "Etapa recomendada antes de escrever qualquer código de automação",
+    "Consiste em percorrer a tela e o Swagger como um usuário real",
+    "Evita adivinhar nomes de campos, mensagens ou regras de negócio"
+   ]
+  },
+  {
+   "id": "f545",
+   "lesson": "qe-aula-11",
+   "palavra": "SEMANTICO",
+   "tema": "Locators",
+   "dicas": [
+    "Estilo de seletor (papel, rótulo, texto) que reflete o que o usuário vê",
+    "Consegue detectar se um rótulo mudou de CPF para CNPJ por engano",
+    "Preferido pela documentação oficial do Playwright em projetos reais"
+   ]
+  },
+  {
+   "id": "f546",
+   "lesson": "qe-aula-11",
+   "palavra": "SISTEMA ANTIGO",
+   "tema": "Projetos Reais",
+   "dicas": [
+    "Tipo de aplicação corporativa onde raramente existem atributos data-testid",
+    "Exige dominar DevTools, classes CSS e filtros por texto no dia a dia",
+    "Justifica não depender apenas do botão Record do Codegen"
+   ]
+  },
+  {
+   "id": "f547",
+   "lesson": "qe-aula-11",
+   "palavra": "ESQUELETO",
+   "tema": "Playwright BDD",
+   "dicas": [
+    "Trecho de step sugerido pelo comando npx bddgen quando falta código",
+    "Já traz a frase exata e os tipos de parâmetros prontos para copiar",
+    "Agiliza a passagem da feature escrita à mão para o arquivo JS"
+   ]
+  },
+  {
+   "id": "f548",
+   "lesson": "qe-aula-11",
+   "palavra": "CABECALHO HTTP",
+   "tema": "Playwright API",
+   "dicas": [
+    "Bloco enviado nas opções de chamada GET para metadados extras",
+    "Usado na classe bancária para transportar a credencial Bearer",
+    "Omitido no método que testa o bloqueio 401"
+   ]
+  },
+  {
+   "id": "f549",
+   "lesson": "qe-aula-11",
+   "palavra": "CORPO DATA",
+   "tema": "HTTP",
+   "dicas": [
+    "Chave usada no segundo argumento de chamada POST no Playwright",
+    "Transporta o objeto JSON com os dados do usuário no cadastro",
+    "Recebe as chaves traduzidas para inglês exigidas pelo servidor"
+   ]
+  },
+  {
+   "id": "f550",
+   "lesson": "qe-aula-11",
+   "palavra": "TRICENTIS TOSCA",
+   "tema": "Próximo Módulo",
+   "dicas": [
+    "Ferramenta que será estudada no retorno após o recesso em 04/01",
+    "Foco dos quatro dias finais de conteúdo da Academia",
+    "Anunciada durante o recado de encerramento da disciplina de Playwright"
+   ]
   }
  ]
 }

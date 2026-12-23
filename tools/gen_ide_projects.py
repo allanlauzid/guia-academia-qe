@@ -492,6 +492,25 @@ export default defineConfig({
 ]
 
 A10 = [
+F('.vscode/extensions.json', '''
+{
+  "recommendations": [
+    "ms-playwright.playwright",
+    "alexkrechik.cucumberautocomplete"
+  ]
+}
+''', 'json'),
+F('.vscode/settings.json', '''
+{
+  // Liga cada frase da .feature ao step correspondente (Ctrl+clique)
+  "cucumberautocomplete.steps": ["steps/**/*.js"],
+  "cucumberautocomplete.strictGherkinCompletion": false,
+  "cucumberautocomplete.strictGherkinValidation": false,
+
+  // Academia: recursos de IA do VS Code desligados (IA é proibida no desafio)
+  "chat.disableAIFeatures": true
+}
+''', 'json'),
 F('README.md', '''
 # Academia de Automação: Playwright + Cucumber
 
@@ -861,6 +880,201 @@ PROJ = [
  ('07', 's12', 'aula-07-projeto.json', 'agente-analista-modelo', 'agente.md', A7, 'Esqueleto do workspace do agente (sem a solução do desafio)'),
  ('09', 's10', 'aula-09-projeto.json', 'academia-playwright', 'pages/LoginPage.js', A9, 'Projeto completo da Aula 09 — academia-playwright (dia2-fim)'),
  ('10', 's11', 'aula-10-projeto.json', 'academia-playwright', 'pages/CadastroPage.js', A10, 'Projeto completo da Aula 10 — academia-playwright (7 passed + README + .gitignore)'),
+ ('11', 's11', 'aula-11-projeto.json', 'academia-playwright', 'api/UsuariosApi.js', [f for f in A10 if f['path'] != 'steps/login.steps.js'] + [
+F('steps/login.steps.js', '''
+import { expect } from '@playwright/test';
+import { When, Then } from '../support/bdd.js';
+import { LoginPage } from '../pages/LoginPage.js';
+import { HomePage } from '../pages/HomePage.js';
+
+When('faço login com credenciais válidas', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.fazerLogin(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);
+});
+
+When('faço login com e-mail {string} e senha {string}', async ({ page }, email, senha) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.fazerLogin(email, senha);
+});
+
+When('faço login com o usuário criado', async ({ page, ctx }) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.fazerLogin(ctx.usuario.email, ctx.usuario.senha);
+});
+
+Then('vejo a página inicial da plataforma', async ({ page }) => {
+  const homePage = new HomePage(page);
+  await expect(homePage.titulo).toBeVisible();
+});
+''', 'javascript'),
+F('features/front-api.feature', '''
+# language: pt
+@front-api
+Funcionalidade: Massa de teste criada pela API
+  Como QA
+  Quero criar o usuário pela API e usar pela tela
+  Para preparar os dados de forma rápida
+
+  Cenário: Usuário criado pela API entra pela tela
+    Dado que cadastrei um novo usuário pela API
+    E que acesso a plataforma
+    Quando faço login com o usuário criado
+    Então vejo a saudação com o meu nome
+''', 'gherkin'),
+F('api/UsuariosApi.js', '''
+export class UsuariosApi {
+  constructor(request) {
+    this.request = request;
+  }
+
+  async cadastrar(usuario) {
+    return await this.request.post('/api/users', {
+      data: {
+        firstName: usuario.nome,
+        lastName: usuario.sobrenome,
+        email: usuario.email,
+        password: usuario.senha,
+        cpf: usuario.cpf,
+        birthDate: usuario.dataNascimento,
+        phone: usuario.telefone,
+        gender: 'masculino',
+        treatment: 'sr',
+        zipCode: usuario.cep,
+        street: usuario.rua,
+        number: usuario.numero,
+        complement: usuario.complemento,
+        neighborhood: usuario.bairro,
+        city: usuario.cidade,
+        state: 'SP',
+        acceptTerms: true,
+      },
+    });
+  }
+
+  async login(email, senha) {
+    return await this.request.post('/api/login', {
+      data: { email: email, password: senha },
+    });
+  }
+}
+''', 'javascript'),
+F('api/ContaApi.js', '''
+export class ContaApi {
+  constructor(request) {
+    this.request = request;
+  }
+
+  async consultar(token) {
+    return await this.request.get('/api/banking/account', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+  }
+
+  async consultarSemToken() {
+    return await this.request.get('/api/banking/account');
+  }
+}
+''', 'javascript'),
+F('features/api.feature', '''
+# language: pt
+@api
+Funcionalidade: API da plataforma Testa aí QA
+  Como QA
+  Quero testar a API sem abrir navegador
+  Para validar as regras de negócio diretamente
+
+  Cenário: Cadastrar um usuário pela API
+    Quando cadastro um novo usuário pela API
+    Então a API responde com o status 201
+    E a resposta traz a mensagem "Usuário cadastrado com sucesso. Agora faça login."
+
+  Cenário: Não cadastrar o mesmo e-mail duas vezes
+    Dado que cadastrei um novo usuário pela API
+    Quando cadastro o mesmo usuário novamente pela API
+    Então a API responde com o status 409
+    E a resposta traz a mensagem "Já existe um usuário cadastrado com este e-mail."
+
+  Cenário: Login pela API devolve um token
+    Dado que cadastrei um novo usuário pela API
+    Quando faço login pela API
+    Então a API responde com o status 200
+    E a resposta traz um token de acesso
+
+  Cenário: Consultar a conta com token
+    Dado que cadastrei um novo usuário pela API
+    E faço login pela API
+    Quando consulto a minha conta pela API
+    Então a API responde com o status 200
+    E o saldo da conta é 5000
+
+  Cenário: Consultar a conta sem token
+    Quando consulto a conta pela API sem token
+    Então a API responde com o status 401
+    E a resposta traz a mensagem "Token ausente, inválido ou expirado."
+''', 'gherkin'),
+F('steps/api.steps.js', '''
+import { expect } from '@playwright/test';
+import { Given, When, Then } from '../support/bdd.js';
+import { UsuariosApi } from '../api/UsuariosApi.js';
+import { ContaApi } from '../api/ContaApi.js';
+import { gerarUsuario } from '../support/dados.js';
+
+Given('que cadastrei um novo usuário pela API', async ({ request, ctx }) => {
+  ctx.usuario = gerarUsuario();
+  const usuariosApi = new UsuariosApi(request);
+  const resposta = await usuariosApi.cadastrar(ctx.usuario);
+  expect(resposta.status()).toBe(201);
+});
+
+When('cadastro um novo usuário pela API', async ({ request, ctx }) => {
+  ctx.usuario = gerarUsuario();
+  const usuariosApi = new UsuariosApi(request);
+  ctx.resposta = await usuariosApi.cadastrar(ctx.usuario);
+  ctx.corpo = await ctx.resposta.json();
+});
+
+When('cadastro o mesmo usuário novamente pela API', async ({ request, ctx }) => {
+  const usuariosApi = new UsuariosApi(request);
+  ctx.resposta = await usuariosApi.cadastrar(ctx.usuario);
+  ctx.corpo = await ctx.resposta.json();
+});
+
+When('faço login pela API', async ({ request, ctx }) => {
+  const usuariosApi = new UsuariosApi(request);
+  ctx.resposta = await usuariosApi.login(ctx.usuario.email, ctx.usuario.senha);
+  ctx.corpo = await ctx.resposta.json();
+  ctx.token = ctx.corpo.accessToken;
+});
+
+When('consulto a minha conta pela API', async ({ request, ctx }) => {
+  const contaApi = new ContaApi(request);
+  ctx.resposta = await contaApi.consultar(ctx.token);
+  ctx.corpo = await ctx.resposta.json();
+});
+
+When('consulto a conta pela API sem token', async ({ request, ctx }) => {
+  const contaApi = new ContaApi(request);
+  ctx.resposta = await contaApi.consultarSemToken();
+  ctx.corpo = await ctx.resposta.json();
+});
+
+Then('a API responde com o status {int}', async ({ ctx }, status) => {
+  expect(ctx.resposta.status()).toBe(status);
+});
+
+Then('a resposta traz a mensagem {string}', async ({ ctx }, mensagem) => {
+  expect(ctx.corpo.message).toBe(mensagem);
+});
+
+Then('a resposta traz um token de acesso', async ({ ctx }) => {
+  expect(ctx.corpo.accessToken).toBeTruthy();
+});
+
+Then('o saldo da conta é {int}', async ({ ctx }, saldo) => {
+  expect(ctx.corpo.account.balance).toBe(saldo);
+});
+''', 'javascript'),
+ ], 'Projeto completo da Aula 11 — academia-playwright (dia4-fim: 7 web + 5 API + 1 bônus @front-api)'),
 ]
 def dump(p, d): p.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 
@@ -871,6 +1085,6 @@ for n, sid, fname, proj, default, files, title in PROJ:
     d = json.loads(p.read_text(encoding='utf-8'))
     s = next(x for x in d['sections'] if x['id'] == sid)
     s['blocks'] = [b for b in s['blocks'] if not (b.get('type') == 'ide')]
-    s['blocks'].append({'type': 'ide', 'origin': 'aula' if n in ('09', '10') else 'complemento', 'title': title, 'project_name': proj, 'files_src': 'data/' + fname, 'default_file': default})
+    s['blocks'].append({'type': 'ide', 'origin': 'aula' if n in ('09', '10', '11') else 'complemento', 'title': title, 'project_name': proj, 'files_src': 'data/' + fname, 'default_file': default})
     dump(p, d)
     print(n, sid, fname, len(files), 'arquivos')

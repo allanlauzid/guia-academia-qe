@@ -1,0 +1,2642 @@
+{
+ "schema_version": "2.0",
+ "lesson_id": "qe-aula-11",
+ "number": 11,
+ "title": "Automação web com Playwright (Dia 4): testes de API, autenticação Bearer, boas práticas e orientações do desafio",
+ "date": "2026-12-22",
+ "visibility": "approved",
+ "duration_label": "≈ 2 h 30 min de aula",
+ "overview": "Décima primeira aula da Academia e encerramento da disciplina de Playwright + Cucumber em JavaScript: revisão HTTP e exploração viva no Swagger (/docs), status codes (200, 201, 400, 401, 409 e 429), Token como crachá (Authorization: Bearer), fixture request sem navegador, classes api/UsuariosApi.js e api/ContaApi.js, features/api.feature com 5 cenários (@api) e steps/api.steps.js ({int} × {string}, await .json(), toBe, toBeTruthy), locators resilientes sem data-testid com .locator('.classe', { hasText }) × nth(), Checkpoint 1 (3 passed) e Checkpoint 2 (5 passed, 12 totais), Quebra e Conserta na API com Ctrl+P no stack trace, limite de login (429), 6 pilares de boas práticas e orientações gerais do desafio individual.",
+ "objectives": [
+  "Explicar a anatomia de requisição/resposta HTTP e interpretar os status 200, 201, 400, 401, 409 e 429 no Swagger (/docs).",
+  "Criar classes de cliente de API (UsuariosApi e ContaApi) usando a fixture request do Playwright sem colocar expect() na camada de chamada.",
+  "Traduzir dados fictícios de support/dados.js para o contrato JSON da API e ler respostas assíncronas com await resposta.json().",
+  "Autenticar rotas protegidas enviando Authorization: Bearer com o token salvo em ctx.token.",
+  "Construir cenários de API positivos (201, 200) e negativos (409, 401) diferenciando parâmetros {int} e {string}.",
+  "Aplicar expect().toBe() e expect().toBeTruthy() para validar status, mensagens, tokens dinâmicos e propriedades JSON aninhadas.",
+  "Construir locators resilientes sem data-testid usando page.locator('.classe', { hasText }) em substituição a índices .nth().",
+  "Diagnosticar falhas de API pelo npm run report, navegar ao stack trace com Ctrl + P e reconhecer erros de rate limit (429).",
+  "Aplicar os 6 pilares de boas práticas de automação (Gherkin claro, POM/API, locators semânticos, .env protegido, zero waitForTimeout e commits limpos).",
+  "Organizar uma entrega autoral e verificável seguindo as dimensões de qualidade apresentadas para o desafio."
+ ],
+ "prerequisites": [
+  "Aula 10: projeto academia-playwright com 7 cenários verdes (acesso, login e cadastro), mochila ctx, support/dados.js e repositório no GitHub.",
+  "Aulas 04 e 05: fundamentos de API REST, JSON, códigos HTTP e noções de Swagger e Bruno."
+ ],
+ "sections": [
+  {
+   "id": "s01",
+   "title": "Abertura e mapa da aula",
+   "minutes": 6,
+   "summary": "Quarto e último dia de Playwright: testes de API com a fixture request, autenticação Bearer, locators sem data-testid, 6 boas práticas e orientações gerais do desafio individual.",
+   "concepts": [],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A décima primeira aula da Academia (Dia 4 de Playwright) fechou a disciplina de automação trazendo **testes de API dentro do mesmo projeto Playwright + BDD**. A suíte evoluiu de 7 cenários web para **12 cenários verdes** (7 de tela + 5 de API cobrindo cadastro, conflito 409, login com token e consulta de conta com e sem crachá Bearer), encerrando com as 6 boas práticas de automação e as orientações gerais do desafio individual."
+    },
+    {
+     "type": "list",
+     "origin": "complemento",
+     "title": "Mapa da aula",
+     "items": [
+      "**HTTP e Swagger (`/docs`):** requisição/resposta, status 200/201/400/401/409/429 e Token = Crachá (`Authorization: Bearer`).",
+      "**`api/UsuariosApi.js` + Checkpoint 1 (`3 passed`):** fixture `request`, tradução de campos, `features/api.feature` e `steps/api.steps.js`.",
+      "**Dúvidas e locators sem `data-testid`:** `{int}` × `{string}`, `toBeTruthy()`, quando não usar `Contexto:`, `.locator('.classe', { hasText })` × `nth()`.",
+      "**`api/ContaApi.js` + Checkpoint 2 (`5 passed`):** consulta com token (`200`, saldo `5000`) e sem token (`401`), associação com o Bruno e `npx bddgen`.",
+      "**Quebra e Conserta na API, Rate Limit 429 e 6 Boas Práticas:** `Ctrl+P` no stack trace, limite de 8 logins/15 s, zero `waitForTimeout`, `README` e commits.",
+      "**Orientações gerais do desafio e retorno em 04/01:** critérios de avaliação, autoria própria e próximo módulo (**Tricentis Tosca**)."
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "complemento",
+     "tone": "note",
+     "title": "Como ler esta aula",
+     "text": "Os códigos desta aula evoluem o projeto `academia-playwright` do Dia 3 (que tinha 7 cenários). Sobre o desafio avaliado, o caderno registra apenas as **orientações gerais de entrega e autoria**, nunca a resolução, o endpoint específico do desafio nem e-mails/prazos fixos."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Revisão HTTP, status codes e Swagger (/docs)",
+   "minutes": 12,
+   "summary": "Anatomia de requisição e resposta HTTP, os 6 status codes usados na plataforma (200, 201, 400, 401, 409, 429) e exploração ao vivo no Swagger (/docs).",
+   "concepts": [
+    "http-request-response-anatomy",
+    "http-status-200-201-400-401-409-429",
+    "swagger-docs-live-exploration",
+    "swagger-servers-prefix-api"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Antes de escrever código de API no Playwright, a aula retomou o fluxo HTTP diretamente no **Swagger** da plataforma (acessível adicionando `/docs` ao fim da `baseURL` configurada no `playwright.config.js`). Como o campo **Servers** do Swagger define `/api`, toda rota listada lá (como `/login` ou `/users`) vira `/api/login` e `/api/users` nas requisições."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Status HTTP vistos na plataforma",
+     "head": [
+      "Status",
+      "Significado",
+      "Exemplo real na plataforma"
+     ],
+     "rows": [
+      [
+       "200",
+       "OK, deu certo",
+       "Login realizado com sucesso."
+      ],
+      [
+       "201",
+       "Criado",
+       "Usuário cadastrado com sucesso. Agora faça login."
+      ],
+      [
+       "400",
+       "Pedido errado",
+       "Campos obrigatórios: complemento"
+      ],
+      [
+       "401",
+       "Sem autorização",
+       "Token ausente, inválido ou expirado."
+      ],
+      [
+       "409",
+       "Conflito (já existe)",
+       "Já existe um usuário cadastrado com este e-mail."
+      ],
+      [
+       "429",
+       "Muitas tentativas",
+       "Muitas tentativas de login. Aguarde alguns segundos e tente novamente."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "key",
+     "title": "Regra rápida de leitura de status",
+     "text": "Começa com **2**: deu certo (`200`, `201`). Começa com **4**: o pedido tem algum problema (campo faltando `400`, sem crachá `401`, e-mail repetido `409`, excesso de tentativas `429`). No Swagger, `Try it out` permite testar cada erro ao vivo e o botão **Authorize** aplica o token nas rotas protegidas."
+    },
+    {
+     "type": "callout",
+     "origin": "complemento",
+     "tone": "note",
+     "title": "Complemento: 201 Created × atualização",
+     "text": "No protocolo HTTP, `201 Created` indica especificamente a **criação** de um novo recurso (como no cadastro de usuário). Atualizações (`PUT`/`PATCH`) normalmente retornam `200 OK` ou `204 No Content`."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Token = Crachá e a classe api/UsuariosApi.js",
+   "minutes": 14,
+   "summary": "Como funciona o token Bearer como crachá de acesso, a fixture request do Playwright (sem abrir navegador) e a criação de api/UsuariosApi.js.",
+   "concepts": [
+    "bearer-token-badge-analogy",
+    "playwright-request-fixture",
+    "api-client-class-pattern",
+    "payload-field-translation"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "O **token** funciona como um **crachá**: você faz login em `POST /api/login`, recebe o `accessToken` na resposta e apresenta esse crachá no cabeçalho `Authorization: Bearer <token>` em toda rota protegida — sem ele, a porta responde `401`. No Playwright, aplicamos a mesma arquitetura do Page Object para a API: criamos a pasta `api/` com classes que recebem a fixture **`request`** (um cliente HTTP dentro do teste que não abre navegador). **A classe de API chama; o step confere.**"
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "api/UsuariosApi.js — traduzindo dados.js para o contrato da API",
+     "code": "export class UsuariosApi {\n  constructor(request) {\n    this.request = request;\n  }\n\n  async cadastrar(usuario) {\n    return await this.request.post('/api/users', {\n      data: {\n        firstName: usuario.nome,\n        lastName: usuario.sobrenome,\n        email: usuario.email,\n        password: usuario.senha,\n        cpf: usuario.cpf,\n        birthDate: usuario.dataNascimento,\n        phone: usuario.telefone,\n        gender: 'masculino',\n        treatment: 'sr',\n        zipCode: usuario.cep,\n        street: usuario.rua,\n        number: usuario.numero,\n        complement: usuario.complemento,\n        neighborhood: usuario.bairro,\n        city: usuario.cidade,\n        state: 'SP',\n        acceptTerms: true,\n      },\n    });\n  }\n\n  async login(email, senha) {\n    return await this.request.post('/api/login', {\n      data: { email: email, password: senha },\n    });\n  }\n}"
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "note",
+     "title": "Por que não há expect() dentro de UsuariosApi.js?",
+     "text": "Porque o mesmo método `cadastrar(usuario)` serve tanto para o cenário feliz (`201`) quanto para o cenário de e-mail duplicado (`409`). A classe apenas dispara a requisição e devolve a resposta; quem decide qual status é esperado é o passo `Então` no arquivo de steps."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "features/api.feature e steps/api.steps.js (Checkpoint 1)",
+   "minutes": 16,
+   "summary": "Os três primeiros cenários de API (201, 409 e login 200 com token), o uso de ctx.resposta, ctx.corpo e ctx.token, e o Checkpoint 1 com 3 passed.",
+   "concepts": [
+    "baseurl-concatenation-api",
+    "api-response-json-await",
+    "api-feature-three-scenarios",
+    "expect-to-be-equality",
+    "ctx-token-storage"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Na primeira etapa, `features/api.feature` (tag `@api`) reuniu três cenários: cadastrar usuário novo (`201`), tentar cadastrar o mesmo e-mail novamente (`409`) e fazer login obtendo um token de acesso (`200`). Como `playwright.config.js` já define `baseURL`, chamar `this.request.post('/api/users')` concatena o domínio automaticamente."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "gherkin",
+     "title": "features/api.feature — os 3 primeiros cenários (@api)",
+     "code": "# language: pt\n@api\nFuncionalidade: API da plataforma Testa aí QA\n  Como QA\n  Quero testar a API sem abrir navegador\n  Para validar as regras de negócio diretamente\n\n  Cenário: Cadastrar um usuário pela API\n    Quando cadastro um novo usuário pela API\n    Então a API responde com o status 201\n    E a resposta traz a mensagem \"Usuário cadastrado com sucesso. Agora faça login.\"\n\n  Cenário: Não cadastrar o mesmo e-mail duas vezes\n    Dado que cadastrei um novo usuário pela API\n    Quando cadastro o mesmo usuário novamente pela API\n    Então a API responde com o status 409\n    E a resposta traz a mensagem \"Já existe um usuário cadastrado com este e-mail.\"\n\n  Cenário: Login pela API devolve um token\n    Dado que cadastrei um novo usuário pela API\n    Quando faço login pela API\n    Então a API responde com o status 200\n    E a resposta traz um token de acesso"
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "steps/api.steps.js — preparando, lendo JSON com await e conferindo",
+     "code": "import { expect } from '@playwright/test';\nimport { Given, When, Then } from '../support/bdd.js';\nimport { UsuariosApi } from '../api/UsuariosApi.js';\nimport { gerarUsuario } from '../support/dados.js';\n\nGiven('que cadastrei um novo usuário pela API', async ({ request, ctx }) => {\n  ctx.usuario = gerarUsuario();\n  const usuariosApi = new UsuariosApi(request);\n  const resposta = await usuariosApi.cadastrar(ctx.usuario);\n  expect(resposta.status()).toBe(201);\n});\n\nWhen('cadastro um novo usuário pela API', async ({ request, ctx }) => {\n  ctx.usuario = gerarUsuario();\n  const usuariosApi = new UsuariosApi(request);\n  ctx.resposta = await usuariosApi.cadastrar(ctx.usuario);\n  ctx.corpo = await ctx.resposta.json();\n});\n\nWhen('cadastro o mesmo usuário novamente pela API', async ({ request, ctx }) => {\n  const usuariosApi = new UsuariosApi(request);\n  ctx.resposta = await usuariosApi.cadastrar(ctx.usuario);\n  ctx.corpo = await ctx.resposta.json();\n});\n\nWhen('faço login pela API', async ({ request, ctx }) => {\n  const usuariosApi = new UsuariosApi(request);\n  ctx.resposta = await usuariosApi.login(ctx.usuario.email, ctx.usuario.senha);\n  ctx.corpo = await ctx.resposta.json();\n  ctx.token = ctx.corpo.accessToken;\n});\n\nThen('a API responde com o status {int}', async ({ ctx }, status) => {\n  expect(ctx.resposta.status()).toBe(status);\n});\n\nThen('a resposta traz a mensagem {string}', async ({ ctx }, mensagem) => {\n  expect(ctx.corpo.message).toBe(mensagem);\n});\n\nThen('a resposta traz um token de acesso', async ({ ctx }) => {\n  expect(ctx.corpo.accessToken).toBeTruthy();\n});"
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "bash",
+     "title": "Checkpoint 1 — rodando só os testes da API",
+     "code": "npm test -- --grep \"@api\"\n# Resultado esperado: 3 passed"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Parâmetros {int} × {string}, toBeTruthy(), Contexto e --debug",
+   "minutes": 12,
+   "summary": "Dúvidas práticas resolvidas no Checkpoint 1: números sem aspas ({int}), valores truthy/falsy, por que api.feature não usa Contexto, --debug na API e conferência de imports com Ctrl + Space.",
+   "concepts": [
+    "bdd-int-vs-string-param",
+    "expect-to-be-truthy-falsy",
+    "api-debug-vs-html-report",
+    "when-not-to-use-contexto",
+    "vscode-import-autocomplete-check"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Logo após o Checkpoint 1, a turma tirou cinco dúvidas essenciais que fazem diferença na hora de criar cenários de API do zero."
+    },
+    {
+     "type": "defs",
+     "origin": "aula",
+     "title": "Cinco respostas diretas do Checkpoint 1",
+     "items": [
+      {
+       "t": "{int} × {string}",
+       "d": "Na `.feature`, texto vai entre aspas duplas e casa com `{string}`; número inteiro (como `201` ou `5000`) vai **sem aspas** e casa com `{int}`."
+      },
+      {
+       "t": "toBeTruthy() × toBeFalsy()",
+       "d": "`toBeTruthy()` confirma que existe um valor preenchido (não é `false`, `null`, `undefined`, `''` nem `0`) — ideal para tokens aleatórios. Para negar, use `.not.toBeTruthy()` ou `toBeFalsy()`."
+      },
+      {
+       "t": "--debug em testes de API",
+       "d": "Como os testes usam `request` e não `page`, `--debug` não abre janela de navegador. Use `npm run report` para inspecionar cada chamada e asserção."
+      },
+      {
+       "t": "Por que sem Contexto:?",
+       "d": "O bloco `Contexto:` roda antes de **todos** os cenários da feature. Em `api.feature`, o cenário 1 cadastra no `Quando` e o cenário 5 consulta sem token — eles não compartilham o mesmo `Dado`."
+      },
+      {
+       "t": "Erro 'Cannot find module'",
+       "d": "Se a pasta `api/` for criada dentro de outra subpasta em vez da raiz, o `import '../api/UsuariosApi.js'` falha. Aperte `Ctrl + Space` no caminho do `import` no VS Code para confirmar se o arquivo aparece."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Locators resilientes sem data-testid: hasText × nth()",
+   "minutes": 12,
+   "summary": "Como mapear botões repetidos em projetos reais sem data-testid evitando índices posicionais frágeis (.nth / :nth-child) com page.locator('.classe', { hasText }).",
+   "concepts": [
+    "fragile-nth-index-locators",
+    "scoped-locator-class-hastext",
+    "css-dot-class-hash-id",
+    "codegen-record-limitations"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Respondendo a uma dúvida da turma sobre projetos reais sem `data-testid`, a aula simulou no DevTools uma tela com vários botões **Acessar** idênticos. Sem `data-testid`, o botão **Record** do Codegen sugeriu seletores por posição (`.nth(2)` ou `div:nth-child(4)`) — frágeis porque quebram (ou clicam no card errado!) assim que a ordem muda."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "Comparação: índice frágil × locator encadeado com hasText",
+     "code": "// EVITE: depende da posição fixa na tela (quebra se um card mudar de lugar)\npage.getByRole('button', { name: 'Acessar' }).nth(2);\n\n// PREFIRA: filtra o card pai pela classe (.module-card) + texto e busca o botão dentro dele\npage.locator('.module-card', { hasText: 'Persistência + Neon' })\n  .getByRole('button', { name: 'Acessar' });"
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "key",
+     "title": "Regra prática para saber se o Record gerou seletor ruim",
+     "text": "Se o locator sugerido vier com `.nth(...)` ou `:nth-child(...)` sem filtro por texto, desconfie e substitua. No `page.locator()`, ponto (`.`) indica **classe CSS** e cerquilha (`#`) indica **ID**; `{ hasText: '...' }` procura o texto em qualquer elemento filho (como um `<h3>`) dentro do card."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "ContaApi.js (o crachá em ação) e associação com o Bruno",
+   "minutes": 12,
+   "summary": "Demonstração comparativa no Bruno (401 sem token × 200 com Bearer), criação de api/ContaApi.js e leitura de propriedades aninhadas (account.balance).",
+   "concepts": [
+    "conta-api-headers-bearer",
+    "bruno-to-playwright-api-bridge",
+    "nested-json-property-assertion"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Na volta do intervalo, o fluxo de consulta da conta bancária (`GET /api/banking/account`) foi primeiro replicado no **Bruno** — mostrando na prática o `401` sem cabeçalho e o `200` ao enviar `Authorization: Bearer <token>` — e depois traduzido para a classe `api/ContaApi.js` no Playwright."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "api/ContaApi.js — consulta com crachá Bearer e sem token",
+     "code": "export class ContaApi {\n  constructor(request) {\n    this.request = request;\n  }\n\n  async consultar(token) {\n    return await this.request.get('/api/banking/account', {\n      headers: { Authorization: `Bearer ${token}` },\n    });\n  }\n\n  async consultarSemToken() {\n    return await this.request.get('/api/banking/account');\n  }\n}"
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "note",
+     "title": "Propriedade aninhada: ctx.corpo.account.balance",
+     "text": "No JSON retornado por `GET /api/banking/account`, o saldo não fica na raiz do objeto, mas dentro de `account` (`account.balance`). Todo usuário recém-criado inicia com saldo **5000**, tornando o cenário repetível sem depender de dados antigos."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Cenários da conta, npx bddgen e Checkpoint 2 (5 passed)",
+   "minutes": 14,
+   "summary": "Adição dos cenários 4 e 5 em features/api.feature, uso de npx bddgen para gerar esqueletos dos 3 novos steps, atualização de steps/api.steps.js e Checkpoint 2 (5 passed).",
+   "concepts": [
+    "api-account-scenarios-200-401",
+    "npx-bddgen-step-scaffolding",
+    "missing-import-step-file"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Os dois novos cenários de consulta da conta reaproveitaram o `Dado` de cadastro, o login, a checagem de status `{int}` e a checagem de mensagem `{string}` — exigindo apenas **3 steps novos** em `steps/api.steps.js` (e o `import { ContaApi } from '../api/ContaApi.js'` no topo do arquivo)."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "gherkin",
+     "title": "Cenários 4 e 5 adicionados em features/api.feature",
+     "code": "  Cenário: Consultar a conta com token\n    Dado que cadastrei um novo usuário pela API\n    E faço login pela API\n    Quando consulto a minha conta pela API\n    Então a API responde com o status 200\n    E o saldo da conta é 5000\n\n  Cenário: Consultar a conta sem token\n    Quando consulto a conta pela API sem token\n    Então a API responde com o status 401\n    E a resposta traz a mensagem \"Token ausente, inválido ou expirado.\""
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "javascript",
+     "title": "3 novos steps adicionados em steps/api.steps.js",
+     "code": "When('consulto a minha conta pela API', async ({ request, ctx }) => {\n  const contaApi = new ContaApi(request);\n  ctx.resposta = await contaApi.consultar(ctx.token);\n  ctx.corpo = await ctx.resposta.json();\n});\n\nWhen('consulto a conta pela API sem token', async ({ request, ctx }) => {\n  const contaApi = new ContaApi(request);\n  ctx.resposta = await contaApi.consultarSemToken();\n  ctx.corpo = await ctx.resposta.json();\n});\n\nThen('o saldo da conta é {int}', async ({ ctx }, saldo) => {\n  expect(ctx.corpo.account.balance).toBe(saldo);\n});"
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "bash",
+     "title": "Gerar esqueletos com bddgen e fechar o Checkpoint 2",
+     "code": "npx bddgen                     # lista os 3 steps novos com {int} pronto\nnpm test -- --grep \"@api\"       # 5 passed\nnpm test                        # 12 passed (7 web + 5 API)"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Quebra e Conserta na API, Ctrl+P no stack trace e .features-gen",
+   "minutes": 10,
+   "summary": "Demonstração de falha provocada na API (5000 → 5001), atalho Ctrl+P para pular à linha exata do erro e leitura dos specs gerados em .features-gen/.",
+   "concepts": [
+    "api-break-and-fix-5000-5001",
+    "vscode-ctrl-p-file-line-jump",
+    "features-gen-translation-inspection"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Para fixar o diagnóstico também em testes de API, a aula provocou uma falha mudando o saldo esperado em `features/api.feature` de `5000` para `5001`. O relatório HTML (`npm run report`, também acessível via `Ctrl + clique` no link do terminal) exibiu `Expected: 5001` × `Received: 5000` e o stack trace completo."
+    },
+    {
+     "type": "steps",
+     "origin": "aula",
+     "title": "Atalho de diagnóstico rápido no VS Code",
+     "items": [
+      {
+       "t": "1. Copie arquivo:linha",
+       "d": "No erro do terminal ou do HTML Report, copie o trecho como steps/api.steps.js:59."
+      },
+      {
+       "t": "2. Abra o Ctrl + P",
+       "d": "No VS Code, pressione Ctrl + P, cole o caminho com a linha e aperte Enter."
+      },
+      {
+       "t": "3. Entenda a pilha",
+       "d": "O stack trace mostra o step que falhou e o spec gerado dentro de .features-gen/ que o chamou."
+      },
+      {
+       "t": "4. Corrija na origem",
+       "d": "Nunca edite dentro de .features-gen/ — corrija na .feature ou no step e rode npm test."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "istqb",
+     "tone": "istqb",
+     "title": "Conexão com o ISTQB",
+     "text": "Reproduzir a falha, registrar esperado × obtido e apontar a evidência exata conecta-se indiretamente ao relato objetivo de defeitos no CTFL v4.0.1 (5.5; p. 56–57 da v4.0.1)."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "Limite de login (429), commit/push e as 6 boas práticas",
+   "minutes": 12,
+   "summary": "Regra de rate limit de login do site (8 seguidos / 15 s), envio das novidades ao GitHub e os 6 pilares de boas práticas avaliados em projetos Playwright + BDD.",
+   "concepts": [
+    "rate-limit-429-login-window",
+    "no-fixed-waits-waitfortimeout",
+    "gherkin-user-perspective-no-selectors",
+    "env-example-clean-hygiene",
+    "manual-exploration-before-automation"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Antes de encerrar a parte prática, a aula destacou o **limite de login do site**: após **8 logins seguidos pelo mesmo IP**, o servidor aceita apenas **1 novo login a cada 15 segundos** e devolve status `429` (*Muitas tentativas de login*). Diante de uma falha inesperada, **leia a mensagem antes de mexer no código** — aguarde um pouco ou rode filtrando por tag (`--grep`)."
+    },
+    {
+     "type": "code",
+     "origin": "aula",
+     "lang": "bash",
+     "title": "Guardando os testes de API no GitHub",
+     "code": "git add .\ngit commit -m \"Testes de API: cadastro, login e conta\"\ngit push"
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "As 6 boas práticas de automação da disciplina",
+     "head": [
+      "#",
+      "Boa prática",
+      "O que evitar"
+     ],
+     "rows": [
+      [
+       "1",
+       "Gherkin em português claro, visão do usuário",
+       "Detalhes técnicos como 'clico no botão #btn-3'"
+      ],
+      [
+       "2",
+       "Page Object (tela) e classe de API (expect no step)",
+       "Colocar expect() dentro de pages/ ou api/"
+      ],
+      [
+       "3",
+       "Locators resilientes (papel, rótulo, texto; testid se preciso)",
+       "Índices posicionais frágeis como .nth(2)"
+      ],
+      [
+       "4",
+       "Dados gerados e segredos apenas no .env local",
+       "Subir .env ou colocar dados reais no .env.example"
+      ],
+      [
+       "5",
+       "Confiar no auto-wait do Playwright",
+       "Usar esperas fixas com waitForTimeout()"
+      ],
+      [
+       "6",
+       "Commits pequenos com mensagens claras e README objetivo",
+       "Um único commit 'final' ou README sem instruções"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "Trade-off de locators e projeto completo do Dia 4",
+   "minutes": 10,
+   "summary": "Debate sobre getByTestId × locators voltados ao usuário, síntese dos 6 pilares e explorador interativo com todos os 20 arquivos do projeto final (12 passed).",
+   "concepts": [
+    "semantic-locators-vs-testid-tradeoff",
+    "six-automation-best-practices"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Uma dúvida recorrente da turma levantou um debate valioso de engenharia de QA: se `data-testid` é estável, por que a documentação do Playwright recomenda começar por `getByRole`, `getByLabel` e `getByText`?"
+    },
+    {
+     "type": "compare",
+     "origin": "aula",
+     "title": "Locators semânticos × getByTestId",
+     "left": {
+      "label": "getByTestId (uso pontual)",
+      "items": [
+       "Estável quando o layout ou o texto muda",
+       "Raramente existe pronto em projetos legados reais",
+       "Não detecta se um rótulo visível mudou por engano (ex.: CPF virou CNPJ)"
+      ]
+     },
+     "right": {
+      "label": "getByRole / getByLabel / getByText (preferência)",
+      "items": [
+       "Testa a tela exatamente como o usuário enxerga",
+       "Funciona em qualquer projeto mesmo sem data-testid",
+       "Acusa defeitos de texto ou acessibilidade no rótulo do campo"
+      ]
+     }
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "note",
+     "title": "Projeto completo do Dia 4 (12 cenários verdes)",
+     "text": "Abaixo você pode explorar todos os arquivos da versão final das 4 aulas de Playwright (7 cenários de tela + 5 cenários de API), sem nenhum conteúdo do desafio avaliado."
+    },
+    {
+     "type": "ide",
+     "origin": "aula",
+     "title": "Projeto completo da Aula 11 — academia-playwright (dia4-fim: 7 web + 5 API + 1 bônus @front-api)",
+     "project_name": "academia-playwright",
+     "files_src": "data/aula-11-projeto.json",
+     "default_file": "api/UsuariosApi.js"
+    },
+    {
+     "type": "callout",
+     "origin": "complemento",
+     "tone": "key",
+     "title": "Complemento do pacote dia4-fim: massa via API + login pela tela (@front-api)",
+     "text": "O arquivo `features/front-api.feature` no explorador acima mostra um padrão muito usado em projetos reais: criar o usuário pela API (`Dado que cadastrei um novo usuário pela API`, rápido e sem abrir tela de cadastro) e depois entrar pela interface (`Quando faço login com o usuário criado` usando `ctx.usuario` em `steps/login.steps.js`)."
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "Revisão ativa: perguntas e pegadinhas da API no Playwright",
+   "minutes": 8,
+   "summary": "Síntese das principais dúvidas e armadilhas do Dia 4 (não houve Kahoot ao vivo nesta aula).",
+   "concepts": [],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "Não houve Kahoot na Aula 11; a fixação aconteceu por perguntas ao vivo, depuração de erros de import e comparações entre Swagger, Bruno e Playwright."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Perguntas rápidas e pegadinhas do Dia 4",
+     "head": [
+      "Pergunta",
+      "Resposta",
+      "Por quê"
+     ],
+     "rows": [
+      [
+       "Qual fixture o Playwright usa para testar API?",
+       "request (sem abrir navegador)",
+       "É o cliente HTTP embutido no Playwright Test"
+      ],
+      [
+       "Por que status 201 não leva aspas na feature?",
+       "Porque o step recebe {int}",
+       "Apenas {string} usa aspas duplas no Gherkin"
+      ],
+      [
+       "O que falta se ctx.resposta.json() virar Promise?",
+       "Faltou await antes de .json()",
+       "Ler o corpo JSON da resposta é operação assíncrona"
+      ],
+      [
+       "Como passar o token na ContaApi?",
+       "headers: { Authorization: Bearer token }",
+       "Sem esse cabeçalho a rota protegida devolve 401"
+      ],
+      [
+       "Por que --debug não abre Chrome no @api?",
+       "Porque @api não usa a fixture page",
+       "Use npm run report para ver detalhes da execução"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "warn",
+     "title": "A pegadinha mais comum antes de gravar ou rodar tudo",
+     "text": "Rodar toda a suíte repetidas vezes em sequência pode disparar **HTTP 429** (limite de 8 logins seguidos por IP). Leia sempre a mensagem de erro antes de alterar o código e use `--grep` durante o desenvolvimento."
+    },
+    {
+     "type": "practice-link",
+     "origin": "complemento",
+     "text": "Pratique nas questões objetivas, V/F, flashcards e minigames da Aula 11."
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "title": "Orientações gerais do desafio e retorno em 04/01 (Tricentis Tosca)",
+   "minutes": 10,
+   "summary": "Critérios gerais de avaliação, regra de autoria própria (sem IA escrevendo código), checklist de entrega e anúncio do retorno em 04/01/2027 com Tricentis Tosca.",
+   "concepts": [
+    "challenge-authorship-and-ai-policy",
+    "challenge-evaluation-dimensions"
+   ],
+   "blocks": [
+    {
+     "type": "text",
+     "origin": "aula",
+     "text": "A parte final da aula apresentou as regras gerais do **desafio individual de Playwright** (que combina automação de tela e de API) e o calendário de retorno após o recesso."
+    },
+    {
+     "type": "table",
+     "origin": "aula",
+     "title": "Dimensões de avaliação do desafio (nota de 0 a 10)",
+     "head": [
+      "Critério",
+      "Peso",
+      "Foco da avaliação"
+     ],
+     "rows": [
+      [
+       "Funcionalidade",
+       "4,0",
+       "Cenários de tela e API rodando verdes pela tag indicada no enunciado"
+      ],
+      [
+       "Código e arquitetura",
+       "3,0",
+       "Page Object e classe de API, Gherkin claro em português, locators resilientes"
+      ],
+      [
+       "Configuração e boas práticas",
+       "1,0",
+       "README com como rodar, .gitignore, .env fora do Git, zero waitForTimeout"
+      ],
+      [
+       "Vídeo",
+       "2,0",
+       "Explicação do próprio código (feature, step, Page Object) e Quebra e Conserta"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "origin": "aula",
+     "title": "Regras gerais de entrega e autoria",
+     "items": [
+      "**Autoria individual:** pode conversar com colegas e consultar documentação oficial (Playwright e playwright-bdd), mas **sem IA escrevendo ou corrigindo o código** do repositório (use IA apenas para entender conceitos).",
+      "**Repositório público novo no GitHub:** com **pelo menos 3 commits** claros no histórico (`git log --oneline`), `README.md` objetivo, `.env.example` limpo e **sem** `.env` ou `node_modules/`. Confirme que instala limpo com `npm install`.",
+      "**Vídeo de até 5 minutos:** com câmera e voz, mostrando `git log --oneline`, execução dos testes, `npm run report`, explicação de uma feature, um step e uma classe, Ritual Quebra e Conserta (quebra válida que execute o teste) e a maior dificuldade superada.",
+      "**Manter público após o envio:** não apague o repositório nem feche o link do vídeo antes do encerramento da Academia.",
+      "**Enunciado, prazo e endereço de entrega:** confira todos os detalhes específicos e o prazo no enunciado oficial da atividade."
+     ]
+    },
+    {
+     "type": "callout",
+     "origin": "aula",
+     "tone": "note",
+     "title": "Próximo encontro: 04/01/2027 — Tricentis Tosca",
+     "text": "As aulas retornam após o recesso na segunda-feira **04/01/2027**, com 4 dias dedicados à ferramenta **Tricentis Tosca**. Vale pesquisar uma visão geral do Tosca antes do retorno."
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "http-request-response-anatomy",
+   "pt": "Anatomia de requisição e resposta HTTP (método, URL, JSON, status)",
+   "en": "HTTP request and response anatomy",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Toda chamada HTTP combina método (GET lê, POST cria), URL da rota, corpo JSON opcional (payload) e recebe de volta um status code com corpo JSON de resposta.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Inspecione no Swagger uma chamada POST e identifique método, rota, corpo JSON enviado e status devolvido."
+   },
+   "taught": "Revisão inicial no slide 'Requisição e Resposta' com POST /api/login devolvendo 200 OK e accessToken.",
+   "pitfall": "Enviar corpo JSON em uma requisição GET esperando que o servidor leia payload em vez de parâmetros na URL.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "http-status-200-201-400-401-409-429",
+   "pt": "Família de status HTTP da plataforma (200, 201, 400, 401, 409 e 429)",
+   "en": "HTTP status codes (200, 201, 400, 401, 409, 429)",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Códigos 2xx indicam sucesso (200 OK, 201 Criado); códigos 4xx apontam problema no pedido (400 campo faltando, 401 sem token, 409 e-mail duplicado, 429 muitas tentativas).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Associe cada status (200, 201, 400, 401, 409, 429) a um cenário real de teste de API."
+   },
+   "taught": "Tabela prática de status HTTP testada ao vivo no Swagger, incluindo 400 por falta de complemento e 409 ao repetir e-mail.",
+   "pitfall": "Tratar 409 (conflito de recurso já existente) como se fosse 400 genérico ou confundir 201 (criação) com 200.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "swagger-docs-live-exploration",
+   "pt": "Exploração viva no Swagger (/docs, Try it out e Authorize)",
+   "en": "Live API exploration with Swagger (/docs)",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "A rota /docs expõe a documentação viva da API com os campos exatos de cada endpoint, botão Try it out para testar e botão Authorize para aplicar o token.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Abra /docs numa API de estudo, clique em Try it out e confira os nomes exatos das propriedades retornadas."
+   },
+   "taught": "Demonstração ao vivo abrindo /docs, testando cadastro sem complemento (400), com complemento (201), duplicado (409), login (200) e consulta de conta.",
+   "pitfall": "Adivinhar nomes de campos JSON de cabeça em vez de conferir o contrato oficial no Swagger.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "swagger-servers-prefix-api",
+   "pt": "Prefixo /api definido em Servers no Swagger",
+   "en": "Swagger Servers /api base path prefix",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Quando o Swagger declara /api em Servers, cada rota listada (como /login ou /users) é concatenada com esse prefixo na chamada real (/api/login, /api/users).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Confira o campo Servers no topo do Swagger antes de montar a URL de uma nova requisição."
+   },
+   "taught": "Explicação em sala do porquê os slides chamam /api/login enquanto a lista do Swagger mostra /login.",
+   "pitfall": "Chamar /login sem o prefixo /api no Playwright ou no Bruno e receber 404.",
+   "section": "s02",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "bearer-token-badge-analogy",
+   "pt": "Token como crachá (Authorization: Bearer <token>)",
+   "en": "Bearer token badge analogy",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O cliente faz login (POST /api/login), recebe o accessToken e o apresenta no cabeçalho Authorization: Bearer <token> em cada rota protegida; sem crachá, recebe 401.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Monte o cabeçalho Authorization usando crase: `Bearer ${token}` e valide uma rota protegida."
+   },
+   "taught": "Slide 'Token = Crachá' com fluxo em 3 passos (faz login → recebe crachá → mostra em cada porta).",
+   "pitfall": "Enviar apenas o token no header Authorization esquecendo a palavra Bearer seguida de espaço.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "playwright-request-fixture",
+   "pt": "Fixture request do Playwright (API sem abrir navegador)",
+   "en": "Playwright request fixture",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "A fixture nativa request do Playwright permite disparar requisições HTTP (post, get, etc.) diretamente no código de teste sem abrir nenhuma janela de navegador.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Escreva um step BDD recebendo async ({ request, ctx }) e instanciando uma classe de API."
+   },
+   "taught": "Apresentada como 'um Postman dentro do teste': os construtores das classes de API recebem request em vez de page.",
+   "pitfall": "Passar page para o construtor de uma classe de API que precisa da fixture request.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "api-client-class-pattern",
+   "pt": "Classe de API (mesma separação do Page Object: chama, não confere)",
+   "en": "API client class pattern (calls only, steps assert)",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Classes na pasta api/ (como UsuariosApi e ContaApi) encapsulam rotas, payloads e cabeçalhos e devolvem a resposta; toda asserção expect() permanece nos steps.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Confira que os métodos de api/UsuariosApi.js apenas retornam await this.request.post(...) sem nenhum expect()."
+   },
+   "taught": "Criação de api/UsuariosApi.js com métodos cadastrar(usuario) e login(email, senha) retornando a resposta da requisição.",
+   "pitfall": "Colocar expect(resposta.status()).toBe(201) dentro do método cadastrar(), impedindo testar cenários negativos como 409.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "payload-field-translation",
+   "pt": "Tradução de campos entre dados.js (PT) e contrato da API (EN)",
+   "en": "Payload field mapping (PT data to EN API contract)",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "A classe UsuariosApi traduz as propriedades em português de gerarUsuario() (nome, sobrenome, cep) para as chaves em inglês exigidas pela API (firstName, lastName, zipCode).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Compare um campo de support/dados.js com o nome exigido no corpo JSON do endpoint POST /api/users."
+   },
+   "taught": "Destaque no slide de UsuariosApi.js mostrando como reaproveitar support/dados.js nos testes de tela e de API.",
+   "pitfall": "Enviar usuario.nome com a chave 'nome' para uma API que espera 'firstName' e receber erro 400.",
+   "section": "s03",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "baseurl-concatenation-api",
+   "pt": "Concatenação automática da baseURL nas chamadas de API",
+   "en": "Automatic baseURL concatenation in API calls",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Assim como page.goto('/') usa a baseURL de playwright.config.js, request.post('/api/users') concatena automaticamente a baseURL configurada com o caminho relativo.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Verifique baseURL em playwright.config.js e confirme que todas as rotas em api/ usam caminhos relativos."
+   },
+   "taught": "Resposta à dúvida da turma sobre de onde vem o domínio inicial nas chamadas '/api/users' e '/api/login'.",
+   "pitfall": "Repetir a URL inteira hardcoded em cada método da classe de API, dificultando trocar de ambiente.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "api-response-json-await",
+   "pt": "Leitura do corpo JSON com await ctx.resposta.json()",
+   "en": "Parsing API response body with await response.json()",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O método resposta.json() é assíncrono e converte o corpo da resposta HTTP em objeto JavaScript (ex.: ctx.corpo.message e ctx.corpo.accessToken), exigindo await.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Salve ctx.corpo = await ctx.resposta.json() num step Quando e leia ctx.corpo.message no Então."
+   },
+   "taught": "Destaque em steps/api.steps.js: a mochila ctx guarda ctx.usuario, ctx.resposta e ctx.corpo.",
+   "pitfall": "Esquecer o await em ctx.resposta.json() e tentar ler .message de uma Promise em vez do objeto JSON.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "api-feature-three-scenarios",
+   "pt": "Primeira suíte de API (@api): cadastro 201, conflito 409 e login 200",
+   "en": "Initial @api feature (201, 409, 200)",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "features/api.feature organiza com a tag @api os três primeiros fluxos sem navegador: cadastrar novo usuário (201), impedir e-mail duplicado (409) e logar obtendo token (200).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Rode npm test -- --grep \"@api\" e confirme o status 201, 409 e 200 nos três cenários."
+   },
+   "taught": "Checkpoint 1 rodando npm test -- --grep \"@api\" com resultado 3 passed em poucos segundos.",
+   "pitfall": "Achar que testar e-mail duplicado precisa de um segundo método na UsuariosApi em vez de reutilizar ctx.usuario.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "expect-to-be-equality",
+   "pt": "Asserção de igualdade expect(valor).toBe(esperado)",
+   "en": "Strict equality assertion toBe()",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Para valores já em memória (números de status, strings do JSON, saldo), o Playwright usa expect(x).toBe(y) sem precisar de await.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Compare expect(ctx.resposta.status()).toBe(201) com expect(locator).toHaveText('...')."
+   },
+   "taught": "Usada em steps/api.steps.js para validar status HTTP (201, 409, 200, 401), mensagens e saldo (5000).",
+   "pitfall": "Tentar usar toHaveText() (que é para locators de tela) sobre uma string vinda de ctx.corpo.message.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "ctx-token-storage",
+   "pt": "Guardar ctx.token no login para encadear chamadas autenticadas",
+   "en": "Storing ctx.token for chained authenticated calls",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O step de login pela API extrai ctx.token = ctx.corpo.accessToken e guarda na mochila do cenário para que o próximo step envie o token no cabeçalho.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Rastreie o valor de ctx.token desde o JSON de login até o header Authorization da consulta de conta."
+   },
+   "taught": "Implementado em When('faço login pela API') e consumido depois por ContaApi.consultar(ctx.token).",
+   "pitfall": "Tentar consultar a conta autenticada sem antes executar o step de login que popula ctx.token.",
+   "section": "s04",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "bdd-int-vs-string-param",
+   "pt": "Parâmetro {int} (sem aspas) × {string} (com aspas) no BDD",
+   "en": "BDD {int} vs {string} step parameters",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Em Gherkin com playwright-bdd, {string} captura texto entre aspas duplas e {int} captura números inteiros escritos diretamente sem aspas (como 201 ou 5000).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Escreva um step com {int} para status e outro com {string} para mensagem e teste o casamento no bddgen."
+   },
+   "taught": "Explicação detalhada em sala respondendo à dúvida sobre por que 201 não leva aspas em api.feature.",
+   "pitfall": "Colocar aspas em volta de \"201\" na feature quando o step espera {int}, impedindo o casamento do step.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "expect-to-be-truthy-falsy",
+   "pt": "Asserções toBeTruthy() e toBeFalsy() para valores dinâmicos",
+   "en": "toBeTruthy() and toBeFalsy() assertions",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "toBeTruthy() passa para qualquer valor não-falsy (diferente de false, null, undefined, '' e 0), ideal para confirmar que um token aleatório veio preenchido; o oposto é not.toBeTruthy() ou toBeFalsy().",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Valide uma propriedade dinâmica de resposta usando expect(ctx.corpo.accessToken).toBeTruthy()."
+   },
+   "taught": "Usado para validar ctx.corpo.accessToken e aprofundado em dúvida da turma sobre valores falsy.",
+   "pitfall": "Tentar comparar um token aleatório com uma string fixa via toBe() e quebrar o teste a cada execução.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "api-debug-vs-html-report",
+   "pt": "Por que --debug não abre navegador em testes de API",
+   "en": "Why --debug does not open a browser for API tests",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Como testes de API usam apenas a fixture request e não criam janela de browser, rodar com --debug não exibe navegador; a inspeção detalhada é feita via npm run report.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Rode npm test -- --grep \"@api\" e abra npm run report para inspecionar os passos de cada chamada."
+   },
+   "taught": "Demonstração ao vivo rodando @api com --debug e abrindo o relatório HTML para conferir cada requisição e asserção.",
+   "pitfall": "Achar que o teste de API travou ou falhou porque nenhuma janela do Chromium abriu com --debug.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "when-not-to-use-contexto",
+   "pt": "Quando NÃO usar Contexto: numa feature",
+   "en": "When not to use Background (Contexto) in a feature",
+   "guide_section": "agile",
+   "ctfl_candidate": "4.5.2",
+   "editorial_explanation": "O bloco Contexto: executa antes de todos os cenários do arquivo; se um cenário não compartilha a mesma pré-condição (como cadastrar no Quando ou consultar sem token), o Contexto não se aplica.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.2"
+    ],
+    "learning_objectives": [
+     "FL-4.5.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 45–46; relação indireta com organização de critérios de aceite em BDD",
+    "practice": "Analise os 5 cenários de features/api.feature e identifique quais pré-condições variam entre eles."
+   },
+   "taught": "Resposta à pergunta da turma sobre por que features/api.feature não teve Contexto como login e cadastro.",
+   "pitfall": "Colocar 'Dado que cadastrei um usuário' no Contexto de uma feature que também testa o próprio cadastro ou chamadas sem login.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "vscode-import-autocomplete-check",
+   "pt": "Diagnóstico de pasta e import no VS Code com Ctrl + Space",
+   "en": "Verifying ES module import paths with Ctrl + Space",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Pressionar Ctrl + Space no caminho de um import revela imediatamente se o arquivo existe naquele caminho relativo; criar api/ dentro de outra pasta quebra '../api/UsuariosApi.js'.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Posicione o cursor no caminho de um import em steps/api.steps.js e teste o autocomplete com Ctrl + Space."
+   },
+   "taught": "Resolução ao vivo de erro 'Cannot find module' quando a pasta api/ havia sido criada dentro de outra subpasta.",
+   "pitfall": "Digitar o caminho do import à mão sem conferir a árvore de pastas na raiz do projeto.",
+   "section": "s05",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "fragile-nth-index-locators",
+   "pt": "Por que evitar seletores por índice (nth / :nth-child)",
+   "en": "Why positional nth() and :nth-child locators are fragile",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Selecionar um botão repetido por posição (como .nth(2) ou :nth-child(4)) quebra — ou pior, clica no card errado — assim que um novo bloco é inserido antes dele.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Identifique num trecho gravado pelo Codegen qualquer uso de .nth() ou :nth-child e planeje um filtro por texto."
+   },
+   "taught": "Demonstração ao vivo removendo data-testid no DevTools e mostrando o seletor frágil sugerido pelo Record do Codegen.",
+   "pitfall": "Aceitar cegamente locators com .nth() gerados pelo Record quando há vários botões com o mesmo nome na página.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "scoped-locator-class-hastext",
+   "pt": "Locator encadeado com classe CSS e { hasText }",
+   "en": "Chained locator with CSS class and { hasText }",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Sem data-testid, pode-se localizar o container pai pela classe filtrada por texto (page.locator('.module-card', { hasText: '...' })) e encadear .getByRole('button', { name: 'Acessar' }).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Monte um locator encadeado filtrando um card pelo título com hasText e buscando o botão filho com getByRole."
+   },
+   "taught": "Construção ao vivo no Pick Locator respondendo à dúvida de como clicar num botão 'Acessar' específico entre vários cards.",
+   "pitfall": "Tentar usar { name: '...' } dentro de page.locator('.classe') em vez de { hasText: '...' }.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "css-dot-class-hash-id",
+   "pt": "Sintaxe CSS básica em page.locator(): ponto (.) para classe e # para ID",
+   "en": "Basic CSS selector syntax: dot for class, hash for ID",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "No método page.locator(), o prefixo ponto ('.module-card') seleciona elementos por atributo class e cerquilha ('#campo') seleciona por atributo id.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Inspecione um card no DevTools, localize o atributo class e teste '.nome-da-classe' no Pick Locator."
+   },
+   "taught": "Explicação prática durante o exemplo de mapeamento sem data-testid no DevTools.",
+   "pitfall": "Passar o nome da classe em page.locator('module-card') esquecendo o ponto inicial.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "codegen-record-limitations",
+   "pt": "Limitações do botão Record do Codegen em projetos reais",
+   "en": "Codegen Record limitations in real-world apps",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O botão Record do Codegen gera bons seletores quando a tela possui data-testid, mas em aplicações legadas costuma gravar cadeias frágeis com div > nth-child.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Revise qualquer locator gerado pelo Codegen e substitua índices posicionais por papel, rótulo ou filtro hasText."
+   },
+   "taught": "Demonstração ao vivo comparando cliques gravados pelo Record com o locator encadeado montado manualmente.",
+   "pitfall": "Confiar no código bruto do Record sem revisar se surgiram índices posicionais (.nth) ou divs genéricas.",
+   "section": "s06",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "conta-api-headers-bearer",
+   "pt": "Envio de cabeçalho Authorization: Bearer em api/ContaApi.js",
+   "en": "Sending Authorization Bearer header in ContaApi.js",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Em api/ContaApi.js, consultar(token) chama this.request.get('/api/banking/account', { headers: { Authorization: `Bearer ${token}` } }), enquanto consultarSemToken() omite headers.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Compare consultar(token) e consultarSemToken() em api/ContaApi.js observando o segundo parâmetro do get()."
+   },
+   "taught": "Criação de api/ContaApi.js separando o método autenticado do método sem token para testar 200 e 401.",
+   "pitfall": "Esquecer as crases na interpolação `Bearer ${token}` ou omitir o objeto headers no segundo argumento do .get().",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "bruno-to-playwright-api-bridge",
+   "pt": "Associação prática entre Bruno (exploratório) e Playwright (automatizado)",
+   "en": "Bridging exploratory Bruno requests to Playwright automation",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Explorar primeiro a requisição no Bruno ou no Swagger (vendo 401 sem token e 200 com Bearer + estrutura do JSON) facilita traduzir exatamente o mesmo fluxo para código no Playwright.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Execute um GET autenticado no Swagger ou Bruno, anote o caminho do campo (account.balance) e leve para o step."
+   },
+   "taught": "Demonstração ao vivo replicando POST /api/login e GET /api/banking/account no Bruno antes de codificar ContaApi.js.",
+   "pitfall": "Tentar automatizar um endpoint diretamente no código sem antes inspecionar o formato real da resposta no Swagger ou Bruno.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "nested-json-property-assertion",
+   "pt": "Acesso a propriedades aninhadas no JSON (ctx.corpo.account.balance)",
+   "en": "Asserting nested JSON properties (account.balance)",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Quando o JSON devolvido agrupa dados dentro de objetos internos (como { account: { balance: 5000 } }), a asserção navega com ponto: expect(ctx.corpo.account.balance).toBe(saldo).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Inspecione o JSON da conta no Swagger/Bruno e trace o caminho completo até a propriedade balance."
+   },
+   "taught": "Validação do saldo inicial de 5000 para todo usuário recém-criado em Then('o saldo da conta é {int}').",
+   "pitfall": "Tentar ler ctx.corpo.balance diretamente na raiz do JSON e receber undefined.",
+   "section": "s07",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "api-account-scenarios-200-401",
+   "pt": "Cenários da conta: 200 com token (saldo 5000) e 401 sem token",
+   "en": "Account API scenarios: 200 with token and 401 without token",
+   "guide_section": "api",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Os dois novos cenários em features/api.feature testam o fluxo positivo (cadastro → login → consulta com token → 200 e saldo 5000) e o negativo (consulta sem token → 401 e mensagem de erro).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Rode npm test -- --grep \"@api\" e confirme os 5 cenários passando e o reuso dos steps de status e mensagem."
+   },
+   "taught": "Checkpoint 2 rodando npm test -- --grep \"@api\" com 5 passed (12 cenários verdes na suíte completa).",
+   "pitfall": "Criar um step novo para validar o status 401 em vez de reaproveitar 'a API responde com o status {int}'.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "npx-bddgen-step-scaffolding",
+   "pt": "Uso de npx bddgen para gerar esqueletos de steps faltantes",
+   "en": "Using npx bddgen to scaffold missing step definitions",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Ao escrever novos cenários em uma .feature e rodar npx bddgen, a ferramenta detecta passos ainda sem implementação e imprime os esqueletos prontos (incluindo {int} e {string}).",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Adicione uma frase nova numa .feature, rode npx bddgen e observe o esqueleto sugerido no terminal."
+   },
+   "taught": "Demonstração ao vivo rodando npx bddgen após adicionar os cenários da conta e vendo os 3 esqueletos sugeridos.",
+   "pitfall": "Escrever a assinatura do step à mão com um espaço ou acento diferente da .feature em vez de conferir pelo bddgen.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "missing-import-step-file",
+   "pt": "Cuidado com imports ao adicionar nova classe em steps/api.steps.js",
+   "en": "Importing new API classes in steps files",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Sempre que um arquivo de steps passa a usar uma nova classe (como ContaApi), é obrigatório incluí-la no topo com import { ContaApi } from '../api/ContaApi.js'.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Confira o topo de steps/api.steps.js e verifique os imports de UsuariosApi, ContaApi e gerarUsuario."
+   },
+   "taught": "Alerta ao vivo ao atualizar steps/api.steps.js: colar apenas os novos steps sem o import de ContaApi gera ReferenceError.",
+   "pitfall": "Adicionar o bloco When('consulto a minha conta...') esquecendo o import de ContaApi no topo do arquivo.",
+   "section": "s08",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "api-break-and-fix-5000-5001",
+   "pt": "Ritual Quebra e Conserta aplicado a testes de API",
+   "en": "Break-and-fix ritual on API tests",
+   "guide_section": "bugs",
+   "ctfl_candidate": "5.5",
+   "editorial_explanation": "Nos testes de API, uma quebra controlada pode alterar o valor esperado na feature (ex.: 5000 para 5001) ou omitir o header Authorization, exibindo Expected × Received no HTML Report.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.5"
+    ],
+    "learning_objectives": [
+     "FL-5.5.1"
+    ],
+    "k_levels": [
+     "K3"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 56–57; relação indireta com análise objetiva de falhas e defeitos",
+    "practice": "Altere temporariamente um status esperado em api.feature, leia Expected × Received no relatório e corrija."
+   },
+   "taught": "Demonstração ao vivo trocando 5000 por 5001 em api.feature, abrindo npm run report e voltando ao verde.",
+   "pitfall": "Provocar erro de sintaxe no JavaScript (como escrever expecto) onde o teste nem chega a executar.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "vscode-ctrl-p-file-line-jump",
+   "pt": "Atalho Ctrl + P no VS Code para ir direto ao arquivo:linha do stack trace",
+   "en": "VS Code Ctrl + P jump to stack trace file:line",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Copiar o trecho arquivo:linha do relatório (como steps/api.steps.js:59) e colar no Ctrl + P do VS Code abre o arquivo exatamente na linha que falhou.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Copie um caminho arquivo:linha do terminal, aperte Ctrl + P no VS Code, cole e pressione Enter."
+   },
+   "taught": "Dica prática demonstrada ao vivo junto à leitura da pilha de chamadas (step → spec em .features-gen/).",
+   "pitfall": "Procurar manualmente pasta por pasta e rolar centenas de linhas para achar o ponto indicado no erro.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "features-gen-translation-inspection",
+   "pt": "Como o playwright-bdd traduz .feature para .features-gen/*.spec.js",
+   "en": "How playwright-bdd compiles .feature into .features-gen specs",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "O comando bddgen converte cada arquivo .feature em um arquivo .spec.js nativo do Playwright dentro de .features-gen/, atualizado automaticamente a cada npm test.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Abra um arquivo gerado em .features-gen/ apenas para leitura e veja como sua feature virou código Playwright."
+   },
+   "taught": "Inspeção ao vivo do arquivo gerado em .features-gen/ mostrando a linha traduzida com 5001 virando 5000 ao corrigir.",
+   "pitfall": "Editar código diretamente dentro de .features-gen/, onde todas as mudanças são sobrescritas no próximo bddgen.",
+   "section": "s09",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "rate-limit-429-login-window",
+   "pt": "Limite de login por IP (8 tentativas / 15 s → HTTP 429)",
+   "en": "Login rate limiting (8 attempts / 15 s -> HTTP 429)",
+   "guide_section": "nonfunctional",
+   "ctfl_candidate": null,
+   "editorial_explanation": "A plataforma limita logins seguidos pelo mesmo IP (8 logins seguidos; depois 1 novo a cada 15 segundos), devolvendo status 429 'Muitas tentativas de login'.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Antes de gravar um vídeo ou rodar a suíte inteira várias vezes, filtre com --grep ou aguarde 1 minuto se surgir 429."
+   },
+   "taught": "Slide 'Limite de login do site': se falhar sem motivo, leia a mensagem antes de mexer no código; aguarde ou rode por tag.",
+   "pitfall": "Achar que o código quebrou e sair alterando locators quando o erro real é 429 por rodar a suíte muitas vezes seguidas.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "no-fixed-waits-waitfortimeout",
+   "pt": "Anti-padrão de esperas fixas (nunca usar waitForTimeout)",
+   "en": "Anti-pattern: avoiding fixed waits (waitForTimeout)",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Esperas fixas como waitForTimeout(5000) desperdiçam tempo quando a tela carrega rápido e tornam a suíte lenta ou instável; o Playwright já possui auto-wait em ações e asserções.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Revise seus arquivos em pages/ e steps/ garantindo zero ocorrências de waitForTimeout."
+   },
+   "taught": "Item 5 das Boas Práticas: o Playwright já espera o elemento automaticamente; nada de waitForTimeout.",
+   "pitfall": "Colocar waitForTimeout(10000) 'para garantir' em vez de usar uma asserção com await (expect).",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "gherkin-user-perspective-no-selectors",
+   "pt": "Gherkin do ponto de vista do usuário (sem seletores técnicos)",
+   "en": "User-centric Gherkin without technical selectors",
+   "guide_section": "agile",
+   "ctfl_candidate": "4.5.2",
+   "editorial_explanation": "Cenários em .feature devem descrever comportamento de negócio em português claro, nunca detalhes técnicos de implementação como 'clico no botão #btn-3'.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.5.2"
+    ],
+    "learning_objectives": [
+     "FL-4.5.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 45–46; relação indireta com clareza em critérios de aceite BDD",
+    "practice": "Releia uma .feature e verifique se uma pessoa não técnica entende o comportamento testado."
+   },
+   "taught": "Item 1 das Boas Práticas: Gherkin em português legível por qualquer pessoa do time.",
+   "pitfall": "Escrever IDs CSS, nomes de variáveis ou rotas técnicas diretamente nas frases Dado/Quando/Então.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "env-example-clean-hygiene",
+   "pt": "Higiene do .env.example (nunca colocar credenciais reais no modelo)",
+   "en": "Keeping .env.example free of real credentials",
+   "guide_section": "management",
+   "ctfl_candidate": "5.3.2",
+   "editorial_explanation": "Enquanto o .env fica no .gitignore, o .env.example sobe para o GitHub — por isso ele deve conter apenas valores de exemplo, jamais e-mail ou senha reais.",
+   "istqb": {
+    "ctfl_sections": [
+     "5.3.2"
+    ],
+    "learning_objectives": [
+     "FL-5.3.2"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 54; relação indireta com gestão segura de configuração",
+    "practice": "Abra .env.example antes de cada push e confirme que só existem placeholders fictícios."
+   },
+   "taught": "Alerta dado ao vivo após observar caso real de substituição acidental de dados pessoais dentro do .env.example.",
+   "pitfall": "Editar .env.example em vez de criar uma cópia chamada .env e acabar subindo credenciais no commit.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "manual-exploration-before-automation",
+   "pt": "Explorar manualmente a tela e o Swagger antes de automatizar",
+   "en": "Manual exploration before writing automated tests",
+   "guide_section": "fund",
+   "ctfl_candidate": "4.4.1",
+   "editorial_explanation": "Antes de escrever código de automação para um fluxo novo, o QA executa a jornada manualmente na tela e no Swagger para entender regras, mensagens e respostas reais.",
+   "istqb": {
+    "ctfl_sections": [
+     "4.4.1"
+    ],
+    "learning_objectives": [
+     "FL-4.4.1"
+    ],
+    "k_levels": [
+     "K2"
+    ],
+    "relationship": "indireta",
+    "reference_status": "conferido no CTFL v4.0.1 (inglês), p. 43; relação indireta com teste exploratório para compreender o sistema",
+    "practice": "Antes de automatizar um novo cenário, execute o fluxo manualmente e anote mensagens e status exatos."
+   },
+   "taught": "Recomendação reforçada na aula: em projetos reais, sempre se testa manualmente primeiro antes de codificar.",
+   "pitfall": "Começar a escrever steps e asserções sem ter visto a tela real ou a resposta real da API.",
+   "section": "s10",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "semantic-locators-vs-testid-tradeoff",
+   "pt": "Trade-off: locators semânticos (como o usuário vê) × data-testid",
+   "en": "Trade-off: user-facing semantic locators vs data-testid",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "data-testid é estável, mas raramente existe em projetos reais e não percebe se um rótulo visível mudou por engano (ex.: CPF virou CNPJ); getByRole/getByLabel testam como o usuário vê.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Priorize getByRole, getByLabel e getByText; reserve getByTestId para elementos sem papel ou rótulo únicos."
+   },
+   "taught": "Debate aprofundado na aula comparando a recomendação oficial do Playwright com o uso de data-testid quando não há alternativa.",
+   "pitfall": "Depender exclusivamente de data-testid e ficar travado ao entrar num projeto real onde os devs não o adicionam.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 3
+  },
+  {
+   "id": "six-automation-best-practices",
+   "pt": "Os 6 pilares de boas práticas do projeto Playwright + BDD",
+   "en": "Six pillars of Playwright + BDD best practices",
+   "guide_section": "automation",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Reúne: (1) Gherkin claro em português, (2) Page Object + classe de API com expect no step, (3) locators resilientes, (4) massa gerada e .env fora do Git, (5) zero waitForTimeout e (6) commits pequenos + README.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Use os 6 pilares como checklist de revisão antes de publicar qualquer suíte no GitHub."
+   },
+   "taught": "Slide 'Boas Práticas' sintetizando tudo o que foi construído nos 4 dias de Playwright.",
+   "pitfall": "Focar só em fazer o teste ficar verde ignorando organização de camadas, segurança de credenciais e histórico do Git.",
+   "section": "s11",
+   "origin": "aula",
+   "difficulty": 2
+  },
+  {
+   "id": "challenge-authorship-and-ai-policy",
+   "pt": "Autoria própria e uso responsável de IA no aprendizado",
+   "en": "Code authorship and responsible AI use",
+   "guide_section": "fund",
+   "ctfl_candidate": null,
+   "editorial_explanation": "No desafio individual, a IA pode ser consultada para tirar dúvidas conceituais, mas não para escrever ou corrigir o código do repositório; autoria é comprovada pelo vídeo e histórico de commits.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Ao concluir um cenário, explique em voz alta para si mesmo o papel da feature, do step e da classe de página/API."
+   },
+   "taught": "Slide 'Autoria e uso de IA': código próprio, vídeo explicando feature/step/Page Object e histórico de commits no Git.",
+   "pitfall": "Colar código gerado por IA sem conseguir explicar no vídeo por que cada linha ou recurso foi usado.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 1
+  },
+  {
+   "id": "challenge-evaluation-dimensions",
+   "pt": "Quatro dimensões de qualidade avaliadas numa entrega de automação",
+   "en": "Four quality dimensions in an automation deliverable",
+   "guide_section": "management",
+   "ctfl_candidate": null,
+   "editorial_explanation": "Uma entrega profissional de automação é avaliada em quatro frentes: funcionalidade (cenários verdes), código e arquitetura (POM/API/locators), configuração e boas práticas (README/.gitignore/.env) e explicação técnica.",
+   "istqb": {
+    "ctfl_sections": [],
+    "learning_objectives": [],
+    "k_levels": [],
+    "relationship": "nenhuma",
+    "reference_status": "fora do CTFL v4.0.1; tema específico de automação de API com Playwright e JavaScript",
+    "practice": "Teste clonar seu repositório numa pasta nova e rodar npm install + npm test antes de compartilhar o link."
+   },
+   "taught": "Slide 'Como vamos avaliar' detalhando os pesos (4,0 funcionalidade · 3,0 arquitetura · 1,0 boas práticas · 2,0 vídeo) e critérios eliminatórios.",
+   "pitfall": "Entregar testes que passam localmente mas esquecer de testar se o projeto instala limpo com npm install.",
+   "section": "s13",
+   "origin": "aula",
+   "difficulty": 1
+  }
+ ],
+ "questions": [
+  {
+   "id": "a11-q01",
+   "concept_id": "http-request-response-anatomy",
+   "question": "Quais são as 4 partes básicas de uma chamada HTTP revisadas na aula?",
+   "answer": "Método (GET/POST), URL da rota, corpo JSON (payload) e status code da resposta.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q02",
+   "concept_id": "http-status-200-201-400-401-409-429",
+   "question": "O que significam os status HTTP 201, 401, 409 e 429 na plataforma de testes?",
+   "answer": "201 recurso criado; 401 sem autorização (token ausente/inválido); 409 conflito (e-mail já existe); 429 muitas tentativas.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q03",
+   "concept_id": "swagger-docs-live-exploration",
+   "question": "Como acessar o Swagger da plataforma e para que servem Try it out e Authorize?",
+   "answer": "Adicionando /docs à baseURL; Try it out executa requisições ao vivo e Authorize aplica o token nas rotas protegidas.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q04",
+   "concept_id": "swagger-servers-prefix-api",
+   "question": "Por que os slides chamam /api/login se o Swagger lista apenas /login?",
+   "answer": "Porque o bloco Servers do Swagger adiciona automaticamente o prefixo /api na frente de todas as rotas.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q05",
+   "concept_id": "bearer-token-badge-analogy",
+   "question": "Na analogia 'Token = Crachá', como o token obtido no login é enviado nas rotas protegidas?",
+   "answer": "No cabeçalho Authorization: Bearer <token>; sem ele a rota responde 401.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q06",
+   "concept_id": "playwright-request-fixture",
+   "question": "O que diferencia a fixture request da fixture page no Playwright?",
+   "answer": "request faz chamadas HTTP diretas (como um cliente de API) sem abrir nenhuma janela de navegador.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q07",
+   "concept_id": "api-client-class-pattern",
+   "question": "Por que api/UsuariosApi.js não contém chamadas expect() dentro dos seus métodos?",
+   "answer": "Pela separação de responsabilidades: a classe de API só dispara a chamada e devolve a resposta; o step confere com expect().",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q08",
+   "concept_id": "payload-field-translation",
+   "question": "Por que UsuariosApi.cadastrar() traduz usuario.nome para firstName?",
+   "answer": "Porque support/dados.js usa propriedades em português, enquanto o contrato JSON da API espera chaves em inglês.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q09",
+   "concept_id": "baseurl-concatenation-api",
+   "question": "De onde vem o endereço inicial quando chamamos this.request.post('/api/users')?",
+   "answer": "Da propriedade baseURL configurada em playwright.config.js.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q10",
+   "concept_id": "api-response-json-await",
+   "question": "Por que ctx.corpo = await ctx.resposta.json() precisa de await?",
+   "answer": "Porque .json() é um método assíncrono que lê o corpo da resposta HTTP e devolve uma Promise.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q11",
+   "concept_id": "api-feature-three-scenarios",
+   "question": "Quais três cenários compõem o Checkpoint 1 de features/api.feature (3 passed)?",
+   "answer": "Cadastrar usuário pela API (201), impedir e-mail duplicado (409) e login pela API devolvendo token (200).",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q12",
+   "concept_id": "expect-to-be-equality",
+   "question": "Por que expect(ctx.resposta.status()).toBe(201) não precisa de await?",
+   "answer": "Porque compara dois valores já resolvidos em memória (número contra número), não um locator assíncrono na tela.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q13",
+   "concept_id": "ctx-token-storage",
+   "question": "Onde o step de login pela API guarda o accessToken para uso posterior no cenário?",
+   "answer": "Na mochila de contexto: ctx.token = ctx.corpo.accessToken.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q14",
+   "concept_id": "bdd-int-vs-string-param",
+   "question": "Qual é a diferença de escrita na .feature entre um passo com {int} e um passo com {string}?",
+   "answer": "{string} exige aspas duplas (\"mensagem\"); {int} recebe o número inteiro sem aspas (201, 5000).",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q15",
+   "concept_id": "expect-to-be-truthy-falsy",
+   "question": "Por que o token de acesso é validado com toBeTruthy() em vez de toBe('...')?",
+   "answer": "Porque o token muda a cada login; toBeTruthy() confirma que veio preenchido (não null, undefined, vazio ou false).",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q16",
+   "concept_id": "api-debug-vs-html-report",
+   "question": "O que acontece ao rodar um teste de API com --debug e como ver os detalhes da execução?",
+   "answer": "Ele roda normalmente sem abrir navegador; para inspecionar chamadas e asserções usa-se npm run report.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q17",
+   "concept_id": "when-not-to-use-contexto",
+   "question": "Por que features/api.feature não declarou um bloco Contexto:?",
+   "answer": "Porque os cenários têm pré-condições diferentes (ex.: o 1º cadastra no Quando e o 5º consulta sem token).",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q18",
+   "concept_id": "vscode-import-autocomplete-check",
+   "question": "Como confirmar rapidamente no VS Code se o caminho de um import relativo está correto?",
+   "answer": "Pressionando Ctrl + Space no caminho do import; se a pasta estiver fora da raiz, o arquivo não aparece.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q19",
+   "concept_id": "fragile-nth-index-locators",
+   "question": "Qual é o principal risco de mapear botões repetidos usando .nth(2) ou :nth-child(4)?",
+   "answer": "Se um novo card for inserido antes, o índice muda e o teste falha ou clica no elemento errado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q20",
+   "concept_id": "scoped-locator-class-hastext",
+   "question": "Como localizar um botão 'Acessar' específico entre vários cards sem usar data-testid nem nth()?",
+   "answer": "Filtrar o card pai por classe e texto com page.locator('.module-card', { hasText: '...' }) e encadear .getByRole('button', { name: 'Acessar' }).",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q21",
+   "concept_id": "css-dot-class-hash-id",
+   "question": "Em page.locator(), o que significam o ponto (.) e a cerquilha (#) no início do seletor?",
+   "answer": "Ponto (.) seleciona por classe CSS e cerquilha (#) seleciona por ID HTML.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q22",
+   "concept_id": "codegen-record-limitations",
+   "question": "Por que não convém copiar cegamente o código gerado pelo botão Record do Codegen?",
+   "answer": "Em telas sem data-testid, o Record costuma gerar cadeias frágeis com div e índices nth-child.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q23",
+   "concept_id": "conta-api-headers-bearer",
+   "question": "Como api/ContaApi.js envia o token de autenticação no método consultar(token)?",
+   "answer": "Passando { headers: { Authorization: `Bearer ${token}` } } como segundo argumento de this.request.get().",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q24",
+   "concept_id": "bruno-to-playwright-api-bridge",
+   "question": "Por que explorar o endpoint no Bruno ou no Swagger ajuda antes de codificar no Playwright?",
+   "answer": "Permite conferir status, cabeçalho Authorization e a estrutura exata do JSON retornado antes de escrever o código.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q25",
+   "concept_id": "nested-json-property-assertion",
+   "question": "Como o step acessa o saldo retornado por GET /api/banking/account?",
+   "answer": "Navegando pelo objeto aninhado: ctx.corpo.account.balance (que inicia em 5000 para usuário novo).",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q26",
+   "concept_id": "api-account-scenarios-200-401",
+   "question": "Quantos cenários passam no Checkpoint 2 em @api e na suíte completa?",
+   "answer": "5 passed em @api (cadastro, conflito, login, conta com token e sem token) e 12 passed no npm test completo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q27",
+   "concept_id": "npx-bddgen-step-scaffolding",
+   "question": "Como o comando npx bddgen agiliza a criação de novos cenários escritos à mão?",
+   "answer": "Detecta steps ainda não implementados e gera os esqueletos prontos com {int} e {string}.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q28",
+   "concept_id": "missing-import-step-file",
+   "question": "O que acontece ao adicionar steps que usam ContaApi sem importar a classe no topo de api.steps.js?",
+   "answer": "A execução falha com ReferenceError porque ContaApi não está definida no arquivo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q29",
+   "concept_id": "api-break-and-fix-5000-5001",
+   "question": "Como foi demonstrado o Ritual Quebra e Conserta nos testes de API?",
+   "answer": "Alterando o saldo esperado em api.feature de 5000 para 5001, lendo Expected × Received no HTML Report e corrigindo.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q30",
+   "concept_id": "vscode-ctrl-p-file-line-jump",
+   "question": "Como o atalho Ctrl + P acelera a navegação a partir de um erro do Playwright?",
+   "answer": "Colando arquivo:linha (como steps/api.steps.js:59) no Ctrl + P, o VS Code abre exatamente a linha da falha.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q31",
+   "concept_id": "features-gen-translation-inspection",
+   "question": "Deve-se editar diretamente os arquivos dentro de .features-gen/?",
+   "answer": "Não; eles são gerados automaticamente pelo bddgen e sobrescritos a cada execução de npm test.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q32",
+   "concept_id": "rate-limit-429-login-window",
+   "question": "Qual é a regra de limite de login do site e o que fazer quando aparecer status 429?",
+   "answer": "Limite de 8 logins seguidos por IP (depois 1 a cada 15 s); aguarde um pouco ou filtre com --grep sem alterar o código.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q33",
+   "concept_id": "no-fixed-waits-waitfortimeout",
+   "question": "Por que o uso de waitForTimeout() é considerado uma má prática no Playwright?",
+   "answer": "Porque desperdiça tempo fixo mesmo se o elemento já carregou; o Playwright já possui auto-wait.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q34",
+   "concept_id": "gherkin-user-perspective-no-selectors",
+   "question": "Por que não se deve escrever 'clico no botão #btn-3' em um arquivo .feature?",
+   "answer": "Porque Gherkin descreve comportamento sob a ótica do usuário, sem detalhes técnicos de implementação.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q35",
+   "concept_id": "env-example-clean-hygiene",
+   "question": "Qual cuidado é obrigatório em relação ao arquivo .env.example antes de comitar?",
+   "answer": "Garantir que ele tenha apenas valores fictícios de modelo e nunca credenciais reais, pois .env.example sobe ao GitHub.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q36",
+   "concept_id": "manual-exploration-before-automation",
+   "question": "Qual é o primeiro passo recomendado antes de automatizar uma tela ou endpoint novo?",
+   "answer": "Explorar e executar o fluxo manualmente na aplicação e no Swagger para conhecer o comportamento real.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q37",
+   "concept_id": "semantic-locators-vs-testid-tradeoff",
+   "question": "Qual vantagem os locators semânticos (getByRole/getByLabel) têm sobre getByTestId?",
+   "answer": "Testam como o usuário enxerga (detectando se um rótulo mudou por engano) e funcionam mesmo sem data-testid no projeto.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q38",
+   "concept_id": "six-automation-best-practices",
+   "question": "Quais são os 6 pilares de boas práticas resumidos no fechamento de Playwright?",
+   "answer": "Gherkin claro em PT, POM/API com expect no step, locators resilientes, dados gerados/.env fora do Git, sem waitForTimeout e commits pequenos + README.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q39",
+   "concept_id": "challenge-authorship-and-ai-policy",
+   "question": "Como a IA pode e não pode ser usada durante o desafio individual?",
+   "answer": "Pode tirar dúvidas conceituais, mas não pode escrever nem corrigir o código do repositório.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q40",
+   "concept_id": "challenge-evaluation-dimensions",
+   "question": "Quais são as 4 dimensões avaliadas na entrega do desafio (e seus pesos)?",
+   "answer": "Funcionalidade (4,0), Código e arquitetura (3,0), Configuração e boas práticas (1,0) e Vídeo (2,0).",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q41",
+   "concept_id": "expect-to-be-truthy-falsy",
+   "question": "Existe uma asserção oposta a toBeTruthy() no Playwright para validar valores falsy?",
+   "answer": "Sim: pode-se usar .not.toBeTruthy() ou toBeFalsy().",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q42",
+   "concept_id": "api-debug-vs-html-report",
+   "question": "Há diferença entre rodar npm run report e clicar com Ctrl no link exibido pelo terminal?",
+   "answer": "Não; ambos executam playwright show-report e abrem o mesmo relatório HTML.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q43",
+   "concept_id": "scoped-locator-class-hastext",
+   "question": "Por que { hasText: 'Persistência + Neon' } encontra o card mesmo estando o texto num <h3> interno?",
+   "answer": "Porque hasText verifica o texto em qualquer elemento filho dentro do container localizado.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q44",
+   "concept_id": "challenge-authorship-and-ai-policy",
+   "question": "Após enviar o link do repositório público e do vídeo do desafio, quando é seguro apagá-los?",
+   "answer": "Somente após o encerramento oficial da Academia, pois a correção pode ocorrer depois do prazo de entrega.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q45",
+   "concept_id": "http-status-200-201-400-401-409-429",
+   "question": "Qual status HTTP o Swagger retornou quando o campo obrigatório 'complemento' foi omitido no cadastro?",
+   "answer": "Status 400 (Bad Request) listando os campos obrigatórios ausentes.",
+   "origin": "aula"
+  },
+  {
+   "id": "a11-q46",
+   "concept_id": "api-feature-three-scenarios",
+   "question": "É possível misturar steps de API e steps de tela dentro de um mesmo projeto Playwright?",
+   "answer": "Sim; ambos convivem no mesmo projeto e podem até cooperar no mesmo cenário usando a mochila ctx.",
+   "origin": "aula"
+  }
+ ],
+ "examples": [
+  {
+   "concept_id": "swagger-docs-live-exploration",
+   "title": "Cadastro sem complemento devolvendo 400",
+   "summary": "No Swagger (/docs), omitir o campo complement no POST /api/users devolveu 400 listando o campo obrigatório.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "http-status-200-201-400-401-409-429",
+   "title": "Repetir o mesmo e-mail gera 409",
+   "summary": "Executar o cadastro duas vezes com o mesmo e-mail retornou 409 ('Já existe um usuário cadastrado com este e-mail.').",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "bearer-token-badge-analogy",
+   "title": "Authorize no Swagger e header Bearer",
+   "summary": "Colar o accessToken no botão Authorize do Swagger (ou no header Authorization: Bearer) liberou GET /api/banking/account.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "payload-field-translation",
+   "title": "usuario.nome → firstName em UsuariosApi",
+   "summary": "UsuariosApi.cadastrar() reutilizou gerarUsuario() de dados.js traduzindo cada campo PT para o contrato EN da API.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "baseurl-concatenation-api",
+   "title": "Rota relativa '/api/users' usando baseURL",
+   "summary": "request.post('/api/users') concatenou automaticamente a baseURL definida em playwright.config.js.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "api-response-json-await",
+   "title": "Lendo accessToken de ctx.corpo",
+   "summary": "ctx.corpo = await ctx.resposta.json() permitiu salvar ctx.token = ctx.corpo.accessToken para o passo seguinte.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "bdd-int-vs-string-param",
+   "title": "Status 201 sem aspas × mensagem com aspas",
+   "summary": "'a API responde com o status 201' casa com {int}; 'a resposta traz a mensagem \"...\"' casa com {string}.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "expect-to-be-truthy-falsy",
+   "title": "Validando token dinâmico com toBeTruthy()",
+   "summary": "expect(ctx.corpo.accessToken).toBeTruthy() confirma que o login devolveu um token não vazio sem fixar seu texto.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "scoped-locator-class-hastext",
+   "title": "Botão Acessar sem data-testid",
+   "summary": "page.locator('.module-card', { hasText: 'Persistência + Neon' }).getByRole('button', { name: 'Acessar' }) substituiu .nth(2).",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "bruno-to-playwright-api-bridge",
+   "title": "GET /api/banking/account no Bruno antes do código",
+   "summary": "A aula testou a chamada sem token (401) e com Bearer (200) no Bruno para espelhar exatamente o mesmo fluxo em ContaApi.js.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "nested-json-property-assertion",
+   "title": "Validando saldo 5000 em account.balance",
+   "summary": "expect(ctx.corpo.account.balance).toBe(5000) conferiu o saldo inicial dentro do objeto aninhado account.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "npx-bddgen-step-scaffolding",
+   "title": "bddgen gerando os 3 esqueletos da conta",
+   "summary": "Rodar npx bddgen após editar api.feature listou automaticamente os 3 novos steps já com o parâmetro {int}.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "api-break-and-fix-5000-5001",
+   "title": "Quebra controlada: 5000 → 5001 na API",
+   "summary": "Alterar o saldo esperado na feature gerou Expected 5001 × Received 5000 no relatório HTML e na pilha de chamadas.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "vscode-ctrl-p-file-line-jump",
+   "title": "Pulo direto para steps/api.steps.js:59",
+   "summary": "Colar steps/api.steps.js:59 no Ctrl + P do VS Code abriu o cursor exatamente na linha do expect que falhou.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "rate-limit-429-login-window",
+   "title": "8 logins seguidos disparando 429",
+   "summary": "Passar de 8 logins em sequência pelo mesmo IP ativa janela de 1 login a cada 15 s com status 429.",
+   "origin": "aula"
+  },
+  {
+   "concept_id": "semantic-locators-vs-testid-tradeoff",
+   "title": "Rótulo CPF alterado para CNPJ por engano",
+   "summary": "Com getByLabel('CPF') o teste pega o defeito visual; com data-testid o teste continuaria passando sem notar a troca.",
+   "origin": "aula"
+  }
+ ],
+ "tools": [
+  {
+   "name": "Playwright APIRequestContext (fixture request)",
+   "context": "Disparo de chamadas POST e GET sem navegador em api/UsuariosApi.js e api/ContaApi.js."
+  },
+  {
+   "name": "Swagger UI (/docs)",
+   "context": "Exploração viva dos endpoints, campos obrigatórios, Try it out e Authorize."
+  },
+  {
+   "name": "Bruno (comparativo em sala)",
+   "context": "Replicação de POST /api/login e GET /api/banking/account (401 × 200) para ponte didática com o Playwright."
+  },
+  {
+   "name": "Playwright Test (expect: toBe, toBeTruthy)",
+   "context": "Validação de status HTTP, mensagens JSON, existência de token e saldo aninhado."
+  },
+  {
+   "name": "playwright-bdd (npx bddgen)",
+   "context": "Geração de esqueletos de steps faltantes ({int}/{string}) e compilação em .features-gen/."
+  },
+  {
+   "name": "Playwright HTML Report (npm run report)",
+   "context": "Inspeção detalhada de testes de API (onde --debug não abre navegador) e leitura de Quebra e Conserta."
+  },
+  {
+   "name": "Playwright Codegen / Pick Locator",
+   "context": "Teste ao vivo de locators encadeados com .locator('.classe', { hasText }) sem data-testid."
+  },
+  {
+   "name": "VS Code (Ctrl + P, Ctrl + Space, Restart Extension Host)",
+   "context": "Pulo direto a arquivo:linha do stack trace, verificação de imports e recarga da extensão Cucumber."
+  },
+  {
+   "name": "Git e GitHub",
+   "context": "Commit e push dos testes de API e manutenção do histórico limpo para o desafio."
+  },
+  {
+   "name": "Material Icon Theme (opcional)",
+   "context": "Extensão citada como dica visual para diferenciar ícones de pastas, specs e arquivos JS no VS Code."
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ex1",
+   "level": 1,
+   "title": "Associar status HTTP a cenários da API",
+   "concepts": [
+    "http-status-200-201-400-401-409-429",
+    "bearer-token-badge-analogy"
+   ],
+   "prompt": "Indique qual código HTTP (200, 201, 400, 401, 409 ou 429) corresponde a cada situação:\n1) Usuário novo cadastrado com sucesso.\n2) Tentativa de cadastro repetindo um e-mail já existente.\n3) Consulta à conta bancária sem enviar o header Authorization.\n4) Mais de 8 tentativas de login seguidas pelo mesmo IP.",
+   "answer": "1) 201 (Created)\n2) 409 (Conflict)\n3) 401 (Unauthorized)\n4) 429 (Too Many Requests)"
+  },
+  {
+   "id": "ex2",
+   "level": 1,
+   "title": "Diferenciar {int} e {string} e ler o corpo JSON",
+   "concepts": [
+    "bdd-int-vs-string-param",
+    "api-response-json-await",
+    "expect-to-be-equality"
+   ],
+   "prompt": "Observe o passo em Gherkin:\n  Então a API responde com o status 201\n  E a resposta traz a mensagem \"Usuário cadastrado com sucesso.\"\n1) Por que 201 não tem aspas e a mensagem tem aspas?\n2) Por que ctx.corpo = await ctx.resposta.json() precisa de await, mas expect(ctx.resposta.status()).toBe(201) não precisa?",
+   "answer": "1) Porque o step de status usa {int} (inteiro sem aspas) e o de mensagem usa {string} (texto entre aspas duplas).\n2) resposta.json() é assíncrono (retorna Promise), exigindo await; já status() e toBe(201) comparam números já em memória."
+  },
+  {
+   "id": "ex3",
+   "level": 2,
+   "title": "Enviar o crachá Bearer na consulta de conta",
+   "concepts": [
+    "conta-api-headers-bearer",
+    "ctx-token-storage",
+    "nested-json-property-assertion"
+   ],
+   "prompt": "Escreva o método consultar(token) de api/ContaApi.js usando this.request.get('/api/banking/account', ...) com o cabeçalho Authorization Bearer, e escreva o expect() que valida que account.balance é igual à variável saldo.",
+   "answer": "async consultar(token) {\n  return await this.request.get('/api/banking/account', {\n    headers: { Authorization: `Bearer ${token}` },\n  });\n}\n\n// No step Então:\nexpect(ctx.corpo.account.balance).toBe(saldo);"
+  },
+  {
+   "id": "ex4",
+   "level": 2,
+   "title": "Substituir um locator frágil com .nth() por locator encadeado",
+   "concepts": [
+    "fragile-nth-index-locators",
+    "scoped-locator-class-hastext",
+    "css-dot-class-hash-id"
+   ],
+   "prompt": "O Codegen gerou: page.getByRole('button', { name: 'Acessar' }).nth(2)\nCada card da tela tem a classe 'module-card' e um título <h3> 'Banco QA'.\nReescreva esse locator de forma resiliente sem usar índice posicional.",
+   "answer": "page.locator('.module-card', { hasText: 'Banco QA' }).getByRole('button', { name: 'Acessar' });"
+  },
+  {
+   "id": "ex5",
+   "level": 2,
+   "title": "Diagnosticar erro de API sem abrir navegador",
+   "concepts": [
+    "api-debug-vs-html-report",
+    "api-break-and-fix-5000-5001",
+    "vscode-ctrl-p-file-line-jump"
+   ],
+   "prompt": "Um cenário @api falhou com Expected: 5001 / Received: 5000 em steps/api.steps.js:59.\n1) Por que rodar com --debug não abriu o Chrome?\n2) Como abrir o relatório detalhado e pular direto para a linha 59 no VS Code?",
+   "answer": "1) Porque testes de API usam apenas a fixture request, sem criar página de navegador.\n2) Rodar npm run report para ver o detalhe do erro e usar Ctrl + P no VS Code colando steps/api.steps.js:59 + Enter."
+  },
+  {
+   "id": "ex6",
+   "level": 3,
+   "title": "Revisar um projeto pelos 6 pilares de boas práticas",
+   "concepts": [
+    "six-automation-best-practices",
+    "no-fixed-waits-waitfortimeout",
+    "env-example-clean-hygiene",
+    "semantic-locators-vs-testid-tradeoff"
+   ],
+   "prompt": "Numa revisão de código antes da entrega, você encontrou:\n- Um passo Gherkin dizendo 'Quando clico no #btn-deposito'\n- Um await page.waitForTimeout(5000) no Page Object\n- O e-mail real do aluno escrito dentro de .env.example\nExplique o problema de cada um e como corrigir.",
+   "answer": "1) Gherkin deve usar linguagem do usuário ('Quando confirmo o depósito'), deixando o seletor na Page.\n2) waitForTimeout é espera fixa (anti-padrão); remova e confie no auto-wait e em expect() com await.\n3) .env.example sobe ao GitHub; troque por um e-mail fictício @example.com e mantenha credenciais apenas no .env local (no .gitignore)."
+  },
+  {
+   "id": "ex7",
+   "level": "pratica",
+   "title": "Exercício complementar (Dia 4): login pela API com senha errada (401)",
+   "concepts": [
+    "api-client-class-pattern",
+    "http-status-200-201-400-401-409-429"
+   ],
+   "prompt": "Crie `features/exercicios-dia4.feature` com a tag `@exercicio-dia4`. Escreva um cenário que cadastra um usuário novo pela API, tenta fazer login pela API com a senha `\"SenhaErrada\"` e confere status `401` e mensagem `\"Usuário ou senha inválidos.\"`. Crie o step `faço login pela API com a senha {string}` reutilizando `UsuariosApi.login(ctx.usuario.email, senha)`.",
+   "answer": "No novo step `When('faço login pela API com a senha {string}', async ({ request, ctx }, senha) => { ... })`, instancie `UsuariosApi(request)`, chame `login(ctx.usuario.email, senha)` e salve `ctx.resposta` e `ctx.corpo = await ctx.resposta.json()`. Os passos `Então` de status `{int}` e mensagem `{string}` já existem."
+  },
+  {
+   "id": "ex8",
+   "level": "pratica",
+   "title": "Exercício complementar (Dia 4): consultar conta com token inventado (401)",
+   "concepts": [
+    "conta-api-headers-bearer",
+    "api-account-scenarios-200-401"
+   ],
+   "prompt": "Ainda em `features/exercicios-dia4.feature` (`@exercicio-dia4`), escreva um cenário que consulta a conta pela API enviando o token `\"token-inventado\"` e confere status `401` e mensagem `\"Token ausente, inválido ou expirado.\"`. Crie o step `consulto a conta pela API com o token {string}` reutilizando `ContaApi.consultar(token)`.",
+   "answer": "No novo step `When('consulto a conta pela API com o token {string}', async ({ request, ctx }, token) => { ... })`, chame `new ContaApi(request).consultar(token)` e salve `ctx.resposta` e `ctx.corpo`. Com os dois exercícios verdes, `npm test -- --grep \"@exercicio-dia4\"` mostra `2 passed`."
+  }
+ ],
+ "competencies": [
+  {
+   "id": "c1",
+   "text": "Interpreto os status HTTP 200, 201, 400, 401, 409 e 429 e exploro endpoints ao vivo no Swagger (/docs)."
+  },
+  {
+   "id": "c2",
+   "text": "Crio classes de API (api/UsuariosApi.js e api/ContaApi.js) usando a fixture request sem misturar expect() na camada de chamada."
+  },
+  {
+   "id": "c3",
+   "text": "Reaproveito support/dados.js traduzindo campos em português para o contrato JSON em inglês da API."
+  },
+  {
+   "id": "c4",
+   "text": "Guardo ctx.resposta, ctx.corpo (com await .json()) e ctx.token na mochila para encadear chamadas autenticadas."
+  },
+  {
+   "id": "c5",
+   "text": "Envio autenticação Bearer no cabeçalho Authorization e valido cenários positivos (200) e negativos (401, 409)."
+  },
+  {
+   "id": "c6",
+   "text": "Uso corretamente parâmetros {int} (sem aspas) e {string} (com aspas), além de toBe() e toBeTruthy()."
+  },
+  {
+   "id": "c7",
+   "text": "Construo locators resilientes sem data-testid usando page.locator('.classe', { hasText }) em vez de .nth()."
+  },
+  {
+   "id": "c8",
+   "text": "Diagnostico falhas de API pelo npm run report, pulo direto ao stack trace com Ctrl + P e identifico rate limit 429."
+  },
+  {
+   "id": "c9",
+   "text": "Aplico os 6 pilares de boas práticas: Gherkin claro, POM/API, locators semânticos, .env protegido, zero waitForTimeout e commits limpos."
+  },
+  {
+   "id": "c10",
+   "text": "Preparo uma entrega autoral e reproduzível com npm install, histórico claro no Git e explicação segura do código."
+  }
+ ],
+ "next_topics": [
+  "Desafio individual de Playwright (tela + API, repositório público novo com mínimo 3 commits e vídeo de até 5 min — prazo e entrega: confira no enunciado oficial)",
+  "Aula 12 (seg 04/01/2027): Tricentis Tosca — Dia 1 (retorno após o recesso)"
+ ],
+ "ctfl_status": "official_sections_checked",
+ "source_status": "Caderno de estudos organizado a partir do material-fonte e da transcrição da aula de 22/12/2026, revisados fora do repositório, com conferência dos 18 slides e complementos técnicos identificados.",
+ "provenance_note": "Selos: “Aula” = apresentado ou dito no encontro; “Complemento” = explicação adicional ou precisão técnica do caderno; “ISTQB” = conexão indireta com o syllabus CTFL v4.0.1 (inglês), com seção e página conferidas. Síntese com palavras próprias, sem nomes de pessoas, sem resolução de desafio avaliado e sem e-mails reais no repositório. Ferramentas específicas (Playwright, Node.js, playwright-bdd, Swagger, Bruno) não integram o CTFL v4.0.1; por isso os conceitos marcam relação “nenhuma” ou “indireta” com honestidade.",
+ "prep": {
+  "title": "Concluir o desafio de Playwright e preparar o retorno (Tricentis Tosca)",
+  "for": "Para a Aula 12 · seg 04/01/2027 · Tricentis Tosca (Dia 1)",
+  "summary": [
+   "Suíte completa do projeto `academia-playwright` fechando **12 passed** (7 cenários web + 5 cenários de API).",
+   "Classes `api/UsuariosApi.js` e `api/ContaApi.js` usando `request`, `Authorization: Bearer` e `ctx.token`.",
+   "Domínio dos 6 pilares de boas práticas, locators semânticos e diagnóstico via `npm run report` + `Ctrl + P`.",
+   "Recesso de fim de ano: retorno das aulas em **04/01/2027** com 4 dias de **Tricentis Tosca**."
+  ],
+  "intro": "Antes do retorno em **04/01/2027**, conclua seu desafio individual de Playwright seguindo o enunciado oficial e reserve **15 minutos** para conhecer a proposta da próxima ferramenta (**Tricentis Tosca**).",
+  "steps": [
+   {
+    "id": "suite-12-passed",
+    "title": "Confirme os 12 cenários verdes do Dia 4",
+    "text": "Na pasta `academia-playwright`, rode os testes de API e depois a suíte completa para garantir que toda a base dos 4 dias está verde.",
+    "code": "npm test -- --grep \"@api\"\nnpm test",
+    "check": "`5 passed` em `@api` e **12 passed** no `npm test` completo."
+   },
+   {
+    "id": "checklist-desafio",
+    "title": "Passe o checklist de entrega no seu repositório do desafio",
+    "text": "Antes de enviar o link, abra seu repositório público em aba anônima, confira se `.env` e `node_modules/` ficaram fora, verifique `git log --oneline` (mínimo 3 commits) e teste `npm install` numa cópia limpa.",
+    "code": "git status\ngit log --oneline",
+    "check": "Repositório público acessível em aba anônima, sem `.env`/`node_modules/`, e vídeo de até 5 min pronto (prazo e envio: confira no enunciado oficial).",
+    "note": "Aguarde alguns minutos após rodar testes repetidos antes de gravar o vídeo para evitar limite de login (HTTP 429)."
+   },
+   {
+    "id": "pesquisa-tosca",
+    "title": "Leia uma visão geral sobre Tricentis Tosca",
+    "text": "Na volta do recesso (04/01/2027) começam os 4 dias de **Tricentis Tosca**. Pesquise o conceito de automação *model-based* (baseada em modelos) e fique atento às instruções de instalação enviadas antes do retorno.",
+    "check": "Você consegue resumir em 2 frases o que é o Tricentis Tosca e em que ele difere de automação baseada em código."
+   }
+  ],
+  "done": "Disciplina de Playwright concluída! Bom desafio, boas festas e nos vemos na Aula 12 (Tricentis Tosca em 04/01/2027).",
+  "help": [
+   {
+    "q": "Meu teste de login começou a falhar do nada com 429",
+    "a": "É o limite de login do site (8 seguidos por IP, depois 1 a cada 15 s). Aguarde 1 minuto ou rode filtrando por tag com `--grep`."
+   },
+   {
+    "q": "Rodei @api com --debug e o Chrome não abriu",
+    "a": "É normal: testes de API usam `request`, não `page`. Use `npm run report` para inspecionar os detalhes."
+   }
+  ]
+ },
+ "quiz": {
+  "intro": "Quiz da Aula 11 (não houve Kahoot ao vivo; perguntas montadas a partir dos slides, dúvidas e depurações da aula).",
+  "items": [
+   {
+    "q": "Qual fixture nativa do Playwright dispara chamadas HTTP sem abrir navegador?",
+    "opts": [
+     {
+      "t": "page, abrindo uma aba oculta no Chromium",
+      "inv": true
+     },
+     {
+      "t": "request, funcionando como cliente HTTP no teste",
+      "ok": true
+     },
+     {
+      "t": "ctx, criada dentro do arquivo support/dados.js",
+      "inv": true
+     },
+     {
+      "t": "browser, disparando chamadas via DevTools local",
+      "inv": true
+     }
+    ],
+    "why": "A fixture request funciona como um cliente de API dentro do teste e não abre janela de navegador.",
+    "src": "tela",
+    "inv": true,
+    "id": "q01"
+   },
+   {
+    "q": "Qual status HTTP a plataforma devolve ao tentar cadastrar um e-mail que já existe?",
+    "opts": [
+     {
+      "t": "201 Created, confirmando a nova conta",
+      "inv": true
+     },
+     {
+      "t": "401 Unauthorized, pedindo novo token",
+      "inv": true
+     },
+     {
+      "t": "409 Conflict, indicando e-mail já cadastrado",
+      "ok": true
+     },
+     {
+      "t": "429 Too Many Requests, bloqueando o IP",
+      "inv": true
+     }
+    ],
+    "why": "409 indica conflito (recurso já existente); 201 é criação, 401 falta de token e 429 excesso de tentativas.",
+    "src": "tela",
+    "inv": true,
+    "id": "q02"
+   },
+   {
+    "q": "Na analogia \"Token = Crachá\", como api/ContaApi.js envia o token na rota protegida?",
+    "opts": [
+     {
+      "t": "No cabeçalho Authorization: Bearer ${token}",
+      "ok": true
+     },
+     {
+      "t": "No corpo JSON junto do campo password",
+      "inv": true
+     },
+     {
+      "t": "Na URL da rota depois de um ponto de interrogação",
+      "inv": true
+     },
+     {
+      "t": "Dentro do arquivo .env.example na raiz",
+      "inv": true
+     }
+    ],
+    "why": "Rotas protegidas esperam headers: { Authorization: `Bearer ${token}` }; sem isso, devolvem 401.",
+    "src": "tela",
+    "inv": true,
+    "id": "q03"
+   },
+   {
+    "q": "Por que \"Então a API responde com o status 201\" não leva aspas em volta de 201?",
+    "opts": [
+     {
+      "t": "Porque o Gherkin proíbe aspas em frases de API",
+      "inv": true
+     },
+     {
+      "t": "Porque 201 é uma variável lida do arquivo .env",
+      "inv": true
+     },
+     {
+      "t": "Porque o Playwright converte texto em número sozinho",
+      "inv": true
+     },
+     {
+      "t": "Porque o step usa o parâmetro {int} (inteiro)",
+      "ok": true
+     }
+    ],
+    "why": "No playwright-bdd, {string} exige aspas duplas e {int} captura números inteiros sem aspas.",
+    "src": "fala",
+    "inv": true,
+    "id": "q04"
+   },
+   {
+    "q": "Testes de API rodados com --debug abrem o navegador Chromium passo a passo da mesma forma que os testes de tela.",
+    "opts": [
+     {
+      "t": "Verdadeiro"
+     },
+     {
+      "t": "Falso",
+      "ok": true
+     }
+    ],
+    "why": "Como os testes de API usam request (sem page), --debug não abre navegador; use npm run report para inspecionar os detalhes.",
+    "src": "fala",
+    "inv": true,
+    "id": "q05"
+   },
+   {
+    "q": "Por que expect(ctx.corpo.accessToken).toBeTruthy() é usado para validar o token do login?",
+    "opts": [
+     {
+      "t": "Porque o token devolvido é sempre a palavra true",
+      "inv": true
+     },
+     {
+      "t": "Porque confirma valor preenchido sem fixar texto",
+      "ok": true
+     },
+     {
+      "t": "Porque salva o token direto no arquivo .env",
+      "inv": true
+     },
+     {
+      "t": "Porque força o teste a esperar 10 segundos na tela",
+      "inv": true
+     }
+    ],
+    "why": "O token muda a cada login; toBeTruthy() garante que veio preenchido (não null, undefined, vazio ou false).",
+    "src": "fala",
+    "inv": true,
+    "id": "q06"
+   },
+   {
+    "q": "Sem data-testid, qual locator substitui o frágil .nth(2) num card com botão Acessar?",
+    "opts": [
+     {
+      "t": "page.locator(\"div > button\").nth(2) fixo",
+      "inv": true
+     },
+     {
+      "t": "page.getByText(\"Acessar\").first() sem filtro",
+      "inv": true
+     },
+     {
+      "t": "page.locator(\".module-card\", { hasText }).getByRole(...)",
+      "ok": true
+     },
+     {
+      "t": "page.waitForTimeout(5000) antes do clique",
+      "inv": true
+     }
+    ],
+    "why": "Filtrar o card pai pela classe + texto com hasText e encadear getByRole evita quebrar se a ordem dos cards mudar.",
+    "src": "fala",
+    "inv": true,
+    "id": "q07"
+   },
+   {
+    "q": "Ao rodar vários logins seguidos e receber HTTP 429, qual é a atitude correta?",
+    "opts": [
+     {
+      "t": "Trocar todos os locators da classe LoginPage",
+      "inv": true
+     },
+     {
+      "t": "Adicionar waitForTimeout(30000) em cada step",
+      "inv": true
+     },
+     {
+      "t": "Apagar a pasta node_modules e rodar npm install",
+      "inv": true
+     },
+     {
+      "t": "Ler a mensagem, aguardar e filtrar com --grep",
+      "ok": true
+     }
+    ],
+    "why": "O site limita 8 logins seguidos por IP (depois 1 a cada 15 s); 429 não é bug no seu código.",
+    "src": "tela",
+    "inv": true,
+    "id": "q08"
+   },
+   {
+    "q": "A classe api/UsuariosApi.js dispara as requisições e devolve a resposta; as verificações com expect() ficam nos arquivos de steps.",
+    "opts": [
+     {
+      "t": "Verdadeiro",
+      "ok": true
+     },
+     {
+      "t": "Falso"
+     }
+    ],
+    "why": "Vale a mesma separação do Page Object: a classe de API chama e o step confere.",
+    "src": "tela",
+    "inv": true,
+    "id": "q09"
+   },
+   {
+    "q": "Por que waitForTimeout() é considerado uma má prática nos testes com Playwright?",
+    "opts": [
+     {
+      "t": "Porque o Playwright bloqueia sua execução no Node.js",
+      "inv": true
+     },
+     {
+      "t": "Porque trava tempo fixo mesmo com a tela pronta",
+      "ok": true
+     },
+     {
+      "t": "Porque apaga automaticamente a pasta .features-gen/",
+      "inv": true
+     },
+     {
+      "t": "Porque impede o envio do cabeçalho Authorization",
+      "inv": true
+     }
+    ],
+    "why": "O Playwright já tem auto-wait em ações e asserções; esperas fixas desperdiçam tempo e tornam a suíte lenta.",
+    "src": "tela",
+    "inv": true,
+    "id": "q10"
+   }
+  ]
+ },
+ "pratica": {
+  "title": "Prática da aula 11: testes de API com Playwright e autenticação Bearer",
+  "intro": "Você vai evoluir o projeto academia-playwright (7 cenários web) acrescentando 5 cenários de API sem abrir navegador: UsuariosApi (cadastro 201, conflito 409 e login 200), ContaApi com cabeçalho Authorization Bearer (200 com saldo 5000 e 401 sem token), Quebra e Conserta na API e push para o GitHub. Nada do desafio avaliado entra aqui.",
+  "steps": [
+   {
+    "id": "p1",
+    "ic": "🧭",
+    "t": "Explorar o Swagger (/docs) da plataforma",
+    "do": [
+     "Abra a baseURL configurada no playwright.config.js acrescentando /docs no final.",
+     "Observe o bloco Servers (/api): ele explica por que /users vira /api/users.",
+     "Clique em Try it out em POST /users para ver os nomes dos campos em inglês (firstName, lastName, complement)."
+    ],
+    "res": "Você conhece os campos exatos e os status 201, 400, 409 e 200 antes de codificar.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "status esperados no Swagger",
+      "text": "200 OK      -> Login realizado com sucesso.\n201 Criado  -> Usuário cadastrado com sucesso. Agora faça login.\n400 Erro    -> Campos obrigatórios ausentes (ex.: complement).\n401 Negado  -> Token ausente, inválido ou expirado.\n409 Conflito -> Já existe um usuário cadastrado com este e-mail.\n429 Limite  -> Muitas tentativas de login (8 por IP / 15 s)."
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "ic": "📁",
+    "t": "Criar a pasta api/ na raiz e api/UsuariosApi.js",
+    "do": [
+     "Crie a pasta api/ na raiz do projeto (fora de pages/ e de steps/).",
+     "Crie api/UsuariosApi.js recebendo a fixture request no constructor(request).",
+     "Implemente cadastrar(usuario) traduzindo dados.js para inglês e login(email, senha) — sem nenhum expect() dentro da classe."
+    ],
+    "res": "Classe UsuariosApi pronta para disparar POST /api/users e POST /api/login.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "api/UsuariosApi.js",
+      "text": "export class UsuariosApi {\n  constructor(request) {\n    this.request = request;\n  }\n\n  async cadastrar(usuario) {\n    return await this.request.post('/api/users', {\n      data: {\n        firstName: usuario.nome,\n        lastName: usuario.sobrenome,\n        email: usuario.email,\n        password: usuario.senha,\n        cpf: usuario.cpf,\n        birthDate: usuario.dataNascimento,\n        phone: usuario.telefone,\n        gender: 'masculino',\n        treatment: 'sr',\n        zipCode: usuario.cep,\n        street: usuario.rua,\n        number: usuario.numero,\n        complement: usuario.complemento,\n        neighborhood: usuario.bairro,\n        city: usuario.cidade,\n        state: 'SP',\n        acceptTerms: true,\n      },\n    });\n  }\n\n  async login(email, senha) {\n    return await this.request.post('/api/login', {\n      data: { email: email, password: senha },\n    });\n  }\n}"
+     }
+    ],
+    "tip": "A classe de API chama; o step confere. Se a pasta api/ ficar dentro de outra pasta, o import ../api/UsuariosApi.js falhará."
+   },
+   {
+    "id": "p3",
+    "ic": "📝",
+    "t": "Criar features/api.feature com os 3 primeiros cenários",
+    "do": [
+     "Crie features/api.feature com # language: pt e a tag @api.",
+     "Adicione os 3 cenários: Cadastrar (201), Não cadastrar mesmo e-mail (409) e Login devolve token (200).",
+     "Repare que os números 201, 409 e 200 vão sem aspas (casam com {int})."
+    ],
+    "res": "Primeira versão de features/api.feature pronta.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "features/api.feature (versão 1)",
+      "text": "# language: pt\n@api\nFuncionalidade: API da plataforma Testa aí QA\n  Como QA\n  Quero testar a API sem abrir navegador\n  Para validar as regras de negócio diretamente\n\n  Cenário: Cadastrar um usuário pela API\n    Quando cadastro um novo usuário pela API\n    Então a API responde com o status 201\n    E a resposta traz a mensagem \"Usuário cadastrado com sucesso. Agora faça login.\"\n\n  Cenário: Não cadastrar o mesmo e-mail duas vezes\n    Dado que cadastrei um novo usuário pela API\n    Quando cadastro o mesmo usuário novamente pela API\n    Então a API responde com o status 409\n    E a resposta traz a mensagem \"Já existe um usuário cadastrado com este e-mail.\"\n\n  Cenário: Login pela API devolve um token\n    Dado que cadastrei um novo usuário pela API\n    Quando faço login pela API\n    Então a API responde com o status 200\n    E a resposta traz um token de acesso"
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "ic": "⚙️",
+    "t": "Criar steps/api.steps.js e rodar Checkpoint 1 (3 passed)",
+    "do": [
+     "Crie steps/api.steps.js recebendo async ({ request, ctx }).",
+     "Lembre do await em ctx.corpo = await ctx.resposta.json().",
+     "No login, salve ctx.token = ctx.corpo.accessToken e valide com toBeTruthy().",
+     "Rode npm test -- --grep \"@api\" e confira 3 passed."
+    ],
+    "res": "Checkpoint 1 verde: 3 passed sem abrir navegador.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "steps/api.steps.js (Checkpoint 1)",
+      "text": "import { expect } from '@playwright/test';\nimport { Given, When, Then } from '../support/bdd.js';\nimport { UsuariosApi } from '../api/UsuariosApi.js';\nimport { gerarUsuario } from '../support/dados.js';\n\nGiven('que cadastrei um novo usuário pela API', async ({ request, ctx }) => {\n  ctx.usuario = gerarUsuario();\n  const usuariosApi = new UsuariosApi(request);\n  const resposta = await usuariosApi.cadastrar(ctx.usuario);\n  expect(resposta.status()).toBe(201);\n});\n\nWhen('cadastro um novo usuário pela API', async ({ request, ctx }) => {\n  ctx.usuario = gerarUsuario();\n  const usuariosApi = new UsuariosApi(request);\n  ctx.resposta = await usuariosApi.cadastrar(ctx.usuario);\n  ctx.corpo = await ctx.resposta.json();\n});\n\nWhen('cadastro o mesmo usuário novamente pela API', async ({ request, ctx }) => {\n  const usuariosApi = new UsuariosApi(request);\n  ctx.resposta = await usuariosApi.cadastrar(ctx.usuario);\n  ctx.corpo = await ctx.resposta.json();\n});\n\nWhen('faço login pela API', async ({ request, ctx }) => {\n  const usuariosApi = new UsuariosApi(request);\n  ctx.resposta = await usuariosApi.login(ctx.usuario.email, ctx.usuario.senha);\n  ctx.corpo = await ctx.resposta.json();\n  ctx.token = ctx.corpo.accessToken;\n});\n\nThen('a API responde com o status {int}', async ({ ctx }, status) => {\n  expect(ctx.resposta.status()).toBe(status);\n});\n\nThen('a resposta traz a mensagem {string}', async ({ ctx }, mensagem) => {\n  expect(ctx.corpo.message).toBe(mensagem);\n});\n\nThen('a resposta traz um token de acesso', async ({ ctx }) => {\n  expect(ctx.corpo.accessToken).toBeTruthy();\n});"
+     },
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npm test -- --grep \"@api\"\n# Resultado esperado: 3 passed"
+     }
+    ],
+    "tip": "Se o import falhar, use Ctrl + Space no caminho para conferir se api/ está na raiz."
+   },
+   {
+    "id": "p5",
+    "ic": "🪪",
+    "t": "Criar api/ContaApi.js com o crachá Authorization Bearer",
+    "do": [
+     "Crie api/ContaApi.js dentro da pasta api/.",
+     "Implemente consultar(token) enviando headers: { Authorization: `Bearer ${token}` }.",
+     "Implemente consultarSemToken() sem cabeçalhos para testar o bloqueio 401."
+    ],
+    "res": "Classe ContaApi criada com consulta autenticada e sem token.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "api/ContaApi.js",
+      "text": "export class ContaApi {\n  constructor(request) {\n    this.request = request;\n  }\n\n  async consultar(token) {\n    return await this.request.get('/api/banking/account', {\n      headers: { Authorization: `Bearer ${token}` },\n    });\n  }\n\n  async consultarSemToken() {\n    return await this.request.get('/api/banking/account');\n  }\n}"
+     }
+    ]
+   },
+   {
+    "id": "p6",
+    "ic": "🏦",
+    "t": "Adicionar os 2 cenários da conta e rodar npx bddgen",
+    "do": [
+     "Acrescente \"Consultar a conta com token\" (200 e saldo 5000) e \"Consultar a conta sem token\" (401) ao fim de features/api.feature.",
+     "Rode npx bddgen para ver os 3 esqueletos de steps faltantes gerados automaticamente."
+    ],
+    "res": "5 cenários em api.feature e esqueletos listados pelo bddgen.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "novos cenários em features/api.feature",
+      "text": "  Cenário: Consultar a conta com token\n    Dado que cadastrei um novo usuário pela API\n    E faço login pela API\n    Quando consulto a minha conta pela API\n    Então a API responde com o status 200\n    E o saldo da conta é 5000\n\n  Cenário: Consultar a conta sem token\n    Quando consulto a conta pela API sem token\n    Então a API responde com o status 401\n    E a resposta traz a mensagem \"Token ausente, inválido ou expirado.\""
+     },
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npx bddgen"
+     }
+    ]
+   },
+   {
+    "id": "p7",
+    "ic": "🟢",
+    "t": "Adicionar os 3 steps da conta e fechar Checkpoint 2 (5 passed)",
+    "do": [
+     "Importe ContaApi no topo de steps/api.steps.js.",
+     "Adicione os dois When (consultar com ctx.token e sem token) e o Then validando ctx.corpo.account.balance.",
+     "Rode npm test -- --grep \"@api\" (5 passed) e npm test (12 passed)."
+    ],
+    "res": "Checkpoint 2 verde: 5 passed na API e 12 passed na suíte inteira.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "import + 3 steps em steps/api.steps.js",
+      "text": "import { ContaApi } from '../api/ContaApi.js';\n\nWhen('consulto a minha conta pela API', async ({ request, ctx }) => {\n  const contaApi = new ContaApi(request);\n  ctx.resposta = await contaApi.consultar(ctx.token);\n  ctx.corpo = await ctx.resposta.json();\n});\n\nWhen('consulto a conta pela API sem token', async ({ request, ctx }) => {\n  const contaApi = new ContaApi(request);\n  ctx.resposta = await contaApi.consultarSemToken();\n  ctx.corpo = await ctx.resposta.json();\n});\n\nThen('o saldo da conta é {int}', async ({ ctx }, saldo) => {\n  expect(ctx.corpo.account.balance).toBe(saldo);\n});"
+     },
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npm test -- --grep \"@api\"\nnpm test"
+     }
+    ]
+   },
+   {
+    "id": "p8",
+    "ic": "🔧",
+    "t": "Praticar Quebra e Conserta na API + Ctrl + P no stack trace",
+    "do": [
+     "Em features/api.feature, troque 5000 por 5001 temporariamente.",
+     "Rode npm test -- --grep \"@api\" e abra npm run report.",
+     "Copie steps/api.steps.js:59 do erro, aperte Ctrl + P no VS Code, cole e dê Enter para pular direto à linha.",
+     "Volte para 5000, rode de novo e veja 5 passed."
+    ],
+    "res": "Você diagnosticou a falha de API pelo relatório HTML e voltou ao verde.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "npm test -- --grep \"@api\"\nnpm run report\n# Ctrl + C para fechar o servidor do relatório"
+     }
+    ]
+   },
+   {
+    "id": "p9",
+    "ic": "☁️",
+    "t": "Enviar os testes de API para o GitHub",
+    "do": [
+     "Confira git status garantindo que .env e node_modules/ não aparecem.",
+     "Rode git add ., git commit -m \"Testes de API: cadastro, login e conta\" e git push."
+    ],
+    "res": "Projeto completo do Dia 4 salvo no GitHub com histórico limpo.",
+    "panels": [
+     {
+      "k": "copy",
+      "label": "terminal do VS Code",
+      "text": "git status\ngit add .\ngit commit -m \"Testes de API: cadastro, login e conta\"\ngit push"
+     }
+    ]
+   },
+   {
+    "id": "p10",
+    "ic": "🧪",
+    "t": "Extra: testar um locator encadeado sem data-testid",
+    "do": [
+     "Abra o Pick Locator no Codegen sobre a tela inicial logada.",
+     "Experimente localizar um botão Acessar específico sem usar .nth(): filtre o card pai com page.locator(\".module-card\", { hasText: \"...\" }).getByRole(\"button\", { name: \"Acessar\" })."
+    ],
+    "res": "Você sabe construir locators resilientes mesmo em telas reais sem data-testid.",
+    "panels": [
+     {
+      "k": "view",
+      "label": "padrão resiliente",
+      "text": "page.locator('.module-card', { hasText: 'Persistência + Neon' })\n  .getByRole('button', { name: 'Acessar' })"
+     }
+    ],
+    "tip": "Passo extra de consolidação sobre locators sem data-testid.",
+    "extra": true
+   }
+  ]
+ },
+ "bolso": {
+  "pdf": "resumos/resumo-de-bolso-aula-11.pdf",
+  "capa": "resumos/resumo-de-bolso-aula-11.jpg",
+  "paginas": 4
+ }
+}

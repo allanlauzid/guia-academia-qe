@@ -3,6 +3,16 @@
  "default_file": "pages/CadastroPage.js",
  "files": [
   {
+   "path": ".vscode/extensions.json",
+   "lang": "json",
+   "code": "{\n  \"recommendations\": [\n    \"ms-playwright.playwright\",\n    \"alexkrechik.cucumberautocomplete\"\n  ]\n}\n"
+  },
+  {
+   "path": ".vscode/settings.json",
+   "lang": "json",
+   "code": "{\n  // Liga cada frase da .feature ao step correspondente (Ctrl+clique)\n  \"cucumberautocomplete.steps\": [\"steps/**/*.js\"],\n  \"cucumberautocomplete.strictGherkinCompletion\": false,\n  \"cucumberautocomplete.strictGherkinValidation\": false,\n\n  // Academia: recursos de IA do VS Code desligados (IA é proibida no desafio)\n  \"chat.disableAIFeatures\": true\n}\n"
+  },
+  {
    "path": "README.md",
    "lang": "markdown",
    "code": "# Academia de Automação: Playwright + Cucumber\n\nProjeto de automação web desenvolvido nas Aulas 08, 09 e 10 com **Playwright**, **playwright-bdd** (Gherkin em português) e **Page Object Model**.\n\n## Como rodar\n\n1. Instale as dependências: `npm install`\n2. Instale o navegador: `npx playwright install chromium`\n3. Copie o `.env.example` para `.env` e coloque o seu usuário fictício da plataforma\n4. Rode os testes: `npm test`\n5. Veja o relatório: `npm run report`\n\nPara ver o navegador abrindo: `npm run test:headed`\nPara rodar só uma tag: `npm test -- --grep \"@cadastro\"`\n"

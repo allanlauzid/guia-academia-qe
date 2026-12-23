@@ -1324,6 +1324,55 @@
    "pt": "Vínculo entre branch local e branch remota",
    "definition": "Configuração feita na primeira publicação com git push -u origin main para que envios e buscas seguintes usem apenas git push ou git pull.",
    "example": "git push -u origin main"
+  },
+  {
+   "id": 189,
+   "term": "Fixture request (Playwright)",
+   "pt": "Cliente HTTP embutido no Playwright para testes de API",
+   "definition": "Fixture nativa do Playwright Test (APIRequestContext) que executa chamadas POST, GET, PUT e DELETE concatenando a baseURL sem abrir navegador.",
+   "example": "const resposta = await request.post('/api/login', { data: { email, password } });"
+  },
+  {
+   "id": 190,
+   "term": "Bearer Token (Authorization)",
+   "pt": "Crachá de autenticação enviado no cabeçalho HTTP",
+   "definition": "Formato padrão de cabeçalho HTTP (Authorization: Bearer <token>) usado para autenticar chamadas em rotas protegidas após o login.",
+   "example": "headers: { Authorization: `Bearer ${token}` }"
+  },
+  {
+   "id": 191,
+   "term": "HTTP 409 (Conflict)",
+   "pt": "Código de status para conflito de recurso já existente",
+   "definition": "Status retornado quando a operação conflita com o estado atual do servidor, como tentar cadastrar um e-mail já registrado.",
+   "example": "409: Já existe um usuário cadastrado com este e-mail."
+  },
+  {
+   "id": 192,
+   "term": "toBeTruthy() / toBeFalsy()",
+   "pt": "Asserções de valor verdadeiro ou falso em JavaScript",
+   "definition": "toBeTruthy() valida que o valor não é falsy (false, null, undefined, '' ou 0), muito usada para conferir tokens dinâmicos; toBeFalsy() valida o oposto.",
+   "example": "expect(ctx.corpo.accessToken).toBeTruthy();"
+  },
+  {
+   "id": 193,
+   "term": "Parâmetro {int} (BDD)",
+   "pt": "Marcador de número inteiro sem aspas em steps Gherkin",
+   "definition": "Expressão do playwright-bdd/Cucumber que captura um número inteiro escrito diretamente na frase da .feature e o entrega como argumento numérico ao step.",
+   "example": "Then('a API responde com o status {int}', async ({ ctx }, status) => ...)"
+  },
+  {
+   "id": 194,
+   "term": "Locator com hasText",
+   "pt": "Filtro de container pai pelo texto contido em seus filhos",
+   "definition": "Opção de page.locator('.classe', { hasText: '...' }) usada para selecionar um card específico sem depender de índices frágeis como .nth().",
+   "example": "page.locator('.module-card', { hasText: 'Banco QA' }).getByRole('button', { name: 'Acessar' })"
+  },
+  {
+   "id": 195,
+   "term": "waitForTimeout (anti-padrão)",
+   "pt": "Espera fixa desaconselhada em automação Playwright",
+   "definition": "Chamada que pausa o teste por um tempo fixo mesmo se a página já estiver pronta, tornando a suíte lenta e frágil; deve ser substituída pelo auto-wait e por expect().",
+   "example": "Evite await page.waitForTimeout(5000); use await expect(el).toBeVisible()."
   }
  ]
 }

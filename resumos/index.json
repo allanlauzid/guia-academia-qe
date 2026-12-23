@@ -99,6 +99,16 @@
    "capa": "resumos/resumo-de-bolso-aula-10.jpg",
    "paginas": 4,
    "kb": 15
+  },
+  {
+   "aula": 11,
+   "lesson_id": "qe-aula-11",
+   "data": "2026-12-22",
+   "titulo": "Automação web com Playwright (Dia 4): testes de API, autenticação Bearer, boas práticas e orientações do desafio",
+   "pdf": "resumos/resumo-de-bolso-aula-11.pdf",
+   "capa": "resumos/resumo-de-bolso-aula-11.jpg",
+   "paginas": 4,
+   "kb": 13
   }
  ],
  "zip": "resumos/resumos-de-bolso.zip"

@@ -1,6 +1,27 @@
 {
  "releases": [
   {
+   "version": "0.10.3",
+   "date": "2026-12-23",
+   "sections": {
+    "Added": [
+     "**Aula 11** (`data/aula-11.json`, 22/12/2026 — Automação web com Playwright, Dia 4: testes de API, autenticação Bearer, boas práticas e orientações do desafio): 13 seções (148 min), 40 conceitos inéditos, 46 perguntas abertas (100% dos conceitos e dúvidas da turma), 16 exemplos, 10 ferramentas, 6 exercícios, 10 competências e aba **\"Preparar para a próxima aula\"** (conferência dos 12 cenários verdes, checklist do desafio e preparação para **Tricentis Tosca** em 04/01/2027).",
+     "**Simulador de IDE da Aula 11** (`data/aula-11-projeto.json`, gerado por `tools/gen_ide_projects.py`): projeto completo `academia-playwright` do Dia 4 com 24 arquivos (`.vscode/extensions.json`, `.vscode/settings.json`, base do Dia 3, `api/UsuariosApi.js`, `api/ContaApi.js`, `features/api.feature`, `steps/api.steps.js`, cenário híbrido `features/front-api.feature` e step `faço login com o usuário criado` em `steps/login.steps.js`), com e-mails em `@example.com` e sem conteúdo do desafio avaliado.",
+     "**Complementos dos pacotes `dia3-fim` / `dia4-fim` e PDFs de exercícios:** adicionados `.vscode/extensions.json` e `.vscode/settings.json` ao projeto IDE da Aula 10 (19 arquivos), 2 exercícios práticos em `data/aula-10.json` (`@exercicio-dia3`, incluindo `FormulariosPage.js` e cupom `QA10`), 2 exercícios de aquecimento de API em `data/aula-11.json` (`@exercicio-dia4`) e callout complementar sobre o padrão híbrido `@front-api` na seção `s11`.",
+     "**Wizard Prática da Aula 11** (`tools/gen_pratica.py`): 9 passos fiéis à prática de API em sala + 1 passo extra (locator encadeado com `hasText` sem `data-testid`).",
+     "**Quiz da Aula 11** (`tools/gen_quiz.py`): 10 perguntas (não houve Kahoot ao vivo; itens marcados com `*` vermelho indicando síntese do Guia a partir dos slides, dúvidas e depurações).",
+     "**Resumo de Bolso da Aula 11** (`resumos/resumo-de-bolso-aula-11.pdf`, capa `resumos/resumo-de-bolso-aula-11.jpg`, 4 páginas — 2 de conteúdo + 2 de quiz/gabarito, catálogo e `resumos-de-bolso.zip` atualizados).",
+     "**Revisão e Glossário** (`data/review.json`, `data/glossary.json`): +30 objetivas (`aq387`–`aq416`, 7 de dificuldade 3), +4 difíceis (`xq50`–`xq53`), +120 V/F (`vf1352`–`vf1471`, 50% verdadeiras, 24 difíceis), +30 flashcards com frente em pergunta e +7 termos novos no glossário (`189`–`195`).",
+     "**Minigames** (`data/minigames.json`): +50 palavras inéditas na Forca (`f501`–`f550`) para o Dia 11 (10 fases × 5 palavras).",
+     "**Painel de conceitos** (`data/concept-map.json`, agente nº 31): atualizado para 176 conceitos (+10 da Aula 11: 3 aplicados, 1 parcial e 6 planejados; 30 conceitos específicos da aula ficam de fora).",
+     "**Estrelas roxas da Aula 11** (`data/gaps.json`, agente nº 33): 6 tópicos complementares aprovados — 3 novos (`truthy-falsy-js`, `seletores-css-basicos`, `stack-trace`) e 3 de retorno (`fixture-chaves`, `ler-json`, `await-autowait`); total do site: 44 conteúdos e 49 estrelas."
+    ],
+    "Changed": [
+     "`data/content-index.json`: Aula 11 adicionada em `lessons` e `upcoming` atualizado para a Aula 12 (04/01/2027 — Tricentis Tosca, Dia 1)."
+    ]
+   }
+  },
+  {
    "version": "0.10.2",
    "date": "2026-12-22",
    "sections": {

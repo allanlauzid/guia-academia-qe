@@ -1,8 +1,8 @@
 {
- "versao": "2.2.1",
+ "versao": "2.4.0",
  "arquivo": "laboratorio/agentes-guia-qe.zip",
- "kb": 2603,
- "arquivos_pacote": 66,
- "arquivos_molde": 272,
- "skills": 33
+ "kb": 2688,
+ "arquivos_pacote": 71,
+ "arquivos_molde": 305,
+ "skills": 34
 }

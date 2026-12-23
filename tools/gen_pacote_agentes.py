@@ -54,7 +54,7 @@ for p in sorted(FONTE.rglob('*')):
     if not p.is_file(): continue
     rel = p.relative_to(FONTE).as_posix()
     if rel.startswith('_local/') and rel not in ('_local/README.md', '_local/config.exemplo.md'): continue
-    if '__pycache__' in rel: continue
+    if '__pycache__' in rel or rel == '.git' or rel.startswith('.git/'): continue  # nunca o histórico do Git
     if rel.startswith('rodadas/') and rel != 'rodadas/README.md': continue
     if rel.startswith('00_PROJETOS/') and rel != '00_PROJETOS/README.md': continue
     arquivos[RAIZ + rel] = p.read_bytes()
@@ -76,6 +76,8 @@ for rel in sorted(set(lista)):
         b = dj(o)
     elif rel == 'data/minigames.json':
         o = j(b); o['forca'] = [x for x in o.get('forca', []) if not str(x.get('lesson', '')).startswith('qe-aula')]; o['ranking_endpoint'] = ''; b = dj(o)
+    elif rel == 'data/gaps.json':
+        b = dj({'schema_version': 1, 'gaps': [], 'antes': []})  # as estrelas pertencem às aulas deste site
     elif rel == 'data/concept-map.json':
         b = dj({'schema_version': 1, 'agente_versao': None, 'topicos': [], 'itens': []})
     elif rel == 'data/release.json':

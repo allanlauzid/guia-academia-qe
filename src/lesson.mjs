@@ -147,8 +147,8 @@ export function viewAcademy() {
     tl.append(item); entries.push({n: s.n, date: s.date, title: s.title, el: item, upcoming: true});
   }
   if (!S.lessons.some(l => /tosca/i.test(l.title))) {
-    const jan = h('li', {class: 'tl-item upcoming', id: 'aula-tosca', 'data-reveal': ''}, h('div', {class: 'tl-dot'}, h('span', {}, '★')), h('div', {class: 'card ghost-card'}, h('h2', {}, 'Janeiro · Tricentis Tosca'), h('p', {class: 'muted'}, 'Material de revisão para estudar antes das aulas.')));
-    beforeButton('tosca').then(b => b && jan.querySelector('.card').append(b));
+    const jan = h('li', {class: 'tl-item upcoming', id: 'aula-tosca', hidden: '', 'data-reveal': ''}, h('div', {class: 'tl-dot'}, h('span', {}, '★')), h('div', {class: 'card ghost-card'}, h('h2', {}, 'Janeiro · Tricentis Tosca'), h('p', {class: 'muted'}, 'Material de revisão para estudar antes das aulas.')));
+    beforeButton('tosca').then(b => { if (b) { jan.querySelector('.card').append(b); jan.hidden = false; } }); // sem revisão de Tosca em gaps.json (molde), o cartão não aparece
     tl.append(jan);
   }
   root.append(tl);

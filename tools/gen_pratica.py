@@ -823,6 +823,57 @@ P['10'] = {
     ],
 }
 
+# ---------------------------------------------------------------- Aula 11: Playwright Dia 4 (Testes de API + Bearer)
+P['11'] = {
+    'title': 'Prática da aula 11: testes de API com Playwright e autenticação Bearer',
+    'intro': 'Você vai evoluir o projeto academia-playwright (7 cenários web) acrescentando 5 cenários de API sem abrir navegador: UsuariosApi (cadastro 201, conflito 409 e login 200), ContaApi com cabeçalho Authorization Bearer (200 com saldo 5000 e 401 sem token), Quebra e Conserta na API e push para o GitHub. Nada do desafio avaliado entra aqui.',
+    'steps': [
+        S('p1', '🧭', 'Explorar o Swagger (/docs) da plataforma',
+          ['Abra a baseURL configurada no playwright.config.js acrescentando /docs no final.', 'Observe o bloco Servers (/api): ele explica por que /users vira /api/users.', 'Clique em Try it out em POST /users para ver os nomes dos campos em inglês (firstName, lastName, complement).'],
+          'Você conhece os campos exatos e os status 201, 400, 409 e 200 antes de codificar.',
+          [V('status esperados no Swagger', '200 OK      -> Login realizado com sucesso.\n201 Criado  -> Usuário cadastrado com sucesso. Agora faça login.\n400 Erro    -> Campos obrigatórios ausentes (ex.: complement).\n401 Negado  -> Token ausente, inválido ou expirado.\n409 Conflito -> Já existe um usuário cadastrado com este e-mail.\n429 Limite  -> Muitas tentativas de login (8 por IP / 15 s).')]),
+        S('p2', '📁', 'Criar a pasta api/ na raiz e api/UsuariosApi.js',
+          ['Crie a pasta api/ na raiz do projeto (fora de pages/ e de steps/).', 'Crie api/UsuariosApi.js recebendo a fixture request no constructor(request).', 'Implemente cadastrar(usuario) traduzindo dados.js para inglês e login(email, senha) — sem nenhum expect() dentro da classe.'],
+          'Classe UsuariosApi pronta para disparar POST /api/users e POST /api/login.',
+          [C('api/UsuariosApi.js', "export class UsuariosApi {\n  constructor(request) {\n    this.request = request;\n  }\n\n  async cadastrar(usuario) {\n    return await this.request.post('/api/users', {\n      data: {\n        firstName: usuario.nome,\n        lastName: usuario.sobrenome,\n        email: usuario.email,\n        password: usuario.senha,\n        cpf: usuario.cpf,\n        birthDate: usuario.dataNascimento,\n        phone: usuario.telefone,\n        gender: 'masculino',\n        treatment: 'sr',\n        zipCode: usuario.cep,\n        street: usuario.rua,\n        number: usuario.numero,\n        complement: usuario.complemento,\n        neighborhood: usuario.bairro,\n        city: usuario.cidade,\n        state: 'SP',\n        acceptTerms: true,\n      },\n    });\n  }\n\n  async login(email, senha) {\n    return await this.request.post('/api/login', {\n      data: { email: email, password: senha },\n    });\n  }\n}")],
+          tip='A classe de API chama; o step confere. Se a pasta api/ ficar dentro de outra pasta, o import ../api/UsuariosApi.js falhará.'),
+        S('p3', '📝', 'Criar features/api.feature com os 3 primeiros cenários',
+          ['Crie features/api.feature com # language: pt e a tag @api.', 'Adicione os 3 cenários: Cadastrar (201), Não cadastrar mesmo e-mail (409) e Login devolve token (200).', 'Repare que os números 201, 409 e 200 vão sem aspas (casam com {int}).'],
+          'Primeira versão de features/api.feature pronta.',
+          [C('features/api.feature (versão 1)', '# language: pt\n@api\nFuncionalidade: API da plataforma Testa aí QA\n  Como QA\n  Quero testar a API sem abrir navegador\n  Para validar as regras de negócio diretamente\n\n  Cenário: Cadastrar um usuário pela API\n    Quando cadastro um novo usuário pela API\n    Então a API responde com o status 201\n    E a resposta traz a mensagem "Usuário cadastrado com sucesso. Agora faça login."\n\n  Cenário: Não cadastrar o mesmo e-mail duas vezes\n    Dado que cadastrei um novo usuário pela API\n    Quando cadastro o mesmo usuário novamente pela API\n    Então a API responde com o status 409\n    E a resposta traz a mensagem "Já existe um usuário cadastrado com este e-mail."\n\n  Cenário: Login pela API devolve um token\n    Dado que cadastrei um novo usuário pela API\n    Quando faço login pela API\n    Então a API responde com o status 200\n    E a resposta traz um token de acesso')]),
+        S('p4', '⚙️', 'Criar steps/api.steps.js e rodar Checkpoint 1 (3 passed)',
+          ['Crie steps/api.steps.js recebendo async ({ request, ctx }).', 'Lembre do await em ctx.corpo = await ctx.resposta.json().', 'No login, salve ctx.token = ctx.corpo.accessToken e valide com toBeTruthy().', 'Rode npm test -- --grep "@api" e confira 3 passed.'],
+          'Checkpoint 1 verde: 3 passed sem abrir navegador.',
+          [C('steps/api.steps.js (Checkpoint 1)', "import { expect } from '@playwright/test';\nimport { Given, When, Then } from '../support/bdd.js';\nimport { UsuariosApi } from '../api/UsuariosApi.js';\nimport { gerarUsuario } from '../support/dados.js';\n\nGiven('que cadastrei um novo usuário pela API', async ({ request, ctx }) => {\n  ctx.usuario = gerarUsuario();\n  const usuariosApi = new UsuariosApi(request);\n  const resposta = await usuariosApi.cadastrar(ctx.usuario);\n  expect(resposta.status()).toBe(201);\n});\n\nWhen('cadastro um novo usuário pela API', async ({ request, ctx }) => {\n  ctx.usuario = gerarUsuario();\n  const usuariosApi = new UsuariosApi(request);\n  ctx.resposta = await usuariosApi.cadastrar(ctx.usuario);\n  ctx.corpo = await ctx.resposta.json();\n});\n\nWhen('cadastro o mesmo usuário novamente pela API', async ({ request, ctx }) => {\n  const usuariosApi = new UsuariosApi(request);\n  ctx.resposta = await usuariosApi.cadastrar(ctx.usuario);\n  ctx.corpo = await ctx.resposta.json();\n});\n\nWhen('faço login pela API', async ({ request, ctx }) => {\n  const usuariosApi = new UsuariosApi(request);\n  ctx.resposta = await usuariosApi.login(ctx.usuario.email, ctx.usuario.senha);\n  ctx.corpo = await ctx.resposta.json();\n  ctx.token = ctx.corpo.accessToken;\n});\n\nThen('a API responde com o status {int}', async ({ ctx }, status) => {\n  expect(ctx.resposta.status()).toBe(status);\n});\n\nThen('a resposta traz a mensagem {string}', async ({ ctx }, mensagem) => {\n  expect(ctx.corpo.message).toBe(mensagem);\n});\n\nThen('a resposta traz um token de acesso', async ({ ctx }) => {\n  expect(ctx.corpo.accessToken).toBeTruthy();\n});"), C('terminal do VS Code', 'npm test -- --grep "@api"\n# Resultado esperado: 3 passed')],
+          tip='Se o import falhar, use Ctrl + Space no caminho para conferir se api/ está na raiz.'),
+        S('p5', '🪪', 'Criar api/ContaApi.js com o crachá Authorization Bearer',
+          ['Crie api/ContaApi.js dentro da pasta api/.', 'Implemente consultar(token) enviando headers: { Authorization: `Bearer ${token}` }.', 'Implemente consultarSemToken() sem cabeçalhos para testar o bloqueio 401.'],
+          'Classe ContaApi criada com consulta autenticada e sem token.',
+          [C('api/ContaApi.js', "export class ContaApi {\n  constructor(request) {\n    this.request = request;\n  }\n\n  async consultar(token) {\n    return await this.request.get('/api/banking/account', {\n      headers: { Authorization: `Bearer ${token}` },\n    });\n  }\n\n  async consultarSemToken() {\n    return await this.request.get('/api/banking/account');\n  }\n}")]),
+        S('p6', '🏦', 'Adicionar os 2 cenários da conta e rodar npx bddgen',
+          ['Acrescente "Consultar a conta com token" (200 e saldo 5000) e "Consultar a conta sem token" (401) ao fim de features/api.feature.', 'Rode npx bddgen para ver os 3 esqueletos de steps faltantes gerados automaticamente.'],
+          '5 cenários em api.feature e esqueletos listados pelo bddgen.',
+          [C('novos cenários em features/api.feature', '  Cenário: Consultar a conta com token\n    Dado que cadastrei um novo usuário pela API\n    E faço login pela API\n    Quando consulto a minha conta pela API\n    Então a API responde com o status 200\n    E o saldo da conta é 5000\n\n  Cenário: Consultar a conta sem token\n    Quando consulto a conta pela API sem token\n    Então a API responde com o status 401\n    E a resposta traz a mensagem "Token ausente, inválido ou expirado."'), C('terminal do VS Code', 'npx bddgen')]),
+        S('p7', '🟢', 'Adicionar os 3 steps da conta e fechar Checkpoint 2 (5 passed)',
+          ['Importe ContaApi no topo de steps/api.steps.js.', 'Adicione os dois When (consultar com ctx.token e sem token) e o Then validando ctx.corpo.account.balance.', 'Rode npm test -- --grep "@api" (5 passed) e npm test (12 passed).'],
+          'Checkpoint 2 verde: 5 passed na API e 12 passed na suíte inteira.',
+          [C('import + 3 steps em steps/api.steps.js', "import { ContaApi } from '../api/ContaApi.js';\n\nWhen('consulto a minha conta pela API', async ({ request, ctx }) => {\n  const contaApi = new ContaApi(request);\n  ctx.resposta = await contaApi.consultar(ctx.token);\n  ctx.corpo = await ctx.resposta.json();\n});\n\nWhen('consulto a conta pela API sem token', async ({ request, ctx }) => {\n  const contaApi = new ContaApi(request);\n  ctx.resposta = await contaApi.consultarSemToken();\n  ctx.corpo = await ctx.resposta.json();\n});\n\nThen('o saldo da conta é {int}', async ({ ctx }, saldo) => {\n  expect(ctx.corpo.account.balance).toBe(saldo);\n});"), C('terminal do VS Code', 'npm test -- --grep "@api"\nnpm test')]),
+        S('p8', '🔧', 'Praticar Quebra e Conserta na API + Ctrl + P no stack trace',
+          ['Em features/api.feature, troque 5000 por 5001 temporariamente.', 'Rode npm test -- --grep "@api" e abra npm run report.', 'Copie steps/api.steps.js:59 do erro, aperte Ctrl + P no VS Code, cole e dê Enter para pular direto à linha.', 'Volte para 5000, rode de novo e veja 5 passed.'],
+          'Você diagnosticou a falha de API pelo relatório HTML e voltou ao verde.',
+          [C('terminal do VS Code', 'npm test -- --grep "@api"\nnpm run report\n# Ctrl + C para fechar o servidor do relatório')]),
+        S('p9', '☁️', 'Enviar os testes de API para o GitHub',
+          ['Confira git status garantindo que .env e node_modules/ não aparecem.', 'Rode git add ., git commit -m "Testes de API: cadastro, login e conta" e git push.'],
+          'Projeto completo do Dia 4 salvo no GitHub com histórico limpo.',
+          [C('terminal do VS Code', 'git status\ngit add .\ngit commit -m "Testes de API: cadastro, login e conta"\ngit push')]),
+        S('p10', '🧪', 'Extra: testar um locator encadeado sem data-testid',
+          ['Abra o Pick Locator no Codegen sobre a tela inicial logada.', 'Experimente localizar um botão Acessar específico sem usar .nth(): filtre o card pai com page.locator(".module-card", { hasText: "..." }).getByRole("button", { name: "Acessar" }).'],
+          'Você sabe construir locators resilientes mesmo em telas reais sem data-testid.',
+          [V('padrão resiliente', "page.locator('.module-card', { hasText: 'Persistência + Neon' })\n  .getByRole('button', { name: 'Acessar' })")],
+          tip='Passo extra de consolidação sobre locators sem data-testid.', extra=True),
+    ],
+}
+
 
 def check():
     for n, p in P.items():

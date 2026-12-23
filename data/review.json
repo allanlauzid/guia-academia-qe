@@ -28741,6 +28741,2538 @@
    "lesson": "qe-aula-10",
    "kind": "vf",
    "difficulty": 3
+  },
+  {
+   "id": "aq387",
+   "concept_id": "http-request-response-anatomy",
+   "question": "Quais são as quatro partes principais de uma chamada HTTP revisadas na Aula 11?",
+   "options": [
+    "Navegador, seletor CSS e relatório HTML",
+    "Feature Gherkin, classe de página, tag e commit no Git",
+    "Método, URL da rota, corpo JSON e status da resposta",
+    "Terminal local, extensão Cucumber, cookie e tela cheia"
+   ],
+   "correct_index": 2,
+   "explanation": "Toda chamada HTTP combina método (GET/POST), URL, corpo JSON (quando aplicável) e status code retornado.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq388",
+   "concept_id": "http-status-200-201-400-401-409-429",
+   "question": "Ao tentar cadastrar um usuário repetindo um e-mail já existente, qual status HTTP a API devolve?",
+   "options": [
+    "409 Conflict, indicando que o e-mail já está cadastrado",
+    "201 Created, confirmando a criação de um segundo registro",
+    "401 Unauthorized, pedindo o envio do cabeçalho Bearer",
+    "429 Too Many Requests, bloqueando o IP por quinze segundos"
+   ],
+   "correct_index": 0,
+   "explanation": "409 Conflict sinaliza conflito com recurso já existente ('Já existe um usuário cadastrado com este e-mail.').",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq389",
+   "concept_id": "swagger-docs-live-exploration",
+   "question": "Para que servem os botões Try it out e Authorize no Swagger (/docs) da plataforma?",
+   "options": [
+    "Try it out apaga o banco; Authorize gera .env",
+    "Try it out roda o bddgen; Authorize cria o repositório Git",
+    "Try it out abre o Chromium; Authorize edita o package.json",
+    "Try it out dispara chamadas; Authorize aplica o token"
+   ],
+   "correct_index": 3,
+   "explanation": "O Swagger funciona como documentação viva: Try it out testa endpoints e Authorize envia o Bearer token.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 1
+  },
+  {
+   "id": "aq390",
+   "concept_id": "swagger-servers-prefix-api",
+   "question": "Por que o código chama '/api/login' se a lista de rotas no Swagger exibe apenas '/login'?",
+   "options": [
+    "Porque o Playwright acrescenta '/api' em qualquer chamada GET",
+    "Porque o bloco Servers do Swagger adiciona o prefixo /api",
+    "Porque o arquivo .gitignore remove '/api' da tela do Swagger",
+    "Porque o comando npm test renomeia todas as URLs no terminal"
+   ],
+   "correct_index": 1,
+   "explanation": "O campo Servers (/api) no Swagger define o prefixo concatenado antes de cada rota.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq391",
+   "concept_id": "bearer-token-badge-analogy",
+   "question": "Na analogia 'Token = Crachá', o que acontece ao chamar uma rota protegida sem enviar o cabeçalho Authorization?",
+   "options": [
+    "A API gera um novo usuário e devolve 201",
+    "A API libera o saldo inicial e responde com status 200",
+    "A API bloqueia o acesso e responde status 401",
+    "A API ignora o cabeçalho e responde com status 409"
+   ],
+   "correct_index": 2,
+   "explanation": "Sem o crachá Bearer no cabeçalho Authorization, a rota protegida devolve 401 ('Token ausente, inválido ou expirado.').",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq392",
+   "concept_id": "playwright-request-fixture",
+   "question": "Qual fixture nativa do Playwright é passada ao construtor de UsuariosApi e ContaApi para testar APIs?",
+   "options": [
+    "request, que faz chamadas HTTP sem abrir navegador",
+    "page, que abre o Chromium em segundo plano a cada post",
+    "ctx, que substitui o servidor HTTP dentro de dados.js",
+    "browser, que dispara requisições somente no modo --headed"
+   ],
+   "correct_index": 0,
+   "explanation": "A fixture request funciona como um cliente HTTP embutido no Playwright Test sem abrir navegador.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq393",
+   "concept_id": "api-client-class-pattern",
+   "question": "Por que api/UsuariosApi.js não contém expect(resposta.status()).toBe(201) dentro do método cadastrar()?",
+   "options": [
+    "Porque o Playwright proíbe usar expect() em arquivos de pasta api",
+    "Porque o método cadastrar() não retorna a resposta HTTP ao step",
+    "Porque expect() só funciona com locators de interface gráfica",
+    "Porque a classe só chama e o step confere (201 ou 409)"
+   ],
+   "correct_index": 3,
+   "explanation": "Separar chamada e conferência permite reutilizar o mesmo método cadastrar() tanto no cenário 201 quanto no 409.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq394",
+   "concept_id": "payload-field-translation",
+   "question": "Por que UsuariosApi.cadastrar() mapeia usuario.nome para firstName e usuario.cep para zipCode?",
+   "options": [
+    "Porque o JavaScript não aceita propriedades escritas em português",
+    "Para traduzir dados.js (PT) ao contrato JSON da API (EN)",
+    "Porque o arquivo dados.js só funciona em testes de interface web",
+    "Porque o Swagger traduz automaticamente apenas o campo e-mail"
+   ],
+   "correct_index": 1,
+   "explanation": "A classe UsuariosApi adapta o objeto em português de support/dados.js para as chaves em inglês exigidas pelo endpoint.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq395",
+   "concept_id": "baseurl-concatenation-api",
+   "question": "De onde o Playwright obtém o domínio inicial quando o código executa this.request.post('/api/users')?",
+   "options": [
+    "Do arquivo .env.example salvo na raiz do projeto local",
+    "De uma constante fixa declarada dentro de support/bdd.js",
+    "Da propriedade baseURL definida em playwright.config.js",
+    "Da primeira linha comentada com # language: pt na feature"
+   ],
+   "correct_index": 2,
+   "explanation": "Assim como page.goto('/'), o request concatena automaticamente a baseURL configurada no playwright.config.js.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq396",
+   "concept_id": "api-response-json-await",
+   "question": "Num step de API, o aluno escreveu ctx.corpo = ctx.resposta.json() sem await e recebeu undefined ao ler ctx.corpo.message. Por quê?",
+   "options": [
+    "Porque resposta.json() é assíncrono e devolve uma Promise",
+    "Porque a propriedade message fica dentro de resposta.status()",
+    "Porque o método json() só existe na fixture page do navegador",
+    "Porque o Playwright converte o corpo para texto puro por padrão"
+   ],
+   "correct_index": 0,
+   "explanation": "Ler o corpo JSON com resposta.json() é operação assíncrona; sem await, ctx.corpo guarda uma Promise pendente.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq397",
+   "concept_id": "api-feature-three-scenarios",
+   "question": "Quais três cenários formam o Checkpoint 1 ao rodar npm test -- --grep \"@api\" (3 passed)?",
+   "options": [
+    "Acesso à home (200), login web (201) e cadastro sem termos",
+    "Consulta de saldo (200), saque (400) e encerramento de conta",
+    "Commit no Git, criação do README e push para a branch main",
+    "Cadastro (201), e-mail duplicado (409) e login (200)"
+   ],
+   "correct_index": 3,
+   "explanation": "O Checkpoint 1 cobre cadastro pela API (201), conflito de e-mail repetido (409) e login devolvendo token (200).",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq398",
+   "concept_id": "expect-to-be-equality",
+   "question": "Por que expect(ctx.resposta.status()).toBe(status) em steps/api.steps.js não precisa de await?",
+   "options": [
+    "Porque o comando toBe() ignora falhas até o final do cenário",
+    "Porque compara valores já em memória, não um locator na tela",
+    "Porque o Playwright adiciona await automático em todo número",
+    "Porque a fixture request desativa operações assíncronas no JS"
+   ],
+   "correct_index": 1,
+   "explanation": "Diferente de asserções de locator (auto-wait), toBe() compara imediatamente dois valores já resolvidos em memória.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq399",
+   "concept_id": "ctx-token-storage",
+   "question": "Como o step 'consulto a minha conta pela API' recebe o token obtido no step anterior de login?",
+   "options": [
+    "Lendo process.env.ACCESS_TOKEN gravado no arquivo .env",
+    "Importando diretamente a variável token de UsuariosApi.js",
+    "Lendo ctx.token salvo na mochila ctx pelo step de login",
+    "Extraindo o token da linha do cenário em features/api.feature"
+   ],
+   "correct_index": 2,
+   "explanation": "O step de login grava ctx.token = ctx.corpo.accessToken e o step seguinte passa ctx.token para ContaApi.consultar().",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq400",
+   "concept_id": "bdd-int-vs-string-param",
+   "question": "Na definição Then('a API responde com o status {int}', ...), como o número 201 deve aparecer em features/api.feature?",
+   "options": [
+    "Escrito diretamente sem aspas duplas (status 201)",
+    "Sempre envolvido por aspas duplas (status \"201\")",
+    "Entre chaves e cifrão na frase (status ${201})",
+    "Acompanhado da palavra int antes do valor (status int 201)"
+   ],
+   "correct_index": 0,
+   "explanation": "No playwright-bdd, {string} usa aspas duplas e {int} recebe números inteiros diretamente sem aspas.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq401",
+   "concept_id": "expect-to-be-truthy-falsy",
+   "question": "Por que o cenário de login pela API valida o token com expect(ctx.corpo.accessToken).toBeTruthy() em vez de toBe('...')?",
+   "options": [
+    "Porque toBe() não aceita strings com mais de dez caracteres",
+    "Porque a API devolve literalmente o booleano true no token",
+    "Porque toBeTruthy() grava automaticamente o token no .env",
+    "Porque o token muda a cada login e basta validar que veio"
+   ],
+   "correct_index": 3,
+   "explanation": "toBeTruthy() garante que accessToken não é null, undefined, vazio nem false, sem depender de um texto fixo.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq402",
+   "concept_id": "api-debug-vs-html-report",
+   "question": "Ao rodar npm test -- --grep \"@api\" --debug, nenhuma janela do Chrome abriu e os testes terminaram. Qual é a explicação?",
+   "options": [
+    "A flag --debug foi removida da versão atual do Playwright",
+    "Testes de API usam request sem navegador; use npm run report",
+    "Os cenários @api foram ignorados por causa do arquivo .gitignore",
+    "Faltou rodar npx playwright install chromium antes do teste"
+   ],
+   "correct_index": 1,
+   "explanation": "Como não há fixture page, não abre browser; o detalhamento das requisições é inspecionado no HTML Report.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq403",
+   "concept_id": "when-not-to-use-contexto",
+   "question": "Por que features/api.feature não usou um bloco Contexto: com 'Dado que cadastrei um novo usuário pela API'?",
+   "options": [
+    "Porque o playwright-bdd proíbe Contexto em arquivos @api",
+    "Porque Contexto só funciona quando há Esquema do Cenário",
+    "Porque nem todos os cenários do arquivo usam esse Dado",
+    "Porque o Contexto apaga a mochila ctx antes do passo Quando"
+   ],
+   "correct_index": 2,
+   "explanation": "O Contexto roda antes de todos os cenários da feature; o 1º cenário cadastra no Quando e o 5º consulta sem token.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "agile",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq404",
+   "concept_id": "vscode-import-autocomplete-check",
+   "question": "Um aluno criou api/UsuariosApi.js dentro de outra subpasta e recebeu 'Cannot find module'. Qual atalho no VS Code ajuda a conferir o import?",
+   "options": [
+    "Ctrl + Space no caminho do import para ver o autocomplete",
+    "Ctrl + C no terminal para reiniciar o servidor da plataforma",
+    "F12 no Chrome DevTools para inspecionar a árvore de pastas",
+    "git init na raiz para recriar automaticamente o caminho"
+   ],
+   "correct_index": 0,
+   "explanation": "Pressionar Ctrl + Space no caminho do import mostra imediatamente se o arquivo existe no local esperado.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 1
+  },
+  {
+   "id": "aq405",
+   "concept_id": "fragile-nth-index-locators",
+   "question": "Qual é o maior perigo de usar page.getByRole('button', { name: 'Acessar' }).nth(2) quando há vários cards na tela?",
+   "options": [
+    "O Playwright recusa rodar qualquer teste que contenha nth()",
+    "O método nth(2) funciona somente em testes de API com request",
+    "O índice 2 desativa o auto-wait padrão de dez segundos",
+    "Mudar a ordem dos cards quebra ou clica no card errado"
+   ],
+   "correct_index": 3,
+   "explanation": "Seletores posicionais quebram — ou geram cliques no elemento errado (falso positivo) — quando a ordem muda.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq406",
+   "concept_id": "scoped-locator-class-hastext",
+   "question": "Sem data-testid, qual locator clica com segurança no botão 'Acessar' dentro do card 'Persistência + Neon' de classe module-card?",
+   "options": [
+    "locator('module-card', { name: 'Persistência + Neon' }).click('Acessar') no passo atual",
+    "locator('.module-card', { hasText: '...' }).getByRole('button', { name: 'Acessar' })",
+    "getByRole('button', { name: 'Acessar' }).nth(2) gerado pelo botão Record do Codegen",
+    "getByText('Persistência + Neon').fill('Acessar') depois de um waitForTimeout(5000)"
+   ],
+   "correct_index": 1,
+   "explanation": "Usa-se ponto (.) para classe, { hasText } para filtrar o card pai e .getByRole() encadeado para o botão.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq407",
+   "concept_id": "css-dot-class-hash-id",
+   "question": "Dentro de page.locator(), como indicamos respectivamente uma classe CSS e um atributo ID?",
+   "options": [
+    "Cerquilha (#) para classe CSS e ponto (.) para ID",
+    "Arroba (@) para classe CSS e cifrão ($) para ID",
+    "Ponto (.) indica classe e cerquilha (#) indica ID",
+    "Barra (/) para classe CSS e asterisco (*) para ID"
+   ],
+   "correct_index": 2,
+   "explanation": "Na sintaxe CSS usada pelo Playwright, '.module-card' seleciona classe e '#id-elemento' seleciona ID.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "aq408",
+   "concept_id": "conta-api-headers-bearer",
+   "question": "Em api/ContaApi.js, qual é a diferença entre consultar(token) e consultarSemToken()?",
+   "options": [
+    "consultar() envia Authorization Bearer; o outro omite",
+    "consultar() usa POST com payload; o outro usa GET na URL",
+    "consultar() lê o token do .env; o outro lê do .gitignore",
+    "consultar() valida status 200; o outro valida status 401"
+   ],
+   "correct_index": 0,
+   "explanation": "consultar(token) passa { headers: { Authorization: `Bearer ${token}` } }; consultarSemToken() chama get() sem headers.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "conceitual",
+   "difficulty": 2
+  },
+  {
+   "id": "aq409",
+   "concept_id": "nested-json-property-assertion",
+   "question": "Na resposta de GET /api/banking/account, o saldo vem dentro do objeto account. Como o step acessa esse valor?",
+   "options": [
+    "Através de ctx.resposta.balance sem chamar .json()",
+    "Através de ctx.usuario.saldo definido em dados.js",
+    "Através de ctx.token.balance extraído no passo de login",
+    "Através do campo ctx.corpo.account.balance no expect"
+   ],
+   "correct_index": 3,
+   "explanation": "Como balance está aninhado dentro de account no JSON, o acesso correto é ctx.corpo.account.balance.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq410",
+   "concept_id": "npx-bddgen-step-scaffolding",
+   "question": "Após escrever dois cenários novos na mão em features/api.feature, qual comando imprime os esqueletos prontos dos steps que faltam?",
+   "options": [
+    "npm run report, exibindo os esqueletos no navegador local",
+    "npx bddgen, listando os steps faltantes com {int}/{string}",
+    "git status, gerando os arquivos JavaScript dentro de steps/",
+    "npx playwright codegen, escrevendo a feature em português"
+   ],
+   "correct_index": 1,
+   "explanation": "Rodar npx bddgen identifica frases sem step correspondente e mostra os trechos prontos para colar.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq411",
+   "concept_id": "api-break-and-fix-5000-5001",
+   "question": "Na demonstração de Quebra e Conserta na API, trocar 5000 por 5001 em api.feature produziu qual leitura no relatório?",
+   "options": [
+    "Erro de sintaxe impedindo o Playwright de iniciar a suíte",
+    "Status 429 bloqueando o IP por excesso de tentativas no site",
+    "Expected 5001 × Received 5000 com arquivo e linha do step",
+    "Passou verde porque testes de API ignoram valores inteiros"
+   ],
+   "correct_index": 2,
+   "explanation": "A quebra controlada deixou o teste rodar e exibiu Expected 5001 × Received 5000 junto do stack trace.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "bugs",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 2
+  },
+  {
+   "id": "aq412",
+   "concept_id": "vscode-ctrl-p-file-line-jump",
+   "question": "Como ir instantaneamente para a linha 59 de steps/api.steps.js apontada no stack trace do relatório?",
+   "options": [
+    "Copiar steps/api.steps.js:59, abrir Ctrl + P e dar Enter",
+    "Abrir o Swagger em /docs e digitar :59 na barra de busca",
+    "Rodar git log --oneline 59 no terminal integrado do editor",
+    "Executar Developer: Restart Extension Host na paleta"
+   ],
+   "correct_index": 0,
+   "explanation": "O Ctrl + P do VS Code aceita caminho:linha e posiciona o cursor diretamente na linha do erro.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 1
+  },
+  {
+   "id": "aq413",
+   "concept_id": "rate-limit-429-login-window",
+   "question": "Um teste de login que passava há pouco começou a falhar com HTTP 429 ('Muitas tentativas de login'). Qual é a causa mais provável?",
+   "options": [
+    "O arquivo .env foi apagado automaticamente pelo Playwright",
+    "O botão Entrar mudou de nome na tela da plataforma de teste",
+    "Faltou rodar npx bddgen antes de chamar o npm test",
+    "Atingiu o limite de 8 logins seguidos por IP (1 / 15 s)"
+   ],
+   "correct_index": 3,
+   "explanation": "O limite de taxa da plataforma barra após 8 logins seguidos por IP; aguarde um pouco ou filtre com --grep.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "aq414",
+   "concept_id": "no-fixed-waits-waitfortimeout",
+   "question": "Por que o uso de page.waitForTimeout(5000) foi listado entre as práticas a evitar na Aula 11?",
+   "options": [
+    "Porque o Playwright não suporta nenhum tipo de espera interna",
+    "Porque trava tempo fixo mesmo quando o elemento já apareceu",
+    "Porque waitForTimeout() apaga a mochila ctx do cenário atual",
+    "Porque faz o comando npm test ignorar a pasta features/"
+   ],
+   "correct_index": 1,
+   "explanation": "O Playwright já possui auto-wait em ações e asserções; esperas fixas atrasam a suíte sem necessidade.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "aq415",
+   "concept_id": "semantic-locators-vs-testid-tradeoff",
+   "question": "Qual vantagem importante de getByLabel('CPF') em comparação a getByTestId('cpf-input') foi debatida na aula?",
+   "options": [
+    "Dispensa o uso de await nos métodos fill() e click()",
+    "Funciona apenas quando o navegador roda em modo --debug",
+    "Detecta se o rótulo visível mudar por engano (ex.: CNPJ)",
+    "Impede que o servidor devolva erro 429 no fluxo de login"
+   ],
+   "correct_index": 2,
+   "explanation": "Locators semânticos testam exatamente como o usuário enxerga a tela, acusando regressões de rótulo.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "conceitual",
+   "difficulty": 3
+  },
+  {
+   "id": "aq416",
+   "concept_id": "challenge-authorship-and-ai-policy",
+   "question": "Segundo a política de autoria apresentada na aula, qual uso de IA é permitido durante o desafio individual?",
+   "options": [
+    "Consultar para entender conceitos, sem escrever o código",
+    "Usar GitHub Copilot no VS Code para gerar todas as classes",
+    "Colar a transcrição inteira e copiar o repositório pronto",
+    "Pedir à IA para escrever um README genérico de 200 linhas"
+   ],
+   "correct_index": 0,
+   "explanation": "O código e o README devem ser autorais; IA pode tirar dúvidas conceituais, mas não escrever nem corrigir o código.",
+   "source": "síntese da Aula 11 (Playwright Dia 4 — API)",
+   "module": "fund",
+   "lesson": "qe-aula-11",
+   "kind": "conceitual",
+   "difficulty": 1
+  },
+  {
+   "id": "xq50",
+   "concept_id": "features-gen-translation-inspection",
+   "question": "Um colega abriu .features-gen/features/api.feature.spec.js e corrigiu 5001 para 5000 lá dentro. Ao rodar npm test, o erro voltou com 5001. Por quê?",
+   "options": [
+    "Porque bddgen recria .features-gen/ a partir da .feature",
+    "Porque o arquivo .gitignore bloqueia salvar mudanças em .js",
+    "Porque o Playwright só lê números pares em testes de API",
+    "Porque o npm run report restaura o valor antigo ao fechar"
+   ],
+   "correct_index": 0,
+   "explanation": "Os specs em .features-gen/ são gerados automaticamente; toda correção deve ser feita na .feature ou no step.",
+   "source": "questão avançada da Aula 11",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "xq51",
+   "concept_id": "env-example-clean-hygiene",
+   "question": "Antes do push, um aluno editou .env.example colocando seu e-mail e senha reais em vez de criar uma cópia .env. Qual risco isso traz?",
+   "options": [
+    "O Playwright apaga o .env.example e trava o comando npm test",
+    "O .gitignore bloqueia toda a pasta pages/ no próximo commit",
+    "Os testes de API passam a devolver 409 em todos os endpoints",
+    "Como .env.example sobe ao GitHub, as credenciais vazam"
+   ],
+   "correct_index": 3,
+   "explanation": ".env.example é versionado como modelo público; credenciais reais só podem existir no .env local (ignorado pelo Git).",
+   "source": "questão avançada da Aula 11",
+   "module": "management",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "xq52",
+   "concept_id": "codegen-record-limitations",
+   "question": "Em uma aplicação legada sem data-testid, o Record do Codegen gravou 'div:nth-child(4) > .module-icon'. Qual é a melhor refatoração?",
+   "options": [
+    "Manter o :nth-child(4) e adicionar waitForTimeout(5000)",
+    "Filtrar o card por classe + hasText e usar getByRole",
+    "Trocar a ação click() por request.post() no mesmo botão",
+    "Mover o seletor bruto para dentro da frase em .feature"
+   ],
+   "correct_index": 1,
+   "explanation": "Cadeias com div e :nth-child quebram facilmente; filtrar o container por texto e usar getByRole torna o locator resiliente.",
+   "source": "questão avançada da Aula 11",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "xq53",
+   "concept_id": "challenge-evaluation-dimensions",
+   "question": "Um repositório público tem os cenários passando na máquina do autor, mas falta uma dependência no package.json e npm install falha. Qual impacto isso tem segundo os critérios da aula?",
+   "options": [
+    "Desconta apenas meio ponto na dimensão de vídeo do desafio",
+    "Não afeta a nota porque o avaliador usa o código do dia4-fim",
+    "Projeto que não instala com npm install é eliminatório",
+    "Basta subir a pasta node_modules/ no GitHub para resolver"
+   ],
+   "correct_index": 2,
+   "explanation": "Sem repositório, sem vídeo ou projeto que não instala com npm install são critérios eliminatórios; nunca suba node_modules/.",
+   "source": "questão avançada da Aula 11",
+   "module": "management",
+   "lesson": "qe-aula-11",
+   "kind": "situacional",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1352",
+   "concept_id": "http-request-response-anatomy",
+   "question": "Numa chamada POST, o corpo JSON enviado com os dados do pedido também é chamado de payload ou body.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A resposta devolvida traz o status code e o corpo JSON de retorno.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1353",
+   "concept_id": "http-request-response-anatomy",
+   "question": "Requisições GET normalmente carregam um grande corpo JSON no payload para consultar dados.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Requisições GET leem dados sem body JSON (parâmetros vão na URL).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1354",
+   "concept_id": "http-request-response-anatomy",
+   "question": "No protocolo HTTP, o status code serve para informar o nome da máquina onde o navegador está rodando.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O status code informa de forma padronizada se a requisição teve sucesso (2xx) ou erro (4xx/5xx).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1355",
+   "concept_id": "http-status-200-201-400-401-409-429",
+   "question": "Na plataforma, o status 201 indica que um novo usuário foi cadastrado com sucesso.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. 201 Created confirma criação de recurso.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1356",
+   "concept_id": "http-status-200-201-400-401-409-429",
+   "question": "O status HTTP 409 significa que o token de autenticação está ausente ou expirado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Token ausente ou inválido retorna 401; 409 indica conflito (e-mail já cadastrado).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1357",
+   "concept_id": "http-status-200-201-400-401-409-429",
+   "question": "No Swagger, omitir o campo obrigatório complement no cadastro retornou status 201 com sucesso.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Sem complement a API devolveu status 400 listando o campo obrigatório faltante.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1358",
+   "concept_id": "swagger-docs-live-exploration",
+   "question": "O Swagger da plataforma é acessado adicionando /docs ao final da baseURL configurada no projeto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Lá constam todas as rotas, modelos JSON e botões Try it out e Authorize.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1359",
+   "concept_id": "swagger-docs-live-exploration",
+   "question": "O Swagger da plataforma serve para leitura estática e impede disparar requisições reais.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Com Try it out e Authorize é possível executar chamadas reais ao vivo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1360",
+   "concept_id": "swagger-docs-live-exploration",
+   "question": "O botão Authorize no Swagger serve para excluir o usuário cadastrado do banco de dados.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Authorize aplica o token de acesso nas rotas protegidas durante a exploração.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1361",
+   "concept_id": "swagger-servers-prefix-api",
+   "question": "O bloco Servers do Swagger define o prefixo /api concatenado antes de rotas como /login e /users.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Por isso as chamadas reais vão para /api/login e /api/users.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1362",
+   "concept_id": "swagger-servers-prefix-api",
+   "question": "Chamar '/login' diretamente sem o prefixo '/api' funciona igual porque o Playwright adiciona '/api'.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O Playwright concatena apenas a baseURL; o prefixo '/api' deve constar na rota.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1363",
+   "concept_id": "swagger-servers-prefix-api",
+   "question": "Conferir o campo Servers no topo do Swagger evita erros 404 ao transcrever rotas para o código.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Garante que o caminho base da API seja respeitado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1364",
+   "concept_id": "bearer-token-badge-analogy",
+   "question": "Na analogia da aula, o token funciona como um crachá obtido no login e apresentado nas rotas protegidas.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ele é enviado no cabeçalho Authorization: Bearer <token>.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1365",
+   "concept_id": "bearer-token-badge-analogy",
+   "question": "Ao enviar o token no cabeçalho Authorization, basta colar o valor sem a palavra Bearer na frente.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O formato exigido pela API é Authorization: Bearer <token> (com espaço).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1366",
+   "concept_id": "bearer-token-badge-analogy",
+   "question": "Sem enviar o crachá válido numa rota protegida como /api/banking/account, a API devolve status 201.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Sem token válido, a rota protegida devolve 401 Unauthorized.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1367",
+   "concept_id": "playwright-request-fixture",
+   "question": "A fixture request do Playwright dispara requisições HTTP diretamente sem abrir navegador.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Funciona como um cliente de API embutido nos testes.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1368",
+   "concept_id": "playwright-request-fixture",
+   "question": "Para usar a fixture request, é necessário instanciar também uma página com page.goto('/') antes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. request é independente de page e roda sem abrir janela de browser.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1369",
+   "concept_id": "playwright-request-fixture",
+   "question": "A fixture request precisa ser criada manualmente em support/bdd.js porque o Playwright não a fornece.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. request é uma fixture nativa do Playwright Test, assim como page.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1370",
+   "concept_id": "api-client-class-pattern",
+   "question": "A classe api/UsuariosApi.js segue a mesma separação do Page Object: ela chama a API e o step confere.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Nenhum expect() entra dentro de api/UsuariosApi.js ou api/ContaApi.js.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1371",
+   "concept_id": "api-client-class-pattern",
+   "question": "Colocar expect(resposta.status()).toBe(201) dentro de UsuariosApi.cadastrar() facilita testar o cenário 409.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Isso quebraria o cenário 409 antes de chegar ao passo Então.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1372",
+   "concept_id": "api-client-class-pattern",
+   "question": "Os métodos de uma classe de API usam return await this.request.post(...) para entregar a resposta ao step.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Assim o step lê o status e o corpo JSON e faz as asserções adequadas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1373",
+   "concept_id": "payload-field-translation",
+   "question": "UsuariosApi.cadastrar() traduz propriedades de support/dados.js (como nome e cep) para firstName e zipCode.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Permite reaproveitar o mesmo gerador de usuário na tela e na API.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1374",
+   "concept_id": "payload-field-translation",
+   "question": "Para testar cadastro pela API, foi preciso abandonar support/dados.js e criar usuários fixos no código.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. support/dados.js continuou sendo usado para garantir e-mail e CPF únicos.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1375",
+   "concept_id": "payload-field-translation",
+   "question": "Os nomes exatos das chaves do objeto data em UsuariosApi.cadastrar() vêm do contrato exibido no Swagger.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Conferir o Swagger garante compatibilidade com os campos exigidos pela API.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1376",
+   "concept_id": "baseurl-concatenation-api",
+   "question": "Chamar this.request.post('/api/users') concatena automaticamente a baseURL de playwright.config.js.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Mantém o endereço do ambiente centralizado num único arquivo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1377",
+   "concept_id": "baseurl-concatenation-api",
+   "question": "A baseURL de playwright.config.js vale para page.goto(), mas é ignorada pela fixture request.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A baseURL vale tanto para page quanto para request.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1378",
+   "concept_id": "baseurl-concatenation-api",
+   "question": "Usar rotas relativas como '/api/login' impede trocar de ambiente pelo playwright.config.js.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Rotas relativas justamente facilitam trocar de ambiente alterando baseURL num único lugar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1379",
+   "concept_id": "api-response-json-await",
+   "question": "Converter a resposta HTTP em objeto JavaScript com ctx.resposta.json() exige await na frente.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Sem await, a variável recebe uma Promise em vez do JSON.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1380",
+   "concept_id": "api-response-json-await",
+   "question": "O status HTTP da resposta fica dentro do objeto retornado por await ctx.resposta.json().",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O status vem de ctx.resposta.status(); o .json() traz o corpo (body) da resposta.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1381",
+   "concept_id": "api-response-json-await",
+   "question": "Nos steps de API, a mochila ctx guarda três informações principais: ctx.usuario, ctx.resposta e ctx.corpo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. E após o login guarda também ctx.token.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1382",
+   "concept_id": "api-feature-three-scenarios",
+   "question": "No Checkpoint 1, a tag @api executa 3 cenários: cadastro (201), e-mail duplicado (409) e login (200).",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O resultado esperado no terminal é 3 passed.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1383",
+   "concept_id": "api-feature-three-scenarios",
+   "question": "No cenário de e-mail duplicado, o step 'cadastro o mesmo usuário novamente' chama gerarUsuario() de novo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ele reaproveita o mesmo ctx.usuario já cadastrado no Dado para provocar o 409.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1384",
+   "concept_id": "api-feature-three-scenarios",
+   "question": "Cada código de status HTTP (201, 409, 200, 401) exige um step separado em steps/api.steps.js.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Um único step parametrizado com {int} valida todos os status HTTP.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1385",
+   "concept_id": "expect-to-be-equality",
+   "question": "expect(ctx.resposta.status()).toBe(status) verifica igualdade exata entre o status obtido e o esperado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Como os dois valores já estão em memória, não usa await.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1386",
+   "concept_id": "expect-to-be-equality",
+   "question": "Para validar ctx.corpo.message vindo de um JSON de API, deve-se usar toHaveText() com await.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. toHaveText() é para locators de tela; para strings de JSON usa-se toBe().",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1387",
+   "concept_id": "expect-to-be-equality",
+   "question": "expect(ctx.corpo.account.balance).toBe(5000) valida igualdade numérica entre o saldo retornado e 5000.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. toBe() compara tanto números quanto strings em memória.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1388",
+   "concept_id": "ctx-token-storage",
+   "question": "O step 'faço login pela API' extrai ctx.corpo.accessToken e guarda em ctx.token para o próximo passo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Assim o step de consulta de conta recebe o token da mochila.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1389",
+   "concept_id": "ctx-token-storage",
+   "question": "O token obtido no login de um cenário fica gravado automaticamente no arquivo .env para o próximo cenário.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ele vive na mochila ctx durante aquele cenário e começa limpo no cenário seguinte.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1390",
+   "concept_id": "ctx-token-storage",
+   "question": "O Playwright proíbe misturar testes de API e testes de interface dentro do mesmo repositório.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Testes web e de API convivem no mesmo projeto e compartilham support/ e baseURL.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1391",
+   "concept_id": "bdd-int-vs-string-param",
+   "question": "Em Gherkin com playwright-bdd, {int} captura números inteiros escritos sem aspas na feature.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Exemplo: 'Então a API responde com o status 201'.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1392",
+   "concept_id": "bdd-int-vs-string-param",
+   "question": "Na função do step, o nome da variável JavaScript que recebe {int} precisa obrigatoriamente se chamar int.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Pode receber qualquer nome válido, como status ou saldo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1393",
+   "concept_id": "bdd-int-vs-string-param",
+   "question": "O marcador {string} exige que o texto na feature seja escrito sem aspas duplas.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. {string} exige aspas duplas; quem vai sem aspas é {int}.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1394",
+   "concept_id": "expect-to-be-truthy-falsy",
+   "question": "toBeTruthy() considera válido qualquer valor que não seja falsy (false, null, undefined, '' ou 0).",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Ideal para confirmar que o accessToken aleatório veio preenchido.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1395",
+   "concept_id": "expect-to-be-truthy-falsy",
+   "question": "Se ctx.corpo.accessToken vier como string vazia '', expect(ctx.corpo.accessToken).toBeTruthy() passa.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. String vazia é um valor falsy, fazendo toBeTruthy() falhar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1396",
+   "concept_id": "expect-to-be-truthy-falsy",
+   "question": "Para verificar o comportamento oposto de toBeTruthy(), o Playwright oferece .not.toBeTruthy() e toBeFalsy().",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Confirmado ao vivo no autocomplete do VS Code durante a aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1397",
+   "concept_id": "api-debug-vs-html-report",
+   "question": "Rodar npm test -- --grep \"@api\" --debug não abre janela de navegador porque não há uso de page.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Para detalhar as chamadas de API, usa-se npm run report.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1398",
+   "concept_id": "api-debug-vs-html-report",
+   "question": "Clicar com Ctrl no link exibido no terminal após o teste abre um relatório diferente de npm run report.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ambos executam o mesmo comando playwright show-report.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1399",
+   "concept_id": "api-debug-vs-html-report",
+   "question": "O relatório HTML oculta os cenários de API e exibe detalhes dos testes que abrem navegador.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O HTML Report mostra detalhadamente cada requisição e expect() dos testes de API.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1400",
+   "concept_id": "when-not-to-use-contexto",
+   "question": "Um bloco Contexto: não pode ser aplicado seletivamente a dois cenários de uma feature deixando outro de fora.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O Contexto sempre roda antes de todos os cenários daquele arquivo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1401",
+   "concept_id": "when-not-to-use-contexto",
+   "question": "Colocar o bloco Contexto: abaixo do primeiro cenário faz com que ele rode apenas nos cenários seguintes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A sintaxe do Gherkin aplica o Contexto à feature inteira.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1402",
+   "concept_id": "when-not-to-use-contexto",
+   "question": "Em features/api.feature, repetir 'Dado que cadastrei um novo usuário pela API' nos cenários que precisam dele evita criar massa à toa no cenário sem token.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Cada cenário executa só as pré-condições de que realmente precisa.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1403",
+   "concept_id": "vscode-import-autocomplete-check",
+   "question": "Se a pasta api/ for criada dentro de steps/ em vez da raiz, o import '../api/UsuariosApi.js' falha.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O erro 'Cannot find module' foi diagnosticado ao vivo na aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1404",
+   "concept_id": "vscode-import-autocomplete-check",
+   "question": "O VS Code ignora diferenças entre letras maiúsculas, minúsculas e plural nos nomes dos arquivos importados.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Esquecer o 's' em UsuariosApi.js faz o import falhar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1405",
+   "concept_id": "vscode-import-autocomplete-check",
+   "question": "No VS Code, o atalho Ctrl + Space serve para apagar imports não utilizados no arquivo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ctrl + Space aciona o autocomplete para conferir se o caminho do arquivo importado existe.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1406",
+   "concept_id": "fragile-nth-index-locators",
+   "question": "Mapear um botão por índice posicional como .nth(2) quebra quando um novo bloco é inserido antes dele.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Além de quebrar, pode clicar no bloco errado gerando falso positivo.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1407",
+   "concept_id": "fragile-nth-index-locators",
+   "question": "Usar :nth-child(4) no seletor CSS é a estratégia mais resistente a mudanças de layout na tela.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Seletores baseados na ordem do DOM estão entre os mais frágeis.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1408",
+   "concept_id": "fragile-nth-index-locators",
+   "question": "Usar índice (0 ou 1) só faz sentido quando já houve um filtro semântico prévio e existem dois blocos idênticos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Sem filtro por texto, depender só da posição é arriscado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1409",
+   "concept_id": "scoped-locator-class-hastext",
+   "question": "page.locator('.module-card', { hasText: 'Persistência + Neon' }) encontra o card mesmo estando o texto num <h3> filho.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. hasText busca o texto em qualquer elemento descendente dentro do card.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1410",
+   "concept_id": "scoped-locator-class-hastext",
+   "question": "Em page.locator('.module-card', { name: 'Persistência + Neon' }), a opção name filtra o card pelo texto interno.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Em page.locator() usa-se { hasText: '...' }; { name: '...' } pertence a getByRole().",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1411",
+   "concept_id": "scoped-locator-class-hastext",
+   "question": "Encadear .getByRole('button', { name: 'Acessar' }) após localizar o card restringe a busca ao botão daquele card.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Resolve o strict mode mesmo havendo vários botões 'Acessar' na página.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1412",
+   "concept_id": "css-dot-class-hash-id",
+   "question": "Na sintaxe de page.locator(), o ponto (.) indica classe CSS e a cerquilha (#) indica ID.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Padrão CSS utilizado tanto no Playwright quanto em outras ferramentas web.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1413",
+   "concept_id": "css-dot-class-hash-id",
+   "question": "Passar page.locator('module-card') sem o ponto inicial seleciona todos os elementos com class='module-card'.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Sem o ponto, o seletor procura uma tag HTML <module-card>, não uma classe.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1414",
+   "concept_id": "css-dot-class-hash-id",
+   "question": "O DevTools (F12) esconde o atributo class dos elementos HTML por questões de segurança.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A aba Elements do DevTools exibe tags, classes, IDs e atributos de toda a página.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1415",
+   "concept_id": "codegen-record-limitations",
+   "question": "Quando uma tela tem data-testid em todos os botões, o Record do Codegen costuma gerar seletores limpos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O problema aparece em aplicações reais sem data-testid.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1416",
+   "concept_id": "codegen-record-limitations",
+   "question": "O botão Record do Codegen impede a geração de seletores frágeis como nth() ou div > nth-child.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Foi demonstrado ao vivo que sem data-testid o Record gera exatamente esses seletores frágeis.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1417",
+   "concept_id": "codegen-record-limitations",
+   "question": "Uma pista rápida de que um seletor gravado precisa de refatoração é a presença de .nth() ou :nth-child.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Nesses casos, vale trocar por papel, rótulo ou locator encadeado com hasText.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1418",
+   "concept_id": "conta-api-headers-bearer",
+   "question": "Em api/ContaApi.js, consultar(token) envia headers: { Authorization: `Bearer ${token}` } no GET /api/banking/account.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Usa interpolação com crase para montar o cabeçalho.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1419",
+   "concept_id": "conta-api-headers-bearer",
+   "question": "Em api/ContaApi.js, consultarSemToken() envia o cabeçalho Authorization com a palavra 'vazio'.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. consultarSemToken() chama this.request.get('/api/banking/account') sem enviar headers.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1420",
+   "concept_id": "conta-api-headers-bearer",
+   "question": "Ter consultar(token) e consultarSemToken() impede testar o cenário de status 401.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Separar os dois métodos deixa explícito tanto o cenário autorizado (200) quanto o sem token (401).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1421",
+   "concept_id": "bruno-to-playwright-api-bridge",
+   "question": "Testar primeiro o endpoint no Bruno ou no Swagger ajuda a conferir status e estrutura JSON antes de programar.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A aula replicou /api/login e /api/banking/account no Bruno antes do Playwright.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1422",
+   "concept_id": "bruno-to-playwright-api-bridge",
+   "question": "Depois de criar os testes de API no Playwright, o Bruno deixa de servir para exploração manual.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Bruno continua útil para explorar contratos e testar hipóteses rapidamente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1423",
+   "concept_id": "bruno-to-playwright-api-bridge",
+   "question": "Chamar GET /api/banking/account sem token devolve 401 no Bruno, mas devolve 200 no Playwright.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A validação de autenticação fica no servidor: sem token retorna 401 em qualquer cliente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1424",
+   "concept_id": "nested-json-property-assertion",
+   "question": "Na resposta da conta bancária, o saldo fica na propriedade aninhada ctx.corpo.account.balance.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Todo usuário recém-cadastrado inicia com saldo 5000.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1425",
+   "concept_id": "nested-json-property-assertion",
+   "question": "Na resposta de GET /api/banking/account, o saldo está disponível diretamente em ctx.corpo.balance.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A propriedade balance está dentro do objeto account (ctx.corpo.account.balance).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1426",
+   "concept_id": "nested-json-property-assertion",
+   "question": "Cadastrar um usuário novo dentro do cenário garante que o saldo inicial seja 5000 em toda execução.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Evita que o teste quebre por depósitos acumulados em contas antigas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1427",
+   "concept_id": "api-account-scenarios-200-401",
+   "question": "No Checkpoint 2, npm test -- --grep \"@api\" executa 5 cenários e npm test completo executa 12 cenários.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. São 7 cenários de tela (acesso, login e cadastro) + 5 de API.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1428",
+   "concept_id": "api-account-scenarios-200-401",
+   "question": "O cenário 'Consultar a conta sem token' deve terminar failed porque a API devolveu status 401.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Como o cenário espera 401 e a mensagem de token ausente, ele deve terminar passed.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1429",
+   "concept_id": "api-account-scenarios-200-401",
+   "question": "Mover o cenário 'Consultar a conta sem token' para o topo de features/api.feature quebra a suíte.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Cada cenário é independente e inicia com sua própria mochila ctx.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "api",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1430",
+   "concept_id": "npx-bddgen-step-scaffolding",
+   "question": "Rodar npx bddgen após criar novos cenários lista os steps faltantes com esqueletos prontos para copiar.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Inclusive já detecta automaticamente parâmetros como {int} e {string}.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1431",
+   "concept_id": "npx-bddgen-step-scaffolding",
+   "question": "O comando npx bddgen aceita filtrar por tag @api para gerar esqueletos só de uma feature.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Foi testado em sala: bddgen analisa todas as features configuradas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1432",
+   "concept_id": "npx-bddgen-step-scaffolding",
+   "question": "O VS Code permite manter um único terminal aberto por vez dentro do projeto.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. É possível abrir vários terminais em paralelo (ex.: Codegen em um e bddgen em outro).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1433",
+   "concept_id": "missing-import-step-file",
+   "question": "Ao acrescentar steps que instanciam ContaApi em steps/api.steps.js, é obrigatório importar ContaApi no topo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Sem o import, ocorre ReferenceError em tempo de execução.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1434",
+   "concept_id": "missing-import-step-file",
+   "question": "O Node.js importa automaticamente qualquer classe criada dentro da pasta api/ sem linha de import.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Em ES Modules, toda classe usada precisa de import explícito.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1435",
+   "concept_id": "missing-import-step-file",
+   "question": "Ao adicionar novos steps que usam ContaApi, o import antigo de UsuariosApi cobre as duas classes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Cada classe vive em seu próprio arquivo e precisa de sua própria linha de import.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1436",
+   "concept_id": "api-break-and-fix-5000-5001",
+   "question": "O Ritual Quebra e Conserta também funciona em testes de API, como trocar 5000 por 5001 em api.feature.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O relatório HTML mostra Expected: 5001 × Received: 5000.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1437",
+   "concept_id": "api-break-and-fix-5000-5001",
+   "question": "Escrever 'expecto' no lugar de 'expect' é uma quebra válida para o Ritual Quebra e Conserta.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Quebras de sintaxe impedem o teste de executar e não servem para o ritual.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1438",
+   "concept_id": "api-break-and-fix-5000-5001",
+   "question": "No vídeo do desafio, dar um contexto realista para a quebra (bug simulado ou mudança de regra) enriquece a explicação.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Mostra domínio prático de diagnóstico de QA.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "bugs",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1439",
+   "concept_id": "vscode-ctrl-p-file-line-jump",
+   "question": "Colar 'steps/api.steps.js:59' no Ctrl + P do VS Code abre o arquivo direto na linha 59.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Agiliza a navegação a partir do stack trace do terminal ou relatório.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1440",
+   "concept_id": "vscode-ctrl-p-file-line-jump",
+   "question": "O atalho Ctrl + P no VS Code aceita o nome do arquivo, mas ignora o número da linha após dois-pontos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O formato arquivo:linha leva o cursor exatamente à linha indicada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1441",
+   "concept_id": "vscode-ctrl-p-file-line-jump",
+   "question": "O número de coluna no stack trace (ex.: :59:37) aponta o caractere exato da linha onde o expect falhou.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Destacado durante a leitura da pilha de chamadas no relatório.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1442",
+   "concept_id": "features-gen-translation-inspection",
+   "question": "Os arquivos dentro de .features-gen/ mostram o código Playwright nativo gerado pelo playwright-bdd.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Podem ser inspecionados para aprendizado, mas não editados manualmente.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1443",
+   "concept_id": "features-gen-translation-inspection",
+   "question": "Alterar um número diretamente em .features-gen/ atualiza automaticamente o arquivo .feature correspondente.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O fluxo é de mão única: .feature gera .features-gen/ no bddgen.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1444",
+   "concept_id": "features-gen-translation-inspection",
+   "question": "A pasta .features-gen/ deve ser removida do .gitignore e enviada ao GitHub em todo commit.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Ela é recriada automaticamente pelo bddgen e deve permanecer ignorada no .gitignore.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1445",
+   "concept_id": "rate-limit-429-login-window",
+   "question": "A plataforma permite até 8 logins seguidos por IP; depois disso libera 1 login a cada 15 segundos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Acima desse ritmo devolve HTTP 429.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1446",
+   "concept_id": "rate-limit-429-login-window",
+   "question": "Receber status 429 nos testes de login significa que a senha no arquivo .env está incorreta.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Senha incorreta devolve erro de credenciais; 429 é limite temporário de tentativas por IP.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1447",
+   "concept_id": "rate-limit-429-login-window",
+   "question": "Antes de gravar o vídeo do desafio, vale aguardar alguns minutos após muitos testes para evitar 429 ao vivo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Dica prática reforçada na aula.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1448",
+   "concept_id": "no-fixed-waits-waitfortimeout",
+   "question": "Esperas fixas com waitForTimeout() são desaconselhadas porque o Playwright já espera automaticamente.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Elas desperdiçam tempo mesmo quando o elemento já apareceu.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1449",
+   "concept_id": "no-fixed-waits-waitfortimeout",
+   "question": "Adicionar waitForTimeout(5000) antes de cada clique aumenta a pontuação de boas práticas.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Esperas fixas são listadas explicitamente como prática a evitar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1450",
+   "concept_id": "no-fixed-waits-waitfortimeout",
+   "question": "Se um botão demora 3 segundos para aparecer, o auto-wait do Playwright prossegue logo nos 3 segundos sem esperar 10.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Diferente do waitForTimeout(10000), que travaria 7 segundos à toa.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1451",
+   "concept_id": "gherkin-user-perspective-no-selectors",
+   "question": "O Gherkin deve descrever ações sob o ponto de vista do usuário, sem citar seletores como '#btn-3'.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Detalhes técnicos ficam encapsulados nas classes de páginas e API.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1452",
+   "concept_id": "gherkin-user-perspective-no-selectors",
+   "question": "Colocar o seletor CSS na frase da .feature melhora a leitura do cenário para pessoas de negócio.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Seletores técnicos poluem o Gherkin e quebram o propósito do BDD.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1453",
+   "concept_id": "gherkin-user-perspective-no-selectors",
+   "question": "Reaproveitar steps já criados nas aulas anteriores causa erro de compilação no desafio.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Reaproveitar steps existentes (como acesso e login) é uma boa prática recomendada.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "agile",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1454",
+   "concept_id": "env-example-clean-hygiene",
+   "question": "O arquivo .env.example sobe ao GitHub e deve conter apenas valores fictícios de exemplo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Credenciais reais ficam somente no .env local, protegido pelo .gitignore.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1455",
+   "concept_id": "env-example-clean-hygiene",
+   "question": "Editar diretamente o .env.example com sua senha pessoal evita precisar criar o arquivo .env.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Isso expõe sua senha no GitHub quando o commit for enviado.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1456",
+   "concept_id": "env-example-clean-hygiene",
+   "question": "Abrir o repositório público numa guia anônima do navegador confirma se ele está acessível e sem .env.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Conferência rápida recomendada antes de entregar o link.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1457",
+   "concept_id": "manual-exploration-before-automation",
+   "question": "Antes de automatizar um fluxo novo, é boa prática executar a jornada manualmente na tela e no Swagger.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Permite confirmar regras, mensagens exatas e contratos JSON reais.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1458",
+   "concept_id": "manual-exploration-before-automation",
+   "question": "Em automação profissional, o QA começa escrevendo o código sem abrir a tela manualmente primeiro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Explorar manualmente antes evita retrabalho e suposições erradas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1459",
+   "concept_id": "manual-exploration-before-automation",
+   "question": "Ver o erro mudar após uma correção durante o desenvolvimento é sinal de avanço no diagnóstico.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. A depuração iterativa faz parte do processo normal de automação.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1460",
+   "concept_id": "semantic-locators-vs-testid-tradeoff",
+   "question": "Locators semânticos como getByLabel('CPF') acusam o bug caso um rótulo seja trocado por engano na tela.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Já um data-testid igual poderia deixar a regressão passar despercebida.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1461",
+   "concept_id": "semantic-locators-vs-testid-tradeoff",
+   "question": "Em projetos reais de mercado, todos os desenvolvedores inserem data-testid em cada campo da tela.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Na prática de mercado, é raro encontrar data-testid em aplicações legadas.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1462",
+   "concept_id": "semantic-locators-vs-testid-tradeoff",
+   "question": "Quando não houver papel, rótulo ou texto único confiável, getByTestId continua sendo um bom recurso.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O equilíbrio segue a ordem de preferência recomendada pelo Playwright.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
+  },
+  {
+   "id": "vf1463",
+   "concept_id": "six-automation-best-practices",
+   "question": "Os 6 pilares de boas práticas reúnem Gherkin claro, POM/API, locators resilientes, .env seguro, zero espera fixa e commits limpos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Sintetizam toda a base construída nos 4 dias de Playwright.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1464",
+   "concept_id": "six-automation-best-practices",
+   "question": "Escrever um README de 200 linhas gerado por IA aumenta a nota de configuração e boas práticas.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Recomenda-se um README objetivo, escrito por você, explicando como instalar e rodar.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1465",
+   "concept_id": "six-automation-best-practices",
+   "question": "Partir de um projeto limpo (como o snapshot do Dia 4) ajuda a evitar herdar erros antigos no desafio.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Basta rodar npm install, instalar o Chromium e criar o .env.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "automation",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1466",
+   "concept_id": "challenge-authorship-and-ai-policy",
+   "question": "Durante o desafio individual, pode-se consultar a documentação oficial do Playwright e do playwright-bdd.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Consultar documentação oficial e colegas para tirar dúvidas conceituais é permitido.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1467",
+   "concept_id": "challenge-authorship-and-ai-policy",
+   "question": "Usar extensões de IA dentro do VS Code para completar ou corrigir o código do desafio é permitido.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. A política de autoria proíbe IA escrevendo ou corrigindo o código do repositório.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1468",
+   "concept_id": "challenge-authorship-and-ai-policy",
+   "question": "Se o aluno usar um recurso avançado que não foi visto em aula, precisa saber explicá-lo no vídeo.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. O vídeo e o histórico de commits comprovam a autoria do código.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "fund",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1469",
+   "concept_id": "challenge-evaluation-dimensions",
+   "question": "A avaliação do desafio distribui 10 pontos entre funcionalidade (4), arquitetura (3), boas práticas (1) e vídeo (2).",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 0,
+   "explanation": "Verdadeiro. Além dos critérios eliminatórios (sem repo, sem vídeo ou falha no npm install).",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 1
+  },
+  {
+   "id": "vf1470",
+   "concept_id": "challenge-evaluation-dimensions",
+   "question": "Se a plataforma de prática ficar temporariamente fora do ar durante a correção, o aluno perde nota automaticamente.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. Foi garantido que, se o site oscilar na correção, o teste é rodado novamente sem penalidade.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 2
+  },
+  {
+   "id": "vf1471",
+   "concept_id": "challenge-evaluation-dimensions",
+   "question": "Assim que enviar o link do desafio, o aluno deve apagar o repositório público no mesmo dia.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "correct_index": 1,
+   "explanation": "Falso. O repositório e o link do vídeo precisam ficar ativos até o encerramento da Academia para correção.",
+   "source": "banco de verdadeiro ou falso (síntese da aula)",
+   "module": "management",
+   "lesson": "qe-aula-11",
+   "kind": "vf",
+   "difficulty": 3
   }
  ],
  "cards": [
@@ -32027,6 +34559,306 @@
    "term": "Conexão com o GitHub: remote add, branch -M main e push -u · Connecting to GitHub: remote add, branch -M main and push -u",
    "module": "management",
    "lesson": "qe-aula-10"
+  },
+  {
+   "id": "a11-f-http-request-response-anatomy",
+   "concept_id": "http-request-response-anatomy",
+   "front": "Quais são as 4 partes básicas de uma chamada HTTP?",
+   "back": "Método (GET/POST), URL da rota, corpo JSON (payload) e status code da resposta.",
+   "example": "POST /api/login → 200 OK com accessToken",
+   "term": "Anatomia de requisição e resposta HTTP (método, URL, JSON, status) · HTTP request and response anatomy",
+   "module": "api",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-http-status-200-201-400-401-409-429",
+   "concept_id": "http-status-200-201-400-401-409-429",
+   "front": "O que indicam os status 201, 400, 401, 409 e 429 na plataforma?",
+   "back": "201 criado · 400 campo obrigatório faltando · 401 sem token · 409 e-mail duplicado · 429 muitas tentativas.",
+   "example": "409: Já existe um usuário cadastrado com este e-mail.",
+   "term": "Família de status HTTP da plataforma (200, 201, 400, 401, 409 e 429) · HTTP status codes (200, 201, 400, 401, 409, 429)",
+   "module": "api",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-swagger-docs-live-exploration",
+   "concept_id": "swagger-docs-live-exploration",
+   "front": "Como abrir o Swagger da plataforma e autenticar rotas protegidas nele?",
+   "back": "Adicione /docs à baseURL; use Try it out para testar e Authorize para aplicar o token.",
+   "example": "baseURL + '/docs'",
+   "term": "Exploração viva no Swagger (/docs, Try it out e Authorize) · Live API exploration with Swagger (/docs)",
+   "module": "api",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-swagger-servers-prefix-api",
+   "concept_id": "swagger-servers-prefix-api",
+   "front": "Por que chamamos /api/login se o Swagger lista apenas /login?",
+   "back": "Porque o bloco Servers do Swagger adiciona o prefixo /api na frente de todas as rotas.",
+   "example": "Servers: /api → /api/login",
+   "term": "Prefixo /api definido em Servers no Swagger · Swagger Servers /api base path prefix",
+   "module": "api",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-bearer-token-badge-analogy",
+   "concept_id": "bearer-token-badge-analogy",
+   "front": "Como funciona a analogia 'Token = Crachá' na autenticação Bearer?",
+   "back": "Você faz login, recebe o accessToken e envia Authorization: Bearer <token> em cada rota protegida; sem ele, retorna 401.",
+   "example": "headers: { Authorization: `Bearer ${token}` }",
+   "term": "Token como crachá (Authorization: Bearer <token>) · Bearer token badge analogy",
+   "module": "api",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-playwright-request-fixture",
+   "concept_id": "playwright-request-fixture",
+   "front": "Qual é o papel da fixture request no Playwright?",
+   "back": "Dispara requisições HTTP (post, get, etc.) diretamente no teste sem abrir navegador.",
+   "example": "async ({ request, ctx }) => { ... }",
+   "term": "Fixture request do Playwright (API sem abrir navegador) · Playwright request fixture",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-api-client-class-pattern",
+   "concept_id": "api-client-class-pattern",
+   "front": "Por que não colocamos expect() dentro de api/UsuariosApi.js?",
+   "back": "Porque a classe de API só chama e devolve a resposta; o step confere (permitindo testar 201 e 409 com o mesmo método).",
+   "example": "return await this.request.post('/api/users', { data: ... });",
+   "term": "Classe de API (mesma separação do Page Object: chama, não confere) · API client class pattern (calls only, steps assert)",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-payload-field-translation",
+   "concept_id": "payload-field-translation",
+   "front": "Por que UsuariosApi.cadastrar() traduz usuario.nome para firstName?",
+   "back": "Porque support/dados.js está em português e o contrato JSON da API exige chaves em inglês.",
+   "example": "firstName: usuario.nome, lastName: usuario.sobrenome",
+   "term": "Tradução de campos entre dados.js (PT) e contrato da API (EN) · Payload field mapping (PT data to EN API contract)",
+   "module": "api",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-baseurl-concatenation-api",
+   "concept_id": "baseurl-concatenation-api",
+   "front": "De onde vem o domínio quando chamamos request.post('/api/users')?",
+   "back": "Da baseURL definida em playwright.config.js, concatenada automaticamente.",
+   "example": "baseURL + '/api/users'",
+   "term": "Concatenação automática da baseURL nas chamadas de API · Automatic baseURL concatenation in API calls",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-api-response-json-await",
+   "concept_id": "api-response-json-await",
+   "front": "Por que ctx.corpo = await ctx.resposta.json() exige await?",
+   "back": "Porque .json() é assíncrono e devolve uma Promise; sem await, ctx.corpo não contém o objeto JSON.",
+   "example": "ctx.corpo = await ctx.resposta.json();",
+   "term": "Leitura do corpo JSON com await ctx.resposta.json() · Parsing API response body with await response.json()",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-expect-to-be-equality",
+   "concept_id": "expect-to-be-equality",
+   "front": "Por que expect(ctx.resposta.status()).toBe(201) não leva await?",
+   "back": "Porque compara valores já em memória, diferente de asserções de locator na tela.",
+   "example": "expect(ctx.corpo.message).toBe(mensagem);",
+   "term": "Asserção de igualdade expect(valor).toBe(esperado) · Strict equality assertion toBe()",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-ctx-token-storage",
+   "concept_id": "ctx-token-storage",
+   "front": "Como o token do login chega até a consulta da conta no mesmo cenário?",
+   "back": "O step de login salva ctx.token = ctx.corpo.accessToken e o step seguinte passa ctx.token para ContaApi.consultar().",
+   "example": "ctx.resposta = await contaApi.consultar(ctx.token);",
+   "term": "Guardar ctx.token no login para encadear chamadas autenticadas · Storing ctx.token for chained authenticated calls",
+   "module": "api",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-bdd-int-vs-string-param",
+   "concept_id": "bdd-int-vs-string-param",
+   "front": "Qual a diferença de escrita na .feature entre {int} e {string}?",
+   "back": "{string} leva aspas duplas (\"mensagem\"); {int} vai sem aspas (201, 5000).",
+   "example": "Então a API responde com o status 201",
+   "term": "Parâmetro {int} (sem aspas) × {string} (com aspas) no BDD · BDD {int} vs {string} step parameters",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-expect-to-be-truthy-falsy",
+   "concept_id": "expect-to-be-truthy-falsy",
+   "front": "Por que validar accessToken com toBeTruthy() em vez de toBe()?",
+   "back": "Porque o token muda a cada login; toBeTruthy() confirma que veio preenchido (não null, undefined, '' ou false).",
+   "example": "expect(ctx.corpo.accessToken).toBeTruthy();",
+   "term": "Asserções toBeTruthy() e toBeFalsy() para valores dinâmicos · toBeTruthy() and toBeFalsy() assertions",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-api-debug-vs-html-report",
+   "concept_id": "api-debug-vs-html-report",
+   "front": "Por que --debug não abre navegador nos testes @api e o que usar no lugar?",
+   "back": "Porque @api usa request (sem page). Use npm run report para inspecionar cada passo e asserção.",
+   "example": "npm run report",
+   "term": "Por que --debug não abre navegador em testes de API · Why --debug does not open a browser for API tests",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-when-not-to-use-contexto",
+   "concept_id": "when-not-to-use-contexto",
+   "front": "Por que features/api.feature não usou o bloco Contexto:?",
+   "back": "Porque o Contexto roda antes de todos os cenários, mas os 5 cenários de API têm pré-condições diferentes.",
+   "example": "Cenário 1 cadastra no Quando; cenário 5 não faz login.",
+   "term": "Quando NÃO usar Contexto: numa feature · When not to use Background (Contexto) in a feature",
+   "module": "agile",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-vscode-import-autocomplete-check",
+   "concept_id": "vscode-import-autocomplete-check",
+   "front": "Como testar no VS Code se o caminho do import está certo?",
+   "back": "Pressione Ctrl + Space no caminho do import; se a pasta api/ estiver fora da raiz, o arquivo não aparece.",
+   "example": "import { UsuariosApi } from '../api/UsuariosApi.js';",
+   "term": "Diagnóstico de pasta e import no VS Code com Ctrl + Space · Verifying ES module import paths with Ctrl + Space",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-fragile-nth-index-locators",
+   "concept_id": "fragile-nth-index-locators",
+   "front": "Por que evitar seletores como .nth(2) ou :nth-child(4)?",
+   "back": "Porque dependem da posição na tela: se um card novo aparecer antes, o teste quebra ou clica no card errado.",
+   "example": "Trocar .nth(2) por filtro semântico com hasText",
+   "term": "Por que evitar seletores por índice (nth / :nth-child) · Why positional nth() and :nth-child locators are fragile",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-scoped-locator-class-hastext",
+   "concept_id": "scoped-locator-class-hastext",
+   "front": "Como mapear um botão repetido sem data-testid e sem nth()?",
+   "back": "Filtrar o card pai pela classe + texto com page.locator('.module-card', { hasText }) e encadear .getByRole().",
+   "example": "page.locator('.module-card', { hasText: '...' }).getByRole('button', { name: 'Acessar' })",
+   "term": "Locator encadeado com classe CSS e { hasText } · Chained locator with CSS class and { hasText }",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-css-dot-class-hash-id",
+   "concept_id": "css-dot-class-hash-id",
+   "front": "O que representam ponto (.) e cerquilha (#) em page.locator()?",
+   "back": "Ponto (.) seleciona classe CSS e cerquilha (#) seleciona ID HTML.",
+   "example": "page.locator('.module-card') × page.locator('#meu-id')",
+   "term": "Sintaxe CSS básica em page.locator(): ponto (.) para classe e # para ID · Basic CSS selector syntax: dot for class, hash for ID",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-conta-api-headers-bearer",
+   "concept_id": "conta-api-headers-bearer",
+   "front": "Como api/ContaApi.js testa acesso autorizado e não autorizado?",
+   "back": "consultar(token) envia headers: { Authorization: `Bearer ${token}` } (200); consultarSemToken() omite headers (401).",
+   "example": "this.request.get('/api/banking/account', { headers: ... })",
+   "term": "Envio de cabeçalho Authorization: Bearer em api/ContaApi.js · Sending Authorization Bearer header in ContaApi.js",
+   "module": "api",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-nested-json-property-assertion",
+   "concept_id": "nested-json-property-assertion",
+   "front": "Como acessar o saldo retornado por GET /api/banking/account?",
+   "back": "Navegando pelo objeto aninhado: ctx.corpo.account.balance (inicia em 5000 para usuário novo).",
+   "example": "expect(ctx.corpo.account.balance).toBe(saldo);",
+   "term": "Acesso a propriedades aninhadas no JSON (ctx.corpo.account.balance) · Asserting nested JSON properties (account.balance)",
+   "module": "api",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-npx-bddgen-step-scaffolding",
+   "concept_id": "npx-bddgen-step-scaffolding",
+   "front": "Como npx bddgen ajuda ao escrever novos cenários na .feature?",
+   "back": "Detecta steps faltantes e imprime os esqueletos prontos com {int} e {string}.",
+   "example": "npx bddgen",
+   "term": "Uso de npx bddgen para gerar esqueletos de steps faltantes · Using npx bddgen to scaffold missing step definitions",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-api-break-and-fix-5000-5001",
+   "concept_id": "api-break-and-fix-5000-5001",
+   "front": "Como aplicar o Ritual Quebra e Conserta num teste de API?",
+   "back": "Altere um status ou valor esperado (ex.: 5000 → 5001), rode, leia Expected × Received no HTML Report, corrija e veja verde.",
+   "example": "Expected: 5001 / Received: 5000",
+   "term": "Ritual Quebra e Conserta aplicado a testes de API · Break-and-fix ritual on API tests",
+   "module": "bugs",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-vscode-ctrl-p-file-line-jump",
+   "concept_id": "vscode-ctrl-p-file-line-jump",
+   "front": "Qual atalho no VS Code pula direto para o arquivo:linha do stack trace?",
+   "back": "Ctrl + P, colando o trecho como steps/api.steps.js:59 e pressionando Enter.",
+   "example": "Ctrl + P → steps/api.steps.js:59",
+   "term": "Atalho Ctrl + P no VS Code para ir direto ao arquivo:linha do stack trace · VS Code Ctrl + P jump to stack trace file:line",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-features-gen-translation-inspection",
+   "concept_id": "features-gen-translation-inspection",
+   "front": "Por que nunca devemos editar arquivos dentro de .features-gen/?",
+   "back": "Porque são specs gerados automaticamente pelo bddgen e sobrescritos a cada npm test.",
+   "example": "Corrija sempre na .feature ou no .steps.js.",
+   "term": "Como o playwright-bdd traduz .feature para .features-gen/*.spec.js · How playwright-bdd compiles .feature into .features-gen specs",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-rate-limit-429-login-window",
+   "concept_id": "rate-limit-429-login-window",
+   "front": "Qual é o limite de login do site e o que fazer diante de HTTP 429?",
+   "back": "8 logins seguidos por IP, depois 1 a cada 15 s. Leia a mensagem, aguarde e filtre com --grep sem alterar o código.",
+   "example": "npm test -- --grep \"@api\"",
+   "term": "Limite de login por IP (8 tentativas / 15 s → HTTP 429) · Login rate limiting (8 attempts / 15 s -> HTTP 429)",
+   "module": "nonfunctional",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-no-fixed-waits-waitfortimeout",
+   "concept_id": "no-fixed-waits-waitfortimeout",
+   "front": "Por que waitForTimeout() é um anti-padrão no Playwright?",
+   "back": "Trava tempo fixo mesmo quando a tela já carregou; o Playwright já tem auto-wait em ações e asserções.",
+   "example": "Substituir waitForTimeout por expect(...).toBeVisible()",
+   "term": "Anti-padrão de esperas fixas (nunca usar waitForTimeout) · Anti-pattern: avoiding fixed waits (waitForTimeout)",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-semantic-locators-vs-testid-tradeoff",
+   "concept_id": "semantic-locators-vs-testid-tradeoff",
+   "front": "Qual vantagem getByLabel/getByRole tem sobre getByTestId?",
+   "back": "Testa como o usuário vê (pega se um rótulo mudou por engano) e funciona em projetos reais sem data-testid.",
+   "example": "getByLabel('CPF') acusa se o rótulo virar 'CNPJ'.",
+   "term": "Trade-off: locators semânticos (como o usuário vê) × data-testid · Trade-off: user-facing semantic locators vs data-testid",
+   "module": "automation",
+   "lesson": "qe-aula-11"
+  },
+  {
+   "id": "a11-f-challenge-authorship-and-ai-policy",
+   "concept_id": "challenge-authorship-and-ai-policy",
+   "front": "Qual é o limite de uso de IA nas regras de autoria do desafio?",
+   "back": "Pode consultar IA para entender conceitos, mas não para escrever nem corrigir o código do repositório.",
+   "example": "Vídeo explicando o código + histórico de commits no Git.",
+   "term": "Autoria própria e uso responsável de IA no aprendizado · Code authorship and responsible AI use",
+   "module": "fund",
+   "lesson": "qe-aula-11"
   }
  ]
 }

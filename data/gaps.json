@@ -915,6 +915,12 @@
      "sec": "s07",
      "bloco": 2,
      "ancora": "chaves e colchetes com pares chave-valor"
+    },
+    {
+     "aula": 11,
+     "sec": "s07",
+     "bloco": 2,
+     "ancora": "No JSON retornado"
     }
    ],
    "porque": "O JSON volta nas aulas 05 a 08, inclusive no `package.json`. A aula mostra um exemplo, mas não os tipos, as listas nem as regras.",
@@ -1738,6 +1744,12 @@
      "sec": "s05",
      "bloco": 2,
      "ancora": "Substitui esperas fixas"
+    },
+    {
+     "aula": 11,
+     "sec": "s10",
+     "bloco": 2,
+     "ancora": "auto-wait do Playwright"
     }
    ],
    "porque": "O quadro dá a entender que o `await` espera a tela. São duas esperas diferentes, e confundi-las atrapalha na hora de depurar.",
@@ -1915,6 +1927,12 @@
      "sec": "s04",
      "bloco": 1,
      "ancora": "A fixture ctx"
+    },
+    {
+     "aula": 11,
+     "sec": "s03",
+     "bloco": 0,
+     "ancora": "recebem a fixture"
     }
    ],
    "porque": "“Fixture” e a escrita `async ({ page }) =>` aparecem sem explicação, e a Aula 10 já cria uma fixture nova em cima disso.",
@@ -2952,6 +2970,221 @@
     {
      "t": "Aula 10: Quebra e Conserta",
      "h": "#academy/qe-aula-10/s07"
+    }
+   ]
+  },
+  {
+   "id": "truthy-falsy-js",
+   "nivel": "rapida",
+   "titulo": "O que é truthy e falsy em JavaScript",
+   "pontos": [
+    {
+     "aula": 11,
+     "sec": "s05",
+     "bloco": 1,
+     "ancora": "valor preenchido"
+    }
+   ],
+   "porque": "A aula usa `toBeTruthy()` para conferir o token sem mostrar quais valores o JavaScript trata como falsos. Um valor `0` ou texto vazio pode enganar a asserção.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "Em JavaScript, todo valor vira verdadeiro (**truthy**) ou falso (**falsy**) quando testado numa condição ou em `toBeTruthy()`. Só existem **seis** valores falsy comuns; todo o resto é truthy."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Valor",
+      "Resultado",
+      "Exemplo no teste"
+     ],
+     "rows": [
+      [
+       "\"eyJhbG...\"",
+       "truthy",
+       "token devolvido no login"
+      ],
+      [
+       "5000",
+       "truthy",
+       "saldo inicial da conta"
+      ],
+      [
+       "0",
+       "falsy",
+       "saldo zerado falha no toBeTruthy()"
+      ],
+      [
+       "\"\" (vazio)",
+       "falsy",
+       "mensagem ou cupom em branco"
+      ],
+      [
+       "null / undefined",
+       "falsy",
+       "campo ausente no JSON"
+      ],
+      [
+       "false / NaN",
+       "falsy",
+       "condição falsa ou conta inválida"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Use `toBeTruthy()` quando você só quer garantir que algo veio preenchido (como um token aleatório). Se `0` for um resultado válido, prefira `toBe(0)`."
+    }
+   ],
+   "check": {
+    "q": "Uma conta tem saldo 0 e o teste roda expect(ctx.corpo.account.balance).toBeTruthy(). O que acontece?",
+    "opts": [
+     "Passa, porque 0 é um número válido",
+     "Falha, porque 0 é falsy em JavaScript",
+     "Passa, porque só null e undefined são falsy"
+    ],
+    "ok": 1,
+    "why": "Em JavaScript, 0 é falsy. Para conferir saldo zero, use toBe(0)."
+   },
+   "mais": [
+    {
+     "t": "MDN: Truthy",
+     "h": "https://developer.mozilla.org/pt-BR/docs/Glossary/Truthy"
+    }
+   ]
+  },
+  {
+   "id": "seletores-css-basicos",
+   "nivel": "importante",
+   "titulo": "Seletores CSS no page.locator(): classe, ID e filho",
+   "pontos": [
+    {
+     "aula": 11,
+     "sec": "s06",
+     "bloco": 2,
+     "ancora": "classe CSS"
+    }
+   ],
+   "porque": "Quando a tela não tem `data-testid`, a aula recorre a `page.locator('.module-card', { hasText })` e alerta contra `:nth-child()`. Sem a base de seletores CSS, fica difícil montar ou revisar esses locators.",
+   "blocos": [
+    {
+     "type": "table",
+     "head": [
+      "Símbolo",
+      "Significado",
+      "Exemplo no HTML"
+     ],
+     "rows": [
+      [
+       ".nome",
+       "classe CSS (pode repetir)",
+       "<div class=\"card-cupom\">"
+      ],
+      [
+       "#nome",
+       "ID (único na página)",
+       "<button id=\"btn-aplicar\">"
+      ],
+      [
+       "tag",
+       "nome da tag HTML",
+       "<h3> ou <button>"
+      ],
+      [
+       ":nth-child(3)",
+       "posição fixa na lista",
+       "quebra se um card mudar de ordem"
+      ]
+     ]
+    },
+    {
+     "type": "code",
+     "lang": "javascript",
+     "title": "Filtrar o card pai pelo texto e buscar o botão filho",
+     "code": "// Acha o card com class=\"card-cupom\" que contém o texto \"QA10\"\n// e clica no botão \"Aplicar\" dentro dele\nawait page.locator('.card-cupom', { hasText: 'QA10' })\n  .getByRole('button', { name: 'Aplicar' })\n  .click();"
+    },
+    {
+     "type": "text",
+     "text": "Um elemento dentro de outro é um **filho**. Encadear `locator()` + `getByRole()` restringe a busca ao card certo sem depender da posição na tela."
+    }
+   ],
+   "check": {
+    "q": "Em um card com <div class=\"card-login\">, qual seletor CSS busca pela classe?",
+    "opts": [
+     "page.locator('#card-login')",
+     "page.locator('.card-login')",
+     "page.locator('card-login')"
+    ],
+    "ok": 1,
+    "why": "Ponto (.) busca classe; cerquilha (#) busca ID; sem símbolo busca o nome da tag."
+   },
+   "mais": [
+    {
+     "t": "Tutorial Playwright: Localizadores",
+     "h": "tutorial-playwright/06-localizadores-e-codegen.html"
+    },
+    {
+     "t": "Documentação Playwright: Locators",
+     "h": "https://playwright.dev/docs/locators"
+    }
+   ]
+  },
+  {
+   "id": "stack-trace",
+   "nivel": "importante",
+   "titulo": "Como ler um stack trace sem se perder",
+   "pontos": [
+    {
+     "aula": 11,
+     "sec": "s09",
+     "bloco": 0,
+     "ancora": "stack trace"
+    }
+   ],
+   "porque": "A aula pede para copiar `arquivo:linha` do stack trace e abrir com `Ctrl + P`. Para iniciantes, aquele bloco de linhas em vermelho parece grego e esconde onde está o erro.",
+   "blocos": [
+    {
+     "type": "text",
+     "text": "O **stack trace** (pilha de chamadas) é o rastro de quem chamou quem até o erro acontecer. A **primeira linha** mostra o motivo; abaixo vêm os arquivos, do ponto mais próximo do erro até a origem."
+    },
+    {
+     "type": "code",
+     "lang": "",
+     "title": "Exemplo real de leitura (de cima para baixo)",
+     "code": "Error: expect(received).toBe(expected)\nExpected: 5001 | Received: 5000\n    at steps/api.steps.js:59:38        <-- SEU código: abra aqui!\n    at .features-gen/api.spec.js:24:5  <-- gerado pelo bddgen (não edite)\n    at node_modules/playwright/...     <-- interno da ferramenta (ignore)"
+    },
+    {
+     "type": "steps",
+     "items": [
+      {
+       "t": "Leia o motivo no topo",
+       "d": "Confira `Expected` (o que o teste queria) × `Received` (o que o sistema devolveu)."
+      },
+      {
+       "t": "Ache o primeiro arquivo seu",
+       "d": "Pule linhas de `node_modules/` e `.features-gen/`; procure `steps/`, `pages/` ou `api/`."
+      },
+      {
+       "t": "Vá direto à linha",
+       "d": "Copie `steps/api.steps.js:59`, aperte `Ctrl + P` no VS Code, cole e dê Enter."
+      }
+     ]
+    }
+   ],
+   "check": {
+    "q": "Um erro mostra linhas em steps/login.steps.js:18, .features-gen/login.spec.js:12 e node_modules/. Qual você deve abrir primeiro?",
+    "opts": [
+     "node_modules/, porque é o mais baixo",
+     ".features-gen/login.spec.js:12, para corrigir o teste gerado",
+     "steps/login.steps.js:18, porque é o primeiro arquivo do seu projeto"
+    ],
+    "ok": 2,
+    "why": "Corrija sempre na origem (seu código em steps/, pages/, api/ ou features/), nunca em .features-gen/ ou node_modules/."
+   },
+   "mais": [
+    {
+     "t": "Aula 10: Quebra e Conserta",
+     "h": "#academy/qe-aula-10/s09"
     }
    ]
   }

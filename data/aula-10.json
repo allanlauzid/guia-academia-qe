@@ -2169,6 +2169,28 @@
    ],
    "prompt": "Monte a sequência completa de comandos para inicializar o Git no projeto, conferir que segredos e dependências estão fora, fazer o primeiro commit, publicar na branch main do GitHub e verificar o histórico em uma linha por commit.",
    "answer": "1) Conferir .gitignore (com node_modules/ e .env) e rodar:\n   git init\n   git status\n2) Confirmar que .env e node_modules/ não aparecem, então:\n   git add .\n   git commit -m \"Projeto da academia: login e cadastro\"\n3) Conectar ao repositório remoto e enviar:\n   git remote add origin <URL_DO_SEU_REPOSITORIO>\n   git branch -M main\n   git push -u origin main\n4) Conferir o histórico:\n   git log --oneline"
+  },
+  {
+   "id": "ex7",
+   "level": "pratica",
+   "title": "Exercício complementar (Dia 3): cadastro sem preencher nada",
+   "concepts": [
+    "pom-expect-in-step",
+    "pom-modular-methods"
+   ],
+   "prompt": "Crie `features/exercicios-dia3.feature` com a tag `@exercicio-dia3`. Escreva um cenário que abre o formulário de cadastro, envia sem preencher nenhum campo e confere as três mensagens obrigatórias (`CPF é obrigatório.`, `Cidade é obrigatório.` e `Você precisa aceitar os termos para cadastrar.`), sem criar nenhum step novo. Rode com `npm test -- --grep \"@exercicio-dia3\"`.",
+   "answer": "Reaproveite os passos já existentes (`Dado que acesso a plataforma`, `E abro o formulário de cadastro`, `Quando envio o cadastro` e três linhas `Então/E vejo a mensagem \"...\"`). Pronto quando `npm test -- --grep \"@exercicio-dia3\"` mostrar `1 passed`."
+  },
+  {
+   "id": "ex8",
+   "level": "desafio",
+   "title": "Exercício extra (Dia 3): total do pedido e cupom em Formulários",
+   "concepts": [
+    "expect-to-be-visible",
+    "expect-to-have-text"
+   ],
+   "prompt": "Em `features/exercicios-dia3.feature` (`@exercicio-dia3`), crie o Page Object `pages/FormulariosPage.js` usando `getByTestId` (`module-btn-forms`, `forms-product-select`, `forms-quantity-input`, `forms-coupon-input`, `forms-total-value`). Escreva: (1) um `Esquema do Cenário` conferindo `Automation Suite` (1 → `R$ 129.00`), `API Test Pack` (2 → `R$ 378.00`) e `Enterprise Lab` (3 → `R$ 1047.00`); (2) um cenário com `API Test Pack`, quantidade `2` e cupom `QA10` esperando `R$ 340.20`.",
+   "answer": "Use `selectOption('Nome do produto')` na lista suspensa, preencha quantidade/cupom e valide o total com `toHaveText()` (atenção: o total usa ponto decimal, ex.: `R$ 129.00`). Com o exercício 1 + 4 casos do extra, `npm test -- --grep \"@exercicio-dia3\"` fecha com `5 passed`."
   }
  ],
  "competencies": [

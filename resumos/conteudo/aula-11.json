@@ -1,0 +1,98 @@
+{
+ "titulo": "Automação web com Playwright (Dia 4): testes de API, autenticação Bearer, boas práticas e orientações do desafio",
+ "ideia": "Meta do dia: automatizar APIs no Playwright sem navegador (fixture request, UsuariosApi, ContaApi com Bearer), fechar 12 cenários verdes e consolidar os 6 pilares de boas práticas.",
+ "blocos": [
+  {
+   "h": "HTTP, Swagger (/docs) e Token = Crachá"
+  },
+  {
+   "b": [
+    "**Swagger vivo (`/docs`):** mostra rotas, campos obrigatórios, `Try it out` e `Authorize`. O bloco `Servers` (`/api`) concatena o prefixo em todas as chamadas (`/api/login`, `/api/users`).",
+    "**Token = Crachá:** faz login (`POST /api/login`), recebe `accessToken` e envia no header `Authorization: Bearer <token>`; sem crachá, a rota protegida responde **401**."
+   ]
+  },
+  {
+   "t": {
+    "head": [
+     "Status",
+     "Significado na plataforma"
+    ],
+    "rows": [
+     [
+      "200 / 201",
+      "200 OK (login, consulta) · 201 Criado (novo cadastro)"
+     ],
+     [
+      "400 / 401",
+      "400 campo obrigatório faltando · 401 token ausente/inválido"
+     ],
+     [
+      "409 / 429",
+      "409 e-mail já cadastrado · 429 limite de login (8 por IP / 15 s)"
+     ]
+    ],
+    "w": [
+     3.2,
+     13.8
+    ]
+   }
+  },
+  {
+   "h": "Classes de API com fixture request (Checkpoint 1 e 2)"
+  },
+  {
+   "b": [
+    "**Fixture `request`:** cliente HTTP nativo do Playwright (não abre navegador) e concatena a `baseURL` do `playwright.config.js`.",
+    "**Separação de responsabilidades:** `api/UsuariosApi.js` (traduz `dados.js` para inglês) e `api/ContaApi.js` apenas disparam chamadas; o `expect()` fica sempre em `steps/api.steps.js`.",
+    "**Mochila `ctx` e `await .json()`:** guarde `ctx.resposta`, `ctx.corpo = await ctx.resposta.json()` e `ctx.token = ctx.corpo.accessToken`. Valide status com `{int}` (sem aspas), mensagem com `{string}` (com aspas), token com `toBeTruthy()` e saldo em `ctx.corpo.account.balance` → **5 passed** (`12` totais)."
+   ]
+  },
+  {
+   "c": {
+    "t": "api/ContaApi.js — enviando o crachá Bearer",
+    "x": "export class ContaApi {\n  constructor(request) { this.request = request; }\n  async consultar(token) {\n    return await this.request.get('/api/banking/account', {\n      headers: { Authorization: `Bearer ${token}` },\n    });\n  }\n  async consultarSemToken() { return await this.request.get('/api/banking/account'); }\n}"
+   }
+  },
+  {
+   "x": {
+    "t": "Por que --debug não abre Chrome no @api?",
+    "x": "Testes de API usam request (sem page). Use npm run report para ver cada passo e copie arquivo:linha no Ctrl + P do VS Code para pular direto ao stack trace."
+   }
+  },
+  {
+   "h": "Locators resilientes sem data-testid"
+  },
+  {
+   "b": [
+    "**Evite `.nth()` / `:nth-child`:** índices posicionais gerados pelo Record quebram (ou clicam no card errado) se a ordem mudar.",
+    "**Locator encadeado com `hasText`:** filtre o card pai pela classe (`.module-card`) + texto e encadeie `.getByRole('button', { name: 'Acessar' })`. Ponto (`.`) = classe; `#` = ID.",
+    "**Trade-off `getByTestId`:** prefira `getByRole`/`getByLabel`/`getByText` (testam como o usuário vê e funcionam em projetos legados sem `data-testid`)."
+   ]
+  },
+  {
+   "h": "6 boas práticas e orientações do desafio"
+  },
+  {
+   "b": [
+    "**6 pilares:** (1) Gherkin claro em PT sem seletores; (2) Page Object + classe de API com `expect` no step; (3) locators resilientes; (4) dados gerados, `.env` fora do Git e `.env.example` limpo; (5) **zero `waitForTimeout`**; (6) commits pequenos + `README.md`.",
+    "**Rate limit 429:** 8 logins seguidos por IP ativam janela de 1 login a cada 15 s — leia a mensagem antes de mexer no código e use `--grep`.",
+    "**Desafio individual e retorno:** avaliação em 4 frentes (funcionalidade 4,0 · arquitetura 3,0 · boas práticas 1,0 · vídeo 2,0), autoria própria sem IA escrevendo código, repositório público com mínimo 3 commits e vídeo de até 5 min (enunciado, prazo e entrega: confira no enunciado oficial). Retorno: **04/01/2027 (Tricentis Tosca)**."
+   ]
+  },
+  {
+   "x": {
+    "t": "Atalho produtivo: npx bddgen",
+    "x": "Ao escrever novos cenários na .feature, rode npx bddgen para gerar os esqueletos dos steps faltantes já com {int} e {string}. Nunca edite arquivos dentro de .features-gen/."
+   }
+  }
+ ],
+ "revisar": [
+  "Status HTTP: 200 OK · 201 Criado · 400 campo faltando · 401 sem token · 409 e-mail duplicado · 429 limite de login.",
+  "A classe de API recebe request e apenas dispara a chamada; expect() fica nos steps.",
+  "Sempre use await em ctx.resposta.json(); valide status com {int} (sem aspas) e token com toBeTruthy().",
+  "Rotas protegidas exigem headers: { Authorization: `Bearer ${token}` }.",
+  "Evite .nth() e waitForTimeout(); prefira locators semânticos ou .locator('.classe', { hasText }).",
+  "Em testes de API, inspecione falhas no npm run report e pule ao stack trace com Ctrl + P."
+ ],
+ "frase": "Com a fixture request, autenticação Bearer, locators resilientes e os 6 pilares de boas práticas, sua suíte Playwright cobre tela e API no mesmo padrão profissional."
+}
