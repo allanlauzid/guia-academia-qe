@@ -1,65 +1,190 @@
-/* Setores nítidos: uma faixa de cor por setor, próxima ação em destaque e menos texto de uma vez.
-   Regras em docs/DESIGN.md, seção 9. As faixas têm fundo escuro fixo e texto branco nos dois temas. */
-@layer components{
-:root{--faixa:#460073}
-:root[data-area=academia]{--faixa:#7500C0}:root[data-area=guia]{--faixa:#144DA8}:root[data-area=alunos]{--faixa:#005648}:root[data-area=bolso]{--faixa:#9A004A}:root[data-area=tutoriais]{--faixa:#8F3405}
-[data-fase="0"]{--fase:#144DA8;--fase-t:#144DA8;--fase-s:#EAF2FF}[data-fase="1"]{--fase:#005648;--fase-t:#005648;--fase-s:#E6F8F4}[data-fase="2"]{--fase:#8F3405;--fase-t:#8F3405;--fase-s:#FFEFE4}[data-fase="3"]{--fase:#7500C0;--fase-t:#7500C0;--fase-s:#F6EBFF}[data-fase="4"]{--fase:#9A004A;--fase-t:#9A004A;--fase-s:#FFE9F3}
-:root[data-theme=dark] [data-fase="0"]{--fase-t:#9CC3FF;--fase-s:#13234D}:root[data-theme=dark] [data-fase="1"]{--fase-t:#5EE3CB;--fase-s:#04302B}:root[data-theme=dark] [data-fase="2"]{--fase-t:#FFB284;--fase-s:#3E1C0A}:root[data-theme=dark] [data-fase="3"]{--fase-t:#D0A3FF;--fase-s:#2E0B4D}:root[data-theme=dark] [data-fase="4"]{--fase-t:#FF93C6;--fase-s:#40122B}
+/* Layout 0.12: página calma, um só bloco aceso por tela (.aceso), que é sempre a próxima ação.
+   Regras em docs/DESIGN.md, seção 9. O bloco aceso tem fundo escuro fixo e texto branco nos dois temas. */
+/* Sem @layer de propósito: parte de components.css e de gaps.css também está fora de camada e venceria estas regras. */
+:root{--aceso:#460073;--col:760px}
+:root[data-area=academia]{--aceso:#5A0A96}:root[data-area=guia]{--aceso:#144DA8}
+[data-fase="0"]{--fase-t:#144DA8}[data-fase="1"]{--fase-t:#005648}[data-fase="2"]{--fase-t:#8F3405}[data-fase="3"]{--fase-t:#7500C0}[data-fase="4"]{--fase-t:#9A004A}
+:root[data-theme=dark] [data-fase="0"]{--fase-t:#9CC3FF}:root[data-theme=dark] [data-fase="1"]{--fase-t:#5EE3CB}:root[data-theme=dark] [data-fase="2"]{--fase-t:#FFB284}:root[data-theme=dark] [data-fase="3"]{--fase-t:#D0A3FF}:root[data-theme=dark] [data-fase="4"]{--fase-t:#FF93C6}
 
-/* faixa no alto de cada tela */
-.page-head,.faixa,.nb-head{max-width:none;background:var(--faixa);color:#fff;border-radius:var(--radius);padding:var(--s-5) clamp(18px,3vw,30px)}
-:is(.page-head,.faixa,.nb-head) :is(h1,h2,p,.meta,.lede,.muted,.nb-summary,.nb-n,small,strong){color:#fff}
-.page-head a:not(.btn),.page-head .chapter-n{color:#fff}
-.page-head .meter span,.page-head .meter small{color:#fff}.page-head .bar{background:rgb(255 255 255/.28)}.page-head .bar>*{background:#fff}
-.page-head .lvl{background:#fff;color:#242331;border-color:#fff}
-:is(.page-head,.faixa) .btn{background:#fff;color:#242331;border-color:#fff}
-.page-head .inline-check,.page-head .toggle-row{color:#242331;background:#fff;border-radius:var(--radius-sm)}
-.page-head .inline-check :is(span,small,label){color:#242331}
-.lesson-hero{max-width:none}.lesson-hero .lede{font-size:16px}
-.faixa h1{font-size:clamp(28px,3.4vw,42px)}.faixa .meta{margin:10px 0 0;font-size:15px}
+/* ---------- Moldura: barra do alto e menu lateral ---------- */
+.topbar{border-bottom:1px solid var(--line-2);box-shadow:none}
+/* com o menu lateral na tela, ele já diz onde a pessoa está; sem a etiqueta, a busca não muda de lugar entre as áreas */
+@media (min-width:901px){.area-chip{display:none}}
+.side .nav-item[aria-current=page]{background:var(--accent);color:var(--accent-ink);font-weight:650;box-shadow:none}
+.side .nav-item[aria-current=page] .ico{color:var(--primary)}
+.side .nav-item[aria-current=page]::before{display:none}
+.nav-count{background:var(--surface-2);color:var(--ink-2)}
 
-/* títulos de setor */
-.setor{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;margin:var(--s-7) 0 var(--s-3);padding:11px 18px;border-radius:var(--radius-sm);background:var(--fase,var(--faixa));color:#fff;font-size:20px}
-.setor small{font:500 15px var(--font);letter-spacing:0;color:#fff}
+/* ---------- Títulos ---------- */
+.page-head{max-width:none;margin:var(--s-2) 0 var(--s-6)}
+.page-head h1{font-size:38px;line-height:1.1;letter-spacing:-.025em}
+.page-head .lede{margin-top:var(--s-3)}
+.page-head .page-actions{margin-top:var(--s-4)}
+.page-head .meter{margin-top:var(--s-4)}
+.setor{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:var(--s-7) 0 var(--s-4);font-size:22px}
+.setor small{font:400 15px var(--font);letter-spacing:0;color:var(--muted)}
+.tab-panel>h2:not(.setor){margin:var(--s-8) 0 var(--s-2);font-size:22px}
+.tab-panel>h2+p{margin:0 0 var(--s-4)}
+.mod-group{margin:var(--s-7) 0 0}
+.mod-group>h2{margin-bottom:var(--s-3);font-size:20px;text-transform:none;letter-spacing:-.015em;color:var(--ink)}
+.guide-body>h2,.guide-body>section>h2{margin-top:var(--s-8);font-size:25px}
 
-/* linha do tempo: aulas por fase, com a próxima marcada */
+/* ---------- O bloco aceso ---------- */
+.aceso{--track:rgb(255 255 255/.24);display:grid;gap:var(--s-5);padding:clamp(20px,3.2vw,36px);border:0;border-radius:16px;background:var(--aceso);color:#fff;box-shadow:none}
+.aceso :is(h2,h3,p,small,strong,.meta,.muted,.news-meta,.news-next){color:#fff}
+.aceso :is(.meta,.news-meta){font-size:15px;opacity:.86}
+.aceso .btn.primary{min-height:48px;padding-inline:22px;background:#fff;border-color:#fff;color:#2B0A47;font-size:16px}
+.aceso .btn.primary:hover{background:#F3E8FB;border-color:#F3E8FB;color:#2B0A47}
+.aceso .btn.ghost{background:transparent;border-color:rgb(255 255 255/.5);color:#fff}
+.aceso .btn.ghost:hover{background:rgb(255 255 255/.12);border-color:#fff;color:#fff}
+.aceso :focus-visible,a.aceso:focus-visible{outline-color:#fff}a.aceso:focus-visible{outline:3px solid var(--ctx-focus);outline-offset:3px}
+.aceso .track{max-width:none}
+.aceso .track li{background:var(--track)}.aceso .track li.seen::before{background:rgb(255 255 255/.3)}.aceso .track li::after{background:#fff}
+
+/* ---------- Início ---------- */
+.home .page-head{margin-bottom:var(--s-5)}
+.news-card{grid-template-columns:minmax(0,1fr) auto;align-items:end;margin:0}
+.news-card h2{max-width:30ch;font-size:32px;line-height:1.1;letter-spacing:-.025em}
+.news-card .news-meta{margin-top:var(--s-3)}
+.news-card .news-next{margin-top:var(--s-1);font-size:16.5px}
+.news-track{grid-column:1/-1}
+.prog-panel{margin-bottom:0}
+.prog-row{grid-template-columns:44px minmax(0,1.3fr) minmax(0,1fr) 128px;padding-block:18px}
+.prog-ic{width:44px;height:44px}
+.prog-name{display:flex;flex-direction:column;font-family:var(--font-display);font-size:17px;letter-spacing:-.01em;line-height:1.3}
+.prog-name small{font:400 14.5px/1.4 var(--font);letter-spacing:0;color:var(--ink-2)}
+.prog-bar{height:8px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--s-6)}
+.duo .split-bar{grid-template-columns:1fr;margin:0}
+.duo .split-side,.duo .split-side.games{flex-direction:row;align-items:center;text-align:left;gap:var(--s-4);padding:var(--s-4) var(--s-5)}
+.duo .split-side+.split-side{border-left:0;border-top:1px solid var(--line-2)}
+.split-side.games .split-ic{background:var(--accent);color:var(--primary)}
+
+/* ---------- Academia: linha do tempo ---------- */
+.day-dot b{background:var(--surface);border:1.5px solid var(--line);color:var(--ink-2)}
+.day-dot.up b{border-style:dashed}
+.day-dot.on b{background:var(--primary);border-color:var(--primary);color:var(--primary-ink);box-shadow:none}
+.day-dot:hover b{transform:none;border-color:var(--primary)}
+.tut-row{display:flex;align-items:center;gap:var(--s-3) var(--s-5);flex-wrap:wrap;margin:0 0 var(--s-6);padding:var(--s-4) var(--s-5);border:1px solid var(--line-2);border-radius:var(--radius);background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color var(--t-fast),background-color var(--t-fast)}
+.tut-row-t{flex:1 1 260px}.tut-row-t strong{display:block;font:620 18px/1.3 var(--font-display);letter-spacing:-.01em}.tut-row-t small{font-size:14.5px;color:var(--ink-2)}
+.tut-row .tut-logos{margin:0}
 .timeline::before{display:none}
-.tl-fase{list-style:none}.tl-fase .setor{margin:var(--s-6) 0 var(--s-4)}.tl-fase:first-child .setor{margin-top:var(--s-5)}
-.tl-item .tl-dot.done{background:var(--fase);border-color:var(--fase);color:#fff;box-shadow:none}
-.tl-item .lesson-card .lesson-card-main>.muted{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tl-item.agora>.lesson-card{border:2px solid var(--fase-t);background:var(--fase-s)}
-.selo-agora{display:inline-block;margin-left:10px;padding:1px 12px;border-radius:99px;background:var(--fase,var(--faixa));color:#fff;font:600 14px var(--font);letter-spacing:0;vertical-align:middle}
+.tl-fase{list-style:none}.tl-fase .setor{margin:var(--s-8) 0 var(--s-2);color:var(--fase-t)}.tl-fase:first-child .setor{margin-top:0}
+.tl-item{gap:var(--s-4);margin-bottom:0}
+.tl-item+.tl-item:not(.agora):not(.agora+*){border-top:1px solid var(--line-2)}
+.tl-item .tl-dot{margin-top:12px;background:transparent;border:1.5px solid var(--line);color:var(--ink-2);box-shadow:none}
+.tl-item .tl-dot.feito{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.tl-item .lesson-card{padding:18px var(--s-4);border:0;border-radius:var(--radius);background:transparent;box-shadow:none;transition:background-color var(--t-fast)}
+.tl-item .lesson-card .meta{margin:3px 0 6px}
+.tl-item .lesson-card h3{margin:0;font-size:18.5px}
+.onboard{margin-top:0}
+.tl-item .lesson-card .lesson-card-main>.muted{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.tl-item .lesson-card-progress{margin-top:var(--s-3)}
+.tl-item.upcoming .ghost-card{padding:18px var(--s-4);border:0}
+.tl-item.agora{margin:var(--s-3) 0}
+.tl-item.agora .tl-dot{margin-top:clamp(18px,3vw,32px);background:var(--aceso);border-color:var(--aceso);color:#fff}
+.tl-item.agora .lesson-card{padding:clamp(20px,3.2vw,36px);border-radius:16px;background:var(--aceso)}
+.tl-item.agora .lesson-card h3{font-size:25px;line-height:1.18}
+.tl-item .lesson-card .lesson-card-main>.muted{max-width:54ch}
+.tl-item.agora .lesson-card-progress .track{flex-basis:320px}
+.tl-item.agora .ir{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:var(--s-4);padding:0 22px;border-radius:var(--radius-sm);background:#fff;color:#2B0A47;font-weight:650}
+.tut-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:var(--s-3)}
+.tut-list .lesson-card{align-items:flex-start;margin:0;padding:var(--s-5);box-shadow:none}
+.tut-list .lesson-card h2{margin-bottom:var(--s-1);font-size:19px}
 
-/* abas: a atual é um bloco cheio */
-.tabs{gap:6px;padding:8px 0}
-.tabs a:not(.tab-prep){padding:9px 14px;border-radius:var(--radius-sm);font-size:15.5px;color:var(--ink-2)}
-.tabs a:not(.tab-prep):hover{background:var(--surface-2)}
-.tabs a.on:not(.tab-prep){background:var(--faixa);color:#fff}.tabs a.on::after{display:none}
+/* ---------- Aula ---------- */
+.lesson-hero{max-width:none;margin-bottom:var(--s-4)}
+.lesson-hero h1{max-width:32ch;font-size:34px;line-height:1.1;letter-spacing:-.025em}
+.lesson-hero .meta{margin-top:var(--s-3);font-size:15px}
+.hero-resumo{max-width:var(--col);margin-top:var(--s-4)}
+.lesson-hero .lede{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:60ch;margin:0;font-size:16px}
+.lesson-hero .lede.tudo{display:block}
+.hero-mais{margin-top:var(--s-1);padding:6px 0;border:0;background:none;color:var(--primary);font:600 15px var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hero-linha{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3);margin-top:var(--s-4)}
+.hero-linha .page-actions,.hero-linha .gap-before{margin:0}
+.lesson-hero .hero-progress{margin-top:var(--s-4)}
+/* fora da Visão geral o cabeçalho encolhe: o conteúdo da aba começa na primeira tela */
+.lesson-hero.curto{margin-bottom:var(--s-2)}
+.lesson-hero.curto h1{max-width:none;font-size:22px;line-height:1.25;letter-spacing:-.015em}
+.lesson-hero.curto .meta{margin-top:var(--s-1)}
+.lesson-hero.curto .hero-progress{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4);margin-top:var(--s-3)}
+.lesson-hero.curto .hero-progress .track{flex:0 1 420px}
+.lesson-hero.curto .hero-progress .meta{margin:0}
+.tabs{gap:2px}
+.tabs a:not(.tab-prep){padding:14px 13px;font-size:15.5px}
+.tabs a.on{color:var(--accent-ink)}
+.tabs a.on::after{height:3px;bottom:0}
+.tab-panel .grid-2{align-items:start;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.card.aceso{display:block;border:0;background:var(--aceso)}
+.card.aceso h2{font-size:25px;line-height:1.15}
+.card.aceso .meta{margin:var(--s-2) 0 var(--s-3)}
+.card.aceso p:not(.meta){max-width:52ch;margin-bottom:var(--s-5)}
+.kw-card{margin-top:var(--s-6);padding:0;border:0;background:none;box-shadow:none}
+.kw-card.is-clipped .kw-clip::after{background:linear-gradient(to bottom,transparent,var(--bg))}
+.kw-h{font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink-2)}
+a.kw{background:var(--surface);color:var(--ink);font-weight:550}a.kw:hover{border-color:var(--primary);color:var(--primary)}
+/* listas numeradas: uma só superfície com divisórias, em vez de um cartão por linha */
+.map,.mods{gap:0;border:1px solid var(--line-2);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.map li+li,.mods>.mod+.mod{border-top:1px solid var(--line-2)}
+.map-item,.mods>.mod{border:0;border-radius:0;background:transparent;transition:background-color var(--t-fast)}
+.mods>.mod{padding-block:9px}
+.map-item:hover,.mods>.mod:hover{transform:none;box-shadow:none;background:var(--surface-2)}
+.map-t strong{font-size:16px}.map-t small{font-size:14px;color:var(--ink-2)}
+.path .mod{transition:border-color var(--t-fast)}.path .mod:hover{transform:none}
 
-/* caderno: cabeçalho em faixa, blocos separados, avançar em destaque */
-.nb-head h2{font-size:clamp(24px,2.6vw,32px)}.nb-n{position:static;display:inline-grid;place-items:center;min-width:38px;height:38px;margin-right:12px;padding:0 8px;border-radius:99px;background:#fff;font-size:18px;font-weight:650;vertical-align:middle}
-.nb-head .nb-n{color:#242331}.nb-head .meta{margin:10px 0 8px}
-.nb-sec>.blk:has(>.blk-head){margin-top:var(--s-7);padding-top:var(--s-5);border-top:2px solid var(--line)}.nb-sec>.blk.blk-callout:has(>.blk-head){padding-top:var(--s-4);border-top:0}.nb-sec>.blk>.blk-head h3{font-size:19px}
+/* ---------- Caderno ---------- */
+.nb-wiz,.nb-wizard .reader{max-width:var(--col)}
+.nb-head{margin-bottom:var(--s-5)}
+.nb-head h2{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:0 14px;font-size:30px;line-height:1.12;letter-spacing:-.025em}
+.nb-n{position:static;display:grid;place-items:center;min-width:1.12em;height:1.12em;margin:0;padding:0 .2em;border-radius:var(--radius-sm);background:var(--accent);color:var(--accent-ink);font-size:1em;font-weight:640}
+.nb-head .meta{margin:var(--s-3) 0 var(--s-2);font-size:15px}
+.nb-sec>.blk:has(>.blk-head){margin-top:var(--s-7)}
+.nb-sec>.blk>.blk-head h3{font-size:20px}
 .btn.primary.nb-menu-btn{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.primary.nb-menu-btn:hover{background:var(--surface-2)}
+.nb-foot{margin-top:var(--s-7);padding-top:var(--s-5);border-top:1px solid var(--line-2)}
 
-/* visão geral: primeiro o que fazer agora */
-.tab-panel>h2:not(.setor){margin-top:var(--s-7);padding:11px 18px;border-radius:var(--radius-sm);background:var(--accent);color:var(--accent-ink)}
-.card.accent{border:2px solid var(--primary)}
-.kw-card{margin-top:var(--s-5)}
-.map-n{background:var(--accent);color:var(--accent-ink)}
+/* ---------- Outras telas ---------- */
+.guide-body .insight{border:1px solid var(--ctx-accent-border);border-radius:var(--radius-sm)}
+.page-head .mg-title,.mg-title{background:none;color:var(--ink)}
+.acv-actions{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-4)}
+.page-head>p.muted.small{margin-top:var(--s-3)}
+.guide-body>.pill{margin-bottom:var(--s-3)}
+.provenance,.tab-panel>p.muted{max-width:66ch}
+.table-wrap>table{display:table;width:100%}
+.acv-tag.t-md,.acervo-card.tag-md .acv-tag{box-shadow:none}
 
-/* Guia QA: grupos com faixa */
-.mod-group{margin:var(--s-6) 0}
-.mod-group>h2{margin-bottom:var(--s-3);padding:11px 18px;border-radius:var(--radius-sm);background:var(--accent);color:var(--accent-ink);font-size:20px;text-transform:none;letter-spacing:-.01em}
-
-.guide-body>h2,.guide-body>section>h2{margin-top:var(--s-7);padding:10px 16px;border-radius:var(--radius-sm);background:var(--accent);color:var(--accent-ink)}
-.tut-list .lesson-card{padding-block:var(--s-4)}
-
-/* menu lateral: o item atual não se confunde com os outros */
-.side .nav-item[aria-current=page]{background:var(--faixa);color:#fff;box-shadow:none}.side .nav-item[aria-current=page] .ico{color:#fff}.side .nav-item[aria-current=page]::before{display:none}
-@media (max-width:640px){.page-head,.faixa,.nb-head{padding:18px}.tl-item .chips{display:none}}
+@media (max-width:900px){
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .news-card{grid-template-columns:minmax(0,1fr)}
+  .prog-row{grid-template-columns:44px minmax(0,1fr) auto}
+  .tab-panel .grid-2{grid-template-columns:minmax(0,1fr)}
 }
-/* sem camada: a regra original de .nb-next também está fora de camada */
+@media (max-width:640px){
+  .page-head h1{font-size:31px}.lesson-hero h1{font-size:27px}.lesson-hero.curto h1{font-size:20px}.news-card h2{font-size:26px}.nb-head h2{font-size:26px}
+  .tut-row{flex-wrap:nowrap}.tut-row .tut-logos{display:none}
+  .setor{margin-top:var(--s-6);font-size:21px}
+  .tl-fase .setor{margin-top:var(--s-7)}
+  .news-card .btn,.tl-item.agora .ir{width:100%;justify-content:center}
+  .news-actions{width:100%}
+  .tl-item .lesson-card{padding-inline:var(--s-1)}
+  .tl-item.agora{grid-template-columns:minmax(0,1fr)}.tl-item.agora .tl-dot{display:none}
+  .tl-item.agora .lesson-card{padding:20px}
+  .lesson-hero.curto .hero-progress .track{flex-basis:100%}
+}
+
+.acc-title{min-width:0;overflow-wrap:anywhere}
+@media (max-width:360px){.qa-group-head{flex-wrap:wrap}.page-actions,.nb-foot{min-width:0}.topbar{gap:4px}.topbar .search-btn{min-width:44px;padding:0 10px}.topbar .search-btn>span{display:none}}
+
+/* ---------- Movimento ---------- */
+/* a troca de seção do caderno desliza para o lado em que a pessoa foi */
+.tab-panel.parado{animation:none}
+.nb-sec.vai{animation:sec-vai var(--t-slow) var(--ease-out)}
+.nb-sec.volta{animation:sec-volta var(--t-slow) var(--ease-out)}
+@keyframes sec-vai{from{opacity:.2;transform:translateX(20px)}}
+@keyframes sec-volta{from{opacity:.2;transform:translateX(-20px)}}
+/* em tela de toque o efeito de passar o mouse ficaria preso depois do toque */
+@media (hover:none){a.card:hover,.set-card:hover,.concept-card:hover,.principle:hover{transform:none}}
 .btn.nb-next{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
 .btn.nb-next:hover:not(:disabled){background:var(--primary-2);border-color:var(--primary-2);color:var(--primary-ink)}
-@media print{.page-head,.faixa,.nb-head,.setor,.tab-panel>h2,.mod-group>h2{background:none!important;color:#000!important;padding:0!important}:is(.page-head,.faixa,.nb-head) *{color:#000!important}.selo-agora{display:none!important}}
+@media print{.aceso,.aceso *{background:none!important;color:#000!important}.aceso{padding:0!important}.hero-mais{display:none!important}.lesson-hero .lede{display:block!important}}

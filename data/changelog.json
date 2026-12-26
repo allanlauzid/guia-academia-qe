@@ -1,6 +1,32 @@
 {
  "releases": [
   {
+   "version": "0.12.0",
+   "date": "2026-12-26",
+   "sections": {
+    "Changed": [
+     "**Uma só coisa acesa por tela:** as faixas coloridas da 0.11.0 saíram. O único bloco cheio de cor é a próxima ação (a aula do momento, a próxima seção ou o próximo capítulo do tutorial); o resto da página é calmo e se organiza por tamanho de letra e espaço.",
+     "**Início:** a aula do momento vem primeiro, com a trilha de seções. \"Ambientes\" e \"Seu progresso\", que mostravam os mesmos três destinos, viraram uma lista só, \"Onde estudar\".",
+     "**Aula:** o resumo mostra três linhas, com \"Ler o resumo inteiro\". Fora da Visão geral o cabeçalho encolhe, e o conteúdo da aba aparece na primeira tela.",
+     "**Lista de aulas:** linhas simples no lugar de cartões iguais; a trilha de seções aparece só na aula do momento e nas que já começaram.",
+     "**Guia QA, mapa da aula e tutoriais:** listas numa única superfície, com divisórias.",
+     "**Linhas de texto mais curtas** (até cerca de 80 caracteres) e tamanhos de título fixos por tipo de tela.",
+     "**Movimento mais rápido:** troca de tela em 180 ms, painéis em 260 ms e rolagem até as abas em 450 ms (eram 2 s). No caderno, a seção entra pelo lado para onde a pessoa foi.",
+     "`docs/DESIGN.md`: seções 6 e 9 reescritas."
+    ],
+    "Fixed": [
+     "Título \"Minigames\" ilegível (degradê roxo sobre faixa roxa).",
+     "Trilha de seções não muda mais de tamanho ao passar o mouse.",
+     "Cabeçalho das tabelas do caderno vai até a borda.",
+     "Sair de uma aula não abre mais a tela seguinte já rolada: ela começa do alto, ou do ponto em que a pessoa parou. O início sempre abre no alto.",
+     "Telas de 320 px: sem rolagem lateral nas perguntas e no caderno."
+    ],
+    "Removed": [
+     "Brilho em loop nas etiquetas do Acervo, giro do botão de leitura em voz alta e quiques das estrelas de revisão."
+    ]
+   }
+  },
+  {
    "version": "0.11.0",
    "date": "2026-12-26",
    "sections": {

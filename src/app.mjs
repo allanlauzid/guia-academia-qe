@@ -5,7 +5,7 @@ import {viewLab} from './lab.mjs';
 import {viewConcepts} from './concepts.mjs';
 import {h, md, icon, bar, badge, toast, confirmDialog, reveal, norm, download, fmtDate, reduced, whenMounted, stackTables} from './ui.mjs';
 import {S, bus, init, change, save, rec, isDone, setDone, get, K, lessonStats, nextSection, weakConcepts, syncFromLegacy, legacyDone, reconcile} from './store.mjs';
-import {viewAcademy, viewLesson, viewTutorials} from './lesson.mjs';
+import {sectionTrack, viewAcademy, viewLesson, viewTutorials} from './lesson.mjs';
 import {mountPractice} from './practice.mjs';
 import {reset, merge} from './study.mjs';
 import {snapshot, bundle, decode, restoreLegacy, replacement, factory} from './compat.mjs';
@@ -150,6 +150,9 @@ function render() {
     else view = ({home, academy: viewAcademy, acervo, guia: () => viewGuide('modulos'), 'guia-trilhas': () => viewGuide('trilhas'), 'guia-ferramentas': () => viewGuide('ferramentas'), glossario: () => viewGlossary(a), changelog: viewChangelog, apostila: viewApostila, bolso: viewBolso, laboratorio: viewLab, conceitos: viewConcepts, review, adaptive: review, practice: review, minigames: () => lazyMinigames(a), study, help})[base]?.() || notFound();
   } catch (e) { console.error(e); view = h('div', {class: 'page'}, h('h1', {}, 'Algo deu errado'), h('p', {}, e.message)); }
   const sameLesson = base === 'academy' && a && current.split('/')[1] === a;
+  // no caderno, a seção entra pelo lado para onde a pessoa foi (Avançar ou Anterior)
+  const antes = current.split('/')[2], lado = sameLesson && /^s\d+$/.test(b || '') && /^s\d+$/.test(antes || '') && antes !== b ? (Number(b.slice(1)) > Number(antes.slice(1)) ? 'vai' : 'volta') : '';
+  if (lado) { view.querySelector('.nb-sec')?.classList.add(lado); view.querySelector('.tab-panel')?.classList.add('parado'); }
   const swap = () => { main.replaceChildren(view); stackTables(main); document.title = [view.dataset.part, view.querySelector('h1')?.textContent || 'Início', 'Guia Academia QE'].filter(Boolean).join(' · '); };
   if (document.startViewTransition && !reduced() && current) {
     document.documentElement.dataset.vt = sameLesson ? 'tab' : 'page';
@@ -177,18 +180,18 @@ function home() {
   root.append(h('header', {class: 'page-head'},
     h('h1', {}, isNew ? 'Seu caderno de estudos de QA' : `${greet()}. Vamos continuar?`),
     h('p', {class: 'lede'}, isNew ? 'As aulas da Academia em cadernos, prática ativa e um guia de referência. Sem cadastro: tudo fica salvo neste navegador.' : 'Seu progresso está salvo neste dispositivo.')));
-  const setor = (k, t, d) => h('h2', {class: 'setor', 'data-fase': k}, t, d ? h('small', {}, d) : null);
-  if (l) root.append(setor(3, 'Agora', isNew ? 'Comece por aqui' : 'De onde você parou'), lessonNews(l));
-  root.append(setor(0, 'Ambientes', 'Escolha um'), envTiles(l), setor(1, 'Seu progresso'), progressPanel(), setor(2, 'Praticar', 'Depois de ler'), practiceSplit());
-  if (isNew) root.append(h('ol', {class: 'onboard', 'data-reveal': '', 'aria-label': 'Como usar o Guia'},
+  const setor = (t, d) => h('h2', {class: 'setor'}, t, d ? h('small', {}, d) : null);
+  if (l) root.append(lessonNews(l));
+  root.append(setor('Onde estudar'), progressPanel());
+  if (isNew) root.append(setor('Como usar'), h('ol', {class: 'onboard', 'aria-label': 'Como usar o Guia'},
     h('li', {}, h('span', {}, '1'), h('div', {}, h('strong', {}, 'Leia o caderno da aula'), h('small', {}, 'Na ordem em que os temas foram apresentados.'))),
     h('li', {}, h('span', {}, '2'), h('div', {}, h('strong', {}, 'Pratique'), h('small', {}, 'Flashcards, quiz e exercícios com resposta-modelo.'))),
     h('li', {}, h('span', {}, '3'), h('div', {}, h('strong', {}, 'Revise em dias diferentes'), h('small', {}, 'O app avisa quando um cartão volta para revisão.')))));
   const weak = l ? weakConcepts(l, 3) : [];
-  root.append(h('h2', {class: 'setor', 'data-fase': 4}, 'Para hoje'), h('ul', {class: 'today'},
+  root.append(h('div', {class: 'duo'}, h('section', {}, setor('Praticar'), practiceSplit()), h('section', {}, setor('Para hoje'), h('ul', {class: 'today'},
     h('li', {}, h('span', {class: 'today-ic'}, icon('flame', 18)), h('div', {}, h('strong', {}, weak.length ? 'Pontos para reforçar' : 'Nenhuma dificuldade registrada'),
       weak.length ? h('div', {class: 'chips'}, weak.map(c => h('a', {class: 'chip', href: `#academy/${l.lesson_id}/${c.id}`}, c.pt))) : h('small', {}, 'Erros em quizzes e cartões marcados como difíceis aparecem aqui.'))),
-    nextLesson() ? h('li', {}, h('span', {class: 'today-ic'}, icon('academy', 18)), h('div', {}, h('strong', {}, `Próxima aula prevista: ${fmtDate(nextLesson().date)}`), h('small', {}, 'O caderno da aula é publicado depois do encontro.'))) : null));
+    nextLesson() ? h('li', {}, h('span', {class: 'today-ic'}, icon('academy', 18)), h('div', {}, h('strong', {}, `Próxima aula prevista: ${fmtDate(nextLesson().date)}`), h('small', {}, 'O caderno da aula é publicado depois do encontro.'))) : null))));
   if (!isNew && S.state) {
     let last = 0; try { last = Number(localStorage.getItem('guia-qa-last-backup') || 0); } catch {}
     if (Date.now() - last > 7 * 864e5) root.append(h('div', {class: 'notice soft'}, icon('download', 18), h('span', {}, last ? 'Seu último backup tem mais de uma semana.' : 'Você ainda não exportou um backup do seu progresso.'), h('a', {class: 'link', href: '#study'}, 'Fazer backup')));
@@ -201,31 +204,31 @@ function lessonNews(l) {
   const st = lessonStats(l), nx = nextSection(l), nn = String(l.number).padStart(2, '0');
   let resume = null; try { resume = localStorage.getItem('guia-qa-resume-academy'); } catch {}
   const target = nx ? `#academy/${l.lesson_id}/${nx.id}` : `#academy/${l.lesson_id}/praticar`;
-  return h('section', {class: 'news-card', 'data-reveal': '', 'aria-labelledby': 'news-t'},
+  return h('section', {class: 'news-card aceso', 'aria-labelledby': 'news-t'},
     h('div', {class: 'news-copy'},
-      h('p', {class: 'news-tag'}, icon('sparkle', 16), h('span', {}, `Aula ${nn} disponível!`)),
-      h('h2', {id: 'news-t'}, l.title),
-      h('p', {class: 'news-meta'}, `${fmtDate(l.date)} · ${st.sections} seções · ${st.conceptTotal} conceitos`),
+      h('h2', {id: 'news-t'}, l.title.replace(/Dia (\d)/, 'Dia\u00a0$1')),
+      h('p', {class: 'news-meta'}, `Aula ${nn} · ${fmtDate(l.date)} · ${st.sections} seções`),
       h('p', {class: 'news-next'}, nx ? (st.studied ? `Continue em: ${nx.title}` : `Comece por: ${nx.title}`) : 'Caderno concluído. Hora de praticar.')),
     h('div', {class: 'news-actions'},
       h('a', {class: 'btn primary', href: target}, nx && st.studied ? 'Continuar estudando' : nx ? 'Abrir a aula' : 'Praticar agora', icon('chevron', 16)),
-      resume && '#' + resume !== target && /^academy\/[^/]+\/./.test(resume) ? h('a', {class: 'btn ghost', href: '#' + resume}, 'Voltar ao último ponto') : null));
+      resume && '#' + resume !== target && /^academy\/[^/]+\/./.test(resume) ? h('a', {class: 'btn ghost', href: '#' + resume}, 'Voltar ao último ponto') : null),
+    h('div', {class: 'news-track'}, sectionTrack(l, {links: false})));
 }
 /* Duas barras de progresso: Academia QE (seções estudadas em todas as aulas) e Guia QA (módulos concluídos). */
 function progressPanel() {
   const secs = S.lessons.reduce((a, l) => { const st = lessonStats(l); return [a[0] + st.studied, a[1] + st.sections]; }, [0, 0]);
   const mods = guideMeta().groups.flatMap(g => g.modules), done = mods.filter(isDone).length;
-  const row = (href, ic, tone, name, n, total, unit) => {
+  const row = (href, ic, tone, name, desc, n, total, unit) => {
     const pct = total ? Math.round(n / total * 100) : 0;
     return h('a', {class: 'prog-row ' + tone, href},
       h('span', {class: 'prog-ic', 'aria-hidden': 'true'}, icon(ic, 18)),
-      h('span', {class: 'prog-name'}, name),
+      h('span', {class: 'prog-name'}, name, h('small', {}, desc)),
       h('span', {class: 'prog-bar', 'aria-hidden': 'true'}, h('span', {style: {'--p': pct / 100}})),
       h('span', {class: 'prog-num'}, h('strong', {}, `${pct}%`), ' ', h('small', {}, `${n} de ${total} ${unit}`)));
   };
-  return h('section', {class: 'prog-panel', 'data-reveal': '', 'aria-label': 'Seu progresso e novidades'},
-    row('#academy', 'academy', 'academia', 'Academia QE', secs[0], secs[1], 'seções'),
-    row('#guia', 'guide', 'guia', 'Guia QA', done, mods.length, 'módulos'),
+  return h('section', {class: 'prog-panel', 'data-reveal': '', 'aria-label': 'Onde estudar e seu progresso'},
+    row('#academy', 'academy', 'academia', 'Academia QE', 'Cadernos das aulas, com prática', secs[0], secs[1], 'seções'),
+    row('#guia', 'guide', 'guia', 'Guia QA', 'Referência de QA e QE por tema', done, mods.length, 'módulos'),
     acervoRow());
 }
 /* Terceira linha: o material mais recente do Acervo dos alunos (a última linha preenchida da planilha).
@@ -244,7 +247,7 @@ function acervoRow() {
     const tg = last ? typeOf(last) : null;
     a.replaceChildren(
       h('span', {class: 'prog-ic', 'aria-hidden': 'true'}, icon('library', 18)),
-      h('span', {class: 'prog-name'}, 'Acervo dos alunos', isNew ? h('span', {class: 'acv-new'}, 'Novo') : null),
+      h('span', {class: 'prog-name'}, h('span', {}, 'Acervo dos alunos', isNew ? h('span', {class: 'acv-new'}, 'Novo') : null), h('small', {}, 'Resumos e links da turma')),
       last ? h('span', {class: 'acv-latest'}, h('span', {class: 'acv-tag t-' + tg}, typeLabel(last)),
         h('span', {class: 'acv-latest-t', title: last.title}, h('span', {class: 'sr-only'}, 'Mais recente: '), last.title, last.shared_by ? h('small', {}, ` · ${last.shared_by}`) : null))
         : h('span', {class: 'acv-latest muted'}, 'Nenhum material ainda'),
@@ -273,33 +276,6 @@ function practiceSplit() {
       h('span', {class: 'split-t'}, h('strong', {}, 'Minigames'),
         h('small', {}, 'KaRoop · Tepow Ran · Forca'),
         h('small', {}, plays ? `Recorde: ${best.toLocaleString('pt-BR')} pts · ${plays} ${plays === 1 ? 'partida' : 'partidas'}` : 'Treine jogando'))));
-}
-/* Ambientes: três botões quadrados no alto do início, cada um com a cor do ambiente.
-   A descrição aparece ao passar o mouse ou ao focar pelo teclado; no toque, o primeiro toque mostra a descrição e o segundo abre. */
-function envTiles(l) {
-  const mods = guideMeta().groups.flatMap(g => g.modules);
-  const items = [
-    ['#academy', 'academy', 'Academia QE', 'Cadernos das aulas, com prática.', l ? `${S.lessons.length} aula${S.lessons.length > 1 ? 's' : ''} · ${lessonStats(l).studied}/${lessonStats(l).sections} seções` : 'Em breve', 'academia'],
-    ['#guia', 'guide', 'Guia QA', 'Referência de QA e QE por tema.', `${mods.filter(isDone).length}/${mods.length} módulos`, 'guia'],
-    ['#acervo', 'library', 'Acervo dos alunos', 'Materiais da turma.', `${(S.acervo?.contributions?.length || 0) + (cachedSheet()?.items.length || 0)} materiais`, 'alunos']];
-  const nav = h('nav', {class: 'env-tiles', 'aria-label': 'Ambientes'});
-  let touch = false;
-  const closeAll = except => nav.querySelectorAll('.env-tile.open').forEach(t => t !== except && t.classList.remove('open'));
-  items.forEach(([href, ic, t, d, meta, tone], i) => {
-    const a = h('a', {class: 'env-tile ' + tone, href, style: {'--i': i}, 'aria-label': `${t}: ${d}`},
-      h('span', {class: 'env-tile-ic', 'aria-hidden': 'true'}, icon(ic, 30)),
-      h('strong', {class: 'env-tile-t'}, t),
-      h('span', {class: 'env-tile-d', 'aria-hidden': 'true'}, h('span', {class: 'env-tile-in'}, h('span', {}, d), h('small', {}, meta))));
-    a.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch' || e.pointerType === 'pen'; });
-    a.addEventListener('click', e => {
-      if (!touch || a.classList.contains('open')) return;
-      e.preventDefault(); closeAll(a); a.classList.add('open');
-    });
-    nav.append(a);
-  });
-  const outside = e => { if (!nav.isConnected) return document.removeEventListener('pointerdown', outside); if (!nav.contains(e.target)) closeAll(); };
-  document.addEventListener('pointerdown', outside);
-  return nav;
 }
 
 /* ---------- Revisar ---------- */
@@ -468,7 +444,7 @@ function acervo() {
     h('p', {class: 'lede'}, 'Resumos, mapas mentais, exercícios resolvidos e links compartilhados pela turma. A lista vem direto da planilha do Acervo: o que for adicionado lá aparece aqui. O crédito indica quem compartilhou, não necessariamente quem é o autor.'),
     h('p', {class: 'acv-actions'},
       h('a', {class: 'btn primary', href: ACERVO_PLANILHA, target: '_blank', rel: 'noopener noreferrer'}, icon('library', 16), 'Abrir a planilha do Acervo (nova aba)'),
-      h('a', {class: 'btn primary', href: ACERVO_DRIVE, target: '_blank', rel: 'noopener noreferrer'}, icon('folder', 16), 'Abrir o Drive com os PDFs (nova aba)')),
+      h('a', {class: 'btn ghost', href: ACERVO_DRIVE, target: '_blank', rel: 'noopener noreferrer'}, icon('folder', 16), 'Abrir o Drive com os PDFs (nova aba)')),
     status));
   let items = [...(idx?.contributions || []), ...(idx?.links || [])];
   const q = h('input', {type: 'search', class: 'field', placeholder: 'Buscar material, assunto ou colaborador', 'aria-label': 'Buscar no acervo'});
@@ -746,7 +722,8 @@ addEventListener('hashchange', () => {
   if (base === 'academy' && /^s\d+$/.test(sub || '')) {/* a própria aula rola até a seção */}
   else if (sameLesson) scrollTo({top: Math.min(scrollY, document.querySelector('.tabs-wrap')?.offsetTop - 80 || 0)});
   else if (base === 'academy' && a) scrollTo({top: 0});
-  else restoreReading(localStorage, r);
+  // tela nova começa do alto; se a pessoa já leu esta tela, volta ao ponto em que parou (o início sempre abre no alto, na próxima ação)
+  else renderDone.then(() => { scrollTo({top: 0, behavior: 'instant'}); if (r !== 'home') restoreReading(localStorage, r); });
   const sameGuide = ['guia', 'guia-trilhas', 'guia-ferramentas'].includes(base) && ['guia', 'guia-trilhas', 'guia-ferramentas'].includes(prevBase);
   // com a transição animada, a tela nova entra um instante depois: o foco espera a troca
   renderDone.then(() => { const cur = (sameLesson || sameGuide) && document.querySelector('main .tabs a[aria-current="page"]'); (cur || main).focus({preventScroll: true}); });
@@ -788,4 +765,4 @@ $('side-about').onclick = () => $('about').click();
 $('side-update').onclick = () => forceUpdate();
 $('side-version').textContent = S.build ? 'v' + S.build.app_version : '';
 render();
-if (!/^academy\//.test(route())) restoreReading(localStorage, route());
+if (!/^academy\//.test(route()) && route() !== 'home') restoreReading(localStorage, route());

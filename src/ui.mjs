@@ -140,8 +140,9 @@ export function reveal(root) {
   const groups = new Map();
   root.querySelectorAll('[data-reveal]').forEach(e => { const p = e.parentElement; groups.set(p, [...(groups.get(p) || []), e]); });
   for (const els of groups.values()) {
-    if (els.length < 3) continue;
-    els.forEach((e, i) => { e.style.setProperty('--d', Math.min(i, 8) * 30 + 'ms'); e.classList.add('stagger'); });
+    // só itens de uma mesma lista entram em sequência; blocos de leitura já nascem na tela
+    if (els.length < 3 || els[0].parentElement.matches('.page,.nb-sec,.tab-panel,.reader')) continue;
+    els.forEach((e, i) => { e.style.setProperty('--d', Math.min(i, 5) * 20 + 'ms'); e.classList.add('stagger'); });
   }
 }
 

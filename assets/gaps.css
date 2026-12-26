@@ -33,25 +33,25 @@
 /* Estrelas desligadas por padrão; <html data-gaps="on"> liga */
 html:not([data-gaps=on]) .gap-star{display:none}
 html:not([data-gaps=on]) .gap-ref{text-decoration:none}
-html[data-gaps=on] .gap-star{animation:gapIn .45s cubic-bezier(.34,1.56,.64,1) both}
-.gap-toggle{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1.5px solid var(--gap);border-radius:var(--radius-sm,10px);background:var(--surface);color:var(--gap);cursor:pointer;animation:gapIn .45s cubic-bezier(.34,1.56,.64,1) both}
+html[data-gaps=on] .gap-star{animation:gapIn .22s cubic-bezier(.16,1,.3,1) both}
+.gap-toggle{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1.5px solid var(--gap);border-radius:var(--radius-sm,10px);background:var(--surface);color:var(--gap);cursor:pointer;animation:gapIn .22s cubic-bezier(.16,1,.3,1) both}
 .gap-toggle[hidden]{display:none}
 .gap-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:fill .2s}
 .gap-toggle[aria-pressed=true]{background:var(--gap-soft)}.gap-toggle[aria-pressed=true] svg{fill:currentColor}
 .gap-toggle:hover{background:var(--gap-soft)}.gap-toggle:focus-visible{outline:3px solid var(--gap);outline-offset:2px}
-.gap-hint{position:fixed;z-index:39;width:0;height:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;animation:gapHintIn .45s cubic-bezier(.34,1.56,.64,1) both}
+.gap-hint{position:fixed;z-index:39;width:0;height:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;animation:gapHintIn .26s cubic-bezier(.16,1,.3,1) both}
 .gap-hint.cima{flex-direction:column-reverse;justify-content:flex-start}
 .gap-hint.baixo{z-index:41;--de:18px}.gap-hint.cima{--de:-18px}
-.gap-hint.out{animation:gapHintOut .4s ease-in both}
-.gap-hint-a{flex:none;animation:gapSeta .9s cubic-bezier(.45,0,.55,1) infinite alternate}
+.gap-hint.out{animation:gapHintOut .2s cubic-bezier(.16,1,.3,1) both}
+.gap-hint-a{flex:none;animation:gapSeta .9s cubic-bezier(.45,0,.55,1) 4 alternate}
 .gap-hint-a svg{width:26px;height:34px;max-width:none;fill:var(--gap);stroke:var(--surface);stroke-width:1.5;stroke-linejoin:round;paint-order:stroke}
 .gap-hint-t{flex:none;white-space:nowrap;padding:7px 14px;border-radius:99px;background:var(--gap-ink);color:#fff;font-size:15px;font-weight:650;line-height:1.3;box-shadow:0 0 0 2px var(--surface),0 6px 18px rgba(40,0,70,.25)}
 .gap-hint.baixo .gap-hint-t{margin-top:12px}.gap-hint.cima .gap-hint-t{margin-bottom:12px}
 :root[data-theme=dark] .gap-hint-t{color:#1E0B33}
-@keyframes gapIn{from{opacity:0;transform:scale(.3) rotate(-40deg)}}
+@keyframes gapIn{from{opacity:0;transform:scale(.9)}}
 @keyframes gapSeta{from{transform:translateY(calc(var(--de)*.8))}to{transform:none}}
-@keyframes gapHintIn{from{opacity:0;transform:translateY(var(--de)) scale(.8)}}
-@keyframes gapHintOut{to{opacity:0;transform:translateY(var(--de)) scale(.8)}}
+@keyframes gapHintIn{from{opacity:0;transform:translateY(var(--de)) scale(.96)}}
+@keyframes gapHintOut{to{opacity:0;transform:translateY(var(--de)) scale(.96)}}
 @media (max-width:900px){html.hide-top .gap-hint.baixo{opacity:0}}
 @media (max-width:760px){.gap-toggle{flex-basis:44px;width:44px;height:44px}}
 @media (max-width:430px){.has-gaps .topbar .search-btn{flex:0 0 44px;padding:0;justify-content:center}.has-gaps .topbar .search-btn>span{display:none}}

@@ -97,8 +97,8 @@ export function viewModule(id) {
   const toc = h('nav', {class: 'ctx-toc', 'aria-label': 'Nesta página'});
   root.append(breadcrumb([['Guia QA', '#guia'], [group?.title || '', '#guia'], [`${num(id)} · ${title(id)}`, null]]),
     h('header', {class: 'page-head'},
-      h('p', {class: 'eyebrow-row'}, h('span', {class: 'chapter-n'}, 'Módulo ' + num(id)), meta.level ? h('span', {class: 'lvl lvl-' + meta.level}, levelName(id)) : null),
       h('h1', {}, title(id)),
+      h('p', {class: 'eyebrow-row'}, h('span', {class: 'chapter-n'}, 'Módulo ' + num(id)), meta.level ? h('span', {class: 'lvl lvl-' + meta.level}, levelName(id)) : null),
       meta.prereq?.length ? h('p', {class: 'prereq'}, 'Antes, estude: ', meta.prereq.flatMap((p, k) => [k ? ', ' : '', h('a', {href: '#guia/' + p}, `${num(p)} · ${title(p)}`)])) : null,
       h('div', {class: 'page-actions'}, exportButton({kind: 'guia', id}), fav, h('span', {class: 'inline-check'}, doneToggle(id, title(id), 'Concluído')))),
     h('details', {class: 'toc-mobile'}, h('summary', {}, 'Nesta página'), h('div', {class: 'toc-slot'})),

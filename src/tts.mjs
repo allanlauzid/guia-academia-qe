@@ -31,7 +31,7 @@ export function enable({first = false} = {}) {
   addEventListener('resize', onResize);
   addEventListener('scroll', bump, {passive: true});
   place(); settle();
-  if (!reduced()) { const u = ui; u.classList.add('entering'); setTimeout(() => u.classList.remove('entering'), 760); }
+  if (!reduced()) { const u = ui; u.classList.add('entering'); setTimeout(() => u.classList.remove('entering'), 240); }
   if (first) toast('Arraste o botão sobre o texto para marcar; toque nele para ouvir.');
 }
 export function disable() {
@@ -48,7 +48,7 @@ export function disable() {
   const u = ui; ui = ruler = layer = null;
   if (u) {
     if (reduced()) u.remove();
-    else { u.classList.remove('entering'); u.classList.add('leaving'); u.setAttribute('aria-hidden', 'true'); setTimeout(() => u.remove(), 560); }
+    else { u.classList.remove('entering'); u.classList.add('leaving'); u.setAttribute('aria-hidden', 'true'); setTimeout(() => u.remove(), 180); }
   }
 }
 

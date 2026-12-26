@@ -109,7 +109,7 @@
 .gloss-list dd small{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
 /* "Concluído" no Guia: pulinho ao marcar */
 .mini-check .box{transition:background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
-.mini-check.just input:checked + .box{animation:pop var(--t) var(--spring)}
+.mini-check.just input:checked + .box{animation:pop var(--t) var(--ease-out)}
 /* Central de Minigames: cartões entram em sequência (50 ms entre eles), sem bloquear o toque */
 .mg-card{animation:fadeUp var(--t) var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 50ms)}
 

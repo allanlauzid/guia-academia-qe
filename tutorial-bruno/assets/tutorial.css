@@ -32,7 +32,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;background:var(--surfac
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;padding:0 20px;height:60px;background:var(--surface);border-bottom:1px solid var(--line-2)}
 .brand{font:620 17px var(--display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
 .prog{margin-left:auto;width:min(220px,40vw);height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}
-.prog i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .42s var(--ease)}
+.prog i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .3s var(--ease)}
 .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;max-width:1160px;margin:0 auto;padding:32px 20px 80px}
 .side ol{list-style:none;margin:0;padding:0;position:sticky;top:84px;display:grid;gap:4px}
 .side a{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 12px;border-radius:var(--r-sm);color:var(--ink-2);text-decoration:none;transition:background-color .14s,color .14s}
@@ -66,8 +66,8 @@ th{background:var(--surface-2);font-size:13.5px}
 .btn:hover{background:var(--surface-2)}.btn:active{transform:scale(.97)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}.btn.primary:hover{background:var(--accent-2)}
 .lb{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(14,14,22,.8);padding:16px}.lb[hidden]{display:none}.lb img{max-height:92vh;border-radius:8px}
-@media all{main>*{animation:in .42s var(--ease) both}main>*:nth-child(2){animation-delay:40ms}main>*:nth-child(3){animation-delay:80ms}
-@keyframes in{from{opacity:0;transform:translateY(10px)}}}
+@media all{main>*{animation:in .26s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 
 @media (max-width:860px){.layout{grid-template-columns:1fr;gap:16px;padding-top:16px}.side ol{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.side .t{display:none}.side a{padding:8px}.side a[aria-current=page] .t{display:inline}.side a{flex:none}
 table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{padding:10px 12px;border-bottom:1px solid var(--line-2)}td{border:0;padding:2px 0}.pager .btn{width:100%}}
@@ -134,12 +134,13 @@ main{zoom:var(--tz,1)}
 .doc-box details{margin:12px 0 0;padding:0;border:0;border-radius:0;background:none}.doc-box summary{display:list-item;list-style:disclosure-closed inside;padding:4px 0;cursor:pointer;min-height:32px;font-weight:600;color:var(--accent-ink)}
 .doc-box details[open] summary{list-style-type:disclosure-open}
 
-/* Setores nítidos (docs/DESIGN.md, seção 9): faixa no título, capítulo atual cheio e partes do capítulo separadas */
+/* Página calma, um só bloco aceso (docs/DESIGN.md, seção 9): na lista de capítulos, o próximo a fazer */
 @layer components{
-:root{--faixa:#8F3405}
-main>h1{background:var(--faixa);color:#fff;border-radius:var(--r);padding:22px 24px;margin:.3em 0 .6em;font-size:clamp(28px,3.4vw,40px)}
-.side a[aria-current=page]{background:var(--faixa);color:#fff}.side a[aria-current=page] .n{color:#242331;background:#fff;border-color:#fff}
-main:not(.home)>h2{margin-top:1.9em;padding:10px 16px;border-radius:var(--r-sm);background:var(--accent-subtle);color:var(--accent-ink)}
-.chapters{border:0;background:none;gap:10px;overflow:visible}.chapters li+li{border-top:0}.chapters a{border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+:root{--aceso:#8F3405}
+main>h1{margin:.15em 0 .45em}
+main:not(.home)>h2{margin-top:2.2em;font-size:clamp(22px,2.2vw,26px)}
+.chapters li:not(:has(a.done)):not(li:not(:has(a.done))~li) a{padding-block:22px;background:var(--aceso);color:#fff}
+.chapters li:not(:has(a.done)):not(li:not(:has(a.done))~li) a :is(.d,strong){color:#fff}
+.chapters li:not(:has(a.done)):not(li:not(:has(a.done))~li) .n{background:#fff;border-color:#fff;color:#242331}
 }
-@media print{main>h1,main:not(.home)>h2{background:none!important;color:#000!important;padding:0!important}}
+@media print{.chapters li a{background:none!important;color:#000!important}}

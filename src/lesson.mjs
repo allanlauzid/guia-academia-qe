@@ -37,7 +37,7 @@ export function sectionTrack(l, {links = true, cls = ''} = {}) {
         e.preventDefault();
         if (li.classList.contains('hot')) return;
         li.classList.add('hot');
-        setTimeout(() => { location.hash = a.getAttribute('href'); }, 450);
+        setTimeout(() => { location.hash = a.getAttribute('href'); }, 160);
       });
       return li;
     }));
@@ -130,11 +130,9 @@ export function viewAcademy() {
   const dayNavHost = h('div', {class: 'day-nav'});
   root.append(dayNavHost);
   // Tutoriais ficam num botão só; dentro dele estão todos os guias práticos.
-  root.append(h('a', {class: 'card lesson-card tool-card', href: '#academy/tutoriais', 'data-reveal': ''},
-    h('div', {class: 'lesson-card-main'},
-      h('h2', {}, 'Tutoriais'),
-      h('p', {class: 'muted'}, 'Guias práticos, passo a passo, para as ferramentas das aulas.'),
-      h('div', {class: 'tut-logos'}, TUTORIALS.map(t => logoImg(t, 'tut-logo sm'))), h('div', {class: 'chips'}, badge(`${TUTORIALS.length} tutoriais`)))));
+  root.append(h('a', {class: 'tut-row', href: '#academy/tutoriais'},
+    h('span', {class: 'tut-row-t'}, h('strong', {}, 'Tutoriais'), h('small', {}, `${TUTORIALS.length} guias passo a passo das ferramentas das aulas`)),
+    h('span', {class: 'tut-logos'}, TUTORIALS.map(t => logoImg(t, 'tut-logo sm'))), icon('chevron', 18)));
   const tl = h('ol', {class: 'timeline'});
   const nums = [...S.lessons.map(l => l.number), ...SCHEDULE().map(s => s.n)];
   let fase = -1;
@@ -143,14 +141,15 @@ export function viewAcademy() {
   for (const l of S.lessons) {
     const st = lessonStats(l), nx = nextSection(l), k = abre(l.number);
     const item = h('li', {class: 'tl-item' + (l === agora ? ' agora' : ''), id: `aula-${l.number}`, 'data-fase': k, 'data-reveal': ''},
-      h('div', {class: 'tl-dot done'}, h('span', {}, String(l.number || ''))),
-      h('a', {class: 'card lesson-card', href: `#academy/${l.lesson_id}`},
+      h('div', {class: 'tl-dot' + (nx ? '' : ' feito')}, h('span', {}, String(l.number || ''))),
+      h('a', {class: 'card lesson-card' + (l === agora ? ' aceso' : ''), href: `#academy/${l.lesson_id}`},
         h('div', {class: 'lesson-card-main'},
-          h('h3', {class: 'tl-t'}, `Aula ${String(l.number).padStart(2, '0')} · ${l.title}`, l === agora ? h('span', {class: 'selo-agora'}, st.studied ? 'Continue aqui' : 'Comece aqui') : null),
-          h('p', {class: 'meta'}, `${fmtDate(l.date)} · ${l.duration_label || ''}`),
+          h('h3', {class: 'tl-t'}, `Aula ${String(l.number).padStart(2, '0')} · ${l.title}`),
+          h('p', {class: 'meta'}, `${fmtDate(l.date)} · ${st.sections} seções · ${st.conceptTotal} conceitos`),
           h('p', {class: 'muted'}, l.overview),
-          h('div', {class: 'chips'}, badge(`${st.sections} seções`), badge(`${st.conceptTotal} conceitos`), badge(`${st.questionTotal} questões`), badge(`${st.exTotal} exercícios`)),
-          h('div', {class: 'lesson-card-progress'}, sectionTrack(l, {links: false}), h('small', {class: 'muted'}, nx ? `${st.studied} de ${st.sections} seções estudadas · próxima: ${nx.title}` : 'Caderno concluído')))));
+          // a trilha só aparece na aula do momento e nas que já começaram: 11 trilhas vazias não informam nada
+          l === agora || st.studied ? h('div', {class: 'lesson-card-progress'}, sectionTrack(l, {links: false}), h('small', {class: 'muted'}, nx ? `${st.studied} de ${st.sections} seções estudadas · próxima: ${nx.title}` : 'Caderno concluído')) : null,
+          l === agora ? h('span', {class: 'ir'}, st.studied ? 'Continue aqui' : 'Comece aqui', icon('chevron', 16)) : null)));
     tl.append(item); entries.push({n: l.number, date: l.date, title: l.title, el: item, upcoming: false});
   }
   for (const s of SCHEDULE().filter(x => !S.lessons.some(l => l.number === x.n))) {
@@ -179,14 +178,20 @@ export function viewLesson(l, sub) {
   const st = lessonStats(l);
   const root = h('div', {class: 'page lesson'});
   root.append(h('nav', {class: 'crumbs', 'aria-label': 'Você está em'}, h('ol', {}, h('li', {}, h('a', {href: '#academy'}, 'Academia QE')), h('li', {}, h('span', {'aria-current': 'page'}, `Aula ${String(l.number).padStart(2, '0')} · ${l.title}`)))));
-  root.append(h('header', {class: 'lesson-hero'},
-    h('div', {class: 'faixa'}, h('h1', {}, l.title),
-      h('p', {class: 'meta'}, `Aula ${String(l.number).padStart(2, '0')} · ${fmtDate(l.date)} · ${l.duration_label || ''}`)),
-    h('p', {class: 'lede'}, l.overview),
-    h('div', {class: 'page-actions'}, exportButton({kind: 'aula', id: l.lesson_id})),
-    h('div', {class: 'hero-progress'}, h('p', {class: 'hero-sections-label'}, 'Seções de Cadernos'), sectionTrack(l, {cls: 'lg'}),
-      h('p', {class: 'meta'}, h('strong', {'data-count': l.lesson_id}, String(st.studied)), ` de ${st.sections} seções estudadas · ${st.concepts} de ${st.conceptTotal} conceitos dominados · ${st.correct} de ${st.questionTotal} questões certas`))));
-  beforeButton(l.number).then(b => b && root.querySelector('.lesson-hero').append(b));
+  // só a Visão geral abre com o cabeçalho completo; nas outras abas ele encolhe para o conteúdo caber na primeira tela
+  const curto = tab !== 'visao';
+  const resumo = h('p', {class: 'lede', id: 'aula-resumo'}, l.overview);
+  const mais = h('button', {type: 'button', class: 'hero-mais', 'aria-expanded': 'false', 'aria-controls': 'aula-resumo', hidden: true}, 'Ler o resumo inteiro');
+  mais.onclick = () => { const v = resumo.classList.toggle('tudo'); mais.setAttribute('aria-expanded', String(v)); mais.textContent = v ? 'Mostrar menos' : 'Ler o resumo inteiro'; };
+  const linha = h('div', {class: 'hero-linha'}, h('div', {class: 'page-actions'}, exportButton({kind: 'aula', id: l.lesson_id})));
+  root.append(h('header', {class: 'lesson-hero' + (curto ? ' curto' : '')},
+    h('h1', {}, l.title.replace(/Dia (\d)/, 'Dia\u00a0$1')),
+    h('p', {class: 'meta'}, `Aula ${String(l.number).padStart(2, '0')} · ${fmtDate(l.date)} · ${l.duration_label || ''}`),
+    curto ? null : h('div', {class: 'hero-resumo'}, resumo, mais),
+    curto ? null : linha,
+    h('div', {class: 'hero-progress'}, sectionTrack(l, {cls: 'lg'}),
+      h('p', {class: 'meta'}, h('strong', {'data-count': l.lesson_id}, String(st.studied)), ` de ${st.sections} seções estudadas` + (curto ? '' : ` · ${st.concepts} de ${st.conceptTotal} conceitos dominados · ${st.correct} de ${st.questionTotal} questões certas`)))));
+  if (!curto) beforeButton(l.number).then(b => b && linha.prepend(b));
   const tabs = h('nav', {class: 'tabs', 'aria-label': 'Partes da aula'});
   for (const [id, label] of T) {
     const prep = id === 'preparar';
@@ -202,6 +207,7 @@ export function viewLesson(l, sub) {
   ({preparar: prepTab, visao: overview, caderno: notebook, conceitos: conceptsTab, perguntas: questionsTab, praticar: practiceTab, quiz: quizTab, exemplos: examplesTab, pratica: praticaTab, bolso: bolsoTab})[tab](panel, l, sec, concept);
   whenMounted(root, () => {
     reveal(root);
+    if (!curto) mais.hidden = resumo.scrollHeight <= resumo.clientHeight + 4;
     // aba ativa centralizada só na horizontal (scrollIntoView podia rolar a página) e bordas que indicam mais abas
     const on = tabs.querySelector('.on'); if (on && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = Math.max(0, on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2);
     const edges = () => { const m = tabs.scrollWidth - tabs.clientWidth; tabs.classList.toggle('more-l', tabs.scrollLeft > 4); tabs.classList.toggle('more-r', tabs.scrollLeft < m - 4); };
@@ -280,7 +286,7 @@ function kwSummary(l) {
 function overview(p, l) {
   const st = lessonStats(l), nx = nextSection(l), weak = weakConcepts(l);
   p.append(h('div', {class: 'grid-2'},
-    h('div', {class: 'card accent'},
+    h('div', {class: 'card aceso'},
       h('h2', {}, nx ? nx.title : 'Hora de praticar'),
       h('p', {class: 'meta'}, nx ? `Próxima seção do caderno · ≈ ${nx.minutes} min de aula` : 'Caderno concluído'),
       h('p', {}, nx ? nx.summary : 'Você marcou todas as seções. Fixe com flashcards e exercícios.'),
@@ -329,8 +335,8 @@ export function toggleRow(key, text, kind) {
 
 /* ---------- Caderno (em passos: uma seção por vez) ---------- */
 let glideId = 0;
-/** Rola a página em 2 s até a posição em que as abas (Visão geral, Caderno…) ficam coladas no topo. */
-function glideToTabs(p, ms = 2000) {
+/** Rola a página até a posição em que as abas (Visão geral, Caderno…) ficam coladas no topo. */
+function glideToTabs(p, ms = 450) {
   const root = p.closest('.page.lesson'), sent = root?.querySelector('.tabs-sentinel'), wrap = root?.querySelector('.tabs-wrap');
   if (!sent || !wrap) return;
   const y0 = scrollY, y1 = Math.max(0, Math.round(sent.getBoundingClientRect().top + y0 - (parseFloat(getComputedStyle(wrap).top) || 0)));
