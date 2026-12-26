@@ -111,6 +111,15 @@ function watchDays(root, host, entries) {
   entries.forEach(e => io.observe(e.el));
 }
 
+/** Fases do curso: a linha do tempo agrupa as aulas por assunto, cada fase com uma cor (`--fase` em setores.css). Aula além da última fase entra nela. */
+const FASES = [[3, 'Base: testes e BDD'], [5, 'APIs'], [7, 'IA aplicada a QE'], [11, 'Automação com Playwright'], [Infinity, 'Tricentis Tosca']];
+const faseOf = n => FASES.findIndex(f => n <= f[0]);
+/** Faixa que abre uma fase, com o intervalo de aulas que está na tela. */
+function faseHead(k, nums) {
+  const a = Math.min(...nums), b = Math.max(...nums);
+  return h('li', {class: 'tl-fase', 'data-fase': k}, h('h2', {class: 'setor'}, FASES[k][1], h('small', {}, !nums.length ? 'Em breve' : a === b ? `Aula ${a}` : `Aulas ${a} a ${b}`)));
+}
+
 export function viewAcademy() {
   const root = h('div', {class: 'page'});
   root.append(h('header', {class: 'page-head', 'data-reveal': ''},
@@ -127,13 +136,17 @@ export function viewAcademy() {
       h('p', {class: 'muted'}, 'Guias práticos, passo a passo, para as ferramentas das aulas.'),
       h('div', {class: 'tut-logos'}, TUTORIALS.map(t => logoImg(t, 'tut-logo sm'))), h('div', {class: 'chips'}, badge(`${TUTORIALS.length} tutoriais`)))));
   const tl = h('ol', {class: 'timeline'});
+  const nums = [...S.lessons.map(l => l.number), ...SCHEDULE().map(s => s.n)];
+  let fase = -1;
+  const abre = n => { const k = faseOf(n); if (k !== fase) { fase = k; tl.append(faseHead(k, nums.filter(x => faseOf(x) === k))); } return k; };
+  const agora = S.lessons.find(l => lessonStats(l).studied && nextSection(l)) || S.lessons.find(l => nextSection(l));
   for (const l of S.lessons) {
-    const st = lessonStats(l), nx = nextSection(l);
-    const item = h('li', {class: 'tl-item', id: `aula-${l.number}`, 'data-reveal': ''},
+    const st = lessonStats(l), nx = nextSection(l), k = abre(l.number);
+    const item = h('li', {class: 'tl-item' + (l === agora ? ' agora' : ''), id: `aula-${l.number}`, 'data-fase': k, 'data-reveal': ''},
       h('div', {class: 'tl-dot done'}, h('span', {}, String(l.number || ''))),
       h('a', {class: 'card lesson-card', href: `#academy/${l.lesson_id}`},
         h('div', {class: 'lesson-card-main'},
-          h('h2', {}, `Aula ${String(l.number).padStart(2, '0')} · ${l.title}`),
+          h('h3', {class: 'tl-t'}, `Aula ${String(l.number).padStart(2, '0')} · ${l.title}`, l === agora ? h('span', {class: 'selo-agora'}, st.studied ? 'Continue aqui' : 'Comece aqui') : null),
           h('p', {class: 'meta'}, `${fmtDate(l.date)} · ${l.duration_label || ''}`),
           h('p', {class: 'muted'}, l.overview),
           h('div', {class: 'chips'}, badge(`${st.sections} seções`), badge(`${st.conceptTotal} conceitos`), badge(`${st.questionTotal} questões`), badge(`${st.exTotal} exercícios`)),
@@ -141,7 +154,7 @@ export function viewAcademy() {
     tl.append(item); entries.push({n: l.number, date: l.date, title: l.title, el: item, upcoming: false});
   }
   for (const s of SCHEDULE().filter(x => !S.lessons.some(l => l.number === x.n))) {
-    const item = h('li', {class: 'tl-item upcoming', id: `aula-${s.n}`, 'data-reveal': ''}, h('div', {class: 'tl-dot'}, h('span', {}, String(s.n))),
+    const item = h('li', {class: 'tl-item upcoming', id: `aula-${s.n}`, 'data-fase': abre(s.n), 'data-reveal': ''}, h('div', {class: 'tl-dot'}, h('span', {}, String(s.n))),
       h('div', {class: 'card ghost-card'}, h('h2', {}, `Aula ${String(s.n).padStart(2, '0')} · ${s.title}`), h('p', {class: 'meta'}, fmtDate(s.date)), h('p', {class: 'muted'}, 'O caderno será publicado depois da aula.')));
     beforeButton(s.n).then(b => b && item.querySelector('.card').append(b));
     tl.append(item); entries.push({n: s.n, date: s.date, title: s.title, el: item, upcoming: true});
@@ -167,8 +180,8 @@ export function viewLesson(l, sub) {
   const root = h('div', {class: 'page lesson'});
   root.append(h('nav', {class: 'crumbs', 'aria-label': 'Você está em'}, h('ol', {}, h('li', {}, h('a', {href: '#academy'}, 'Academia QE')), h('li', {}, h('span', {'aria-current': 'page'}, `Aula ${String(l.number).padStart(2, '0')} · ${l.title}`)))));
   root.append(h('header', {class: 'lesson-hero'},
-    h('h1', {}, l.title),
-    h('p', {class: 'meta'}, `Aula ${String(l.number).padStart(2, '0')} · ${fmtDate(l.date)} · ${l.duration_label || ''}`),
+    h('div', {class: 'faixa'}, h('h1', {}, l.title),
+      h('p', {class: 'meta'}, `Aula ${String(l.number).padStart(2, '0')} · ${fmtDate(l.date)} · ${l.duration_label || ''}`)),
     h('p', {class: 'lede'}, l.overview),
     h('div', {class: 'page-actions'}, exportButton({kind: 'aula', id: l.lesson_id})),
     h('div', {class: 'hero-progress'}, h('p', {class: 'hero-sections-label'}, 'Seções de Cadernos'), sectionTrack(l, {cls: 'lg'}),
@@ -266,7 +279,6 @@ function kwSummary(l) {
 /* ---------- Visão geral ---------- */
 function overview(p, l) {
   const st = lessonStats(l), nx = nextSection(l), weak = weakConcepts(l);
-  p.append(kwSummary(l));
   p.append(h('div', {class: 'grid-2'},
     h('div', {class: 'card accent'},
       h('h2', {}, nx ? nx.title : 'Hora de praticar'),
@@ -277,6 +289,7 @@ function overview(p, l) {
       h('h2', {class: 'h3'}, 'Seu domínio desta aula'),
       meter('Lido', st.viewed, st.sections), meter('Estudado', st.studied, st.sections), meter('Praticado', st.answered + st.exDone, st.questionTotal + st.exTotal), meter('Competências', st.comps, st.compTotal),
       h('p', {class: 'muted small'}, 'Ler não é o mesmo que dominar: as competências você mesmo confirma depois de praticar.'))));
+  p.append(kwSummary(l));
   if (weak.length) p.append(h('div', {class: 'card warn-card', 'data-reveal': ''}, h('h3', {}, 'Revise antes de seguir'),
     h('div', {class: 'chips'}, weak.map(c => h('a', {class: 'chip', href: `#academy/${l.lesson_id}/${c.id}`}, c.pt)))));
   p.append(h('h2', {'data-reveal': ''}, 'Objetivos de aprendizagem'),

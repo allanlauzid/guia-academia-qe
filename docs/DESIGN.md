@@ -63,10 +63,19 @@ Densidade 4 (equilibrada), variância 3 (previsível, feita para ler), movimento
 - Gradiente animado ou arco-íris fora dos minigames
 - Sombra ou brilho da cor do destaque
 - Preto puro ou quase preto em bloco grande no tema claro
-- Mais de um bloco saturado por tela
+- Mais de um bloco saturado por setor (as faixas de título da seção 9 não contam)
 - Texto corrido em Cinza Nota
 - Linhas acima de 75 caracteres
 - Texto abaixo de 12 px
 - Emojis na interface
 - Inter ou serifas genéricas
 - Alvos de toque abaixo de 24 × 24 px (44 px em botões)
+
+## 9. Setores (0.11.0)
+Para quem tem dificuldade de manter o foco em página longa. Estilos em `assets/setores.css`.
+- Toda tela abre com uma faixa (`.page-head` ou `.faixa`) na cor do ambiente (`--faixa`), texto branco nos dois temas
+- Parte da tela com título próprio: `h2.setor`, com `data-fase` de 0 a 4 quando a cor separa assuntos
+- Cor é sempre acompanhada de texto: nunca é a única pista
+- A próxima ação vem primeiro e é a única com borda grossa e selo (`.selo-agora`)
+- Aulas agrupadas por fase em `FASES` (`src/lesson.mjs`); para uma fase nova, acrescentar uma linha
+- Lista mostra no máximo duas linhas de resumo por item

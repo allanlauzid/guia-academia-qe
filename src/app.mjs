@@ -174,18 +174,18 @@ function home() {
   const root = h('div', {class: 'page home'});
   const l = S.lessons.at(-1);
   const isNew = !(S.state?.records || []).some(r => ['progress', 'attempts', 'reviews', 'history'].includes(r.kind));
-  root.append(envTiles(l));
   root.append(h('header', {class: 'page-head'},
     h('h1', {}, isNew ? 'Seu caderno de estudos de QA' : `${greet()}. Vamos continuar?`),
     h('p', {class: 'lede'}, isNew ? 'As aulas da Academia em cadernos, prática ativa e um guia de referência. Sem cadastro: tudo fica salvo neste navegador.' : 'Seu progresso está salvo neste dispositivo.')));
-  if (l) root.append(lessonNews(l));
-  root.append(progressPanel(), practiceSplit());
+  const setor = (k, t, d) => h('h2', {class: 'setor', 'data-fase': k}, t, d ? h('small', {}, d) : null);
+  if (l) root.append(setor(3, 'Agora', isNew ? 'Comece por aqui' : 'De onde você parou'), lessonNews(l));
+  root.append(setor(0, 'Ambientes', 'Escolha um'), envTiles(l), setor(1, 'Seu progresso'), progressPanel(), setor(2, 'Praticar', 'Depois de ler'), practiceSplit());
   if (isNew) root.append(h('ol', {class: 'onboard', 'data-reveal': '', 'aria-label': 'Como usar o Guia'},
     h('li', {}, h('span', {}, '1'), h('div', {}, h('strong', {}, 'Leia o caderno da aula'), h('small', {}, 'Na ordem em que os temas foram apresentados.'))),
     h('li', {}, h('span', {}, '2'), h('div', {}, h('strong', {}, 'Pratique'), h('small', {}, 'Flashcards, quiz e exercícios com resposta-modelo.'))),
     h('li', {}, h('span', {}, '3'), h('div', {}, h('strong', {}, 'Revise em dias diferentes'), h('small', {}, 'O app avisa quando um cartão volta para revisão.')))));
   const weak = l ? weakConcepts(l, 3) : [];
-  root.append(h('h2', {class: 'section-title'}, 'Para hoje'), h('ul', {class: 'today'},
+  root.append(h('h2', {class: 'setor', 'data-fase': 4}, 'Para hoje'), h('ul', {class: 'today'},
     h('li', {}, h('span', {class: 'today-ic'}, icon('flame', 18)), h('div', {}, h('strong', {}, weak.length ? 'Pontos para reforçar' : 'Nenhuma dificuldade registrada'),
       weak.length ? h('div', {class: 'chips'}, weak.map(c => h('a', {class: 'chip', href: `#academy/${l.lesson_id}/${c.id}`}, c.pt))) : h('small', {}, 'Erros em quizzes e cartões marcados como difíceis aparecem aqui.'))),
     nextLesson() ? h('li', {}, h('span', {class: 'today-ic'}, icon('academy', 18)), h('div', {}, h('strong', {}, `Próxima aula prevista: ${fmtDate(nextLesson().date)}`), h('small', {}, 'O caderno da aula é publicado depois do encontro.'))) : null));

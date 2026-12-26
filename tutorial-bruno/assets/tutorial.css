@@ -133,3 +133,13 @@ main{zoom:var(--tz,1)}
 .doc-copy{flex:none;font-family:inherit;font-size:15px;cursor:pointer}
 .doc-box details{margin:12px 0 0;padding:0;border:0;border-radius:0;background:none}.doc-box summary{display:list-item;list-style:disclosure-closed inside;padding:4px 0;cursor:pointer;min-height:32px;font-weight:600;color:var(--accent-ink)}
 .doc-box details[open] summary{list-style-type:disclosure-open}
+
+/* Setores nítidos (docs/DESIGN.md, seção 9): faixa no título, capítulo atual cheio e partes do capítulo separadas */
+@layer components{
+:root{--faixa:#8F3405}
+main>h1{background:var(--faixa);color:#fff;border-radius:var(--r);padding:22px 24px;margin:.3em 0 .6em;font-size:clamp(28px,3.4vw,40px)}
+.side a[aria-current=page]{background:var(--faixa);color:#fff}.side a[aria-current=page] .n{color:#242331;background:#fff;border-color:#fff}
+main:not(.home)>h2{margin-top:1.9em;padding:10px 16px;border-radius:var(--r-sm);background:var(--accent-subtle);color:var(--accent-ink)}
+.chapters{border:0;background:none;gap:10px;overflow:visible}.chapters li+li{border-top:0}.chapters a{border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+}
+@media print{main>h1,main:not(.home)>h2{background:none!important;color:#000!important;padding:0!important}}
