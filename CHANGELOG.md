@@ -3,6 +3,19 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versões do app seguem [SemVer](https://semver.org/lang/pt-BR/).
 A versão do conteúdo didático é separada (aparece em "Sobre o aplicativo" e nos PDFs) e muda sem exigir nova versão do app.
 
+## [0.11.0] - 2026-12-26
+
+### Added
+- **Setores nítidos** (`assets/setores.css`): cada tela abre com uma faixa na cor do ambiente, e cada parte da tela tem um título em faixa. Pensado para quem se perde em páginas longas (TDAH): próxima ação primeiro, uma coisa em destaque por vez e menos texto de uma vez.
+- **Academia QE por fases:** a linha do tempo agrupa as aulas em Base, APIs, IA, Playwright e Tosca, uma cor por fase. A aula em que você parou recebe o selo "Comece aqui" ou "Continue aqui".
+
+### Changed
+- **Início:** a aula do momento vem antes dos ambientes; as partes da tela passam a ter título (Agora, Ambientes, Seu progresso, Praticar, Para hoje).
+- **Aula:** a próxima seção aparece antes das palavras-chave; a aba atual é um bloco cheio; "Avançar" passa a ser o botão principal do caderno.
+- **Lista de aulas:** resumo limitado a duas linhas (o texto completo continua na página da aula).
+- **Guia QA e Tutoriais:** grupos, títulos de capítulo e capítulo atual com destaque de cor.
+- `docs/DESIGN.md`: seção 9 com as regras dos setores.
+
 ## [0.10.3] - 2026-12-23
 
 ### Added
